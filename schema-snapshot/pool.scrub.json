@@ -1,0 +1,757 @@
+{
+  "pool.scrub.create": {
+    "accepts": [
+      {
+        "_name_": "data",
+        "_required_": true,
+        "type": "object",
+        "properties": {
+          "description": {
+            "_name_": "description",
+            "_required_": false,
+            "type": "string"
+          },
+          "enabled": {
+            "_name_": "enabled",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "pool": {
+            "_name_": "pool",
+            "_required_": true,
+            "type": "integer"
+          },
+          "schedule": {
+            "_name_": "schedule",
+            "_required_": false,
+            "type": "object",
+            "properties": {
+              "dom": {
+                "_name_": "dom",
+                "_required_": false,
+                "type": "string"
+              },
+              "dow": {
+                "_name_": "dow",
+                "_required_": false,
+                "type": "string"
+              },
+              "hour": {
+                "_name_": "hour",
+                "_required_": false,
+                "type": "string"
+              },
+              "minute": {
+                "_name_": "minute",
+                "_required_": false,
+                "type": "string"
+              },
+              "month": {
+                "_name_": "month",
+                "_required_": false,
+                "type": "string"
+              }
+            },
+            "additionalProperties": false
+          },
+          "threshold": {
+            "_name_": "threshold",
+            "_required_": false,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "pool"
+        ],
+        "additionalProperties": false
+      }
+    ],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "object",
+        "properties": {
+          "description": {
+            "_name_": "description",
+            "_required_": false,
+            "type": "string"
+          },
+          "enabled": {
+            "_name_": "enabled",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "id": {
+            "_name_": "id",
+            "_required_": true,
+            "type": "integer"
+          },
+          "pool": {
+            "_name_": "pool",
+            "_required_": true,
+            "type": "integer"
+          },
+          "pool_name": {
+            "_name_": "pool_name",
+            "_required_": true,
+            "type": "string"
+          },
+          "schedule": {
+            "_name_": "schedule",
+            "_required_": false,
+            "type": "object",
+            "properties": {
+              "dom": {
+                "_name_": "dom",
+                "_required_": false,
+                "type": "string"
+              },
+              "dow": {
+                "_name_": "dow",
+                "_required_": false,
+                "type": "string"
+              },
+              "hour": {
+                "_name_": "hour",
+                "_required_": false,
+                "type": "string"
+              },
+              "minute": {
+                "_name_": "minute",
+                "_required_": false,
+                "type": "string"
+              },
+              "month": {
+                "_name_": "month",
+                "_required_": false,
+                "type": "string"
+              }
+            },
+            "additionalProperties": false
+          },
+          "threshold": {
+            "_name_": "threshold",
+            "_required_": false,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "id",
+          "pool",
+          "pool_name"
+        ],
+        "additionalProperties": false
+      }
+    ],
+    "roles": [
+      "POOL_SCRUB_WRITE",
+      "POOL_WRITE"
+    ]
+  },
+  "pool.scrub.delete": {
+    "accepts": [
+      {
+        "_name_": "id_",
+        "_required_": true,
+        "type": "integer"
+      }
+    ],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "boolean",
+        "enum": [
+          true
+        ],
+        "const": true
+      }
+    ],
+    "roles": [
+      "POOL_SCRUB_WRITE",
+      "POOL_WRITE"
+    ]
+  },
+  "pool.scrub.get_instance": {
+    "accepts": [
+      {
+        "_name_": "id",
+        "_required_": true,
+        "type": "integer"
+      },
+      {
+        "_name_": "options",
+        "_required_": false,
+        "type": "object",
+        "properties": {
+          "count": {
+            "_name_": "count",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "extra": {
+            "_name_": "extra",
+            "_required_": false,
+            "type": "object"
+          },
+          "force_sql_filters": {
+            "_name_": "force_sql_filters",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "get": {
+            "_name_": "get",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "limit": {
+            "_name_": "limit",
+            "_required_": false,
+            "type": "integer"
+          },
+          "offset": {
+            "_name_": "offset",
+            "_required_": false,
+            "type": "integer"
+          },
+          "order_by": {
+            "_name_": "order_by",
+            "_required_": false,
+            "type": "array",
+            "items": [
+              {
+                "type": "string"
+              }
+            ]
+          },
+          "select": {
+            "_name_": "select",
+            "_required_": false,
+            "type": "array",
+            "items": [
+              {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "array",
+                    "items": [
+                      {}
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "additionalProperties": false
+      }
+    ],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "object",
+        "properties": {
+          "description": {
+            "_name_": "description",
+            "_required_": false,
+            "type": "string"
+          },
+          "enabled": {
+            "_name_": "enabled",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "id": {
+            "_name_": "id",
+            "_required_": true,
+            "type": "integer"
+          },
+          "pool": {
+            "_name_": "pool",
+            "_required_": true,
+            "type": "integer"
+          },
+          "pool_name": {
+            "_name_": "pool_name",
+            "_required_": true,
+            "type": "string"
+          },
+          "schedule": {
+            "_name_": "schedule",
+            "_required_": false,
+            "type": "object",
+            "properties": {
+              "dom": {
+                "_name_": "dom",
+                "_required_": false,
+                "type": "string"
+              },
+              "dow": {
+                "_name_": "dow",
+                "_required_": false,
+                "type": "string"
+              },
+              "hour": {
+                "_name_": "hour",
+                "_required_": false,
+                "type": "string"
+              },
+              "minute": {
+                "_name_": "minute",
+                "_required_": false,
+                "type": "string"
+              },
+              "month": {
+                "_name_": "month",
+                "_required_": false,
+                "type": "string"
+              }
+            },
+            "additionalProperties": false
+          },
+          "threshold": {
+            "_name_": "threshold",
+            "_required_": false,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "id",
+          "pool",
+          "pool_name"
+        ],
+        "additionalProperties": false
+      }
+    ],
+    "roles": [
+      "POOL_READ",
+      "POOL_SCRUB_READ",
+      "POOL_SCRUB_WRITE",
+      "POOL_WRITE",
+      "READONLY_ADMIN",
+      "SHARING_ADMIN"
+    ]
+  },
+  "pool.scrub.query": {
+    "accepts": [
+      {
+        "_name_": "filters",
+        "_required_": false,
+        "type": "array",
+        "items": [
+          {}
+        ]
+      },
+      {
+        "_name_": "options",
+        "_required_": false,
+        "type": "object",
+        "properties": {
+          "count": {
+            "_name_": "count",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "extra": {
+            "_name_": "extra",
+            "_required_": false,
+            "type": "object"
+          },
+          "force_sql_filters": {
+            "_name_": "force_sql_filters",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "get": {
+            "_name_": "get",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "limit": {
+            "_name_": "limit",
+            "_required_": false,
+            "type": "integer"
+          },
+          "offset": {
+            "_name_": "offset",
+            "_required_": false,
+            "type": "integer"
+          },
+          "order_by": {
+            "_name_": "order_by",
+            "_required_": false,
+            "type": "array",
+            "items": [
+              {
+                "type": "string"
+              }
+            ]
+          },
+          "select": {
+            "_name_": "select",
+            "_required_": false,
+            "type": "array",
+            "items": [
+              {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "array",
+                    "items": [
+                      {}
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "additionalProperties": false
+      }
+    ],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "anyOf": [
+          {
+            "type": "array",
+            "items": [
+              {
+                "type": "object",
+                "properties": {
+                  "description": {
+                    "_name_": "description",
+                    "_required_": false,
+                    "type": "string"
+                  },
+                  "enabled": {
+                    "_name_": "enabled",
+                    "_required_": false,
+                    "type": "boolean"
+                  },
+                  "id": {
+                    "_name_": "id",
+                    "_required_": false,
+                    "type": "integer"
+                  },
+                  "pool": {
+                    "_name_": "pool",
+                    "_required_": false,
+                    "type": "integer"
+                  },
+                  "pool_name": {
+                    "_name_": "pool_name",
+                    "_required_": false,
+                    "type": "string"
+                  },
+                  "schedule": {
+                    "_name_": "schedule",
+                    "_required_": false,
+                    "type": "object",
+                    "properties": {
+                      "dom": {
+                        "_name_": "dom",
+                        "_required_": false,
+                        "type": "string"
+                      },
+                      "dow": {
+                        "_name_": "dow",
+                        "_required_": false,
+                        "type": "string"
+                      },
+                      "hour": {
+                        "_name_": "hour",
+                        "_required_": false,
+                        "type": "string"
+                      },
+                      "minute": {
+                        "_name_": "minute",
+                        "_required_": false,
+                        "type": "string"
+                      },
+                      "month": {
+                        "_name_": "month",
+                        "_required_": false,
+                        "type": "string"
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  "threshold": {
+                    "_name_": "threshold",
+                    "_required_": false,
+                    "type": "integer"
+                  }
+                },
+                "additionalProperties": false
+              }
+            ]
+          },
+          {
+            "type": "object",
+            "properties": {
+              "description": {
+                "_name_": "description",
+                "_required_": false,
+                "type": "string"
+              },
+              "enabled": {
+                "_name_": "enabled",
+                "_required_": false,
+                "type": "boolean"
+              },
+              "id": {
+                "_name_": "id",
+                "_required_": false,
+                "type": "integer"
+              },
+              "pool": {
+                "_name_": "pool",
+                "_required_": false,
+                "type": "integer"
+              },
+              "pool_name": {
+                "_name_": "pool_name",
+                "_required_": false,
+                "type": "string"
+              },
+              "schedule": {
+                "_name_": "schedule",
+                "_required_": false
+              },
+              "threshold": {
+                "_name_": "threshold",
+                "_required_": false,
+                "type": "integer"
+              }
+            },
+            "additionalProperties": false
+          },
+          {
+            "type": "integer"
+          }
+        ]
+      }
+    ],
+    "roles": [
+      "POOL_READ",
+      "POOL_SCRUB_READ",
+      "POOL_SCRUB_WRITE",
+      "POOL_WRITE",
+      "READONLY_ADMIN",
+      "SHARING_ADMIN"
+    ]
+  },
+  "pool.scrub.run": {
+    "accepts": [
+      {
+        "_name_": "name",
+        "_required_": true,
+        "type": "string"
+      },
+      {
+        "_name_": "threshold",
+        "_required_": false,
+        "type": "integer"
+      }
+    ],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "null"
+      }
+    ],
+    "roles": [
+      "POOL_WRITE"
+    ]
+  },
+  "pool.scrub.scrub": {
+    "accepts": [
+      {
+        "_name_": "name",
+        "_required_": true,
+        "type": "string"
+      },
+      {
+        "_name_": "action",
+        "_required_": false,
+        "type": "string",
+        "enum": [
+          "START",
+          "STOP",
+          "PAUSE"
+        ]
+      }
+    ],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "null"
+      }
+    ],
+    "roles": [
+      "POOL_WRITE"
+    ]
+  },
+  "pool.scrub.update": {
+    "accepts": [
+      {
+        "_name_": "id_",
+        "_required_": true,
+        "type": "integer"
+      },
+      {
+        "_name_": "data",
+        "_required_": true,
+        "type": "object",
+        "properties": {
+          "description": {
+            "_name_": "description",
+            "_required_": false,
+            "type": "string"
+          },
+          "enabled": {
+            "_name_": "enabled",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "pool": {
+            "_name_": "pool",
+            "_required_": false,
+            "type": "integer"
+          },
+          "schedule": {
+            "_name_": "schedule",
+            "_required_": false,
+            "type": "object",
+            "properties": {
+              "dom": {
+                "_name_": "dom",
+                "_required_": false,
+                "type": "string"
+              },
+              "dow": {
+                "_name_": "dow",
+                "_required_": false,
+                "type": "string"
+              },
+              "hour": {
+                "_name_": "hour",
+                "_required_": false,
+                "type": "string"
+              },
+              "minute": {
+                "_name_": "minute",
+                "_required_": false,
+                "type": "string"
+              },
+              "month": {
+                "_name_": "month",
+                "_required_": false,
+                "type": "string"
+              }
+            },
+            "additionalProperties": false
+          },
+          "threshold": {
+            "_name_": "threshold",
+            "_required_": false,
+            "type": "integer"
+          }
+        },
+        "additionalProperties": false
+      }
+    ],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "object",
+        "properties": {
+          "description": {
+            "_name_": "description",
+            "_required_": false,
+            "type": "string"
+          },
+          "enabled": {
+            "_name_": "enabled",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "id": {
+            "_name_": "id",
+            "_required_": true,
+            "type": "integer"
+          },
+          "pool": {
+            "_name_": "pool",
+            "_required_": true,
+            "type": "integer"
+          },
+          "pool_name": {
+            "_name_": "pool_name",
+            "_required_": true,
+            "type": "string"
+          },
+          "schedule": {
+            "_name_": "schedule",
+            "_required_": false,
+            "type": "object",
+            "properties": {
+              "dom": {
+                "_name_": "dom",
+                "_required_": false,
+                "type": "string"
+              },
+              "dow": {
+                "_name_": "dow",
+                "_required_": false,
+                "type": "string"
+              },
+              "hour": {
+                "_name_": "hour",
+                "_required_": false,
+                "type": "string"
+              },
+              "minute": {
+                "_name_": "minute",
+                "_required_": false,
+                "type": "string"
+              },
+              "month": {
+                "_name_": "month",
+                "_required_": false,
+                "type": "string"
+              }
+            },
+            "additionalProperties": false
+          },
+          "threshold": {
+            "_name_": "threshold",
+            "_required_": false,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "id",
+          "pool",
+          "pool_name"
+        ],
+        "additionalProperties": false
+      }
+    ],
+    "roles": [
+      "POOL_SCRUB_WRITE",
+      "POOL_WRITE"
+    ]
+  }
+}

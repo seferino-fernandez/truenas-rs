@@ -1,0 +1,39 @@
+---
+source: crates/truenas-mcp/src/tools/server/tests.rs
+expression: "serde_json::to_string_pretty(tool).unwrap()"
+---
+{
+  "name": "truenas_call",
+  "title": "Call a TrueNAS method",
+  "description": "Call a read method by name with positional JSON arguments. Job methods return an id immediately for truenas_follow_job.",
+  "inputSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "additionalProperties": false,
+    "properties": {
+      "dry_run": {
+        "default": false,
+        "type": "boolean"
+      },
+      "method": {
+        "type": "string"
+      },
+      "params": {
+        "default": [],
+        "items": true,
+        "type": "array"
+      }
+    },
+    "required": [
+      "method"
+    ],
+    "title": "Arguments",
+    "type": "object"
+  },
+  "annotations": {
+    "title": "Call a TrueNAS method",
+    "readOnlyHint": true,
+    "destructiveHint": false,
+    "idempotentHint": false,
+    "openWorldHint": true
+  }
+}

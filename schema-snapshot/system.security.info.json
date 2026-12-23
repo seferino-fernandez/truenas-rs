@@ -1,0 +1,34 @@
+{
+  "system.security.info.fips_available": {
+    "accepts": [],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "boolean"
+      }
+    ],
+    "roles": [
+      "READONLY_ADMIN",
+      "SHARING_ADMIN",
+      "SYSTEM_SECURITY_READ",
+      "SYSTEM_SECURITY_WRITE"
+    ]
+  },
+  "system.security.info.fips_enabled": {
+    "accepts": [],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "boolean"
+      }
+    ],
+    "roles": [
+      "READONLY_ADMIN",
+      "SHARING_ADMIN",
+      "SYSTEM_SECURITY_READ",
+      "SYSTEM_SECURITY_WRITE"
+    ]
+  }
+}

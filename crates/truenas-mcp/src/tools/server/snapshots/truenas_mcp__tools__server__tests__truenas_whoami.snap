@@ -1,0 +1,22 @@
+---
+source: crates/truenas-mcp/src/tools/server/tests.rs
+expression: "serde_json::to_string_pretty(tool).unwrap()"
+---
+{
+  "name": "truenas_whoami",
+  "title": "Show session identity",
+  "description": "Show the authenticated user, roles and effective server settings.",
+  "inputSchema": {
+    "additionalProperties": false,
+    "properties": {},
+    "required": [],
+    "type": "object"
+  },
+  "annotations": {
+    "title": "Show session identity",
+    "readOnlyHint": true,
+    "destructiveHint": false,
+    "idempotentHint": false,
+    "openWorldHint": false
+  }
+}

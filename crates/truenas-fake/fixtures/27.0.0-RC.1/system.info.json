@@ -1,0 +1,31 @@
+{
+  "boottime": {
+    "$date": 1795462262000
+  },
+  "buildtime": {
+    "$date": 1791187187000
+  },
+  "cores": 4,
+  "datetime": {
+    "$date": 1795462840000
+  },
+  "ecc_memory": true,
+  "hostname": "truenas",
+  "license": null,
+  "loadavg": [
+    0.189453125,
+    0.20361328125,
+    0.0966796875
+  ],
+  "model": "Intel(R) Core(TM) i7-10875H CPU @ 2.30GHz",
+  "physical_cores": 4,
+  "physmem": 4108406784,
+  "system_manufacturer": "QEMU",
+  "system_product": "Standard PC (Q35 + ICH9, 2009)",
+  "system_product_version": "pc-q35-10.0",
+  "system_serial": "Not Specified",
+  "timezone": "America/Los_Angeles",
+  "uptime": "0:09:38.558551",
+  "uptime_seconds": 578.558551431,
+  "version": "27.0.0-RC.1"
+}

@@ -1,0 +1,57 @@
+[
+  {
+    "abortable": false,
+    "arguments": [
+      "core.ping",
+      [
+        []
+      ]
+    ],
+    "credentials": {
+      "data": {
+        "api_key": {
+          "id": 1,
+          "name": "truenas-rs-rs-admin"
+        },
+        "login_at": {
+          "$date": 1796067549000
+        },
+        "login_id": "00000000-0000-4000-8000-000000000001",
+        "username": "rs-admin"
+      },
+      "type": "API_KEY"
+    },
+    "description": null,
+    "error": null,
+    "exc_info": null,
+    "exception": null,
+    "id": 89,
+    "logs_excerpt": null,
+    "logs_path": null,
+    "message_ids": [
+      15
+    ],
+    "method": "core.bulk",
+    "progress": {
+      "description": "[recorded text]",
+      "extra": null,
+      "percent": 100
+    },
+    "result": [
+      {
+        "error": null,
+        "job_id": null,
+        "result": "pong"
+      }
+    ],
+    "result_encoding_error": null,
+    "state": "SUCCESS",
+    "time_finished": {
+      "$date": 1796067549000
+    },
+    "time_started": {
+      "$date": 1796067549000
+    },
+    "transient": false
+  }
+]

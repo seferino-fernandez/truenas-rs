@@ -1,0 +1,324 @@
+{
+  "route.ipv4gw_reachable": {
+    "accepts": [
+      {
+        "_name_": "ipv4_gateway",
+        "_required_": true,
+        "type": "string"
+      }
+    ],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "boolean"
+      }
+    ],
+    "roles": [
+      "NETWORK_INTERFACE_READ",
+      "NETWORK_INTERFACE_WRITE",
+      "READONLY_ADMIN",
+      "SHARING_ADMIN"
+    ]
+  },
+  "route.system_routes": {
+    "accepts": [
+      {
+        "_name_": "filters",
+        "_required_": false,
+        "type": "array",
+        "items": [
+          {}
+        ]
+      },
+      {
+        "_name_": "options",
+        "_required_": false,
+        "type": "object",
+        "properties": {
+          "count": {
+            "_name_": "count",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "extra": {
+            "_name_": "extra",
+            "_required_": false,
+            "type": "object"
+          },
+          "force_sql_filters": {
+            "_name_": "force_sql_filters",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "get": {
+            "_name_": "get",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "limit": {
+            "_name_": "limit",
+            "_required_": false,
+            "type": "integer"
+          },
+          "offset": {
+            "_name_": "offset",
+            "_required_": false,
+            "type": "integer"
+          },
+          "order_by": {
+            "_name_": "order_by",
+            "_required_": false,
+            "type": "array",
+            "items": [
+              {
+                "type": "string"
+              }
+            ]
+          },
+          "select": {
+            "_name_": "select",
+            "_required_": false,
+            "type": "array",
+            "items": [
+              {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "array",
+                    "items": [
+                      {}
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "additionalProperties": false
+      }
+    ],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "anyOf": [
+          {
+            "type": "array",
+            "items": [
+              {
+                "type": "object",
+                "properties": {
+                  "flags": {
+                    "_name_": "flags",
+                    "_required_": false,
+                    "type": "array",
+                    "items": [
+                      {}
+                    ]
+                  },
+                  "gateway": {
+                    "_name_": "gateway",
+                    "_required_": false,
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "enum": [
+                          ""
+                        ],
+                        "const": ""
+                      },
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "interface": {
+                    "_name_": "interface",
+                    "_required_": false,
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "netmask": {
+                    "_name_": "netmask",
+                    "_required_": false,
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "enum": [
+                          ""
+                        ],
+                        "const": ""
+                      },
+                      {
+                        "type": "string"
+                      }
+                    ]
+                  },
+                  "network": {
+                    "_name_": "network",
+                    "_required_": false,
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "enum": [
+                          ""
+                        ],
+                        "const": ""
+                      },
+                      {
+                        "type": "string"
+                      }
+                    ]
+                  },
+                  "preferred_source": {
+                    "_name_": "preferred_source",
+                    "_required_": false,
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "scope": {
+                    "_name_": "scope",
+                    "_required_": false,
+                    "type": "integer"
+                  },
+                  "table_id": {
+                    "_name_": "table_id",
+                    "_required_": false,
+                    "type": "integer"
+                  }
+                },
+                "additionalProperties": false
+              }
+            ]
+          },
+          {
+            "type": "object",
+            "properties": {
+              "flags": {
+                "_name_": "flags",
+                "_required_": false,
+                "type": "array",
+                "items": [
+                  {}
+                ]
+              },
+              "gateway": {
+                "_name_": "gateway",
+                "_required_": false,
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "enum": [
+                      ""
+                    ],
+                    "const": ""
+                  },
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "interface": {
+                "_name_": "interface",
+                "_required_": false,
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "netmask": {
+                "_name_": "netmask",
+                "_required_": false,
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "enum": [
+                      ""
+                    ],
+                    "const": ""
+                  },
+                  {
+                    "type": "string"
+                  }
+                ]
+              },
+              "network": {
+                "_name_": "network",
+                "_required_": false,
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "enum": [
+                      ""
+                    ],
+                    "const": ""
+                  },
+                  {
+                    "type": "string"
+                  }
+                ]
+              },
+              "preferred_source": {
+                "_name_": "preferred_source",
+                "_required_": false,
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "scope": {
+                "_name_": "scope",
+                "_required_": false,
+                "type": "integer"
+              },
+              "table_id": {
+                "_name_": "table_id",
+                "_required_": false,
+                "type": "integer"
+              }
+            },
+            "additionalProperties": false
+          },
+          {
+            "type": "integer"
+          }
+        ]
+      }
+    ],
+    "roles": [
+      "NETWORK_INTERFACE_READ",
+      "NETWORK_INTERFACE_WRITE",
+      "READONLY_ADMIN",
+      "SHARING_ADMIN"
+    ]
+  }
+}

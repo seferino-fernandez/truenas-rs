@@ -1,0 +1,15 @@
+[
+  {
+    "comment": "scratch NFS share",
+    "enabled": true,
+    "hosts": [
+      "198.51.100.7"
+    ],
+    "id": 1,
+    "networks": [
+      "192.0.2.0/24"
+    ],
+    "path": "/mnt/tank/rs-test-nfs-share",
+    "ro": false
+  }
+]

@@ -1,0 +1,22 @@
+---
+source: crates/truenas-mcp/src/tools/server/tests.rs
+expression: "serde_json::to_string_pretty(tool).unwrap()"
+---
+{
+  "name": "truenas_get_system_info",
+  "title": "Show system information",
+  "description": "Read the release, host, uptime, UTC clock, time zone, memory in bytes, processor count and load averages.",
+  "inputSchema": {
+    "additionalProperties": false,
+    "properties": {},
+    "required": [],
+    "type": "object"
+  },
+  "annotations": {
+    "title": "Show system information",
+    "readOnlyHint": true,
+    "destructiveHint": false,
+    "idempotentHint": false,
+    "openWorldHint": false
+  }
+}

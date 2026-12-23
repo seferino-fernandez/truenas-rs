@@ -1,0 +1,25 @@
+[package]
+name = "truenas-fake"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+publish = false
+description = "Programmable test peer for the unofficial TrueNAS client"
+
+[dependencies]
+tokio = { workspace = true, features = ["io-util"] }
+tokio-tungstenite.workspace = true
+httparse.workspace = true
+futures-util.workspace = true
+serde_json.workspace = true
+rustls.workspace = true
+tokio-rustls.workspace = true
+rcgen.workspace = true
+
+[lints]
+workspace = true
+
+[dev-dependencies]
+tokio = { workspace = true, features = ["test-util"] }

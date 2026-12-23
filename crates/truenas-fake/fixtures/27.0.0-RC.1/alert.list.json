@@ -1,0 +1,131 @@
+[
+  {
+    "args": {
+      "message": "[recorded text]",
+      "name": "rs25-bad"
+    },
+    "datetime": {
+      "$date": 1795247326000
+    },
+    "dismissed": true,
+    "formatted": "[recorded text]",
+    "id": "53a68ed0-78ef-4fa8-849f-8fed0ee22e30",
+    "key": "[2, \"2026-11-21T07:48:46.318189\"]",
+    "klass": "ReplicationFailed",
+    "last_occurrence": {
+      "$date": 1795247514000
+    },
+    "level": "CRITICAL",
+    "mail": null,
+    "node": "Controller A",
+    "one_shot": false,
+    "source": "Replication",
+    "text": "[recorded text]",
+    "uuid": "53a68ed0-78ef-4fa8-849f-8fed0ee22e30"
+  },
+  {
+    "args": {
+      "direction": "PUSH",
+      "id": 1,
+      "path": "/mnt/tank/rs25-scratch"
+    },
+    "datetime": {
+      "$date": 1795247173000
+    },
+    "dismissed": false,
+    "formatted": "[recorded text]",
+    "id": "9b8ba08f-d44a-4e57-9758-e83168d39222",
+    "key": "1",
+    "klass": "RsyncFailed",
+    "last_occurrence": {
+      "$date": 1795247173000
+    },
+    "level": "CRITICAL",
+    "mail": null,
+    "node": "Controller A",
+    "one_shot": true,
+    "source": "",
+    "text": "[recorded text]",
+    "uuid": "9b8ba08f-d44a-4e57-9758-e83168d39222"
+  },
+  {
+    "args": {
+      "archive": false,
+      "compress": true,
+      "dataset": "tank/rs25-enc",
+      "delayupdates": true,
+      "delete": false,
+      "desc": "rs25 probe locked",
+      "direction": "PUSH",
+      "enabled": true,
+      "extra": [],
+      "id": 2,
+      "identifier": "/mnt/tank/rs25-enc",
+      "job": null,
+      "locked": true,
+      "mode": "MODULE",
+      "path": "/mnt/tank/rs25-enc",
+      "preserveattr": false,
+      "preserveperm": false,
+      "quiet": false,
+      "recursive": true,
+      "relative_path": "",
+      "remotehost": "127.0.0.1",
+      "remotemodule": "rs25-no-such-module",
+      "remotepath": "",
+      "remoteport": null,
+      "schedule": {
+        "dom": "*",
+        "dow": "*",
+        "hour": "*",
+        "minute": "00",
+        "month": "*"
+      },
+      "ssh_credentials": null,
+      "times": true,
+      "type": "Rsync",
+      "user": "rs-admin"
+    },
+    "datetime": {
+      "$date": 1795247492000
+    },
+    "dismissed": false,
+    "formatted": "[recorded text]",
+    "id": "83d8f11e-5196-4bad-a7fb-149b6f336a66",
+    "key": "\"Rsync_2\"",
+    "klass": "TaskLocked",
+    "last_occurrence": {
+      "$date": 1795247492000
+    },
+    "level": "WARNING",
+    "mail": null,
+    "node": "Controller A",
+    "one_shot": true,
+    "source": "",
+    "text": "[recorded text]",
+    "uuid": "83d8f11e-5196-4bad-a7fb-149b6f336a66"
+  },
+  {
+    "args": {
+      "name": "rs25-ok"
+    },
+    "datetime": {
+      "$date": 1795247325000
+    },
+    "dismissed": false,
+    "formatted": "[recorded text]",
+    "id": "d886aa31-23c1-4b46-a18d-2208e79c6c67",
+    "key": "[1, \"2026-11-21T07:48:45.436330\"]",
+    "klass": "ReplicationSuccess",
+    "last_occurrence": {
+      "$date": 1795247514000
+    },
+    "level": "INFO",
+    "mail": null,
+    "node": "Controller A",
+    "one_shot": false,
+    "source": "Replication",
+    "text": "[recorded text]",
+    "uuid": "d886aa31-23c1-4b46-a18d-2208e79c6c67"
+  }
+]

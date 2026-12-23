@@ -1,0 +1,520 @@
+{
+  "docker.backup": {
+    "accepts": [
+      {
+        "_name_": "backup_name",
+        "_required_": false,
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      }
+    ],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "string"
+      }
+    ],
+    "roles": [
+      "DOCKER_WRITE"
+    ]
+  },
+  "docker.backup_to_pool": {
+    "accepts": [
+      {
+        "_name_": "target_pool",
+        "_required_": true,
+        "type": "string"
+      }
+    ],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "null"
+      }
+    ],
+    "roles": [
+      "DOCKER_WRITE"
+    ]
+  },
+  "docker.config": {
+    "accepts": [],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "object",
+        "properties": {
+          "address_pools": {
+            "_name_": "address_pools",
+            "_required_": true,
+            "type": "array",
+            "items": [
+              {
+                "type": "object"
+              }
+            ]
+          },
+          "cidr_v6": {
+            "_name_": "cidr_v6",
+            "_required_": true,
+            "type": "string"
+          },
+          "dataset": {
+            "_name_": "dataset",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "enable_image_updates": {
+            "_name_": "enable_image_updates",
+            "_required_": true,
+            "type": "boolean"
+          },
+          "id": {
+            "_name_": "id",
+            "_required_": true,
+            "type": "integer"
+          },
+          "insecure_registry_mirrors": {
+            "_name_": "insecure_registry_mirrors",
+            "_required_": true,
+            "type": "array",
+            "items": [
+              {
+                "type": "string"
+              }
+            ]
+          },
+          "nvidia": {
+            "_name_": "nvidia",
+            "_required_": true,
+            "type": "boolean"
+          },
+          "pool": {
+            "_name_": "pool",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "secure_registry_mirrors": {
+            "_name_": "secure_registry_mirrors",
+            "_required_": true,
+            "type": "array",
+            "items": [
+              {
+                "type": "string"
+              }
+            ]
+          }
+        },
+        "required": [
+          "address_pools",
+          "cidr_v6",
+          "dataset",
+          "enable_image_updates",
+          "id",
+          "insecure_registry_mirrors",
+          "nvidia",
+          "pool",
+          "secure_registry_mirrors"
+        ],
+        "additionalProperties": false
+      }
+    ],
+    "roles": [
+      "DOCKER_READ",
+      "DOCKER_WRITE",
+      "READONLY_ADMIN",
+      "SHARING_ADMIN"
+    ]
+  },
+  "docker.delete_backup": {
+    "accepts": [
+      {
+        "_name_": "backup_name",
+        "_required_": true,
+        "type": "string"
+      }
+    ],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "null"
+      }
+    ],
+    "roles": [
+      "DOCKER_WRITE"
+    ]
+  },
+  "docker.list_backups": {
+    "accepts": [],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "object",
+        "additionalProperties": {
+          "type": "object",
+          "properties": {
+            "apps": {
+              "_name_": "apps",
+              "_required_": true,
+              "type": "array",
+              "items": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "_name_": "id",
+                      "_required_": true,
+                      "type": "string"
+                    },
+                    "name": {
+                      "_name_": "name",
+                      "_required_": true,
+                      "type": "string"
+                    },
+                    "state": {
+                      "_name_": "state",
+                      "_required_": true,
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "name",
+                    "state"
+                  ],
+                  "additionalProperties": false
+                }
+              ]
+            },
+            "backup_path": {
+              "_name_": "backup_path",
+              "_required_": true,
+              "type": "string"
+            },
+            "created_on": {
+              "_name_": "created_on",
+              "_required_": true,
+              "type": "string"
+            },
+            "name": {
+              "_name_": "name",
+              "_required_": true,
+              "type": "string"
+            },
+            "snapshot_name": {
+              "_name_": "snapshot_name",
+              "_required_": true,
+              "type": "string"
+            }
+          },
+          "required": [
+            "apps",
+            "backup_path",
+            "created_on",
+            "name",
+            "snapshot_name"
+          ],
+          "additionalProperties": false
+        }
+      }
+    ],
+    "roles": [
+      "DOCKER_READ",
+      "DOCKER_WRITE",
+      "READONLY_ADMIN",
+      "SHARING_ADMIN"
+    ]
+  },
+  "docker.nvidia_present": {
+    "accepts": [],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "boolean"
+      }
+    ],
+    "roles": [
+      "DOCKER_READ",
+      "DOCKER_WRITE",
+      "READONLY_ADMIN",
+      "SHARING_ADMIN"
+    ]
+  },
+  "docker.restore_backup": {
+    "accepts": [
+      {
+        "_name_": "backup_name",
+        "_required_": true,
+        "type": "string"
+      }
+    ],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "null"
+      }
+    ],
+    "roles": [
+      "DOCKER_WRITE"
+    ]
+  },
+  "docker.status": {
+    "accepts": [],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "object",
+        "properties": {
+          "description": {
+            "_name_": "description",
+            "_required_": true,
+            "type": "string"
+          },
+          "status": {
+            "_name_": "status",
+            "_required_": true,
+            "type": "string",
+            "enum": [
+              "PENDING",
+              "RUNNING",
+              "STOPPED",
+              "INITIALIZING",
+              "STOPPING",
+              "UNCONFIGURED",
+              "FAILED",
+              "MIGRATING",
+              "MIGRATION_FAILED"
+            ]
+          }
+        },
+        "required": [
+          "description",
+          "status"
+        ],
+        "additionalProperties": false
+      }
+    ],
+    "roles": [
+      "DOCKER_READ",
+      "DOCKER_WRITE",
+      "READONLY_ADMIN",
+      "SHARING_ADMIN"
+    ]
+  },
+  "docker.update": {
+    "accepts": [
+      {
+        "_name_": "docker_update",
+        "_required_": true,
+        "type": "object",
+        "properties": {
+          "address_pools": {
+            "_name_": "address_pools",
+            "_required_": false,
+            "type": "array",
+            "items": [
+              {
+                "type": "object",
+                "properties": {
+                  "base": {
+                    "_name_": "base",
+                    "_required_": true,
+                    "type": "string"
+                  },
+                  "size": {
+                    "_name_": "size",
+                    "_required_": true,
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "base",
+                  "size"
+                ],
+                "additionalProperties": false
+              }
+            ]
+          },
+          "cidr_v6": {
+            "_name_": "cidr_v6",
+            "_required_": false,
+            "type": "string"
+          },
+          "enable_image_updates": {
+            "_name_": "enable_image_updates",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "insecure_registry_mirrors": {
+            "_name_": "insecure_registry_mirrors",
+            "_required_": false,
+            "type": "array",
+            "items": [
+              {
+                "type": "string"
+              }
+            ]
+          },
+          "migrate_applications": {
+            "_name_": "migrate_applications",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "nvidia": {
+            "_name_": "nvidia",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "pool": {
+            "_name_": "pool",
+            "_required_": false,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "secure_registry_mirrors": {
+            "_name_": "secure_registry_mirrors",
+            "_required_": false,
+            "type": "array",
+            "items": [
+              {
+                "type": "string"
+              }
+            ]
+          }
+        },
+        "additionalProperties": false
+      }
+    ],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "object",
+        "properties": {
+          "address_pools": {
+            "_name_": "address_pools",
+            "_required_": true,
+            "type": "array",
+            "items": [
+              {
+                "type": "object"
+              }
+            ]
+          },
+          "cidr_v6": {
+            "_name_": "cidr_v6",
+            "_required_": true,
+            "type": "string"
+          },
+          "dataset": {
+            "_name_": "dataset",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "enable_image_updates": {
+            "_name_": "enable_image_updates",
+            "_required_": true,
+            "type": "boolean"
+          },
+          "id": {
+            "_name_": "id",
+            "_required_": true,
+            "type": "integer"
+          },
+          "insecure_registry_mirrors": {
+            "_name_": "insecure_registry_mirrors",
+            "_required_": true,
+            "type": "array",
+            "items": [
+              {
+                "type": "string"
+              }
+            ]
+          },
+          "nvidia": {
+            "_name_": "nvidia",
+            "_required_": true,
+            "type": "boolean"
+          },
+          "pool": {
+            "_name_": "pool",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "secure_registry_mirrors": {
+            "_name_": "secure_registry_mirrors",
+            "_required_": true,
+            "type": "array",
+            "items": [
+              {
+                "type": "string"
+              }
+            ]
+          }
+        },
+        "required": [
+          "address_pools",
+          "cidr_v6",
+          "dataset",
+          "enable_image_updates",
+          "id",
+          "insecure_registry_mirrors",
+          "nvidia",
+          "pool",
+          "secure_registry_mirrors"
+        ],
+        "additionalProperties": false
+      }
+    ],
+    "roles": [
+      "DOCKER_WRITE"
+    ]
+  }
+}

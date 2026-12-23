@@ -1,0 +1,1606 @@
+{
+  "disk.details": {
+    "accepts": [
+      {
+        "_name_": "data",
+        "_required_": false,
+        "type": "object",
+        "properties": {
+          "join_partitions": {
+            "_name_": "join_partitions",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "type": {
+            "_name_": "type",
+            "_required_": false,
+            "type": "string",
+            "enum": [
+              "USED",
+              "UNUSED",
+              "BOTH"
+            ]
+          }
+        },
+        "additionalProperties": false
+      }
+    ],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "anyOf": [
+          {
+            "type": "array",
+            "items": [
+              {}
+            ]
+          },
+          {
+            "type": "object"
+          }
+        ]
+      }
+    ],
+    "roles": [
+      "READONLY_ADMIN",
+      "REPORTING_READ",
+      "REPORTING_WRITE",
+      "SHARING_ADMIN"
+    ]
+  },
+  "disk.get_instance": {
+    "accepts": [
+      {
+        "_name_": "id",
+        "_required_": true,
+        "type": "string"
+      },
+      {
+        "_name_": "options",
+        "_required_": false,
+        "type": "object",
+        "properties": {
+          "count": {
+            "_name_": "count",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "extra": {
+            "_name_": "extra",
+            "_required_": false,
+            "type": "object"
+          },
+          "force_sql_filters": {
+            "_name_": "force_sql_filters",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "get": {
+            "_name_": "get",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "limit": {
+            "_name_": "limit",
+            "_required_": false,
+            "type": "integer"
+          },
+          "offset": {
+            "_name_": "offset",
+            "_required_": false,
+            "type": "integer"
+          },
+          "order_by": {
+            "_name_": "order_by",
+            "_required_": false,
+            "type": "array",
+            "items": [
+              {
+                "type": "string"
+              }
+            ]
+          },
+          "select": {
+            "_name_": "select",
+            "_required_": false,
+            "type": "array",
+            "items": [
+              {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "array",
+                    "items": [
+                      {}
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "additionalProperties": false
+      }
+    ],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "object",
+        "properties": {
+          "advpowermgmt": {
+            "_name_": "advpowermgmt",
+            "_required_": true,
+            "type": "string",
+            "enum": [
+              "DISABLED",
+              "1",
+              "64",
+              "127",
+              "128",
+              "192",
+              "254"
+            ]
+          },
+          "bus": {
+            "_name_": "bus",
+            "_required_": true,
+            "type": "string"
+          },
+          "description": {
+            "_name_": "description",
+            "_required_": true,
+            "type": "string"
+          },
+          "devname": {
+            "_name_": "devname",
+            "_required_": true,
+            "type": "string"
+          },
+          "enclosure": {
+            "_name_": "enclosure",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "number": {
+                    "_name_": "number",
+                    "_required_": true,
+                    "type": "integer"
+                  },
+                  "slot": {
+                    "_name_": "slot",
+                    "_required_": true,
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "number",
+                  "slot"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "expiretime": {
+            "_name_": "expiretime",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "hddstandby": {
+            "_name_": "hddstandby",
+            "_required_": true,
+            "type": "string",
+            "enum": [
+              "ALWAYS ON",
+              "5",
+              "10",
+              "20",
+              "30",
+              "60",
+              "120",
+              "180",
+              "240",
+              "300",
+              "330"
+            ]
+          },
+          "identifier": {
+            "_name_": "identifier",
+            "_required_": true,
+            "type": "string"
+          },
+          "kmip_uid": {
+            "_name_": "kmip_uid",
+            "_required_": false,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "lunid": {
+            "_name_": "lunid",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "model": {
+            "_name_": "model",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "name": {
+            "_name_": "name",
+            "_required_": true,
+            "type": "string"
+          },
+          "number": {
+            "_name_": "number",
+            "_required_": true,
+            "type": "integer"
+          },
+          "passwd": {
+            "_name_": "passwd",
+            "_required_": false,
+            "type": "string"
+          },
+          "pool": {
+            "_name_": "pool",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "rotationrate": {
+            "_name_": "rotationrate",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "serial": {
+            "_name_": "serial",
+            "_required_": true,
+            "type": "string"
+          },
+          "size": {
+            "_name_": "size",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "subsystem": {
+            "_name_": "subsystem",
+            "_required_": true,
+            "type": "string"
+          },
+          "transfermode": {
+            "_name_": "transfermode",
+            "_required_": true,
+            "type": "string"
+          },
+          "type": {
+            "_name_": "type",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "zfs_guid": {
+            "_name_": "zfs_guid",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "advpowermgmt",
+          "bus",
+          "description",
+          "devname",
+          "enclosure",
+          "expiretime",
+          "hddstandby",
+          "identifier",
+          "lunid",
+          "model",
+          "name",
+          "number",
+          "pool",
+          "rotationrate",
+          "serial",
+          "size",
+          "subsystem",
+          "transfermode",
+          "type",
+          "zfs_guid"
+        ],
+        "additionalProperties": false
+      }
+    ],
+    "roles": [
+      "DISK_READ",
+      "DISK_WRITE",
+      "READONLY_ADMIN",
+      "SHARING_ADMIN"
+    ]
+  },
+  "disk.get_used": {
+    "accepts": [
+      {
+        "_name_": "join_partitions",
+        "_required_": false,
+        "type": "boolean"
+      }
+    ],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "array",
+        "items": [
+          {}
+        ]
+      }
+    ],
+    "roles": [
+      "READONLY_ADMIN",
+      "REPORTING_READ",
+      "REPORTING_WRITE",
+      "SHARING_ADMIN"
+    ]
+  },
+  "disk.query": {
+    "accepts": [
+      {
+        "_name_": "filters",
+        "_required_": false,
+        "type": "array",
+        "items": [
+          {}
+        ]
+      },
+      {
+        "_name_": "options",
+        "_required_": false,
+        "type": "object",
+        "properties": {
+          "count": {
+            "_name_": "count",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "extra": {
+            "_name_": "extra",
+            "_required_": false,
+            "type": "object"
+          },
+          "force_sql_filters": {
+            "_name_": "force_sql_filters",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "get": {
+            "_name_": "get",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "limit": {
+            "_name_": "limit",
+            "_required_": false,
+            "type": "integer"
+          },
+          "offset": {
+            "_name_": "offset",
+            "_required_": false,
+            "type": "integer"
+          },
+          "order_by": {
+            "_name_": "order_by",
+            "_required_": false,
+            "type": "array",
+            "items": [
+              {
+                "type": "string"
+              }
+            ]
+          },
+          "select": {
+            "_name_": "select",
+            "_required_": false,
+            "type": "array",
+            "items": [
+              {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "array",
+                    "items": [
+                      {}
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "additionalProperties": false
+      }
+    ],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "anyOf": [
+          {
+            "type": "array",
+            "items": [
+              {
+                "type": "object",
+                "properties": {
+                  "advpowermgmt": {
+                    "_name_": "advpowermgmt",
+                    "_required_": false,
+                    "type": "string",
+                    "enum": [
+                      "DISABLED",
+                      "1",
+                      "64",
+                      "127",
+                      "128",
+                      "192",
+                      "254"
+                    ]
+                  },
+                  "bus": {
+                    "_name_": "bus",
+                    "_required_": false,
+                    "type": "string"
+                  },
+                  "description": {
+                    "_name_": "description",
+                    "_required_": false,
+                    "type": "string"
+                  },
+                  "devname": {
+                    "_name_": "devname",
+                    "_required_": false,
+                    "type": "string"
+                  },
+                  "enclosure": {
+                    "_name_": "enclosure",
+                    "_required_": false,
+                    "anyOf": [
+                      {
+                        "type": "object",
+                        "properties": {
+                          "number": {
+                            "_name_": "number",
+                            "_required_": true,
+                            "type": "integer"
+                          },
+                          "slot": {
+                            "_name_": "slot",
+                            "_required_": true,
+                            "type": "integer"
+                          }
+                        },
+                        "required": [
+                          "number",
+                          "slot"
+                        ],
+                        "additionalProperties": false
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "expiretime": {
+                    "_name_": "expiretime",
+                    "_required_": false,
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "hddstandby": {
+                    "_name_": "hddstandby",
+                    "_required_": false,
+                    "type": "string",
+                    "enum": [
+                      "ALWAYS ON",
+                      "5",
+                      "10",
+                      "20",
+                      "30",
+                      "60",
+                      "120",
+                      "180",
+                      "240",
+                      "300",
+                      "330"
+                    ]
+                  },
+                  "identifier": {
+                    "_name_": "identifier",
+                    "_required_": false,
+                    "type": "string"
+                  },
+                  "kmip_uid": {
+                    "_name_": "kmip_uid",
+                    "_required_": false,
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "lunid": {
+                    "_name_": "lunid",
+                    "_required_": false,
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "model": {
+                    "_name_": "model",
+                    "_required_": false,
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "name": {
+                    "_name_": "name",
+                    "_required_": false,
+                    "type": "string"
+                  },
+                  "number": {
+                    "_name_": "number",
+                    "_required_": false,
+                    "type": "integer"
+                  },
+                  "passwd": {
+                    "_name_": "passwd",
+                    "_required_": false,
+                    "type": "string"
+                  },
+                  "pool": {
+                    "_name_": "pool",
+                    "_required_": false,
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "rotationrate": {
+                    "_name_": "rotationrate",
+                    "_required_": false,
+                    "anyOf": [
+                      {
+                        "type": "integer"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "serial": {
+                    "_name_": "serial",
+                    "_required_": false,
+                    "type": "string"
+                  },
+                  "size": {
+                    "_name_": "size",
+                    "_required_": false,
+                    "anyOf": [
+                      {
+                        "type": "integer"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "subsystem": {
+                    "_name_": "subsystem",
+                    "_required_": false,
+                    "type": "string"
+                  },
+                  "transfermode": {
+                    "_name_": "transfermode",
+                    "_required_": false,
+                    "type": "string"
+                  },
+                  "type": {
+                    "_name_": "type",
+                    "_required_": false,
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "zfs_guid": {
+                    "_name_": "zfs_guid",
+                    "_required_": false,
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "additionalProperties": false
+              }
+            ]
+          },
+          {
+            "type": "object",
+            "properties": {
+              "advpowermgmt": {
+                "_name_": "advpowermgmt",
+                "_required_": false,
+                "type": "string",
+                "enum": [
+                  "DISABLED",
+                  "1",
+                  "64",
+                  "127",
+                  "128",
+                  "192",
+                  "254"
+                ]
+              },
+              "bus": {
+                "_name_": "bus",
+                "_required_": false,
+                "type": "string"
+              },
+              "description": {
+                "_name_": "description",
+                "_required_": false,
+                "type": "string"
+              },
+              "devname": {
+                "_name_": "devname",
+                "_required_": false,
+                "type": "string"
+              },
+              "enclosure": {
+                "_name_": "enclosure",
+                "_required_": false,
+                "anyOf": [
+                  {},
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "expiretime": {
+                "_name_": "expiretime",
+                "_required_": false,
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "hddstandby": {
+                "_name_": "hddstandby",
+                "_required_": false,
+                "type": "string",
+                "enum": [
+                  "ALWAYS ON",
+                  "5",
+                  "10",
+                  "20",
+                  "30",
+                  "60",
+                  "120",
+                  "180",
+                  "240",
+                  "300",
+                  "330"
+                ]
+              },
+              "identifier": {
+                "_name_": "identifier",
+                "_required_": false,
+                "type": "string"
+              },
+              "kmip_uid": {
+                "_name_": "kmip_uid",
+                "_required_": false,
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "lunid": {
+                "_name_": "lunid",
+                "_required_": false,
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "model": {
+                "_name_": "model",
+                "_required_": false,
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "name": {
+                "_name_": "name",
+                "_required_": false,
+                "type": "string"
+              },
+              "number": {
+                "_name_": "number",
+                "_required_": false,
+                "type": "integer"
+              },
+              "passwd": {
+                "_name_": "passwd",
+                "_required_": false,
+                "type": "string"
+              },
+              "pool": {
+                "_name_": "pool",
+                "_required_": false,
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "rotationrate": {
+                "_name_": "rotationrate",
+                "_required_": false,
+                "anyOf": [
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "serial": {
+                "_name_": "serial",
+                "_required_": false,
+                "type": "string"
+              },
+              "size": {
+                "_name_": "size",
+                "_required_": false,
+                "anyOf": [
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "subsystem": {
+                "_name_": "subsystem",
+                "_required_": false,
+                "type": "string"
+              },
+              "transfermode": {
+                "_name_": "transfermode",
+                "_required_": false,
+                "type": "string"
+              },
+              "type": {
+                "_name_": "type",
+                "_required_": false,
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "zfs_guid": {
+                "_name_": "zfs_guid",
+                "_required_": false,
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            },
+            "additionalProperties": false
+          },
+          {
+            "type": "integer"
+          }
+        ]
+      }
+    ],
+    "roles": [
+      "DISK_READ",
+      "DISK_WRITE",
+      "READONLY_ADMIN",
+      "SHARING_ADMIN"
+    ]
+  },
+  "disk.temperature_agg": {
+    "accepts": [
+      {
+        "_name_": "names",
+        "_required_": true,
+        "type": "array",
+        "items": [
+          {
+            "type": "string"
+          }
+        ]
+      },
+      {
+        "_name_": "days",
+        "_required_": false,
+        "type": "integer"
+      }
+    ],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "object",
+        "additionalProperties": {
+          "type": "object",
+          "properties": {
+            "avg": {
+              "_name_": "avg",
+              "_required_": true,
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "max": {
+              "_name_": "max",
+              "_required_": true,
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "min": {
+              "_name_": "min",
+              "_required_": true,
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "avg",
+            "max",
+            "min"
+          ],
+          "additionalProperties": false
+        }
+      }
+    ],
+    "roles": [
+      "READONLY_ADMIN",
+      "REPORTING_READ",
+      "REPORTING_WRITE",
+      "SHARING_ADMIN"
+    ]
+  },
+  "disk.temperature_alerts": {
+    "accepts": [
+      {
+        "_name_": "names",
+        "_required_": true,
+        "type": "array",
+        "items": [
+          {
+            "type": "string"
+          }
+        ]
+      }
+    ],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "array",
+        "items": [
+          {
+            "type": "object",
+            "properties": {
+              "args": {
+                "_name_": "args",
+                "_required_": true
+              },
+              "datetime": {
+                "_name_": "datetime",
+                "_required_": true,
+                "type": "string"
+              },
+              "dismissed": {
+                "_name_": "dismissed",
+                "_required_": true,
+                "type": "boolean"
+              },
+              "formatted": {
+                "_name_": "formatted",
+                "_required_": true,
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "id": {
+                "_name_": "id",
+                "_required_": true,
+                "type": "string"
+              },
+              "key": {
+                "_name_": "key",
+                "_required_": true,
+                "type": "string"
+              },
+              "klass": {
+                "_name_": "klass",
+                "_required_": true,
+                "type": "string"
+              },
+              "last_occurrence": {
+                "_name_": "last_occurrence",
+                "_required_": true,
+                "type": "string"
+              },
+              "level": {
+                "_name_": "level",
+                "_required_": true,
+                "type": "string"
+              },
+              "mail": {
+                "_name_": "mail",
+                "_required_": true
+              },
+              "node": {
+                "_name_": "node",
+                "_required_": true,
+                "type": "string"
+              },
+              "one_shot": {
+                "_name_": "one_shot",
+                "_required_": true,
+                "type": "boolean"
+              },
+              "source": {
+                "_name_": "source",
+                "_required_": true,
+                "type": "string"
+              },
+              "text": {
+                "_name_": "text",
+                "_required_": true,
+                "type": "string"
+              },
+              "uuid": {
+                "_name_": "uuid",
+                "_required_": true,
+                "type": "string"
+              }
+            },
+            "required": [
+              "args",
+              "datetime",
+              "dismissed",
+              "formatted",
+              "id",
+              "key",
+              "klass",
+              "last_occurrence",
+              "level",
+              "mail",
+              "node",
+              "one_shot",
+              "source",
+              "text",
+              "uuid"
+            ],
+            "additionalProperties": false
+          }
+        ]
+      }
+    ],
+    "roles": [
+      "READONLY_ADMIN",
+      "REPORTING_READ",
+      "REPORTING_WRITE",
+      "SHARING_ADMIN"
+    ]
+  },
+  "disk.temperatures": {
+    "accepts": [
+      {
+        "_name_": "name",
+        "_required_": false,
+        "type": "array",
+        "items": [
+          {
+            "type": "string"
+          }
+        ]
+      },
+      {
+        "_name_": "include_thresholds",
+        "_required_": false,
+        "type": "boolean"
+      }
+    ],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "object"
+      }
+    ],
+    "roles": [
+      "READONLY_ADMIN",
+      "REPORTING_READ",
+      "REPORTING_WRITE",
+      "SHARING_ADMIN"
+    ]
+  },
+  "disk.update": {
+    "accepts": [
+      {
+        "_name_": "id",
+        "_required_": true,
+        "type": "string"
+      },
+      {
+        "_name_": "data",
+        "_required_": true,
+        "type": "object",
+        "properties": {
+          "advpowermgmt": {
+            "_name_": "advpowermgmt",
+            "_required_": false,
+            "type": "string",
+            "enum": [
+              "DISABLED",
+              "1",
+              "64",
+              "127",
+              "128",
+              "192",
+              "254"
+            ]
+          },
+          "bus": {
+            "_name_": "bus",
+            "_required_": false,
+            "type": "string"
+          },
+          "description": {
+            "_name_": "description",
+            "_required_": false,
+            "type": "string"
+          },
+          "enclosure": {
+            "_name_": "enclosure",
+            "_required_": false,
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "number": {
+                    "_name_": "number",
+                    "_required_": true,
+                    "type": "integer"
+                  },
+                  "slot": {
+                    "_name_": "slot",
+                    "_required_": true,
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "number",
+                  "slot"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "hddstandby": {
+            "_name_": "hddstandby",
+            "_required_": false,
+            "type": "string",
+            "enum": [
+              "ALWAYS ON",
+              "5",
+              "10",
+              "20",
+              "30",
+              "60",
+              "120",
+              "180",
+              "240",
+              "300",
+              "330"
+            ]
+          },
+          "lunid": {
+            "_name_": "lunid",
+            "_required_": false,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "number": {
+            "_name_": "number",
+            "_required_": false,
+            "type": "integer"
+          },
+          "passwd": {
+            "_name_": "passwd",
+            "_required_": false,
+            "type": "string"
+          },
+          "pool": {
+            "_name_": "pool",
+            "_required_": false,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "additionalProperties": false
+      }
+    ],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "object",
+        "properties": {
+          "advpowermgmt": {
+            "_name_": "advpowermgmt",
+            "_required_": true,
+            "type": "string",
+            "enum": [
+              "DISABLED",
+              "1",
+              "64",
+              "127",
+              "128",
+              "192",
+              "254"
+            ]
+          },
+          "bus": {
+            "_name_": "bus",
+            "_required_": true,
+            "type": "string"
+          },
+          "description": {
+            "_name_": "description",
+            "_required_": true,
+            "type": "string"
+          },
+          "devname": {
+            "_name_": "devname",
+            "_required_": true,
+            "type": "string"
+          },
+          "enclosure": {
+            "_name_": "enclosure",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "number": {
+                    "_name_": "number",
+                    "_required_": true,
+                    "type": "integer"
+                  },
+                  "slot": {
+                    "_name_": "slot",
+                    "_required_": true,
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "number",
+                  "slot"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "expiretime": {
+            "_name_": "expiretime",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "hddstandby": {
+            "_name_": "hddstandby",
+            "_required_": true,
+            "type": "string",
+            "enum": [
+              "ALWAYS ON",
+              "5",
+              "10",
+              "20",
+              "30",
+              "60",
+              "120",
+              "180",
+              "240",
+              "300",
+              "330"
+            ]
+          },
+          "identifier": {
+            "_name_": "identifier",
+            "_required_": true,
+            "type": "string"
+          },
+          "kmip_uid": {
+            "_name_": "kmip_uid",
+            "_required_": false,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "lunid": {
+            "_name_": "lunid",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "model": {
+            "_name_": "model",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "name": {
+            "_name_": "name",
+            "_required_": true,
+            "type": "string"
+          },
+          "number": {
+            "_name_": "number",
+            "_required_": true,
+            "type": "integer"
+          },
+          "passwd": {
+            "_name_": "passwd",
+            "_required_": false,
+            "type": "string"
+          },
+          "pool": {
+            "_name_": "pool",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "rotationrate": {
+            "_name_": "rotationrate",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "serial": {
+            "_name_": "serial",
+            "_required_": true,
+            "type": "string"
+          },
+          "size": {
+            "_name_": "size",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "subsystem": {
+            "_name_": "subsystem",
+            "_required_": true,
+            "type": "string"
+          },
+          "transfermode": {
+            "_name_": "transfermode",
+            "_required_": true,
+            "type": "string"
+          },
+          "type": {
+            "_name_": "type",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "zfs_guid": {
+            "_name_": "zfs_guid",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "advpowermgmt",
+          "bus",
+          "description",
+          "devname",
+          "enclosure",
+          "expiretime",
+          "hddstandby",
+          "identifier",
+          "lunid",
+          "model",
+          "name",
+          "number",
+          "pool",
+          "rotationrate",
+          "serial",
+          "size",
+          "subsystem",
+          "transfermode",
+          "type",
+          "zfs_guid"
+        ],
+        "additionalProperties": false
+      }
+    ],
+    "roles": [
+      "DISK_WRITE"
+    ]
+  },
+  "disk.wipe": {
+    "accepts": [
+      {
+        "_name_": "dev",
+        "_required_": true,
+        "type": "string"
+      },
+      {
+        "_name_": "mode",
+        "_required_": true,
+        "type": "string",
+        "enum": [
+          "QUICK",
+          "FULL",
+          "FULL_RANDOM"
+        ]
+      },
+      {
+        "_name_": "synccache",
+        "_required_": false,
+        "type": "boolean"
+      }
+    ],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "null"
+      }
+    ],
+    "roles": [
+      "DISK_WRITE"
+    ]
+  }
+}

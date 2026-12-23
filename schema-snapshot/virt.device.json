@@ -1,0 +1,290 @@
+{
+  "virt.device.disk_choices": {
+    "accepts": [],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "object",
+        "additionalProperties": {
+          "type": "string"
+        }
+      }
+    ],
+    "roles": [
+      "READONLY_ADMIN",
+      "SHARING_ADMIN",
+      "VIRT_INSTANCE_READ",
+      "VIRT_INSTANCE_WRITE"
+    ]
+  },
+  "virt.device.export_disk_image": {
+    "accepts": [
+      {
+        "_name_": "virt_device_export_disk_image",
+        "_required_": true,
+        "type": "object",
+        "properties": {
+          "directory": {
+            "_name_": "directory",
+            "_required_": true,
+            "type": "string"
+          },
+          "format": {
+            "_name_": "format",
+            "_required_": true,
+            "type": "string"
+          },
+          "zvol": {
+            "_name_": "zvol",
+            "_required_": true,
+            "type": "string"
+          }
+        },
+        "required": [
+          "directory",
+          "format",
+          "zvol"
+        ],
+        "additionalProperties": false
+      }
+    ],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "boolean"
+      }
+    ],
+    "roles": [
+      "VIRT_INSTANCE_WRITE"
+    ]
+  },
+  "virt.device.gpu_choices": {
+    "accepts": [
+      {
+        "_name_": "gpu_type",
+        "_required_": true,
+        "type": "string",
+        "enum": [
+          "PHYSICAL",
+          "MDEV",
+          "MIG",
+          "SRIOV"
+        ]
+      }
+    ],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "object",
+        "additionalProperties": {
+          "type": "object",
+          "properties": {
+            "bus": {
+              "_name_": "bus",
+              "_required_": true,
+              "type": "string"
+            },
+            "description": {
+              "_name_": "description",
+              "_required_": true,
+              "type": "string"
+            },
+            "pci": {
+              "_name_": "pci",
+              "_required_": true,
+              "type": "string"
+            },
+            "slot": {
+              "_name_": "slot",
+              "_required_": true,
+              "type": "string"
+            },
+            "vendor": {
+              "_name_": "vendor",
+              "_required_": false,
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "bus",
+            "description",
+            "pci",
+            "slot"
+          ],
+          "additionalProperties": false
+        }
+      }
+    ],
+    "roles": [
+      "READONLY_ADMIN",
+      "SHARING_ADMIN",
+      "VIRT_INSTANCE_READ",
+      "VIRT_INSTANCE_WRITE"
+    ]
+  },
+  "virt.device.import_disk_image": {
+    "accepts": [
+      {
+        "_name_": "virt_device_import_disk_image",
+        "_required_": true,
+        "type": "object",
+        "properties": {
+          "diskimg": {
+            "_name_": "diskimg",
+            "_required_": true,
+            "type": "string"
+          },
+          "zvol": {
+            "_name_": "zvol",
+            "_required_": true,
+            "type": "string"
+          }
+        },
+        "required": [
+          "diskimg",
+          "zvol"
+        ],
+        "additionalProperties": false
+      }
+    ],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "boolean"
+      }
+    ],
+    "roles": [
+      "VIRT_INSTANCE_WRITE"
+    ]
+  },
+  "virt.device.nic_choices": {
+    "accepts": [
+      {
+        "_name_": "nic_type",
+        "_required_": true,
+        "type": "string",
+        "enum": [
+          "BRIDGED",
+          "MACVLAN"
+        ]
+      }
+    ],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "object",
+        "additionalProperties": {
+          "type": "string"
+        }
+      }
+    ],
+    "roles": [
+      "READONLY_ADMIN",
+      "SHARING_ADMIN",
+      "VIRT_INSTANCE_READ",
+      "VIRT_INSTANCE_WRITE"
+    ]
+  },
+  "virt.device.pci_choices": {
+    "accepts": [],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "object"
+      }
+    ],
+    "roles": [
+      "READONLY_ADMIN",
+      "SHARING_ADMIN",
+      "VIRT_INSTANCE_READ",
+      "VIRT_INSTANCE_WRITE"
+    ]
+  },
+  "virt.device.usb_choices": {
+    "accepts": [],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "object",
+        "additionalProperties": {
+          "type": "object",
+          "properties": {
+            "bus": {
+              "_name_": "bus",
+              "_required_": true,
+              "type": "integer"
+            },
+            "dev": {
+              "_name_": "dev",
+              "_required_": true,
+              "type": "integer"
+            },
+            "manufacturer": {
+              "_name_": "manufacturer",
+              "_required_": true,
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "product": {
+              "_name_": "product",
+              "_required_": true,
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "product_id": {
+              "_name_": "product_id",
+              "_required_": true,
+              "type": "string"
+            },
+            "vendor_id": {
+              "_name_": "vendor_id",
+              "_required_": true,
+              "type": "string"
+            }
+          },
+          "required": [
+            "bus",
+            "dev",
+            "manufacturer",
+            "product",
+            "product_id",
+            "vendor_id"
+          ],
+          "additionalProperties": false
+        }
+      }
+    ],
+    "roles": [
+      "READONLY_ADMIN",
+      "SHARING_ADMIN",
+      "VIRT_INSTANCE_READ",
+      "VIRT_INSTANCE_WRITE"
+    ]
+  }
+}

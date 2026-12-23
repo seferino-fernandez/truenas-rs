@@ -1,0 +1,22 @@
+---
+source: crates/truenas-mcp/src/tools/server/tests.rs
+expression: "serde_json::to_string_pretty(tool).unwrap()"
+---
+{
+  "name": "truenas_get_update_status",
+  "title": "Show update status",
+  "description": "Read the outcome of the update check and the available version.",
+  "inputSchema": {
+    "additionalProperties": false,
+    "properties": {},
+    "required": [],
+    "type": "object"
+  },
+  "annotations": {
+    "title": "Show update status",
+    "readOnlyHint": true,
+    "destructiveHint": false,
+    "idempotentHint": false,
+    "openWorldHint": false
+  }
+}

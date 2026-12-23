@@ -1,0 +1,684 @@
+{
+  "system.general.checkin": {
+    "accepts": [],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "null"
+      }
+    ],
+    "roles": [
+      "SYSTEM_GENERAL_WRITE"
+    ]
+  },
+  "system.general.checkin_waiting": {
+    "accepts": [],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "anyOf": [
+          {
+            "type": "integer"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      }
+    ],
+    "roles": [
+      "SYSTEM_GENERAL_WRITE"
+    ]
+  },
+  "system.general.config": {
+    "accepts": [],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "object",
+        "properties": {
+          "ds_auth": {
+            "_name_": "ds_auth",
+            "_required_": true,
+            "type": "boolean"
+          },
+          "id": {
+            "_name_": "id",
+            "_required_": true,
+            "type": "integer"
+          },
+          "kbdmap": {
+            "_name_": "kbdmap",
+            "_required_": true,
+            "type": "string"
+          },
+          "timezone": {
+            "_name_": "timezone",
+            "_required_": true,
+            "type": "string"
+          },
+          "ui_address": {
+            "_name_": "ui_address",
+            "_required_": true,
+            "type": "array",
+            "items": [
+              {
+                "type": "string"
+              }
+            ]
+          },
+          "ui_allowlist": {
+            "_name_": "ui_allowlist",
+            "_required_": true,
+            "type": "array",
+            "items": [
+              {
+                "type": "string"
+              }
+            ]
+          },
+          "ui_certificate": {
+            "_name_": "ui_certificate",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "ui_consolemsg": {
+            "_name_": "ui_consolemsg",
+            "_required_": true,
+            "type": "boolean"
+          },
+          "ui_httpsport": {
+            "_name_": "ui_httpsport",
+            "_required_": true,
+            "type": "integer"
+          },
+          "ui_httpsprotocols": {
+            "_name_": "ui_httpsprotocols",
+            "_required_": true,
+            "type": "array",
+            "items": [
+              {
+                "type": "string",
+                "enum": [
+                  "TLSv1",
+                  "TLSv1.1",
+                  "TLSv1.2",
+                  "TLSv1.3"
+                ]
+              }
+            ]
+          },
+          "ui_httpsredirect": {
+            "_name_": "ui_httpsredirect",
+            "_required_": true,
+            "type": "boolean"
+          },
+          "ui_port": {
+            "_name_": "ui_port",
+            "_required_": true,
+            "type": "integer"
+          },
+          "ui_v6address": {
+            "_name_": "ui_v6address",
+            "_required_": true,
+            "type": "array",
+            "items": [
+              {
+                "type": "string"
+              }
+            ]
+          },
+          "ui_x_frame_options": {
+            "_name_": "ui_x_frame_options",
+            "_required_": true,
+            "type": "string",
+            "enum": [
+              "SAMEORIGIN",
+              "DENY",
+              "ALLOW_ALL"
+            ]
+          },
+          "usage_collection": {
+            "_name_": "usage_collection",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "usage_collection_is_set": {
+            "_name_": "usage_collection_is_set",
+            "_required_": true,
+            "type": "boolean"
+          },
+          "wizardshown": {
+            "_name_": "wizardshown",
+            "_required_": true,
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "ds_auth",
+          "id",
+          "kbdmap",
+          "timezone",
+          "ui_address",
+          "ui_allowlist",
+          "ui_certificate",
+          "ui_consolemsg",
+          "ui_httpsport",
+          "ui_httpsprotocols",
+          "ui_httpsredirect",
+          "ui_port",
+          "ui_v6address",
+          "ui_x_frame_options",
+          "usage_collection",
+          "usage_collection_is_set",
+          "wizardshown"
+        ],
+        "additionalProperties": false
+      }
+    ],
+    "roles": [
+      "READONLY_ADMIN",
+      "SHARING_ADMIN",
+      "SYSTEM_GENERAL_READ",
+      "SYSTEM_GENERAL_WRITE"
+    ]
+  },
+  "system.general.country_choices": {
+    "accepts": [],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "object",
+        "additionalProperties": {
+          "type": "string"
+        }
+      }
+    ],
+    "roles": [
+      "READONLY_ADMIN",
+      "SHARING_ADMIN",
+      "SYSTEM_GENERAL_READ",
+      "SYSTEM_GENERAL_WRITE"
+    ]
+  },
+  "system.general.kbdmap_choices": {
+    "accepts": [],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "object",
+        "additionalProperties": {
+          "type": "string"
+        }
+      }
+    ],
+    "roles": [
+      "READONLY_ADMIN",
+      "SHARING_ADMIN",
+      "SYSTEM_GENERAL_READ",
+      "SYSTEM_GENERAL_WRITE"
+    ]
+  },
+  "system.general.local_url": {
+    "accepts": [],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "string"
+      }
+    ],
+    "roles": [
+      "READONLY_ADMIN",
+      "SHARING_ADMIN",
+      "SYSTEM_GENERAL_READ",
+      "SYSTEM_GENERAL_WRITE"
+    ]
+  },
+  "system.general.timezone_choices": {
+    "accepts": [],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "object",
+        "additionalProperties": {
+          "type": "string"
+        }
+      }
+    ],
+    "roles": [
+      "READONLY_ADMIN",
+      "SHARING_ADMIN",
+      "SYSTEM_GENERAL_READ",
+      "SYSTEM_GENERAL_WRITE"
+    ]
+  },
+  "system.general.ui_address_choices": {
+    "accepts": [],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "object",
+        "additionalProperties": {
+          "type": "string"
+        }
+      }
+    ],
+    "roles": [
+      "READONLY_ADMIN",
+      "SHARING_ADMIN",
+      "SYSTEM_GENERAL_READ",
+      "SYSTEM_GENERAL_WRITE"
+    ]
+  },
+  "system.general.ui_certificate_choices": {
+    "accepts": [],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "object",
+        "additionalProperties": {
+          "type": "string"
+        }
+      }
+    ],
+    "roles": [
+      "READONLY_ADMIN",
+      "SHARING_ADMIN",
+      "SYSTEM_GENERAL_READ",
+      "SYSTEM_GENERAL_WRITE"
+    ]
+  },
+  "system.general.ui_httpsprotocols_choices": {
+    "accepts": [],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "object",
+        "additionalProperties": {
+          "type": "string"
+        }
+      }
+    ],
+    "roles": [
+      "READONLY_ADMIN",
+      "SHARING_ADMIN",
+      "SYSTEM_GENERAL_READ",
+      "SYSTEM_GENERAL_WRITE"
+    ]
+  },
+  "system.general.ui_restart": {
+    "accepts": [
+      {
+        "_name_": "delay",
+        "_required_": false,
+        "type": "integer"
+      }
+    ],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "null"
+      }
+    ],
+    "roles": [
+      "SYSTEM_GENERAL_WRITE"
+    ]
+  },
+  "system.general.ui_v6address_choices": {
+    "accepts": [],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "object",
+        "additionalProperties": {
+          "type": "string"
+        }
+      }
+    ],
+    "roles": [
+      "READONLY_ADMIN",
+      "SHARING_ADMIN",
+      "SYSTEM_GENERAL_READ",
+      "SYSTEM_GENERAL_WRITE"
+    ]
+  },
+  "system.general.update": {
+    "accepts": [
+      {
+        "_name_": "general_settings",
+        "_required_": true,
+        "type": "object",
+        "properties": {
+          "ds_auth": {
+            "_name_": "ds_auth",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "kbdmap": {
+            "_name_": "kbdmap",
+            "_required_": false,
+            "type": "string"
+          },
+          "rollback_timeout": {
+            "_name_": "rollback_timeout",
+            "_required_": false,
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "timezone": {
+            "_name_": "timezone",
+            "_required_": false,
+            "type": "string"
+          },
+          "ui_address": {
+            "_name_": "ui_address",
+            "_required_": false,
+            "type": "array",
+            "items": [
+              {
+                "type": "string"
+              }
+            ]
+          },
+          "ui_allowlist": {
+            "_name_": "ui_allowlist",
+            "_required_": false,
+            "type": "array",
+            "items": [
+              {
+                "type": "string"
+              }
+            ]
+          },
+          "ui_certificate": {
+            "_name_": "ui_certificate",
+            "_required_": false,
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "ui_consolemsg": {
+            "_name_": "ui_consolemsg",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "ui_httpsport": {
+            "_name_": "ui_httpsport",
+            "_required_": false,
+            "type": "integer"
+          },
+          "ui_httpsprotocols": {
+            "_name_": "ui_httpsprotocols",
+            "_required_": false,
+            "type": "array",
+            "items": [
+              {
+                "type": "string",
+                "enum": [
+                  "TLSv1",
+                  "TLSv1.1",
+                  "TLSv1.2",
+                  "TLSv1.3"
+                ]
+              }
+            ]
+          },
+          "ui_httpsredirect": {
+            "_name_": "ui_httpsredirect",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "ui_port": {
+            "_name_": "ui_port",
+            "_required_": false,
+            "type": "integer"
+          },
+          "ui_restart_delay": {
+            "_name_": "ui_restart_delay",
+            "_required_": false,
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "ui_v6address": {
+            "_name_": "ui_v6address",
+            "_required_": false,
+            "type": "array",
+            "items": [
+              {
+                "type": "string"
+              }
+            ]
+          },
+          "ui_x_frame_options": {
+            "_name_": "ui_x_frame_options",
+            "_required_": false,
+            "type": "string",
+            "enum": [
+              "SAMEORIGIN",
+              "DENY",
+              "ALLOW_ALL"
+            ]
+          },
+          "usage_collection": {
+            "_name_": "usage_collection",
+            "_required_": false,
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "additionalProperties": false
+      }
+    ],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "object",
+        "properties": {
+          "ds_auth": {
+            "_name_": "ds_auth",
+            "_required_": true,
+            "type": "boolean"
+          },
+          "id": {
+            "_name_": "id",
+            "_required_": true,
+            "type": "integer"
+          },
+          "kbdmap": {
+            "_name_": "kbdmap",
+            "_required_": true,
+            "type": "string"
+          },
+          "timezone": {
+            "_name_": "timezone",
+            "_required_": true,
+            "type": "string"
+          },
+          "ui_address": {
+            "_name_": "ui_address",
+            "_required_": true,
+            "type": "array",
+            "items": [
+              {
+                "type": "string"
+              }
+            ]
+          },
+          "ui_allowlist": {
+            "_name_": "ui_allowlist",
+            "_required_": true,
+            "type": "array",
+            "items": [
+              {
+                "type": "string"
+              }
+            ]
+          },
+          "ui_certificate": {
+            "_name_": "ui_certificate",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "ui_consolemsg": {
+            "_name_": "ui_consolemsg",
+            "_required_": true,
+            "type": "boolean"
+          },
+          "ui_httpsport": {
+            "_name_": "ui_httpsport",
+            "_required_": true,
+            "type": "integer"
+          },
+          "ui_httpsprotocols": {
+            "_name_": "ui_httpsprotocols",
+            "_required_": true,
+            "type": "array",
+            "items": [
+              {
+                "type": "string",
+                "enum": [
+                  "TLSv1",
+                  "TLSv1.1",
+                  "TLSv1.2",
+                  "TLSv1.3"
+                ]
+              }
+            ]
+          },
+          "ui_httpsredirect": {
+            "_name_": "ui_httpsredirect",
+            "_required_": true,
+            "type": "boolean"
+          },
+          "ui_port": {
+            "_name_": "ui_port",
+            "_required_": true,
+            "type": "integer"
+          },
+          "ui_v6address": {
+            "_name_": "ui_v6address",
+            "_required_": true,
+            "type": "array",
+            "items": [
+              {
+                "type": "string"
+              }
+            ]
+          },
+          "ui_x_frame_options": {
+            "_name_": "ui_x_frame_options",
+            "_required_": true,
+            "type": "string",
+            "enum": [
+              "SAMEORIGIN",
+              "DENY",
+              "ALLOW_ALL"
+            ]
+          },
+          "usage_collection": {
+            "_name_": "usage_collection",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "usage_collection_is_set": {
+            "_name_": "usage_collection_is_set",
+            "_required_": true,
+            "type": "boolean"
+          },
+          "wizardshown": {
+            "_name_": "wizardshown",
+            "_required_": true,
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "ds_auth",
+          "id",
+          "kbdmap",
+          "timezone",
+          "ui_address",
+          "ui_allowlist",
+          "ui_certificate",
+          "ui_consolemsg",
+          "ui_httpsport",
+          "ui_httpsprotocols",
+          "ui_httpsredirect",
+          "ui_port",
+          "ui_v6address",
+          "ui_x_frame_options",
+          "usage_collection",
+          "usage_collection_is_set",
+          "wizardshown"
+        ],
+        "additionalProperties": false
+      }
+    ],
+    "roles": [
+      "SYSTEM_GENERAL_WRITE"
+    ]
+  }
+}

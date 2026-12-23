@@ -1,0 +1,18 @@
+{
+  "hardware.virtualization.variant": {
+    "accepts": [],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "string"
+      }
+    ],
+    "roles": [
+      "READONLY_ADMIN",
+      "SHARING_ADMIN",
+      "SYSTEM_GENERAL_READ",
+      "SYSTEM_GENERAL_WRITE"
+    ]
+  }
+}

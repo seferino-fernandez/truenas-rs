@@ -1,0 +1,152 @@
+{
+  "ipmi.chassis.identify": {
+    "accepts": [
+      {
+        "_name_": "data",
+        "_required_": false,
+        "type": "object",
+        "properties": {
+          "apply_remote": {
+            "_name_": "apply_remote",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "verb": {
+            "_name_": "verb",
+            "_required_": false,
+            "type": "string",
+            "enum": [
+              "ON",
+              "OFF"
+            ]
+          }
+        },
+        "additionalProperties": false
+      }
+    ],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "null"
+      }
+    ],
+    "roles": [
+      "IPMI_WRITE"
+    ]
+  },
+  "ipmi.chassis.info": {
+    "accepts": [
+      {
+        "_name_": "data",
+        "_required_": false,
+        "type": "object",
+        "properties": {
+          "query-remote": {
+            "_name_": "query-remote",
+            "_required_": false,
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false
+      }
+    ],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "anyOf": [
+          {
+            "type": "object",
+            "properties": {
+              "chassis_identify_state": {
+                "_name_": "chassis_identify_state",
+                "_required_": true,
+                "type": "string"
+              },
+              "chassis_intrusion": {
+                "_name_": "chassis_intrusion",
+                "_required_": true,
+                "type": "string"
+              },
+              "cooling/fan_fault": {
+                "_name_": "cooling/fan_fault",
+                "_required_": true,
+                "type": "string"
+              },
+              "drive_fault": {
+                "_name_": "drive_fault",
+                "_required_": true,
+                "type": "string"
+              },
+              "front_panel_lockout": {
+                "_name_": "front_panel_lockout",
+                "_required_": true,
+                "type": "string"
+              },
+              "interlock": {
+                "_name_": "interlock",
+                "_required_": true,
+                "type": "string"
+              },
+              "last_power_event": {
+                "_name_": "last_power_event",
+                "_required_": true,
+                "type": "string"
+              },
+              "power_control_fault": {
+                "_name_": "power_control_fault",
+                "_required_": true,
+                "type": "string"
+              },
+              "power_fault": {
+                "_name_": "power_fault",
+                "_required_": true,
+                "type": "string"
+              },
+              "power_overload": {
+                "_name_": "power_overload",
+                "_required_": true,
+                "type": "string"
+              },
+              "power_restore_policy": {
+                "_name_": "power_restore_policy",
+                "_required_": true,
+                "type": "string"
+              },
+              "system_power": {
+                "_name_": "system_power",
+                "_required_": true,
+                "type": "string"
+              }
+            },
+            "required": [
+              "chassis_identify_state",
+              "chassis_intrusion",
+              "cooling/fan_fault",
+              "drive_fault",
+              "front_panel_lockout",
+              "interlock",
+              "last_power_event",
+              "power_control_fault",
+              "power_fault",
+              "power_overload",
+              "power_restore_policy",
+              "system_power"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object"
+          }
+        ]
+      }
+    ],
+    "roles": [
+      "IPMI_READ",
+      "IPMI_WRITE",
+      "READONLY_ADMIN",
+      "SHARING_ADMIN"
+    ]
+  }
+}

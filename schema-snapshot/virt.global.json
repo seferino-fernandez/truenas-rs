@@ -1,0 +1,418 @@
+{
+  "virt.global.bridge_choices": {
+    "accepts": [],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "object"
+      }
+    ],
+    "roles": [
+      "READONLY_ADMIN",
+      "SHARING_ADMIN",
+      "VIRT_GLOBAL_READ",
+      "VIRT_GLOBAL_WRITE"
+    ]
+  },
+  "virt.global.config": {
+    "accepts": [],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "object",
+        "properties": {
+          "bridge": {
+            "_name_": "bridge",
+            "_required_": false,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "dataset": {
+            "_name_": "dataset",
+            "_required_": false,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "id": {
+            "_name_": "id",
+            "_required_": true,
+            "type": "integer"
+          },
+          "pool": {
+            "_name_": "pool",
+            "_required_": false,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "state": {
+            "_name_": "state",
+            "_required_": false,
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "INITIALIZING",
+                  "INITIALIZED",
+                  "NO_POOL",
+                  "ERROR",
+                  "LOCKED"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "storage_pools": {
+            "_name_": "storage_pools",
+            "_required_": false,
+            "anyOf": [
+              {
+                "type": "array",
+                "items": [
+                  {
+                    "type": "string"
+                  }
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "v4_network": {
+            "_name_": "v4_network",
+            "_required_": false,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "v6_network": {
+            "_name_": "v6_network",
+            "_required_": false,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "additionalProperties": false
+      }
+    ],
+    "roles": [
+      "READONLY_ADMIN",
+      "SHARING_ADMIN",
+      "VIRT_GLOBAL_READ",
+      "VIRT_GLOBAL_WRITE"
+    ]
+  },
+  "virt.global.get_network": {
+    "accepts": [
+      {
+        "_name_": "name",
+        "_required_": true,
+        "type": "string"
+      }
+    ],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "object",
+        "properties": {
+          "ipv4_address": {
+            "_name_": "ipv4_address",
+            "_required_": true,
+            "type": "string"
+          },
+          "ipv4_nat": {
+            "_name_": "ipv4_nat",
+            "_required_": true,
+            "type": "boolean"
+          },
+          "ipv6_address": {
+            "_name_": "ipv6_address",
+            "_required_": true,
+            "type": "string"
+          },
+          "ipv6_nat": {
+            "_name_": "ipv6_nat",
+            "_required_": true,
+            "type": "boolean"
+          },
+          "managed": {
+            "_name_": "managed",
+            "_required_": true,
+            "type": "boolean"
+          },
+          "type": {
+            "_name_": "type",
+            "_required_": true,
+            "type": "string",
+            "enum": [
+              "BRIDGE"
+            ],
+            "const": "BRIDGE"
+          }
+        },
+        "required": [
+          "ipv4_address",
+          "ipv4_nat",
+          "ipv6_address",
+          "ipv6_nat",
+          "managed",
+          "type"
+        ],
+        "additionalProperties": false
+      }
+    ],
+    "roles": [
+      "READONLY_ADMIN",
+      "SHARING_ADMIN",
+      "VIRT_GLOBAL_READ",
+      "VIRT_GLOBAL_WRITE"
+    ]
+  },
+  "virt.global.pool_choices": {
+    "accepts": [],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "object"
+      }
+    ],
+    "roles": [
+      "READONLY_ADMIN",
+      "SHARING_ADMIN",
+      "VIRT_GLOBAL_READ",
+      "VIRT_GLOBAL_WRITE"
+    ]
+  },
+  "virt.global.update": {
+    "accepts": [
+      {
+        "_name_": "virt_global_update",
+        "_required_": true,
+        "type": "object",
+        "properties": {
+          "bridge": {
+            "_name_": "bridge",
+            "_required_": false,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "pool": {
+            "_name_": "pool",
+            "_required_": false,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "storage_pools": {
+            "_name_": "storage_pools",
+            "_required_": false,
+            "anyOf": [
+              {
+                "type": "array",
+                "items": [
+                  {
+                    "type": "string"
+                  }
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "v4_network": {
+            "_name_": "v4_network",
+            "_required_": false,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "v6_network": {
+            "_name_": "v6_network",
+            "_required_": false,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "additionalProperties": false
+      }
+    ],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "object",
+        "properties": {
+          "bridge": {
+            "_name_": "bridge",
+            "_required_": false,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "dataset": {
+            "_name_": "dataset",
+            "_required_": false,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "id": {
+            "_name_": "id",
+            "_required_": true,
+            "type": "integer"
+          },
+          "pool": {
+            "_name_": "pool",
+            "_required_": false,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "state": {
+            "_name_": "state",
+            "_required_": false,
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "INITIALIZING",
+                  "INITIALIZED",
+                  "NO_POOL",
+                  "ERROR",
+                  "LOCKED"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "storage_pools": {
+            "_name_": "storage_pools",
+            "_required_": false,
+            "anyOf": [
+              {
+                "type": "array",
+                "items": [
+                  {
+                    "type": "string"
+                  }
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "v4_network": {
+            "_name_": "v4_network",
+            "_required_": false,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "v6_network": {
+            "_name_": "v6_network",
+            "_required_": false,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "additionalProperties": false
+      }
+    ],
+    "roles": [
+      "VIRT_GLOBAL_WRITE"
+    ]
+  }
+}

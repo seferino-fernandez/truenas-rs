@@ -1,0 +1,219 @@
+{
+  "truecommand.config": {
+    "accepts": [],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "object",
+        "properties": {
+          "api_key": {
+            "_name_": "api_key",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "enabled": {
+            "_name_": "enabled",
+            "_required_": true,
+            "type": "boolean"
+          },
+          "id": {
+            "_name_": "id",
+            "_required_": true,
+            "type": "integer"
+          },
+          "remote_ip_address": {
+            "_name_": "remote_ip_address",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "remote_url": {
+            "_name_": "remote_url",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "status": {
+            "_name_": "status",
+            "_required_": true,
+            "type": "string",
+            "enum": [
+              "CONNECTED",
+              "CONNECTING",
+              "DISABLED",
+              "FAILED"
+            ]
+          },
+          "status_reason": {
+            "_name_": "status_reason",
+            "_required_": true,
+            "type": "string",
+            "enum": [
+              "Truecommand service is connected.",
+              "Pending Confirmation From iX Portal for Truecommand API Key.",
+              "Truecommand service is disabled.",
+              "Truecommand API Key Disabled by iX Portal.",
+              "Waiting for connection from Truecommand."
+            ]
+          }
+        },
+        "required": [
+          "api_key",
+          "enabled",
+          "id",
+          "remote_ip_address",
+          "remote_url",
+          "status",
+          "status_reason"
+        ],
+        "additionalProperties": false
+      }
+    ],
+    "roles": [
+      "READONLY_ADMIN",
+      "SHARING_ADMIN",
+      "TRUECOMMAND_READ",
+      "TRUECOMMAND_WRITE"
+    ]
+  },
+  "truecommand.update": {
+    "accepts": [
+      {
+        "_name_": "truecommand_update",
+        "_required_": true,
+        "type": "object",
+        "properties": {
+          "api_key": {
+            "_name_": "api_key",
+            "_required_": false,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "enabled": {
+            "_name_": "enabled",
+            "_required_": false,
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false
+      }
+    ],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "object",
+        "properties": {
+          "api_key": {
+            "_name_": "api_key",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "enabled": {
+            "_name_": "enabled",
+            "_required_": true,
+            "type": "boolean"
+          },
+          "id": {
+            "_name_": "id",
+            "_required_": true,
+            "type": "integer"
+          },
+          "remote_ip_address": {
+            "_name_": "remote_ip_address",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "remote_url": {
+            "_name_": "remote_url",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "status": {
+            "_name_": "status",
+            "_required_": true,
+            "type": "string",
+            "enum": [
+              "CONNECTED",
+              "CONNECTING",
+              "DISABLED",
+              "FAILED"
+            ]
+          },
+          "status_reason": {
+            "_name_": "status_reason",
+            "_required_": true,
+            "type": "string",
+            "enum": [
+              "Truecommand service is connected.",
+              "Pending Confirmation From iX Portal for Truecommand API Key.",
+              "Truecommand service is disabled.",
+              "Truecommand API Key Disabled by iX Portal.",
+              "Waiting for connection from Truecommand."
+            ]
+          }
+        },
+        "required": [
+          "api_key",
+          "enabled",
+          "id",
+          "remote_ip_address",
+          "remote_url",
+          "status",
+          "status_reason"
+        ],
+        "additionalProperties": false
+      }
+    ],
+    "roles": [
+      "TRUECOMMAND_WRITE"
+    ]
+  }
+}

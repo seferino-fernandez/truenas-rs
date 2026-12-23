@@ -1,0 +1,170 @@
+[
+  {
+    "available": {
+      "parsed": 7765512192,
+      "rawvalue": "7765512192",
+      "source": "NONE",
+      "source_info": null,
+      "value": "7.23 GiB"
+    },
+    "compression": {
+      "parsed": "lz4",
+      "rawvalue": "lz4",
+      "source": "LOCAL",
+      "source_info": null,
+      "value": "LZ4"
+    },
+    "creation": {
+      "parsed": {
+        "$date": 1795134406000
+      },
+      "rawvalue": "1795134406",
+      "source": "NONE",
+      "source_info": null,
+      "value": "Thu Nov 19 16:26 2026"
+    },
+    "encrypted": false,
+    "id": "tank",
+    "locked": false,
+    "mountpoint": "/mnt/tank",
+    "pool": "tank",
+    "quota": {
+      "parsed": null,
+      "rawvalue": "0",
+      "source": "DEFAULT",
+      "source_info": null,
+      "value": null
+    },
+    "readonly": {
+      "parsed": false,
+      "rawvalue": "off",
+      "source": "DEFAULT",
+      "source_info": null,
+      "value": "OFF"
+    },
+    "type": "FILESYSTEM",
+    "used": {
+      "parsed": 35893248,
+      "rawvalue": "35893248",
+      "source": "NONE",
+      "source_info": null,
+      "value": "34.23 MiB"
+    },
+    "user_properties": {}
+  },
+  {
+    "available": {
+      "parsed": 1073643520,
+      "rawvalue": "1073643520",
+      "source": "NONE",
+      "source_info": null,
+      "value": "1023.91 MiB"
+    },
+    "compression": {
+      "parsed": "zstd",
+      "rawvalue": "zstd",
+      "source": "LOCAL",
+      "source_info": null,
+      "value": "ZSTD"
+    },
+    "creation": {
+      "parsed": {
+        "$date": 1795905214000
+      },
+      "rawvalue": "1795905214",
+      "source": "NONE",
+      "source_info": null,
+      "value": "Sat Nov 28 14:33 2026"
+    },
+    "encrypted": false,
+    "id": "tank/rs-test-listed",
+    "locked": false,
+    "mountpoint": "/mnt/tank/rs-test-listed",
+    "pool": "tank",
+    "quota": {
+      "parsed": 1073741824,
+      "rawvalue": "1073741824",
+      "source": "LOCAL",
+      "source_info": null,
+      "value": "1 GiB"
+    },
+    "readonly": {
+      "parsed": true,
+      "rawvalue": "on",
+      "source": "LOCAL",
+      "source_info": null,
+      "value": "ON"
+    },
+    "type": "FILESYSTEM",
+    "used": {
+      "parsed": 33554432,
+      "rawvalue": "33554432",
+      "source": "NONE",
+      "source_info": null,
+      "value": "32 MiB"
+    },
+    "user_properties": {
+      "comments": {
+        "parsed": "inventory-check",
+        "rawvalue": "inventory-check",
+        "source": "LOCAL",
+        "source_info": null,
+        "value": "inventory-check"
+      }
+    }
+  },
+  {
+    "available": {
+      "parsed": 7765512192,
+      "rawvalue": "7765512192",
+      "source": "NONE",
+      "source_info": null,
+      "value": "7.23 GiB"
+    },
+    "compression": {
+      "parsed": "lz4",
+      "rawvalue": "lz4",
+      "source": "INHERITED",
+      "source_info": "tank",
+      "value": "LZ4"
+    },
+    "creation": {
+      "parsed": {
+        "$date": 1795905214000
+      },
+      "rawvalue": "1795905214",
+      "source": "NONE",
+      "source_info": null,
+      "value": "Sat Nov 28 14:33 2026"
+    },
+    "encrypted": false,
+    "id": "tank/rs-test-volume",
+    "locked": false,
+    "mountpoint": null,
+    "pool": "tank",
+    "readonly": {
+      "parsed": false,
+      "rawvalue": "off",
+      "source": "DEFAULT",
+      "source_info": null,
+      "value": "OFF"
+    },
+    "type": "VOLUME",
+    "used": {
+      "parsed": 57344,
+      "rawvalue": "57344",
+      "source": "NONE",
+      "source_info": null,
+      "value": "56 KiB"
+    },
+    "user_properties": {
+      "comments": {
+        "parsed": "INHERIT",
+        "rawvalue": "INHERIT",
+        "source": "LOCAL",
+        "source_info": null,
+        "value": "INHERIT"
+      }
+    }
+  }
+]

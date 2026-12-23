@@ -1,0 +1,188 @@
+{
+  "systemdataset.config": {
+    "accepts": [],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "object",
+        "properties": {
+          "basename": {
+            "_name_": "basename",
+            "_required_": true,
+            "type": "string"
+          },
+          "id": {
+            "_name_": "id",
+            "_required_": true,
+            "type": "integer"
+          },
+          "path": {
+            "_name_": "path",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "pool": {
+            "_name_": "pool",
+            "_required_": true,
+            "type": "string"
+          },
+          "pool_set": {
+            "_name_": "pool_set",
+            "_required_": true,
+            "type": "boolean"
+          },
+          "uuid": {
+            "_name_": "uuid",
+            "_required_": true,
+            "type": "string"
+          }
+        },
+        "required": [
+          "basename",
+          "id",
+          "path",
+          "pool",
+          "pool_set",
+          "uuid"
+        ],
+        "additionalProperties": false
+      }
+    ],
+    "roles": [
+      "DATASET_READ",
+      "DATASET_WRITE",
+      "READONLY_ADMIN",
+      "SHARING_ADMIN"
+    ]
+  },
+  "systemdataset.pool_choices": {
+    "accepts": [
+      {
+        "_name_": "include_current_pool",
+        "_required_": false,
+        "type": "boolean"
+      }
+    ],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "object",
+        "additionalProperties": {
+          "type": "string"
+        }
+      }
+    ],
+    "roles": [
+      "DATASET_READ",
+      "DATASET_WRITE",
+      "POOL_READ",
+      "POOL_WRITE",
+      "READONLY_ADMIN",
+      "SHARING_ADMIN"
+    ]
+  },
+  "systemdataset.update": {
+    "accepts": [
+      {
+        "_name_": "data",
+        "_required_": true,
+        "type": "object",
+        "properties": {
+          "pool": {
+            "_name_": "pool",
+            "_required_": false,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "pool_exclude": {
+            "_name_": "pool_exclude",
+            "_required_": false,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "additionalProperties": false
+      }
+    ],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "object",
+        "properties": {
+          "basename": {
+            "_name_": "basename",
+            "_required_": true,
+            "type": "string"
+          },
+          "id": {
+            "_name_": "id",
+            "_required_": true,
+            "type": "integer"
+          },
+          "path": {
+            "_name_": "path",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "pool": {
+            "_name_": "pool",
+            "_required_": true,
+            "type": "string"
+          },
+          "pool_set": {
+            "_name_": "pool_set",
+            "_required_": true,
+            "type": "boolean"
+          },
+          "uuid": {
+            "_name_": "uuid",
+            "_required_": true,
+            "type": "string"
+          }
+        },
+        "required": [
+          "basename",
+          "id",
+          "path",
+          "pool",
+          "pool_set",
+          "uuid"
+        ],
+        "additionalProperties": false
+      }
+    ],
+    "roles": [
+      "DATASET_WRITE",
+      "SHARING_ADMIN"
+    ]
+  }
+}

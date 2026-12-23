@@ -1,0 +1,957 @@
+id: cli-terminal-through-ui
+snapshots:
+  "<T as std::io::IsTerminal>::is_terminal(&x);":
+    labels:
+    - source: <T as std::io::IsTerminal>::is_terminal(&x)
+      style: primary
+      start: 0
+      end: 43
+    - source: is_terminal
+      style: secondary
+      start: 28
+      end: 39
+    - source: std
+      style: secondary
+      start: 6
+      end: 9
+    - source: io
+      style: secondary
+      start: 11
+      end: 13
+    - source: std::io
+      style: secondary
+      start: 6
+      end: 13
+    - source: IsTerminal
+      style: secondary
+      start: 15
+      end: 25
+    - source: std::io::IsTerminal
+      style: secondary
+      start: 6
+      end: 25
+    - source: T as std::io::IsTerminal
+      style: secondary
+      start: 1
+      end: 25
+    - source: <T as std::io::IsTerminal>
+      style: secondary
+      start: 0
+      end: 26
+    - source: <T as std::io::IsTerminal>::is_terminal
+      style: secondary
+      start: 0
+      end: 39
+  "IsTerminal::is_terminal(&x);":
+    labels:
+    - source: IsTerminal::is_terminal(&x)
+      style: primary
+      start: 0
+      end: 27
+    - source: is_terminal
+      style: secondary
+      start: 12
+      end: 23
+    - source: IsTerminal
+      style: secondary
+      start: 0
+      end: 10
+    - source: IsTerminal::is_terminal
+      style: secondary
+      start: 0
+      end: 23
+  "IsTerminal::is_terminal::<>(&x);":
+    labels:
+    - source: IsTerminal::is_terminal::<>(&x)
+      style: primary
+      start: 0
+      end: 31
+    - source: is_terminal
+      style: secondary
+      start: 12
+      end: 23
+    - source: IsTerminal
+      style: secondary
+      start: 0
+      end: 10
+    - source: IsTerminal::is_terminal
+      style: secondary
+      start: 0
+      end: 23
+    - source: IsTerminal::is_terminal::<>
+      style: secondary
+      start: 0
+      end: 27
+  "check!(<T as std::io::IsTerminal>::is_terminal(&x));":
+    labels:
+    - source: (<T as std::io::IsTerminal>::is_terminal(&x))
+      style: primary
+      start: 6
+      end: 51
+  eprint!("x");:
+    labels:
+    - source: eprint!("x")
+      style: primary
+      start: 0
+      end: 12
+    - source: eprint
+      style: secondary
+      start: 0
+      end: 6
+  eprintln!("x");:
+    labels:
+    - source: eprintln!("x")
+      style: primary
+      start: 0
+      end: 14
+    - source: eprintln
+      style: secondary
+      start: 0
+      end: 8
+  "format_args!(\"{}\", x.is_terminal::<>())":
+    labels:
+    - source: ("{}", x.is_terminal::<>())
+      style: primary
+      start: 12
+      end: 39
+  "io::stderr().lock();":
+    labels:
+    - source: io::stderr
+      style: primary
+      start: 0
+      end: 10
+    - source: io
+      style: secondary
+      start: 0
+      end: 2
+    - source: stderr
+      style: secondary
+      start: 4
+      end: 10
+  "io::stdin().lock();":
+    labels:
+    - source: io::stdin
+      style: primary
+      start: 0
+      end: 9
+    - source: io
+      style: secondary
+      start: 0
+      end: 2
+    - source: stdin
+      style: secondary
+      start: 4
+      end: 9
+  "items!(use io::{Write, stderr as err});":
+    labels:
+    - source: (use io::{Write, stderr as err})
+      style: primary
+      start: 6
+      end: 38
+  "items!(use std::io::{Write, stdin});":
+    labels:
+    - source: (use std::io::{Write, stdin})
+      style: primary
+      start: 6
+      end: 35
+  "layer.with_writer(std::io::stderr);":
+    labels:
+    - source: std::io::stderr
+      style: primary
+      start: 18
+      end: 33
+    - source: std
+      style: secondary
+      start: 18
+      end: 21
+    - source: io
+      style: secondary
+      start: 23
+      end: 25
+    - source: std::io
+      style: secondary
+      start: 18
+      end: 25
+    - source: stderr
+      style: secondary
+      start: 27
+      end: 33
+  "let _ = ::r#std::r#io::r#stderr;":
+    labels:
+    - source: "::r#std::r#io::r#stderr"
+      style: primary
+      start: 8
+      end: 31
+    - source: r#std
+      style: secondary
+      start: 10
+      end: 15
+    - source: "::r#std"
+      style: secondary
+      start: 8
+      end: 15
+    - source: r#io
+      style: secondary
+      start: 17
+      end: 21
+    - source: "::r#std::r#io"
+      style: secondary
+      start: 8
+      end: 21
+    - source: r#stderr
+      style: secondary
+      start: 23
+      end: 31
+  "let _ = ::std::io::stdin();":
+    labels:
+    - source: "::std::io::stdin"
+      style: primary
+      start: 8
+      end: 24
+    - source: std
+      style: secondary
+      start: 10
+      end: 13
+    - source: "::std"
+      style: secondary
+      start: 8
+      end: 13
+    - source: io
+      style: secondary
+      start: 15
+      end: 17
+    - source: "::std::io"
+      style: secondary
+      start: 8
+      end: 17
+    - source: stdin
+      style: secondary
+      start: 19
+      end: 24
+  "let _ = <T as std::io::IsTerminal /* check */>::is_terminal(&x);":
+    labels:
+    - source: <T as std::io::IsTerminal /* check */>::is_terminal(&x)
+      style: primary
+      start: 8
+      end: 63
+    - source: is_terminal
+      style: secondary
+      start: 48
+      end: 59
+    - source: std
+      style: secondary
+      start: 14
+      end: 17
+    - source: io
+      style: secondary
+      start: 19
+      end: 21
+    - source: std::io
+      style: secondary
+      start: 14
+      end: 21
+    - source: IsTerminal
+      style: secondary
+      start: 23
+      end: 33
+    - source: std::io::IsTerminal
+      style: secondary
+      start: 14
+      end: 33
+    - source: T as std::io::IsTerminal
+      style: secondary
+      start: 9
+      end: 33
+    - source: <T as std::io::IsTerminal /* check */>
+      style: secondary
+      start: 8
+      end: 46
+    - source: <T as std::io::IsTerminal /* check */>::is_terminal
+      style: secondary
+      start: 8
+      end: 59
+  "let _ = <std::io::Stderr as std::io::IsTerminal /* check */>::is_terminal(&std::io::r#stderr());":
+    labels:
+    - source: >-
+        <std::io::Stderr as std::io::IsTerminal /* check
+        */>::is_terminal(&std::io::r#stderr())
+      style: primary
+      start: 8
+      end: 95
+    - source: is_terminal
+      style: secondary
+      start: 62
+      end: 73
+    - source: std
+      style: secondary
+      start: 28
+      end: 31
+    - source: io
+      style: secondary
+      start: 33
+      end: 35
+    - source: std::io
+      style: secondary
+      start: 28
+      end: 35
+    - source: IsTerminal
+      style: secondary
+      start: 37
+      end: 47
+    - source: std::io::IsTerminal
+      style: secondary
+      start: 28
+      end: 47
+    - source: std::io::Stderr as std::io::IsTerminal
+      style: secondary
+      start: 9
+      end: 47
+    - source: <std::io::Stderr as std::io::IsTerminal /* check */>
+      style: secondary
+      start: 8
+      end: 60
+    - source: <std::io::Stderr as std::io::IsTerminal /* check */>::is_terminal
+      style: secondary
+      start: 8
+      end: 73
+  "let _ = std::io /* terminal */ :: stderr();":
+    labels:
+    - source: "std::io /* terminal */ :: stderr"
+      style: primary
+      start: 8
+      end: 40
+    - source: std
+      style: secondary
+      start: 8
+      end: 11
+    - source: io
+      style: secondary
+      start: 13
+      end: 15
+    - source: std::io
+      style: secondary
+      start: 8
+      end: 15
+    - source: stderr
+      style: secondary
+      start: 34
+      end: 40
+  "let _ = std::io:: /* sink */ stderr();":
+    labels:
+    - source: "std::io:: /* sink */ stderr"
+      style: primary
+      start: 8
+      end: 35
+    - source: std
+      style: secondary
+      start: 8
+      end: 11
+    - source: io
+      style: secondary
+      start: 13
+      end: 15
+    - source: std::io
+      style: secondary
+      start: 8
+      end: 15
+    - source: stderr
+      style: secondary
+      start: 29
+      end: 35
+  "let _ = std::io::r#stdout();":
+    labels:
+    - source: std::io::r#stdout
+      style: primary
+      start: 8
+      end: 25
+    - source: std
+      style: secondary
+      start: 8
+      end: 11
+    - source: io
+      style: secondary
+      start: 13
+      end: 15
+    - source: std::io
+      style: secondary
+      start: 8
+      end: 15
+    - source: r#stdout
+      style: secondary
+      start: 17
+      end: 25
+  let _ = stream. /* check */ r#is_terminal();:
+    labels:
+    - source: stream. /* check */ r#is_terminal()
+      style: primary
+      start: 8
+      end: 43
+    - source: r#is_terminal
+      style: secondary
+      start: 28
+      end: 41
+    - source: stream. /* check */ r#is_terminal
+      style: secondary
+      start: 8
+      end: 41
+  "let _ = writeln!(std::io /* terminal */ ::stderr().lock(), \"x\");":
+    labels:
+    - source: (std::io /* terminal */ ::stderr().lock(), "x")
+      style: primary
+      start: 16
+      end: 63
+  "let _ = writeln!(std::io:: /* sink */ stderr().lock(), \"x\");":
+    labels:
+    - source: "(std::io:: /* sink */ stderr().lock(), \"x\")"
+      style: primary
+      start: 16
+      end: 59
+  "let dest = io::stdout;":
+    labels:
+    - source: io::stdout
+      style: primary
+      start: 11
+      end: 21
+    - source: io
+      style: secondary
+      start: 11
+      end: 13
+    - source: stdout
+      style: secondary
+      start: 15
+      end: 21
+  "macro_rules! note { () => { eprintln!(\"x\") }; }":
+    labels:
+    - source: "{ eprintln!(\"x\") }"
+      style: primary
+      start: 26
+      end: 44
+  "macro_rules! note { () => { std::r#eprintln! /* args */ (\"x\") }; }":
+    labels:
+    - source: "{ std::r#eprintln! /* args */ (\"x\") }"
+      style: primary
+      start: 26
+      end: 63
+  print!("x");:
+    labels:
+    - source: print!("x")
+      style: primary
+      start: 0
+      end: 11
+    - source: print
+      style: secondary
+      start: 0
+      end: 5
+  println!("x");:
+    labels:
+    - source: println!("x")
+      style: primary
+      start: 0
+      end: 13
+    - source: println
+      style: secondary
+      start: 0
+      end: 7
+  "probe.is_terminal::<>();":
+    labels:
+    - source: probe.is_terminal::<>()
+      style: primary
+      start: 0
+      end: 23
+    - source: is_terminal
+      style: secondary
+      start: 6
+      end: 17
+    - source: probe.is_terminal
+      style: secondary
+      start: 0
+      end: 17
+    - source: probe.is_terminal::<>
+      style: secondary
+      start: 0
+      end: 21
+  "read!(io::stdin().lock());":
+    labels:
+    - source: (io::stdin().lock())
+      style: primary
+      start: 5
+      end: 25
+  "std:: eprintln!(\"x\");":
+    labels:
+    - source: "std:: eprintln!(\"x\")"
+      style: primary
+      start: 0
+      end: 20
+    - source: eprintln
+      style: secondary
+      start: 6
+      end: 14
+    - source: "std:: eprintln"
+      style: secondary
+      start: 0
+      end: 14
+  "std::io::IsTerminal::is_terminal(&x);":
+    labels:
+    - source: std::io::IsTerminal
+      style: primary
+      start: 0
+      end: 19
+    - source: std
+      style: secondary
+      start: 0
+      end: 3
+    - source: io
+      style: secondary
+      start: 5
+      end: 7
+    - source: std::io
+      style: secondary
+      start: 0
+      end: 7
+    - source: IsTerminal
+      style: secondary
+      start: 9
+      end: 19
+  "std::io::stdin();":
+    labels:
+    - source: std::io::stdin
+      style: primary
+      start: 0
+      end: 14
+    - source: std
+      style: secondary
+      start: 0
+      end: 3
+    - source: io
+      style: secondary
+      start: 5
+      end: 7
+    - source: std::io
+      style: secondary
+      start: 0
+      end: 7
+    - source: stdin
+      style: secondary
+      start: 9
+      end: 14
+  "std::io::stdout();":
+    labels:
+    - source: std::io::stdout
+      style: primary
+      start: 0
+      end: 15
+    - source: std
+      style: secondary
+      start: 0
+      end: 3
+    - source: io
+      style: secondary
+      start: 5
+      end: 7
+    - source: std::io
+      style: secondary
+      start: 0
+      end: 7
+    - source: stdout
+      style: secondary
+      start: 9
+      end: 15
+  stream.is_terminal();:
+    labels:
+    - source: stream.is_terminal()
+      style: primary
+      start: 0
+      end: 20
+    - source: is_terminal
+      style: secondary
+      start: 7
+      end: 18
+    - source: stream.is_terminal
+      style: secondary
+      start: 0
+      end: 18
+  "use ::std::io /* terminal */ :: {r#stderr as err, Write};":
+    labels:
+    - source: "::std::io /* terminal */ :: {r#stderr as err, Write}"
+      style: primary
+      start: 4
+      end: 56
+    - source: std
+      style: secondary
+      start: 6
+      end: 9
+    - source: "::std"
+      style: secondary
+      start: 4
+      end: 9
+    - source: io
+      style: secondary
+      start: 11
+      end: 13
+    - source: "::std::io"
+      style: secondary
+      start: 4
+      end: 13
+    - source: r#stderr
+      style: secondary
+      start: 33
+      end: 41
+    - source: r#stderr as err
+      style: secondary
+      start: 33
+      end: 48
+    - source: "{r#stderr as err, Write}"
+      style: secondary
+      start: 32
+      end: 56
+  "use ::std::io /* terminal */ :: {r#stdin as input, Write};":
+    labels:
+    - source: "::std::io /* terminal */ :: {r#stdin as input, Write}"
+      style: primary
+      start: 4
+      end: 57
+    - source: std
+      style: secondary
+      start: 6
+      end: 9
+    - source: "::std"
+      style: secondary
+      start: 4
+      end: 9
+    - source: io
+      style: secondary
+      start: 11
+      end: 13
+    - source: "::std::io"
+      style: secondary
+      start: 4
+      end: 13
+    - source: r#stdin
+      style: secondary
+      start: 33
+      end: 40
+    - source: r#stdin as input
+      style: secondary
+      start: 33
+      end: 49
+    - source: "{r#stdin as input, Write}"
+      style: secondary
+      start: 32
+      end: 57
+  "use io::{*};":
+    labels:
+    - source: io::{*}
+      style: primary
+      start: 4
+      end: 11
+    - source: io
+      style: secondary
+      start: 4
+      end: 6
+    - source: "*"
+      style: secondary
+      start: 9
+      end: 10
+    - source: "{*}"
+      style: secondary
+      start: 8
+      end: 11
+  "use io::{Write, /* terminal */ stderr};":
+    labels:
+    - source: io::{Write, /* terminal */ stderr}
+      style: primary
+      start: 4
+      end: 38
+    - source: io
+      style: secondary
+      start: 4
+      end: 6
+    - source: stderr
+      style: secondary
+      start: 31
+      end: 37
+    - source: "{Write, /* terminal */ stderr}"
+      style: secondary
+      start: 8
+      end: 38
+  "use std::io /* terminal */ :: *;":
+    labels:
+    - source: "std::io /* terminal */ :: *"
+      style: primary
+      start: 4
+      end: 31
+    - source: std
+      style: secondary
+      start: 4
+      end: 7
+    - source: io
+      style: secondary
+      start: 9
+      end: 11
+    - source: std::io
+      style: secondary
+      start: 4
+      end: 11
+  "use std::io::*;":
+    labels:
+    - source: std::io::*
+      style: primary
+      start: 4
+      end: 14
+    - source: std
+      style: secondary
+      start: 4
+      end: 7
+    - source: io
+      style: secondary
+      start: 9
+      end: 11
+    - source: std::io
+      style: secondary
+      start: 4
+      end: 11
+  "use std::io::IsTerminal as _;":
+    labels:
+    - source: std::io::IsTerminal
+      style: primary
+      start: 4
+      end: 23
+    - source: std
+      style: secondary
+      start: 4
+      end: 7
+    - source: io
+      style: secondary
+      start: 9
+      end: 11
+    - source: std::io
+      style: secondary
+      start: 4
+      end: 11
+    - source: IsTerminal
+      style: secondary
+      start: 13
+      end: 23
+  "use std::io::stderr as err;":
+    labels:
+    - source: std::io::stderr
+      style: primary
+      start: 4
+      end: 19
+    - source: std
+      style: secondary
+      start: 4
+      end: 7
+    - source: io
+      style: secondary
+      start: 9
+      end: 11
+    - source: std::io
+      style: secondary
+      start: 4
+      end: 11
+    - source: stderr
+      style: secondary
+      start: 13
+      end: 19
+  "use std::io::stdin;":
+    labels:
+    - source: std::io::stdin
+      style: primary
+      start: 4
+      end: 18
+    - source: std
+      style: secondary
+      start: 4
+      end: 7
+    - source: io
+      style: secondary
+      start: 9
+      end: 11
+    - source: std::io
+      style: secondary
+      start: 4
+      end: 11
+    - source: stdin
+      style: secondary
+      start: 13
+      end: 18
+  "use std::io::stdout;":
+    labels:
+    - source: std::io::stdout
+      style: primary
+      start: 4
+      end: 19
+    - source: std
+      style: secondary
+      start: 4
+      end: 7
+    - source: io
+      style: secondary
+      start: 9
+      end: 11
+    - source: std::io
+      style: secondary
+      start: 4
+      end: 11
+    - source: stdout
+      style: secondary
+      start: 13
+      end: 19
+  "use std::io::{/* outer */ {r#stderr as probe_stderr}};":
+    labels:
+    - source: std::io::{/* outer */ {r#stderr as probe_stderr}}
+      style: primary
+      start: 4
+      end: 53
+    - source: std
+      style: secondary
+      start: 4
+      end: 7
+    - source: io
+      style: secondary
+      start: 9
+      end: 11
+    - source: std::io
+      style: secondary
+      start: 4
+      end: 11
+    - source: r#stderr
+      style: secondary
+      start: 27
+      end: 35
+    - source: r#stderr as probe_stderr
+      style: secondary
+      start: 27
+      end: 51
+    - source: "{/* outer */ {r#stderr as probe_stderr}}"
+      style: secondary
+      start: 13
+      end: 53
+  "use std::io::{stderr, IsTerminal};":
+    labels:
+    - source: std::io::{stderr, IsTerminal}
+      style: primary
+      start: 4
+      end: 33
+    - source: std
+      style: secondary
+      start: 4
+      end: 7
+    - source: io
+      style: secondary
+      start: 9
+      end: 11
+    - source: std::io
+      style: secondary
+      start: 4
+      end: 11
+    - source: stderr
+      style: secondary
+      start: 14
+      end: 20
+    - source: "{stderr, IsTerminal}"
+      style: secondary
+      start: 13
+      end: 33
+  "use std::io::{stdin, Write};":
+    labels:
+    - source: std::io::{stdin, Write}
+      style: primary
+      start: 4
+      end: 27
+    - source: std
+      style: secondary
+      start: 4
+      end: 7
+    - source: io
+      style: secondary
+      start: 9
+      end: 11
+    - source: std::io
+      style: secondary
+      start: 4
+      end: 11
+    - source: stdin
+      style: secondary
+      start: 14
+      end: 19
+    - source: "{stdin, Write}"
+      style: secondary
+      start: 13
+      end: 27
+  "use std::io; use io::*;":
+    labels:
+    - source: io::*
+      style: primary
+      start: 17
+      end: 22
+    - source: io
+      style: secondary
+      start: 17
+      end: 19
+  "use std::io; use io::{stderr as err, IsTerminal as _};":
+    labels:
+    - source: io::{stderr as err, IsTerminal as _}
+      style: primary
+      start: 17
+      end: 53
+    - source: io
+      style: secondary
+      start: 17
+      end: 19
+    - source: stderr
+      style: secondary
+      start: 22
+      end: 28
+    - source: stderr as err
+      style: secondary
+      start: 22
+      end: 35
+    - source: "{stderr as err, IsTerminal as _}"
+      style: secondary
+      start: 21
+      end: 53
+  "use std::{io::{IsTerminal as _, Write}, path::Path};":
+    labels:
+    - source: io::{IsTerminal as _, Write}
+      style: primary
+      start: 10
+      end: 38
+    - source: io
+      style: secondary
+      start: 10
+      end: 12
+    - source: IsTerminal
+      style: secondary
+      start: 15
+      end: 25
+    - source: IsTerminal as _
+      style: secondary
+      start: 15
+      end: 30
+    - source: "{IsTerminal as _, Write}"
+      style: secondary
+      start: 14
+      end: 38
+  "writeln!(io::stderr().lock(), \"x\");":
+    labels:
+    - source: (io::stderr().lock(), "x")
+      style: primary
+      start: 8
+      end: 34
+  "writeln!(r#std::r#io /* outer /* inner */ end */ :: r#stderr().lock(), \"x\");":
+    labels:
+    - source: "(r#std::r#io /* outer /* inner */ end */ :: r#stderr().lock(), \"x\")"
+      style: primary
+      start: 8
+      end: 75
+  "writeln!(std::io // terminal\n    :: // sink\n    r#stderr().lock(), \"x\");\n":
+    labels:
+    - source: |-
+        (std::io // terminal
+            :: // sink
+            r#stderr().lock(), "x")
+      style: primary
+      start: 8
+      end: 71

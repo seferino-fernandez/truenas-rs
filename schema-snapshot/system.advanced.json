@@ -1,0 +1,825 @@
+{
+  "system.advanced.config": {
+    "accepts": [],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "object",
+        "properties": {
+          "advancedmode": {
+            "_name_": "advancedmode",
+            "_required_": true,
+            "type": "boolean"
+          },
+          "anonstats": {
+            "_name_": "anonstats",
+            "_required_": true,
+            "type": "boolean"
+          },
+          "anonstats_token": {
+            "_name_": "anonstats_token",
+            "_required_": true,
+            "type": "string"
+          },
+          "autotune": {
+            "_name_": "autotune",
+            "_required_": true,
+            "type": "boolean"
+          },
+          "boot_scrub": {
+            "_name_": "boot_scrub",
+            "_required_": true,
+            "type": "integer"
+          },
+          "consolemenu": {
+            "_name_": "consolemenu",
+            "_required_": true,
+            "type": "boolean"
+          },
+          "consolemsg": {
+            "_name_": "consolemsg",
+            "_required_": true,
+            "type": "boolean"
+          },
+          "debugkernel": {
+            "_name_": "debugkernel",
+            "_required_": true,
+            "type": "boolean"
+          },
+          "fqdn_syslog": {
+            "_name_": "fqdn_syslog",
+            "_required_": true,
+            "type": "boolean"
+          },
+          "id": {
+            "_name_": "id",
+            "_required_": true,
+            "type": "integer"
+          },
+          "isolated_gpu_pci_ids": {
+            "_name_": "isolated_gpu_pci_ids",
+            "_required_": true,
+            "type": "array",
+            "items": [
+              {
+                "type": "string"
+              }
+            ]
+          },
+          "kdump_enabled": {
+            "_name_": "kdump_enabled",
+            "_required_": true,
+            "type": "boolean"
+          },
+          "kernel_extra_options": {
+            "_name_": "kernel_extra_options",
+            "_required_": true,
+            "type": "string"
+          },
+          "login_banner": {
+            "_name_": "login_banner",
+            "_required_": true,
+            "type": "string"
+          },
+          "motd": {
+            "_name_": "motd",
+            "_required_": true,
+            "type": "string"
+          },
+          "overprovision": {
+            "_name_": "overprovision",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "powerdaemon": {
+            "_name_": "powerdaemon",
+            "_required_": true,
+            "type": "boolean"
+          },
+          "sed_user": {
+            "_name_": "sed_user",
+            "_required_": true,
+            "type": "string",
+            "enum": [
+              "USER",
+              "MASTER"
+            ]
+          },
+          "serialconsole": {
+            "_name_": "serialconsole",
+            "_required_": true,
+            "type": "boolean"
+          },
+          "serialport": {
+            "_name_": "serialport",
+            "_required_": true,
+            "type": "string"
+          },
+          "serialspeed": {
+            "_name_": "serialspeed",
+            "_required_": true,
+            "type": "string",
+            "enum": [
+              "9600",
+              "19200",
+              "38400",
+              "57600",
+              "115200"
+            ]
+          },
+          "syslog_audit": {
+            "_name_": "syslog_audit",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "sysloglevel": {
+            "_name_": "sysloglevel",
+            "_required_": true,
+            "type": "string",
+            "enum": [
+              "F_EMERG",
+              "F_ALERT",
+              "F_CRIT",
+              "F_ERR",
+              "F_WARNING",
+              "F_NOTICE",
+              "F_INFO",
+              "F_DEBUG"
+            ]
+          },
+          "syslogservers": {
+            "_name_": "syslogservers",
+            "_required_": false,
+            "type": "array",
+            "items": [
+              {
+                "type": "object",
+                "properties": {
+                  "host": {
+                    "_name_": "host",
+                    "_required_": true,
+                    "type": "string"
+                  },
+                  "tls_certificate": {
+                    "_name_": "tls_certificate",
+                    "_required_": false,
+                    "anyOf": [
+                      {
+                        "type": "integer"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "transport": {
+                    "_name_": "transport",
+                    "_required_": false,
+                    "type": "string",
+                    "enum": [
+                      "UDP",
+                      "TCP",
+                      "TLS"
+                    ]
+                  }
+                },
+                "required": [
+                  "host"
+                ],
+                "additionalProperties": false
+              }
+            ]
+          },
+          "traceback": {
+            "_name_": "traceback",
+            "_required_": true,
+            "type": "boolean"
+          },
+          "uploadcrash": {
+            "_name_": "uploadcrash",
+            "_required_": true,
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "advancedmode",
+          "anonstats",
+          "anonstats_token",
+          "autotune",
+          "boot_scrub",
+          "consolemenu",
+          "consolemsg",
+          "debugkernel",
+          "fqdn_syslog",
+          "id",
+          "isolated_gpu_pci_ids",
+          "kdump_enabled",
+          "kernel_extra_options",
+          "login_banner",
+          "motd",
+          "overprovision",
+          "powerdaemon",
+          "sed_user",
+          "serialconsole",
+          "serialport",
+          "serialspeed",
+          "sysloglevel",
+          "traceback",
+          "uploadcrash"
+        ],
+        "additionalProperties": false
+      }
+    ],
+    "roles": [
+      "READONLY_ADMIN",
+      "SHARING_ADMIN",
+      "SYSTEM_ADVANCED_READ",
+      "SYSTEM_ADVANCED_WRITE"
+    ]
+  },
+  "system.advanced.get_gpu_pci_choices": {
+    "accepts": [],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "object"
+      }
+    ],
+    "roles": [
+      "READONLY_ADMIN",
+      "SHARING_ADMIN",
+      "SYSTEM_ADVANCED_READ",
+      "SYSTEM_ADVANCED_WRITE"
+    ]
+  },
+  "system.advanced.login_banner": {
+    "accepts": [],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "string"
+      }
+    ],
+    "roles": []
+  },
+  "system.advanced.sed_global_password": {
+    "accepts": [],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "string"
+      }
+    ],
+    "roles": [
+      "READONLY_ADMIN",
+      "SHARING_ADMIN",
+      "SYSTEM_ADVANCED_READ",
+      "SYSTEM_ADVANCED_WRITE"
+    ]
+  },
+  "system.advanced.sed_global_password_is_set": {
+    "accepts": [],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "boolean"
+      }
+    ],
+    "roles": [
+      "READONLY_ADMIN",
+      "SHARING_ADMIN",
+      "SYSTEM_ADVANCED_READ",
+      "SYSTEM_ADVANCED_WRITE"
+    ]
+  },
+  "system.advanced.serial_port_choices": {
+    "accepts": [],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "object",
+        "additionalProperties": {
+          "type": "string"
+        }
+      }
+    ],
+    "roles": [
+      "READONLY_ADMIN",
+      "SHARING_ADMIN",
+      "SYSTEM_ADVANCED_READ",
+      "SYSTEM_ADVANCED_WRITE"
+    ]
+  },
+  "system.advanced.syslog_certificate_authority_choices": {
+    "accepts": [],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    ],
+    "roles": [
+      "READONLY_ADMIN",
+      "SHARING_ADMIN",
+      "SYSTEM_ADVANCED_READ",
+      "SYSTEM_ADVANCED_WRITE"
+    ]
+  },
+  "system.advanced.syslog_certificate_choices": {
+    "accepts": [],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "object",
+        "additionalProperties": {
+          "type": "string"
+        }
+      }
+    ],
+    "roles": [
+      "READONLY_ADMIN",
+      "SHARING_ADMIN",
+      "SYSTEM_ADVANCED_READ",
+      "SYSTEM_ADVANCED_WRITE"
+    ]
+  },
+  "system.advanced.update": {
+    "accepts": [
+      {
+        "_name_": "data",
+        "_required_": true,
+        "type": "object",
+        "properties": {
+          "advancedmode": {
+            "_name_": "advancedmode",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "anonstats": {
+            "_name_": "anonstats",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "autotune": {
+            "_name_": "autotune",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "boot_scrub": {
+            "_name_": "boot_scrub",
+            "_required_": false,
+            "type": "integer"
+          },
+          "consolemenu": {
+            "_name_": "consolemenu",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "consolemsg": {
+            "_name_": "consolemsg",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "debugkernel": {
+            "_name_": "debugkernel",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "fqdn_syslog": {
+            "_name_": "fqdn_syslog",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "kdump_enabled": {
+            "_name_": "kdump_enabled",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "kernel_extra_options": {
+            "_name_": "kernel_extra_options",
+            "_required_": false,
+            "type": "string"
+          },
+          "login_banner": {
+            "_name_": "login_banner",
+            "_required_": false,
+            "type": "string"
+          },
+          "motd": {
+            "_name_": "motd",
+            "_required_": false,
+            "type": "string"
+          },
+          "overprovision": {
+            "_name_": "overprovision",
+            "_required_": false,
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "powerdaemon": {
+            "_name_": "powerdaemon",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "sed_passwd": {
+            "_name_": "sed_passwd",
+            "_required_": false,
+            "type": "string"
+          },
+          "sed_user": {
+            "_name_": "sed_user",
+            "_required_": false,
+            "type": "string",
+            "enum": [
+              "USER",
+              "MASTER"
+            ]
+          },
+          "serialconsole": {
+            "_name_": "serialconsole",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "serialport": {
+            "_name_": "serialport",
+            "_required_": false,
+            "type": "string"
+          },
+          "serialspeed": {
+            "_name_": "serialspeed",
+            "_required_": false,
+            "type": "string",
+            "enum": [
+              "9600",
+              "19200",
+              "38400",
+              "57600",
+              "115200"
+            ]
+          },
+          "syslog_audit": {
+            "_name_": "syslog_audit",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "sysloglevel": {
+            "_name_": "sysloglevel",
+            "_required_": false,
+            "type": "string",
+            "enum": [
+              "F_EMERG",
+              "F_ALERT",
+              "F_CRIT",
+              "F_ERR",
+              "F_WARNING",
+              "F_NOTICE",
+              "F_INFO",
+              "F_DEBUG"
+            ]
+          },
+          "syslogservers": {
+            "_name_": "syslogservers",
+            "_required_": false,
+            "type": "array",
+            "items": [
+              {
+                "type": "object",
+                "properties": {
+                  "host": {
+                    "_name_": "host",
+                    "_required_": true,
+                    "type": "string"
+                  },
+                  "tls_certificate": {
+                    "_name_": "tls_certificate",
+                    "_required_": false,
+                    "anyOf": [
+                      {
+                        "type": "integer"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "transport": {
+                    "_name_": "transport",
+                    "_required_": false,
+                    "type": "string",
+                    "enum": [
+                      "UDP",
+                      "TCP",
+                      "TLS"
+                    ]
+                  }
+                },
+                "required": [
+                  "host"
+                ],
+                "additionalProperties": false
+              }
+            ]
+          },
+          "traceback": {
+            "_name_": "traceback",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "uploadcrash": {
+            "_name_": "uploadcrash",
+            "_required_": false,
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false
+      }
+    ],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "object",
+        "properties": {
+          "advancedmode": {
+            "_name_": "advancedmode",
+            "_required_": true,
+            "type": "boolean"
+          },
+          "anonstats": {
+            "_name_": "anonstats",
+            "_required_": true,
+            "type": "boolean"
+          },
+          "anonstats_token": {
+            "_name_": "anonstats_token",
+            "_required_": true,
+            "type": "string"
+          },
+          "autotune": {
+            "_name_": "autotune",
+            "_required_": true,
+            "type": "boolean"
+          },
+          "boot_scrub": {
+            "_name_": "boot_scrub",
+            "_required_": true,
+            "type": "integer"
+          },
+          "consolemenu": {
+            "_name_": "consolemenu",
+            "_required_": true,
+            "type": "boolean"
+          },
+          "consolemsg": {
+            "_name_": "consolemsg",
+            "_required_": true,
+            "type": "boolean"
+          },
+          "debugkernel": {
+            "_name_": "debugkernel",
+            "_required_": true,
+            "type": "boolean"
+          },
+          "fqdn_syslog": {
+            "_name_": "fqdn_syslog",
+            "_required_": true,
+            "type": "boolean"
+          },
+          "id": {
+            "_name_": "id",
+            "_required_": true,
+            "type": "integer"
+          },
+          "isolated_gpu_pci_ids": {
+            "_name_": "isolated_gpu_pci_ids",
+            "_required_": true,
+            "type": "array",
+            "items": [
+              {
+                "type": "string"
+              }
+            ]
+          },
+          "kdump_enabled": {
+            "_name_": "kdump_enabled",
+            "_required_": true,
+            "type": "boolean"
+          },
+          "kernel_extra_options": {
+            "_name_": "kernel_extra_options",
+            "_required_": true,
+            "type": "string"
+          },
+          "login_banner": {
+            "_name_": "login_banner",
+            "_required_": true,
+            "type": "string"
+          },
+          "motd": {
+            "_name_": "motd",
+            "_required_": true,
+            "type": "string"
+          },
+          "overprovision": {
+            "_name_": "overprovision",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "powerdaemon": {
+            "_name_": "powerdaemon",
+            "_required_": true,
+            "type": "boolean"
+          },
+          "sed_user": {
+            "_name_": "sed_user",
+            "_required_": true,
+            "type": "string",
+            "enum": [
+              "USER",
+              "MASTER"
+            ]
+          },
+          "serialconsole": {
+            "_name_": "serialconsole",
+            "_required_": true,
+            "type": "boolean"
+          },
+          "serialport": {
+            "_name_": "serialport",
+            "_required_": true,
+            "type": "string"
+          },
+          "serialspeed": {
+            "_name_": "serialspeed",
+            "_required_": true,
+            "type": "string",
+            "enum": [
+              "9600",
+              "19200",
+              "38400",
+              "57600",
+              "115200"
+            ]
+          },
+          "syslog_audit": {
+            "_name_": "syslog_audit",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "sysloglevel": {
+            "_name_": "sysloglevel",
+            "_required_": true,
+            "type": "string",
+            "enum": [
+              "F_EMERG",
+              "F_ALERT",
+              "F_CRIT",
+              "F_ERR",
+              "F_WARNING",
+              "F_NOTICE",
+              "F_INFO",
+              "F_DEBUG"
+            ]
+          },
+          "syslogservers": {
+            "_name_": "syslogservers",
+            "_required_": false,
+            "type": "array",
+            "items": [
+              {
+                "type": "object",
+                "properties": {
+                  "host": {
+                    "_name_": "host",
+                    "_required_": true,
+                    "type": "string"
+                  },
+                  "tls_certificate": {
+                    "_name_": "tls_certificate",
+                    "_required_": false,
+                    "anyOf": [
+                      {
+                        "type": "integer"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "transport": {
+                    "_name_": "transport",
+                    "_required_": false,
+                    "type": "string",
+                    "enum": [
+                      "UDP",
+                      "TCP",
+                      "TLS"
+                    ]
+                  }
+                },
+                "required": [
+                  "host"
+                ],
+                "additionalProperties": false
+              }
+            ]
+          },
+          "traceback": {
+            "_name_": "traceback",
+            "_required_": true,
+            "type": "boolean"
+          },
+          "uploadcrash": {
+            "_name_": "uploadcrash",
+            "_required_": true,
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "advancedmode",
+          "anonstats",
+          "anonstats_token",
+          "autotune",
+          "boot_scrub",
+          "consolemenu",
+          "consolemsg",
+          "debugkernel",
+          "fqdn_syslog",
+          "id",
+          "isolated_gpu_pci_ids",
+          "kdump_enabled",
+          "kernel_extra_options",
+          "login_banner",
+          "motd",
+          "overprovision",
+          "powerdaemon",
+          "sed_user",
+          "serialconsole",
+          "serialport",
+          "serialspeed",
+          "sysloglevel",
+          "traceback",
+          "uploadcrash"
+        ],
+        "additionalProperties": false
+      }
+    ],
+    "roles": [
+      "SYSTEM_ADVANCED_WRITE"
+    ]
+  },
+  "system.advanced.update_gpu_pci_ids": {
+    "accepts": [
+      {
+        "_name_": "data",
+        "_required_": true,
+        "type": "array",
+        "items": [
+          {
+            "type": "string"
+          }
+        ]
+      }
+    ],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "null"
+      }
+    ],
+    "roles": [
+      "SYSTEM_ADVANCED_WRITE"
+    ]
+  }
+}

@@ -1,0 +1,257 @@
+{
+  "device.get_info": {
+    "accepts": [
+      {
+        "_name_": "data",
+        "_required_": true,
+        "anyOf": [
+          {
+            "type": "object",
+            "properties": {
+              "get_partitions": {
+                "_name_": "get_partitions",
+                "_required_": false,
+                "type": "boolean"
+              },
+              "serials_only": {
+                "_name_": "serials_only",
+                "_required_": false,
+                "type": "boolean"
+              },
+              "type": {
+                "_name_": "type",
+                "_required_": true,
+                "type": "string",
+                "enum": [
+                  "DISK"
+                ],
+                "const": "DISK"
+              }
+            },
+            "required": [
+              "type"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "type": {
+                "_name_": "type",
+                "_required_": true,
+                "type": "string",
+                "enum": [
+                  "SERIAL",
+                  "GPU"
+                ]
+              }
+            },
+            "required": [
+              "type"
+            ],
+            "additionalProperties": false
+          }
+        ]
+      }
+    ],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "anyOf": [
+          {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": {
+              "type": "object"
+            }
+          },
+          {
+            "type": "array",
+            "items": [
+              {
+                "type": "object",
+                "properties": {
+                  "description": {
+                    "_name_": "description",
+                    "_required_": true,
+                    "type": "string"
+                  },
+                  "drivername": {
+                    "_name_": "drivername",
+                    "_required_": true,
+                    "type": "string"
+                  },
+                  "location": {
+                    "_name_": "location",
+                    "_required_": true,
+                    "type": "string"
+                  },
+                  "name": {
+                    "_name_": "name",
+                    "_required_": true,
+                    "type": "string"
+                  },
+                  "size": {
+                    "_name_": "size",
+                    "_required_": true,
+                    "type": "integer"
+                  },
+                  "start": {
+                    "_name_": "start",
+                    "_required_": true,
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "description",
+                  "drivername",
+                  "location",
+                  "name",
+                  "size",
+                  "start"
+                ],
+                "additionalProperties": false
+              }
+            ]
+          },
+          {
+            "type": "array",
+            "items": [
+              {
+                "type": "object",
+                "properties": {
+                  "addr": {
+                    "_name_": "addr",
+                    "_required_": true,
+                    "type": "object",
+                    "properties": {
+                      "bus": {
+                        "_name_": "bus",
+                        "_required_": true,
+                        "type": "string"
+                      },
+                      "domain": {
+                        "_name_": "domain",
+                        "_required_": true,
+                        "type": "string"
+                      },
+                      "pci_slot": {
+                        "_name_": "pci_slot",
+                        "_required_": true,
+                        "type": "string"
+                      },
+                      "slot": {
+                        "_name_": "slot",
+                        "_required_": true,
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "bus",
+                      "domain",
+                      "pci_slot",
+                      "slot"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "available_to_host": {
+                    "_name_": "available_to_host",
+                    "_required_": true,
+                    "type": "boolean"
+                  },
+                  "critical_reason": {
+                    "_name_": "critical_reason",
+                    "_required_": true,
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "description": {
+                    "_name_": "description",
+                    "_required_": true,
+                    "type": "string"
+                  },
+                  "devices": {
+                    "_name_": "devices",
+                    "_required_": true,
+                    "type": "array",
+                    "items": [
+                      {
+                        "type": "object",
+                        "properties": {
+                          "pci_id": {
+                            "_name_": "pci_id",
+                            "_required_": true,
+                            "type": "string"
+                          },
+                          "pci_slot": {
+                            "_name_": "pci_slot",
+                            "_required_": true,
+                            "type": "string"
+                          },
+                          "vm_pci_slot": {
+                            "_name_": "vm_pci_slot",
+                            "_required_": true,
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "pci_id",
+                          "pci_slot",
+                          "vm_pci_slot"
+                        ],
+                        "additionalProperties": false
+                      }
+                    ]
+                  },
+                  "uses_system_critical_devices": {
+                    "_name_": "uses_system_critical_devices",
+                    "_required_": true,
+                    "type": "boolean"
+                  },
+                  "vendor": {
+                    "_name_": "vendor",
+                    "_required_": true,
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "addr",
+                  "available_to_host",
+                  "critical_reason",
+                  "description",
+                  "devices",
+                  "uses_system_critical_devices",
+                  "vendor"
+                ],
+                "additionalProperties": true
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "roles": [
+      "READONLY_ADMIN",
+      "SHARING_ADMIN"
+    ]
+  }
+}

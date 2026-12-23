@@ -1,0 +1,79 @@
+{
+  "config.reset": {
+    "accepts": [
+      {
+        "_name_": "options",
+        "_required_": false,
+        "type": "object",
+        "properties": {
+          "reboot": {
+            "_name_": "reboot",
+            "_required_": false,
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false
+      }
+    ],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "null"
+      }
+    ],
+    "roles": [
+      "FULL_ADMIN"
+    ]
+  },
+  "config.save": {
+    "accepts": [
+      {
+        "_name_": "options",
+        "_required_": false,
+        "type": "object",
+        "properties": {
+          "pool_keys": {
+            "_name_": "pool_keys",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "root_authorized_keys": {
+            "_name_": "root_authorized_keys",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "secretseed": {
+            "_name_": "secretseed",
+            "_required_": false,
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false
+      }
+    ],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "null"
+      }
+    ],
+    "roles": [
+      "FULL_ADMIN"
+    ]
+  },
+  "config.upload": {
+    "accepts": [],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "null"
+      }
+    ],
+    "roles": [
+      "FULL_ADMIN"
+    ]
+  }
+}

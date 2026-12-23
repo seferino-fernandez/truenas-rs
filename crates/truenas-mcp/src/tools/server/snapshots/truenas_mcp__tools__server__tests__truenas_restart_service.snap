@@ -1,0 +1,35 @@
+---
+source: crates/truenas-mcp/src/tools/server/tests.rs
+expression: "serde_json::to_string_pretty(tool).unwrap()"
+---
+{
+  "name": "truenas_restart_service",
+  "title": "Restart a service",
+  "description": "Restart a service and read its state. With confirmation enabled, destructive calls request confirmation with a preview before sending. (destructive)",
+  "inputSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "additionalProperties": false,
+    "properties": {
+      "dry_run": {
+        "default": false,
+        "type": "boolean"
+      },
+      "service": {
+        "description": "Service name used by the system (cifs is SMB).",
+        "type": "string"
+      }
+    },
+    "required": [
+      "service"
+    ],
+    "title": "RestartService",
+    "type": "object"
+  },
+  "annotations": {
+    "title": "Restart a service",
+    "readOnlyHint": false,
+    "destructiveHint": true,
+    "idempotentHint": false,
+    "openWorldHint": false
+  }
+}

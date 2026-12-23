@@ -1,0 +1,38 @@
+[package]
+name = "truenas-frontend"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+homepage.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+description = "Internal shared settings, arguments, and typed changes for truenas-cli and truenas-mcp"
+readme = "README.md"
+keywords = ["truenas", "cli", "mcp", "config"]
+categories = ["config", "command-line-utilities"]
+
+[features]
+test-env = []
+
+[dependencies]
+truenas-core = { workspace = true, features = ["schema"] }
+clap.workspace = true
+clap_complete.workspace = true
+clap_complete_nushell.workspace = true
+clap_mangen.workspace = true
+dirs.workspace = true
+toml.workspace = true
+thiserror.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true
+serde.workspace = true
+schemars.workspace = true
+
+[dev-dependencies]
+serde_json.workspace = true
+tempfile.workspace = true
+tokio = { workspace = true, features = ["macros", "rt-multi-thread"] }
+truenas-fake = { path = "../truenas-fake" }
+
+[lints]
+workspace = true

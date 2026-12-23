@@ -1,0 +1,642 @@
+{
+  "mail.config": {
+    "accepts": [],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "object",
+        "properties": {
+          "fromemail": {
+            "_name_": "fromemail",
+            "_required_": true,
+            "type": "string"
+          },
+          "fromname": {
+            "_name_": "fromname",
+            "_required_": true,
+            "type": "string"
+          },
+          "id": {
+            "_name_": "id",
+            "_required_": true,
+            "type": "integer"
+          },
+          "oauth": {
+            "_name_": "oauth",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "client_id": {
+                    "_name_": "client_id",
+                    "_required_": true,
+                    "type": "string"
+                  },
+                  "client_secret": {
+                    "_name_": "client_secret",
+                    "_required_": true,
+                    "type": "string"
+                  },
+                  "provider": {
+                    "_name_": "provider",
+                    "_required_": true,
+                    "type": "string"
+                  },
+                  "refresh_token": {
+                    "_name_": "refresh_token",
+                    "_required_": true,
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "client_id",
+                  "client_secret",
+                  "provider",
+                  "refresh_token"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {},
+                "additionalProperties": false
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "outgoingserver": {
+            "_name_": "outgoingserver",
+            "_required_": true,
+            "type": "string"
+          },
+          "pass": {
+            "_name_": "pass",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "port": {
+            "_name_": "port",
+            "_required_": true,
+            "type": "integer"
+          },
+          "security": {
+            "_name_": "security",
+            "_required_": true,
+            "type": "string",
+            "enum": [
+              "PLAIN",
+              "SSL",
+              "TLS"
+            ]
+          },
+          "smtp": {
+            "_name_": "smtp",
+            "_required_": true,
+            "type": "boolean"
+          },
+          "user": {
+            "_name_": "user",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "fromemail",
+          "fromname",
+          "id",
+          "oauth",
+          "outgoingserver",
+          "pass",
+          "port",
+          "security",
+          "smtp",
+          "user"
+        ],
+        "additionalProperties": false
+      }
+    ],
+    "roles": [
+      "ALERT_READ",
+      "ALERT_WRITE",
+      "READONLY_ADMIN",
+      "SHARING_ADMIN"
+    ]
+  },
+  "mail.local_administrator_email": {
+    "accepts": [],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      }
+    ],
+    "roles": [
+      "ALERT_READ",
+      "ALERT_WRITE",
+      "READONLY_ADMIN",
+      "SHARING_ADMIN"
+    ]
+  },
+  "mail.send": {
+    "accepts": [
+      {
+        "_name_": "message",
+        "_required_": true,
+        "type": "object",
+        "properties": {
+          "attachments": {
+            "_name_": "attachments",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "cc": {
+            "_name_": "cc",
+            "_required_": false,
+            "type": "array",
+            "items": [
+              {
+                "type": "string"
+              }
+            ]
+          },
+          "channel": {
+            "_name_": "channel",
+            "_required_": false,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "extra_headers": {
+            "_name_": "extra_headers",
+            "_required_": false,
+            "type": "object"
+          },
+          "html": {
+            "_name_": "html",
+            "_required_": false,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "interval": {
+            "_name_": "interval",
+            "_required_": false,
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "queue": {
+            "_name_": "queue",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "subject": {
+            "_name_": "subject",
+            "_required_": true,
+            "type": "string"
+          },
+          "text": {
+            "_name_": "text",
+            "_required_": false,
+            "type": "string"
+          },
+          "timeout": {
+            "_name_": "timeout",
+            "_required_": false,
+            "type": "integer"
+          },
+          "to": {
+            "_name_": "to",
+            "_required_": false,
+            "type": "array",
+            "items": [
+              {
+                "type": "string"
+              }
+            ]
+          }
+        },
+        "required": [
+          "subject"
+        ],
+        "additionalProperties": false
+      },
+      {
+        "_name_": "config",
+        "_required_": false,
+        "type": "object",
+        "properties": {
+          "fromemail": {
+            "_name_": "fromemail",
+            "_required_": false,
+            "type": "string"
+          },
+          "fromname": {
+            "_name_": "fromname",
+            "_required_": false,
+            "type": "string"
+          },
+          "oauth": {
+            "_name_": "oauth",
+            "_required_": false,
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "client_id": {
+                    "_name_": "client_id",
+                    "_required_": true,
+                    "type": "string"
+                  },
+                  "client_secret": {
+                    "_name_": "client_secret",
+                    "_required_": true,
+                    "type": "string"
+                  },
+                  "provider": {
+                    "_name_": "provider",
+                    "_required_": true,
+                    "type": "string"
+                  },
+                  "refresh_token": {
+                    "_name_": "refresh_token",
+                    "_required_": true,
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "client_id",
+                  "client_secret",
+                  "provider",
+                  "refresh_token"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {},
+                "additionalProperties": false
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "outgoingserver": {
+            "_name_": "outgoingserver",
+            "_required_": false,
+            "type": "string"
+          },
+          "pass": {
+            "_name_": "pass",
+            "_required_": false,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "port": {
+            "_name_": "port",
+            "_required_": false,
+            "type": "integer"
+          },
+          "security": {
+            "_name_": "security",
+            "_required_": false,
+            "type": "string",
+            "enum": [
+              "PLAIN",
+              "SSL",
+              "TLS"
+            ]
+          },
+          "smtp": {
+            "_name_": "smtp",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "user": {
+            "_name_": "user",
+            "_required_": false,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "additionalProperties": false
+      }
+    ],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "boolean"
+      }
+    ],
+    "roles": [
+      "MAIL_WRITE"
+    ]
+  },
+  "mail.update": {
+    "accepts": [
+      {
+        "_name_": "data",
+        "_required_": true,
+        "type": "object",
+        "properties": {
+          "fromemail": {
+            "_name_": "fromemail",
+            "_required_": false,
+            "type": "string"
+          },
+          "fromname": {
+            "_name_": "fromname",
+            "_required_": false,
+            "type": "string"
+          },
+          "oauth": {
+            "_name_": "oauth",
+            "_required_": false,
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "client_id": {
+                    "_name_": "client_id",
+                    "_required_": true,
+                    "type": "string"
+                  },
+                  "client_secret": {
+                    "_name_": "client_secret",
+                    "_required_": true,
+                    "type": "string"
+                  },
+                  "provider": {
+                    "_name_": "provider",
+                    "_required_": true,
+                    "type": "string"
+                  },
+                  "refresh_token": {
+                    "_name_": "refresh_token",
+                    "_required_": true,
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "client_id",
+                  "client_secret",
+                  "provider",
+                  "refresh_token"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {},
+                "additionalProperties": false
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "outgoingserver": {
+            "_name_": "outgoingserver",
+            "_required_": false,
+            "type": "string"
+          },
+          "pass": {
+            "_name_": "pass",
+            "_required_": false,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "port": {
+            "_name_": "port",
+            "_required_": false,
+            "type": "integer"
+          },
+          "security": {
+            "_name_": "security",
+            "_required_": false,
+            "type": "string",
+            "enum": [
+              "PLAIN",
+              "SSL",
+              "TLS"
+            ]
+          },
+          "smtp": {
+            "_name_": "smtp",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "user": {
+            "_name_": "user",
+            "_required_": false,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "additionalProperties": false
+      }
+    ],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "object",
+        "properties": {
+          "fromemail": {
+            "_name_": "fromemail",
+            "_required_": true,
+            "type": "string"
+          },
+          "fromname": {
+            "_name_": "fromname",
+            "_required_": true,
+            "type": "string"
+          },
+          "id": {
+            "_name_": "id",
+            "_required_": true,
+            "type": "integer"
+          },
+          "oauth": {
+            "_name_": "oauth",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "client_id": {
+                    "_name_": "client_id",
+                    "_required_": true,
+                    "type": "string"
+                  },
+                  "client_secret": {
+                    "_name_": "client_secret",
+                    "_required_": true,
+                    "type": "string"
+                  },
+                  "provider": {
+                    "_name_": "provider",
+                    "_required_": true,
+                    "type": "string"
+                  },
+                  "refresh_token": {
+                    "_name_": "refresh_token",
+                    "_required_": true,
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "client_id",
+                  "client_secret",
+                  "provider",
+                  "refresh_token"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {},
+                "additionalProperties": false
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "outgoingserver": {
+            "_name_": "outgoingserver",
+            "_required_": true,
+            "type": "string"
+          },
+          "pass": {
+            "_name_": "pass",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "port": {
+            "_name_": "port",
+            "_required_": true,
+            "type": "integer"
+          },
+          "security": {
+            "_name_": "security",
+            "_required_": true,
+            "type": "string",
+            "enum": [
+              "PLAIN",
+              "SSL",
+              "TLS"
+            ]
+          },
+          "smtp": {
+            "_name_": "smtp",
+            "_required_": true,
+            "type": "boolean"
+          },
+          "user": {
+            "_name_": "user",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "fromemail",
+          "fromname",
+          "id",
+          "oauth",
+          "outgoingserver",
+          "pass",
+          "port",
+          "security",
+          "smtp",
+          "user"
+        ],
+        "additionalProperties": false
+      }
+    ],
+    "roles": [
+      "ALERT_WRITE"
+    ]
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "aliases": [],
+  "comment": "updated NFS share",
+  "enabled": false,
+  "expose_snapshots": false,
+  "hosts": [
+    "198.51.100.7"
+  ],
+  "id": 1,
+  "locked": false,
+  "mapall_group": null,
+  "mapall_user": null,
+  "maproot_group": null,
+  "maproot_user": null,
+  "networks": [
+    "192.0.2.0/24"
+  ],
+  "path": "/mnt/tank/rs-test-nfs-share",
+  "ro": true,
+  "security": []
+}

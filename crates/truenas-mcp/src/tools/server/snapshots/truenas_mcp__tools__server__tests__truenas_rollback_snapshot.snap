@@ -1,0 +1,35 @@
+---
+source: crates/truenas-mcp/src/tools/server/tests.rs
+expression: "serde_json::to_string_pretty(tool).unwrap()"
+---
+{
+  "name": "truenas_rollback_snapshot",
+  "title": "Roll back a dataset",
+  "description": "Roll a dataset back to a snapshot. With confirmation enabled, destructive calls request confirmation with a preview before sending. (destructive)",
+  "inputSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "additionalProperties": false,
+    "properties": {
+      "dry_run": {
+        "default": false,
+        "type": "boolean"
+      },
+      "id": {
+        "description": "Dataset and snapshot name joined by @.",
+        "type": "string"
+      }
+    },
+    "required": [
+      "id"
+    ],
+    "title": "RollbackSnapshot",
+    "type": "object"
+  },
+  "annotations": {
+    "title": "Roll back a dataset",
+    "readOnlyHint": false,
+    "destructiveHint": true,
+    "idempotentHint": false,
+    "openWorldHint": false
+  }
+}

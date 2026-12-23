@@ -1,0 +1,76 @@
+---
+source: crates/truenas-cli/tests/cli.rs
+expression: "String::from_utf8(output.stdout).unwrap()"
+---
+Change a share. It is unreachable until the SMB service (cifs) runs. (destructive)
+
+Usage: truenas smb-share update [OPTIONS] <ID>
+
+Arguments:
+  <ID>
+          Numeric share id
+
+Options:
+      --comment <COMMENT>
+          Set the share comment
+
+      --readonly <true|false>
+          Set read-only access
+
+      --enabled <true|false>
+          Enable or disable this share
+
+  -n, --dry-run
+          Print the preview without sending the call
+
+  -y, --yes
+          Send without asking (writes already do so)
+
+  -o, --output <OUTPUT>
+          Output format (table, json, or csv)
+
+          Possible values:
+          - table: Aligned table
+          - json:  Pretty-printed JSON
+          - csv:   Comma-separated values
+          
+          [default: table]
+
+      --config <CONFIG>
+          Path to config.toml [env: TRUENAS_CONFIG]. A path named here or by TRUENAS_CONFIG must exist
+
+      --base-url <BASE_URL>
+          Override the upstream base URL
+
+      --username <USERNAME>
+          Override the login username
+
+      --api-version <API_VERSION>
+          Request the current API or an exact version such as v27.0.0
+
+      --connect-timeout <SECONDS>
+          Set the connection timeout in seconds
+
+      --call-timeout <SECONDS>
+          Set the call timeout in seconds
+
+      --api-key <API_KEY>
+          Override the API key. Visible in process listings (e.g. ps); prefer TRUENAS_API_KEY, TRUENAS_API_KEY_FILE, or config.toml.
+
+      --tls-ca-file <TLS_CA_FILE>
+          Trust a certificate authority from this file
+
+      --tls-fingerprint <TLS_FINGERPRINT>
+          Trust a SHA-256 certificate fingerprint
+
+  -v, --verbose...
+          Increase logging verbosity
+
+  -q, --quiet...
+          Decrease logging verbosity
+
+  -h, --help
+          Print help (see a summary with '-h')
+
+Examples:
+  truenas smb-share update 7 --readonly true --dry-run

@@ -1,0 +1,67 @@
+[package]
+name = "truenas-mcp"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+homepage.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+description = "Unofficial Model Context Protocol server exposing the TrueNAS API to LLM clients"
+readme = "README.md"
+keywords = ["mcp", "mcp-server", "llm", "ai", "api"]
+categories = ["api-bindings", "command-line-utilities", "development-tools"]
+
+[package.metadata.binstall]
+pkg-url = "{ repo }/releases/download/v{ version }/truenas-mcp-{ target }.{ archive-format }"
+bin-dir = "{ bin }{ binary-ext }"
+pkg-fmt = "tgz"
+
+[package.metadata.binstall.overrides.x86_64-pc-windows-msvc]
+pkg-fmt = "zip"
+
+[package.metadata.binstall.overrides.aarch64-pc-windows-msvc]
+pkg-fmt = "zip"
+
+[[bin]]
+name = "truenas-mcp"
+path = "src/main.rs"
+
+[dependencies]
+truenas-frontend.workspace = true
+truenas-core = { workspace = true, features = ["schema"] }
+tokio.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+tracing.workspace = true
+anstream.workspace = true
+anyhow.workspace = true
+clap = { workspace = true }
+clap_complete = { workspace = true }
+clap-verbosity-flag = { workspace = true }
+rmcp = {
+  workspace = true,
+  features = [
+    "server",
+    "transport-io",
+    "schemars",
+    "request-state",
+    "elicitation",
+  ]
+}
+schemars.workspace = true
+uuid.workspace = true
+
+[dev-dependencies]
+truenas-frontend = { workspace = true, features = ["test-env"] }
+truenas-core = { workspace = true, features = ["test-class-override"] }
+jsonschema.workspace = true
+truenas-fake = { path = "../truenas-fake" }
+tokio = { workspace = true, features = ["process", "io-util"] }
+base64.workspace = true
+assert_cmd.workspace = true
+predicates.workspace = true
+tempfile.workspace = true
+insta.workspace = true
+
+[lints]
+workspace = true

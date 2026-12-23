@@ -1,0 +1,2231 @@
+{
+  "privilege.create": {
+    "accepts": [
+      {
+        "_name_": "privilege_create",
+        "_required_": true,
+        "type": "object",
+        "properties": {
+          "ds_groups": {
+            "_name_": "ds_groups",
+            "_required_": false,
+            "type": "array",
+            "items": [
+              {
+                "anyOf": [
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "type": "string"
+                  }
+                ]
+              }
+            ]
+          },
+          "local_groups": {
+            "_name_": "local_groups",
+            "_required_": false,
+            "type": "array",
+            "items": [
+              {
+                "type": "integer"
+              }
+            ]
+          },
+          "name": {
+            "_name_": "name",
+            "_required_": true,
+            "type": "string"
+          },
+          "roles": {
+            "_name_": "roles",
+            "_required_": false,
+            "type": "array",
+            "items": [
+              {
+                "type": "string"
+              }
+            ]
+          },
+          "web_shell": {
+            "_name_": "web_shell",
+            "_required_": true,
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "name",
+          "web_shell"
+        ],
+        "additionalProperties": false
+      }
+    ],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "object",
+        "properties": {
+          "builtin_name": {
+            "_name_": "builtin_name",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "ds_groups": {
+            "_name_": "ds_groups",
+            "_required_": true,
+            "type": "array",
+            "items": [
+              {
+                "anyOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "builtin": {
+                        "_name_": "builtin",
+                        "_required_": true,
+                        "type": "boolean"
+                      },
+                      "gid": {
+                        "_name_": "gid",
+                        "_required_": true,
+                        "type": "integer"
+                      },
+                      "group": {
+                        "_name_": "group",
+                        "_required_": true,
+                        "type": "string"
+                      },
+                      "id": {
+                        "_name_": "id",
+                        "_required_": true,
+                        "type": "integer"
+                      },
+                      "immutable": {
+                        "_name_": "immutable",
+                        "_required_": true,
+                        "type": "boolean"
+                      },
+                      "local": {
+                        "_name_": "local",
+                        "_required_": true,
+                        "type": "boolean"
+                      },
+                      "name": {
+                        "_name_": "name",
+                        "_required_": true,
+                        "type": "string"
+                      },
+                      "roles": {
+                        "_name_": "roles",
+                        "_required_": true,
+                        "type": "array",
+                        "items": [
+                          {
+                            "type": "string"
+                          }
+                        ]
+                      },
+                      "sid": {
+                        "_name_": "sid",
+                        "_required_": true,
+                        "anyOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "smb": {
+                        "_name_": "smb",
+                        "_required_": false,
+                        "type": "boolean"
+                      },
+                      "sudo_commands": {
+                        "_name_": "sudo_commands",
+                        "_required_": false,
+                        "type": "array",
+                        "items": [
+                          {
+                            "type": "string"
+                          }
+                        ]
+                      },
+                      "sudo_commands_nopasswd": {
+                        "_name_": "sudo_commands_nopasswd",
+                        "_required_": false,
+                        "type": "array",
+                        "items": [
+                          {
+                            "type": "string"
+                          }
+                        ]
+                      },
+                      "userns_idmap": {
+                        "_name_": "userns_idmap",
+                        "_required_": false,
+                        "anyOf": [
+                          {
+                            "type": "string",
+                            "enum": [
+                              "DIRECT"
+                            ],
+                            "const": "DIRECT"
+                          },
+                          {
+                            "type": "integer"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "users": {
+                        "_name_": "users",
+                        "_required_": false,
+                        "type": "array",
+                        "items": [
+                          {
+                            "type": "integer"
+                          }
+                        ]
+                      }
+                    },
+                    "required": [
+                      "builtin",
+                      "gid",
+                      "group",
+                      "id",
+                      "immutable",
+                      "local",
+                      "name",
+                      "roles",
+                      "sid"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "gid": {
+                        "_name_": "gid",
+                        "_required_": true,
+                        "anyOf": [
+                          {
+                            "type": "integer"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "group": {
+                        "_name_": "group",
+                        "_required_": true,
+                        "type": "null"
+                      },
+                      "sid": {
+                        "_name_": "sid",
+                        "_required_": true,
+                        "anyOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      }
+                    },
+                    "required": [
+                      "gid",
+                      "group",
+                      "sid"
+                    ],
+                    "additionalProperties": false
+                  }
+                ]
+              }
+            ]
+          },
+          "id": {
+            "_name_": "id",
+            "_required_": true,
+            "type": "integer"
+          },
+          "local_groups": {
+            "_name_": "local_groups",
+            "_required_": true,
+            "type": "array",
+            "items": [
+              {
+                "anyOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "builtin": {
+                        "_name_": "builtin",
+                        "_required_": true,
+                        "type": "boolean"
+                      },
+                      "gid": {
+                        "_name_": "gid",
+                        "_required_": true,
+                        "type": "integer"
+                      },
+                      "group": {
+                        "_name_": "group",
+                        "_required_": true,
+                        "type": "string"
+                      },
+                      "id": {
+                        "_name_": "id",
+                        "_required_": true,
+                        "type": "integer"
+                      },
+                      "immutable": {
+                        "_name_": "immutable",
+                        "_required_": true,
+                        "type": "boolean"
+                      },
+                      "local": {
+                        "_name_": "local",
+                        "_required_": true,
+                        "type": "boolean"
+                      },
+                      "name": {
+                        "_name_": "name",
+                        "_required_": true,
+                        "type": "string"
+                      },
+                      "roles": {
+                        "_name_": "roles",
+                        "_required_": true,
+                        "type": "array",
+                        "items": [
+                          {
+                            "type": "string"
+                          }
+                        ]
+                      },
+                      "sid": {
+                        "_name_": "sid",
+                        "_required_": true,
+                        "anyOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "smb": {
+                        "_name_": "smb",
+                        "_required_": false,
+                        "type": "boolean"
+                      },
+                      "sudo_commands": {
+                        "_name_": "sudo_commands",
+                        "_required_": false,
+                        "type": "array",
+                        "items": [
+                          {
+                            "type": "string"
+                          }
+                        ]
+                      },
+                      "sudo_commands_nopasswd": {
+                        "_name_": "sudo_commands_nopasswd",
+                        "_required_": false,
+                        "type": "array",
+                        "items": [
+                          {
+                            "type": "string"
+                          }
+                        ]
+                      },
+                      "userns_idmap": {
+                        "_name_": "userns_idmap",
+                        "_required_": false,
+                        "anyOf": [
+                          {
+                            "type": "string",
+                            "enum": [
+                              "DIRECT"
+                            ],
+                            "const": "DIRECT"
+                          },
+                          {
+                            "type": "integer"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "users": {
+                        "_name_": "users",
+                        "_required_": false,
+                        "type": "array",
+                        "items": [
+                          {
+                            "type": "integer"
+                          }
+                        ]
+                      }
+                    },
+                    "required": [
+                      "builtin",
+                      "gid",
+                      "group",
+                      "id",
+                      "immutable",
+                      "local",
+                      "name",
+                      "roles",
+                      "sid"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "gid": {
+                        "_name_": "gid",
+                        "_required_": true,
+                        "anyOf": [
+                          {
+                            "type": "integer"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "group": {
+                        "_name_": "group",
+                        "_required_": true,
+                        "type": "null"
+                      },
+                      "sid": {
+                        "_name_": "sid",
+                        "_required_": true,
+                        "anyOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      }
+                    },
+                    "required": [
+                      "gid",
+                      "group",
+                      "sid"
+                    ],
+                    "additionalProperties": false
+                  }
+                ]
+              }
+            ]
+          },
+          "name": {
+            "_name_": "name",
+            "_required_": true,
+            "type": "string"
+          },
+          "roles": {
+            "_name_": "roles",
+            "_required_": false,
+            "type": "array",
+            "items": [
+              {
+                "type": "string"
+              }
+            ]
+          },
+          "web_shell": {
+            "_name_": "web_shell",
+            "_required_": true,
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "builtin_name",
+          "ds_groups",
+          "id",
+          "local_groups",
+          "name",
+          "web_shell"
+        ],
+        "additionalProperties": false
+      }
+    ],
+    "roles": [
+      "PRIVILEGE_WRITE"
+    ]
+  },
+  "privilege.delete": {
+    "accepts": [
+      {
+        "_name_": "id",
+        "_required_": true,
+        "type": "integer"
+      }
+    ],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "boolean"
+      }
+    ],
+    "roles": [
+      "PRIVILEGE_WRITE"
+    ]
+  },
+  "privilege.get_instance": {
+    "accepts": [
+      {
+        "_name_": "id",
+        "_required_": true,
+        "type": "integer"
+      },
+      {
+        "_name_": "options",
+        "_required_": false,
+        "type": "object",
+        "properties": {
+          "count": {
+            "_name_": "count",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "extra": {
+            "_name_": "extra",
+            "_required_": false,
+            "type": "object"
+          },
+          "force_sql_filters": {
+            "_name_": "force_sql_filters",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "get": {
+            "_name_": "get",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "limit": {
+            "_name_": "limit",
+            "_required_": false,
+            "type": "integer"
+          },
+          "offset": {
+            "_name_": "offset",
+            "_required_": false,
+            "type": "integer"
+          },
+          "order_by": {
+            "_name_": "order_by",
+            "_required_": false,
+            "type": "array",
+            "items": [
+              {
+                "type": "string"
+              }
+            ]
+          },
+          "select": {
+            "_name_": "select",
+            "_required_": false,
+            "type": "array",
+            "items": [
+              {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "array",
+                    "items": [
+                      {}
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "additionalProperties": false
+      }
+    ],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "object",
+        "properties": {
+          "builtin_name": {
+            "_name_": "builtin_name",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "ds_groups": {
+            "_name_": "ds_groups",
+            "_required_": true,
+            "type": "array",
+            "items": [
+              {
+                "anyOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "builtin": {
+                        "_name_": "builtin",
+                        "_required_": true,
+                        "type": "boolean"
+                      },
+                      "gid": {
+                        "_name_": "gid",
+                        "_required_": true,
+                        "type": "integer"
+                      },
+                      "group": {
+                        "_name_": "group",
+                        "_required_": true,
+                        "type": "string"
+                      },
+                      "id": {
+                        "_name_": "id",
+                        "_required_": true,
+                        "type": "integer"
+                      },
+                      "immutable": {
+                        "_name_": "immutable",
+                        "_required_": true,
+                        "type": "boolean"
+                      },
+                      "local": {
+                        "_name_": "local",
+                        "_required_": true,
+                        "type": "boolean"
+                      },
+                      "name": {
+                        "_name_": "name",
+                        "_required_": true,
+                        "type": "string"
+                      },
+                      "roles": {
+                        "_name_": "roles",
+                        "_required_": true,
+                        "type": "array",
+                        "items": [
+                          {
+                            "type": "string"
+                          }
+                        ]
+                      },
+                      "sid": {
+                        "_name_": "sid",
+                        "_required_": true,
+                        "anyOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "smb": {
+                        "_name_": "smb",
+                        "_required_": false,
+                        "type": "boolean"
+                      },
+                      "sudo_commands": {
+                        "_name_": "sudo_commands",
+                        "_required_": false,
+                        "type": "array",
+                        "items": [
+                          {
+                            "type": "string"
+                          }
+                        ]
+                      },
+                      "sudo_commands_nopasswd": {
+                        "_name_": "sudo_commands_nopasswd",
+                        "_required_": false,
+                        "type": "array",
+                        "items": [
+                          {
+                            "type": "string"
+                          }
+                        ]
+                      },
+                      "userns_idmap": {
+                        "_name_": "userns_idmap",
+                        "_required_": false,
+                        "anyOf": [
+                          {
+                            "type": "string",
+                            "enum": [
+                              "DIRECT"
+                            ],
+                            "const": "DIRECT"
+                          },
+                          {
+                            "type": "integer"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "users": {
+                        "_name_": "users",
+                        "_required_": false,
+                        "type": "array",
+                        "items": [
+                          {
+                            "type": "integer"
+                          }
+                        ]
+                      }
+                    },
+                    "required": [
+                      "builtin",
+                      "gid",
+                      "group",
+                      "id",
+                      "immutable",
+                      "local",
+                      "name",
+                      "roles",
+                      "sid"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "gid": {
+                        "_name_": "gid",
+                        "_required_": true,
+                        "anyOf": [
+                          {
+                            "type": "integer"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "group": {
+                        "_name_": "group",
+                        "_required_": true,
+                        "type": "null"
+                      },
+                      "sid": {
+                        "_name_": "sid",
+                        "_required_": true,
+                        "anyOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      }
+                    },
+                    "required": [
+                      "gid",
+                      "group",
+                      "sid"
+                    ],
+                    "additionalProperties": false
+                  }
+                ]
+              }
+            ]
+          },
+          "id": {
+            "_name_": "id",
+            "_required_": true,
+            "type": "integer"
+          },
+          "local_groups": {
+            "_name_": "local_groups",
+            "_required_": true,
+            "type": "array",
+            "items": [
+              {
+                "anyOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "builtin": {
+                        "_name_": "builtin",
+                        "_required_": true,
+                        "type": "boolean"
+                      },
+                      "gid": {
+                        "_name_": "gid",
+                        "_required_": true,
+                        "type": "integer"
+                      },
+                      "group": {
+                        "_name_": "group",
+                        "_required_": true,
+                        "type": "string"
+                      },
+                      "id": {
+                        "_name_": "id",
+                        "_required_": true,
+                        "type": "integer"
+                      },
+                      "immutable": {
+                        "_name_": "immutable",
+                        "_required_": true,
+                        "type": "boolean"
+                      },
+                      "local": {
+                        "_name_": "local",
+                        "_required_": true,
+                        "type": "boolean"
+                      },
+                      "name": {
+                        "_name_": "name",
+                        "_required_": true,
+                        "type": "string"
+                      },
+                      "roles": {
+                        "_name_": "roles",
+                        "_required_": true,
+                        "type": "array",
+                        "items": [
+                          {
+                            "type": "string"
+                          }
+                        ]
+                      },
+                      "sid": {
+                        "_name_": "sid",
+                        "_required_": true,
+                        "anyOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "smb": {
+                        "_name_": "smb",
+                        "_required_": false,
+                        "type": "boolean"
+                      },
+                      "sudo_commands": {
+                        "_name_": "sudo_commands",
+                        "_required_": false,
+                        "type": "array",
+                        "items": [
+                          {
+                            "type": "string"
+                          }
+                        ]
+                      },
+                      "sudo_commands_nopasswd": {
+                        "_name_": "sudo_commands_nopasswd",
+                        "_required_": false,
+                        "type": "array",
+                        "items": [
+                          {
+                            "type": "string"
+                          }
+                        ]
+                      },
+                      "userns_idmap": {
+                        "_name_": "userns_idmap",
+                        "_required_": false,
+                        "anyOf": [
+                          {
+                            "type": "string",
+                            "enum": [
+                              "DIRECT"
+                            ],
+                            "const": "DIRECT"
+                          },
+                          {
+                            "type": "integer"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "users": {
+                        "_name_": "users",
+                        "_required_": false,
+                        "type": "array",
+                        "items": [
+                          {
+                            "type": "integer"
+                          }
+                        ]
+                      }
+                    },
+                    "required": [
+                      "builtin",
+                      "gid",
+                      "group",
+                      "id",
+                      "immutable",
+                      "local",
+                      "name",
+                      "roles",
+                      "sid"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "gid": {
+                        "_name_": "gid",
+                        "_required_": true,
+                        "anyOf": [
+                          {
+                            "type": "integer"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "group": {
+                        "_name_": "group",
+                        "_required_": true,
+                        "type": "null"
+                      },
+                      "sid": {
+                        "_name_": "sid",
+                        "_required_": true,
+                        "anyOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      }
+                    },
+                    "required": [
+                      "gid",
+                      "group",
+                      "sid"
+                    ],
+                    "additionalProperties": false
+                  }
+                ]
+              }
+            ]
+          },
+          "name": {
+            "_name_": "name",
+            "_required_": true,
+            "type": "string"
+          },
+          "roles": {
+            "_name_": "roles",
+            "_required_": false,
+            "type": "array",
+            "items": [
+              {
+                "type": "string"
+              }
+            ]
+          },
+          "web_shell": {
+            "_name_": "web_shell",
+            "_required_": true,
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "builtin_name",
+          "ds_groups",
+          "id",
+          "local_groups",
+          "name",
+          "web_shell"
+        ],
+        "additionalProperties": false
+      }
+    ],
+    "roles": [
+      "PRIVILEGE_READ",
+      "READONLY_ADMIN",
+      "SHARING_ADMIN"
+    ]
+  },
+  "privilege.query": {
+    "accepts": [
+      {
+        "_name_": "filters",
+        "_required_": false,
+        "type": "array",
+        "items": [
+          {}
+        ]
+      },
+      {
+        "_name_": "options",
+        "_required_": false,
+        "type": "object",
+        "properties": {
+          "count": {
+            "_name_": "count",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "extra": {
+            "_name_": "extra",
+            "_required_": false,
+            "type": "object"
+          },
+          "force_sql_filters": {
+            "_name_": "force_sql_filters",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "get": {
+            "_name_": "get",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "limit": {
+            "_name_": "limit",
+            "_required_": false,
+            "type": "integer"
+          },
+          "offset": {
+            "_name_": "offset",
+            "_required_": false,
+            "type": "integer"
+          },
+          "order_by": {
+            "_name_": "order_by",
+            "_required_": false,
+            "type": "array",
+            "items": [
+              {
+                "type": "string"
+              }
+            ]
+          },
+          "select": {
+            "_name_": "select",
+            "_required_": false,
+            "type": "array",
+            "items": [
+              {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "array",
+                    "items": [
+                      {}
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "additionalProperties": false
+      }
+    ],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "anyOf": [
+          {
+            "type": "array",
+            "items": [
+              {
+                "type": "object",
+                "properties": {
+                  "builtin_name": {
+                    "_name_": "builtin_name",
+                    "_required_": false,
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "ds_groups": {
+                    "_name_": "ds_groups",
+                    "_required_": false,
+                    "type": "array",
+                    "items": [
+                      {
+                        "anyOf": [
+                          {
+                            "type": "object",
+                            "properties": {
+                              "builtin": {
+                                "_name_": "builtin",
+                                "_required_": true,
+                                "type": "boolean"
+                              },
+                              "gid": {
+                                "_name_": "gid",
+                                "_required_": true,
+                                "type": "integer"
+                              },
+                              "group": {
+                                "_name_": "group",
+                                "_required_": true,
+                                "type": "string"
+                              },
+                              "id": {
+                                "_name_": "id",
+                                "_required_": true,
+                                "type": "integer"
+                              },
+                              "immutable": {
+                                "_name_": "immutable",
+                                "_required_": true,
+                                "type": "boolean"
+                              },
+                              "local": {
+                                "_name_": "local",
+                                "_required_": true,
+                                "type": "boolean"
+                              },
+                              "name": {
+                                "_name_": "name",
+                                "_required_": true,
+                                "type": "string"
+                              },
+                              "roles": {
+                                "_name_": "roles",
+                                "_required_": true,
+                                "type": "array",
+                                "items": [
+                                  {
+                                    "type": "string"
+                                  }
+                                ]
+                              },
+                              "sid": {
+                                "_name_": "sid",
+                                "_required_": true,
+                                "anyOf": [
+                                  {
+                                    "type": "string"
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ]
+                              },
+                              "smb": {
+                                "_name_": "smb",
+                                "_required_": false,
+                                "type": "boolean"
+                              },
+                              "sudo_commands": {
+                                "_name_": "sudo_commands",
+                                "_required_": false,
+                                "type": "array",
+                                "items": [
+                                  {
+                                    "type": "string"
+                                  }
+                                ]
+                              },
+                              "sudo_commands_nopasswd": {
+                                "_name_": "sudo_commands_nopasswd",
+                                "_required_": false,
+                                "type": "array",
+                                "items": [
+                                  {
+                                    "type": "string"
+                                  }
+                                ]
+                              },
+                              "userns_idmap": {
+                                "_name_": "userns_idmap",
+                                "_required_": false,
+                                "anyOf": [
+                                  {
+                                    "type": "string",
+                                    "enum": [
+                                      "DIRECT"
+                                    ],
+                                    "const": "DIRECT"
+                                  },
+                                  {
+                                    "type": "integer"
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ]
+                              },
+                              "users": {
+                                "_name_": "users",
+                                "_required_": false,
+                                "type": "array",
+                                "items": [
+                                  {
+                                    "type": "integer"
+                                  }
+                                ]
+                              }
+                            },
+                            "required": [
+                              "builtin",
+                              "gid",
+                              "group",
+                              "id",
+                              "immutable",
+                              "local",
+                              "name",
+                              "roles",
+                              "sid"
+                            ],
+                            "additionalProperties": false
+                          },
+                          {
+                            "type": "object",
+                            "properties": {
+                              "gid": {
+                                "_name_": "gid",
+                                "_required_": true,
+                                "anyOf": [
+                                  {
+                                    "type": "integer"
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ]
+                              },
+                              "group": {
+                                "_name_": "group",
+                                "_required_": true,
+                                "type": "null"
+                              },
+                              "sid": {
+                                "_name_": "sid",
+                                "_required_": true,
+                                "anyOf": [
+                                  {
+                                    "type": "string"
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ]
+                              }
+                            },
+                            "required": [
+                              "gid",
+                              "group",
+                              "sid"
+                            ],
+                            "additionalProperties": false
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  "id": {
+                    "_name_": "id",
+                    "_required_": false,
+                    "type": "integer"
+                  },
+                  "local_groups": {
+                    "_name_": "local_groups",
+                    "_required_": false,
+                    "type": "array",
+                    "items": [
+                      {
+                        "anyOf": [
+                          {
+                            "type": "object",
+                            "properties": {
+                              "builtin": {
+                                "_name_": "builtin",
+                                "_required_": true,
+                                "type": "boolean"
+                              },
+                              "gid": {
+                                "_name_": "gid",
+                                "_required_": true,
+                                "type": "integer"
+                              },
+                              "group": {
+                                "_name_": "group",
+                                "_required_": true,
+                                "type": "string"
+                              },
+                              "id": {
+                                "_name_": "id",
+                                "_required_": true,
+                                "type": "integer"
+                              },
+                              "immutable": {
+                                "_name_": "immutable",
+                                "_required_": true,
+                                "type": "boolean"
+                              },
+                              "local": {
+                                "_name_": "local",
+                                "_required_": true,
+                                "type": "boolean"
+                              },
+                              "name": {
+                                "_name_": "name",
+                                "_required_": true,
+                                "type": "string"
+                              },
+                              "roles": {
+                                "_name_": "roles",
+                                "_required_": true,
+                                "type": "array",
+                                "items": [
+                                  {
+                                    "type": "string"
+                                  }
+                                ]
+                              },
+                              "sid": {
+                                "_name_": "sid",
+                                "_required_": true,
+                                "anyOf": [
+                                  {
+                                    "type": "string"
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ]
+                              },
+                              "smb": {
+                                "_name_": "smb",
+                                "_required_": false,
+                                "type": "boolean"
+                              },
+                              "sudo_commands": {
+                                "_name_": "sudo_commands",
+                                "_required_": false,
+                                "type": "array",
+                                "items": [
+                                  {
+                                    "type": "string"
+                                  }
+                                ]
+                              },
+                              "sudo_commands_nopasswd": {
+                                "_name_": "sudo_commands_nopasswd",
+                                "_required_": false,
+                                "type": "array",
+                                "items": [
+                                  {
+                                    "type": "string"
+                                  }
+                                ]
+                              },
+                              "userns_idmap": {
+                                "_name_": "userns_idmap",
+                                "_required_": false,
+                                "anyOf": [
+                                  {
+                                    "type": "string",
+                                    "enum": [
+                                      "DIRECT"
+                                    ],
+                                    "const": "DIRECT"
+                                  },
+                                  {
+                                    "type": "integer"
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ]
+                              },
+                              "users": {
+                                "_name_": "users",
+                                "_required_": false,
+                                "type": "array",
+                                "items": [
+                                  {
+                                    "type": "integer"
+                                  }
+                                ]
+                              }
+                            },
+                            "required": [
+                              "builtin",
+                              "gid",
+                              "group",
+                              "id",
+                              "immutable",
+                              "local",
+                              "name",
+                              "roles",
+                              "sid"
+                            ],
+                            "additionalProperties": false
+                          },
+                          {
+                            "type": "object",
+                            "properties": {
+                              "gid": {
+                                "_name_": "gid",
+                                "_required_": true,
+                                "anyOf": [
+                                  {
+                                    "type": "integer"
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ]
+                              },
+                              "group": {
+                                "_name_": "group",
+                                "_required_": true,
+                                "type": "null"
+                              },
+                              "sid": {
+                                "_name_": "sid",
+                                "_required_": true,
+                                "anyOf": [
+                                  {
+                                    "type": "string"
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ]
+                              }
+                            },
+                            "required": [
+                              "gid",
+                              "group",
+                              "sid"
+                            ],
+                            "additionalProperties": false
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  "name": {
+                    "_name_": "name",
+                    "_required_": false,
+                    "type": "string"
+                  },
+                  "roles": {
+                    "_name_": "roles",
+                    "_required_": false,
+                    "type": "array",
+                    "items": [
+                      {
+                        "type": "string"
+                      }
+                    ]
+                  },
+                  "web_shell": {
+                    "_name_": "web_shell",
+                    "_required_": false,
+                    "type": "boolean"
+                  }
+                },
+                "additionalProperties": false
+              }
+            ]
+          },
+          {
+            "type": "object",
+            "properties": {
+              "builtin_name": {
+                "_name_": "builtin_name",
+                "_required_": false,
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "ds_groups": {
+                "_name_": "ds_groups",
+                "_required_": false,
+                "type": "array",
+                "items": [
+                  {
+                    "anyOf": [
+                      {},
+                      {}
+                    ]
+                  }
+                ]
+              },
+              "id": {
+                "_name_": "id",
+                "_required_": false,
+                "type": "integer"
+              },
+              "local_groups": {
+                "_name_": "local_groups",
+                "_required_": false,
+                "type": "array",
+                "items": [
+                  {
+                    "anyOf": [
+                      {},
+                      {}
+                    ]
+                  }
+                ]
+              },
+              "name": {
+                "_name_": "name",
+                "_required_": false,
+                "type": "string"
+              },
+              "roles": {
+                "_name_": "roles",
+                "_required_": false,
+                "type": "array",
+                "items": [
+                  {
+                    "type": "string"
+                  }
+                ]
+              },
+              "web_shell": {
+                "_name_": "web_shell",
+                "_required_": false,
+                "type": "boolean"
+              }
+            },
+            "additionalProperties": false
+          },
+          {
+            "type": "integer"
+          }
+        ]
+      }
+    ],
+    "roles": [
+      "PRIVILEGE_READ",
+      "READONLY_ADMIN",
+      "SHARING_ADMIN"
+    ]
+  },
+  "privilege.roles": {
+    "accepts": [
+      {
+        "_name_": "filters",
+        "_required_": false,
+        "type": "array",
+        "items": [
+          {}
+        ]
+      },
+      {
+        "_name_": "options",
+        "_required_": false,
+        "type": "object",
+        "properties": {
+          "count": {
+            "_name_": "count",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "extra": {
+            "_name_": "extra",
+            "_required_": false,
+            "type": "object"
+          },
+          "force_sql_filters": {
+            "_name_": "force_sql_filters",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "get": {
+            "_name_": "get",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "limit": {
+            "_name_": "limit",
+            "_required_": false,
+            "type": "integer"
+          },
+          "offset": {
+            "_name_": "offset",
+            "_required_": false,
+            "type": "integer"
+          },
+          "order_by": {
+            "_name_": "order_by",
+            "_required_": false,
+            "type": "array",
+            "items": [
+              {
+                "type": "string"
+              }
+            ]
+          },
+          "select": {
+            "_name_": "select",
+            "_required_": false,
+            "type": "array",
+            "items": [
+              {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "array",
+                    "items": [
+                      {}
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "additionalProperties": false
+      }
+    ],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "anyOf": [
+          {
+            "type": "array",
+            "items": [
+              {
+                "type": "object",
+                "properties": {
+                  "builtin": {
+                    "_name_": "builtin",
+                    "_required_": false,
+                    "type": "boolean"
+                  },
+                  "includes": {
+                    "_name_": "includes",
+                    "_required_": false,
+                    "type": "array",
+                    "items": [
+                      {
+                        "type": "string"
+                      }
+                    ]
+                  },
+                  "name": {
+                    "_name_": "name",
+                    "_required_": false,
+                    "type": "string"
+                  },
+                  "stig": {
+                    "_name_": "stig",
+                    "_required_": false,
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "enum": [
+                          0,
+                          1
+                        ]
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "title": {
+                    "_name_": "title",
+                    "_required_": false,
+                    "type": "string"
+                  }
+                },
+                "additionalProperties": false
+              }
+            ]
+          },
+          {
+            "type": "object",
+            "properties": {
+              "builtin": {
+                "_name_": "builtin",
+                "_required_": false,
+                "type": "boolean"
+              },
+              "includes": {
+                "_name_": "includes",
+                "_required_": false,
+                "type": "array",
+                "items": [
+                  {
+                    "type": "string"
+                  }
+                ]
+              },
+              "name": {
+                "_name_": "name",
+                "_required_": false,
+                "type": "string"
+              },
+              "stig": {
+                "_name_": "stig",
+                "_required_": false,
+                "anyOf": [
+                  {},
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "title": {
+                "_name_": "title",
+                "_required_": false,
+                "type": "string"
+              }
+            },
+            "additionalProperties": false
+          },
+          {
+            "type": "integer"
+          }
+        ]
+      }
+    ],
+    "roles": []
+  },
+  "privilege.update": {
+    "accepts": [
+      {
+        "_name_": "id",
+        "_required_": true,
+        "type": "integer"
+      },
+      {
+        "_name_": "privilege_update",
+        "_required_": true,
+        "type": "object",
+        "properties": {
+          "ds_groups": {
+            "_name_": "ds_groups",
+            "_required_": false,
+            "type": "array",
+            "items": [
+              {
+                "anyOf": [
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "type": "string"
+                  }
+                ]
+              }
+            ]
+          },
+          "local_groups": {
+            "_name_": "local_groups",
+            "_required_": false,
+            "type": "array",
+            "items": [
+              {
+                "type": "integer"
+              }
+            ]
+          },
+          "name": {
+            "_name_": "name",
+            "_required_": false,
+            "type": "string"
+          },
+          "roles": {
+            "_name_": "roles",
+            "_required_": false,
+            "type": "array",
+            "items": [
+              {
+                "type": "string"
+              }
+            ]
+          },
+          "web_shell": {
+            "_name_": "web_shell",
+            "_required_": false,
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false
+      }
+    ],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "object",
+        "properties": {
+          "builtin_name": {
+            "_name_": "builtin_name",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "ds_groups": {
+            "_name_": "ds_groups",
+            "_required_": true,
+            "type": "array",
+            "items": [
+              {
+                "anyOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "builtin": {
+                        "_name_": "builtin",
+                        "_required_": true,
+                        "type": "boolean"
+                      },
+                      "gid": {
+                        "_name_": "gid",
+                        "_required_": true,
+                        "type": "integer"
+                      },
+                      "group": {
+                        "_name_": "group",
+                        "_required_": true,
+                        "type": "string"
+                      },
+                      "id": {
+                        "_name_": "id",
+                        "_required_": true,
+                        "type": "integer"
+                      },
+                      "immutable": {
+                        "_name_": "immutable",
+                        "_required_": true,
+                        "type": "boolean"
+                      },
+                      "local": {
+                        "_name_": "local",
+                        "_required_": true,
+                        "type": "boolean"
+                      },
+                      "name": {
+                        "_name_": "name",
+                        "_required_": true,
+                        "type": "string"
+                      },
+                      "roles": {
+                        "_name_": "roles",
+                        "_required_": true,
+                        "type": "array",
+                        "items": [
+                          {
+                            "type": "string"
+                          }
+                        ]
+                      },
+                      "sid": {
+                        "_name_": "sid",
+                        "_required_": true,
+                        "anyOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "smb": {
+                        "_name_": "smb",
+                        "_required_": false,
+                        "type": "boolean"
+                      },
+                      "sudo_commands": {
+                        "_name_": "sudo_commands",
+                        "_required_": false,
+                        "type": "array",
+                        "items": [
+                          {
+                            "type": "string"
+                          }
+                        ]
+                      },
+                      "sudo_commands_nopasswd": {
+                        "_name_": "sudo_commands_nopasswd",
+                        "_required_": false,
+                        "type": "array",
+                        "items": [
+                          {
+                            "type": "string"
+                          }
+                        ]
+                      },
+                      "userns_idmap": {
+                        "_name_": "userns_idmap",
+                        "_required_": false,
+                        "anyOf": [
+                          {
+                            "type": "string",
+                            "enum": [
+                              "DIRECT"
+                            ],
+                            "const": "DIRECT"
+                          },
+                          {
+                            "type": "integer"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "users": {
+                        "_name_": "users",
+                        "_required_": false,
+                        "type": "array",
+                        "items": [
+                          {
+                            "type": "integer"
+                          }
+                        ]
+                      }
+                    },
+                    "required": [
+                      "builtin",
+                      "gid",
+                      "group",
+                      "id",
+                      "immutable",
+                      "local",
+                      "name",
+                      "roles",
+                      "sid"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "gid": {
+                        "_name_": "gid",
+                        "_required_": true,
+                        "anyOf": [
+                          {
+                            "type": "integer"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "group": {
+                        "_name_": "group",
+                        "_required_": true,
+                        "type": "null"
+                      },
+                      "sid": {
+                        "_name_": "sid",
+                        "_required_": true,
+                        "anyOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      }
+                    },
+                    "required": [
+                      "gid",
+                      "group",
+                      "sid"
+                    ],
+                    "additionalProperties": false
+                  }
+                ]
+              }
+            ]
+          },
+          "id": {
+            "_name_": "id",
+            "_required_": true,
+            "type": "integer"
+          },
+          "local_groups": {
+            "_name_": "local_groups",
+            "_required_": true,
+            "type": "array",
+            "items": [
+              {
+                "anyOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "builtin": {
+                        "_name_": "builtin",
+                        "_required_": true,
+                        "type": "boolean"
+                      },
+                      "gid": {
+                        "_name_": "gid",
+                        "_required_": true,
+                        "type": "integer"
+                      },
+                      "group": {
+                        "_name_": "group",
+                        "_required_": true,
+                        "type": "string"
+                      },
+                      "id": {
+                        "_name_": "id",
+                        "_required_": true,
+                        "type": "integer"
+                      },
+                      "immutable": {
+                        "_name_": "immutable",
+                        "_required_": true,
+                        "type": "boolean"
+                      },
+                      "local": {
+                        "_name_": "local",
+                        "_required_": true,
+                        "type": "boolean"
+                      },
+                      "name": {
+                        "_name_": "name",
+                        "_required_": true,
+                        "type": "string"
+                      },
+                      "roles": {
+                        "_name_": "roles",
+                        "_required_": true,
+                        "type": "array",
+                        "items": [
+                          {
+                            "type": "string"
+                          }
+                        ]
+                      },
+                      "sid": {
+                        "_name_": "sid",
+                        "_required_": true,
+                        "anyOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "smb": {
+                        "_name_": "smb",
+                        "_required_": false,
+                        "type": "boolean"
+                      },
+                      "sudo_commands": {
+                        "_name_": "sudo_commands",
+                        "_required_": false,
+                        "type": "array",
+                        "items": [
+                          {
+                            "type": "string"
+                          }
+                        ]
+                      },
+                      "sudo_commands_nopasswd": {
+                        "_name_": "sudo_commands_nopasswd",
+                        "_required_": false,
+                        "type": "array",
+                        "items": [
+                          {
+                            "type": "string"
+                          }
+                        ]
+                      },
+                      "userns_idmap": {
+                        "_name_": "userns_idmap",
+                        "_required_": false,
+                        "anyOf": [
+                          {
+                            "type": "string",
+                            "enum": [
+                              "DIRECT"
+                            ],
+                            "const": "DIRECT"
+                          },
+                          {
+                            "type": "integer"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "users": {
+                        "_name_": "users",
+                        "_required_": false,
+                        "type": "array",
+                        "items": [
+                          {
+                            "type": "integer"
+                          }
+                        ]
+                      }
+                    },
+                    "required": [
+                      "builtin",
+                      "gid",
+                      "group",
+                      "id",
+                      "immutable",
+                      "local",
+                      "name",
+                      "roles",
+                      "sid"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "gid": {
+                        "_name_": "gid",
+                        "_required_": true,
+                        "anyOf": [
+                          {
+                            "type": "integer"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "group": {
+                        "_name_": "group",
+                        "_required_": true,
+                        "type": "null"
+                      },
+                      "sid": {
+                        "_name_": "sid",
+                        "_required_": true,
+                        "anyOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      }
+                    },
+                    "required": [
+                      "gid",
+                      "group",
+                      "sid"
+                    ],
+                    "additionalProperties": false
+                  }
+                ]
+              }
+            ]
+          },
+          "name": {
+            "_name_": "name",
+            "_required_": true,
+            "type": "string"
+          },
+          "roles": {
+            "_name_": "roles",
+            "_required_": false,
+            "type": "array",
+            "items": [
+              {
+                "type": "string"
+              }
+            ]
+          },
+          "web_shell": {
+            "_name_": "web_shell",
+            "_required_": true,
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "builtin_name",
+          "ds_groups",
+          "id",
+          "local_groups",
+          "name",
+          "web_shell"
+        ],
+        "additionalProperties": false
+      }
+    ],
+    "roles": [
+      "PRIVILEGE_WRITE"
+    ]
+  }
+}

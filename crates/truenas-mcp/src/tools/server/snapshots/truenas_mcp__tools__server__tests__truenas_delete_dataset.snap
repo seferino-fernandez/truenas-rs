@@ -1,0 +1,39 @@
+---
+source: crates/truenas-mcp/src/tools/server/tests.rs
+expression: "serde_json::to_string_pretty(tool).unwrap()"
+---
+{
+  "name": "truenas_delete_dataset",
+  "title": "Delete a dataset",
+  "description": "Destroy a dataset and optionally its descendants and snapshots. With confirmation enabled, destructive calls request confirmation with a preview before sending. (destructive)",
+  "inputSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "additionalProperties": false,
+    "properties": {
+      "dry_run": {
+        "default": false,
+        "type": "boolean"
+      },
+      "id": {
+        "description": "Full dataset name, including its pool.",
+        "type": "string"
+      },
+      "recursive": {
+        "description": "Destroy descendant datasets and snapshots too.",
+        "type": "boolean"
+      }
+    },
+    "required": [
+      "id"
+    ],
+    "title": "DeleteDataset",
+    "type": "object"
+  },
+  "annotations": {
+    "title": "Delete a dataset",
+    "readOnlyHint": false,
+    "destructiveHint": true,
+    "idempotentHint": false,
+    "openWorldHint": false
+  }
+}

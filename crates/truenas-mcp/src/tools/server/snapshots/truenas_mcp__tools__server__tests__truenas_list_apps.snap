@@ -1,0 +1,86 @@
+---
+source: crates/truenas-mcp/src/tools/server/tests.rs
+expression: "serde_json::to_string_pretty(tool).unwrap()"
+---
+{
+  "name": "truenas_list_apps",
+  "title": "List installed apps",
+  "description": "Read installed app names, states, versions and upgrade availability. When more is true, advance offset by the number of returned items.",
+  "inputSchema": {
+    "$defs": {
+      "FilterTerm": {
+        "additionalProperties": false,
+        "properties": {
+          "field": {
+            "enum": [
+              "name",
+              "state",
+              "version",
+              "upgrade_available"
+            ],
+            "type": "string"
+          },
+          "op": {
+            "enum": [
+              "=",
+              "!=",
+              ">",
+              "<",
+              "^"
+            ],
+            "type": "string"
+          },
+          "value": {
+            "description": "Text, a number, integer bytes or a boolean according to the field."
+          }
+        },
+        "required": [
+          "field",
+          "op",
+          "value"
+        ],
+        "type": "object"
+      }
+    },
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "additionalProperties": false,
+    "properties": {
+      "filter": {
+        "description": "Match all supplied filter terms.",
+        "items": {
+          "$ref": "#/$defs/FilterTerm"
+        },
+        "type": "array"
+      },
+      "limit": {
+        "default": 50,
+        "description": "Maximum records to return.",
+        "format": "uint32",
+        "maximum": 1000,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "offset": {
+        "default": 0,
+        "description": "Number of records to skip.",
+        "format": "uint64",
+        "minimum": 0,
+        "type": "integer"
+      },
+      "sort": {
+        "description": "Sort by name, state, version or upgrade_available, optionally prefixed with - for descending.",
+        "type": "string"
+      }
+    },
+    "required": [],
+    "title": "Window",
+    "type": "object"
+  },
+  "annotations": {
+    "title": "List installed apps",
+    "readOnlyHint": true,
+    "destructiveHint": false,
+    "idempotentHint": false,
+    "openWorldHint": false
+  }
+}

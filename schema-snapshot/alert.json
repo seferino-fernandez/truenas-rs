@@ -1,0 +1,268 @@
+{
+  "alert.dismiss": {
+    "accepts": [
+      {
+        "_name_": "uuid",
+        "_required_": true,
+        "type": "string"
+      }
+    ],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "null"
+      }
+    ],
+    "roles": [
+      "ALERT_LIST_WRITE",
+      "ALERT_WRITE"
+    ]
+  },
+  "alert.list": {
+    "accepts": [],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "array",
+        "items": [
+          {
+            "type": "object",
+            "properties": {
+              "args": {
+                "_name_": "args",
+                "_required_": true
+              },
+              "datetime": {
+                "_name_": "datetime",
+                "_required_": true,
+                "type": "string"
+              },
+              "dismissed": {
+                "_name_": "dismissed",
+                "_required_": true,
+                "type": "boolean"
+              },
+              "formatted": {
+                "_name_": "formatted",
+                "_required_": true,
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "id": {
+                "_name_": "id",
+                "_required_": true,
+                "type": "string"
+              },
+              "key": {
+                "_name_": "key",
+                "_required_": true,
+                "type": "string"
+              },
+              "klass": {
+                "_name_": "klass",
+                "_required_": true,
+                "type": "string"
+              },
+              "last_occurrence": {
+                "_name_": "last_occurrence",
+                "_required_": true,
+                "type": "string"
+              },
+              "level": {
+                "_name_": "level",
+                "_required_": true,
+                "type": "string"
+              },
+              "mail": {
+                "_name_": "mail",
+                "_required_": true
+              },
+              "node": {
+                "_name_": "node",
+                "_required_": true,
+                "type": "string"
+              },
+              "one_shot": {
+                "_name_": "one_shot",
+                "_required_": true,
+                "type": "boolean"
+              },
+              "source": {
+                "_name_": "source",
+                "_required_": true,
+                "type": "string"
+              },
+              "text": {
+                "_name_": "text",
+                "_required_": true,
+                "type": "string"
+              },
+              "uuid": {
+                "_name_": "uuid",
+                "_required_": true,
+                "type": "string"
+              }
+            },
+            "required": [
+              "args",
+              "datetime",
+              "dismissed",
+              "formatted",
+              "id",
+              "key",
+              "klass",
+              "last_occurrence",
+              "level",
+              "mail",
+              "node",
+              "one_shot",
+              "source",
+              "text",
+              "uuid"
+            ],
+            "additionalProperties": false
+          }
+        ]
+      }
+    ],
+    "roles": [
+      "ALERT_LIST_READ",
+      "ALERT_LIST_WRITE",
+      "ALERT_READ",
+      "ALERT_WRITE",
+      "READONLY_ADMIN",
+      "SHARING_ADMIN"
+    ]
+  },
+  "alert.list_categories": {
+    "accepts": [],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "array",
+        "items": [
+          {
+            "type": "object",
+            "properties": {
+              "classes": {
+                "_name_": "classes",
+                "_required_": true,
+                "type": "array",
+                "items": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "_name_": "id",
+                        "_required_": true,
+                        "type": "string"
+                      },
+                      "level": {
+                        "_name_": "level",
+                        "_required_": true,
+                        "type": "string"
+                      },
+                      "proactive_support": {
+                        "_name_": "proactive_support",
+                        "_required_": true,
+                        "type": "boolean"
+                      },
+                      "title": {
+                        "_name_": "title",
+                        "_required_": true,
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "level",
+                      "proactive_support",
+                      "title"
+                    ],
+                    "additionalProperties": false
+                  }
+                ]
+              },
+              "id": {
+                "_name_": "id",
+                "_required_": true,
+                "type": "string"
+              },
+              "title": {
+                "_name_": "title",
+                "_required_": true,
+                "type": "string"
+              }
+            },
+            "required": [
+              "classes",
+              "id",
+              "title"
+            ],
+            "additionalProperties": false
+          }
+        ]
+      }
+    ],
+    "roles": [
+      "ALERT_LIST_READ",
+      "ALERT_LIST_WRITE",
+      "ALERT_READ",
+      "ALERT_WRITE",
+      "READONLY_ADMIN",
+      "SHARING_ADMIN"
+    ]
+  },
+  "alert.list_policies": {
+    "accepts": [],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "array",
+        "items": [
+          {
+            "type": "string"
+          }
+        ]
+      }
+    ],
+    "roles": [
+      "ALERT_LIST_READ",
+      "ALERT_LIST_WRITE",
+      "ALERT_READ",
+      "ALERT_WRITE",
+      "READONLY_ADMIN",
+      "SHARING_ADMIN"
+    ]
+  },
+  "alert.restore": {
+    "accepts": [
+      {
+        "_name_": "uuid",
+        "_required_": true,
+        "type": "string"
+      }
+    ],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "null"
+      }
+    ],
+    "roles": [
+      "ALERT_LIST_WRITE",
+      "ALERT_WRITE"
+    ]
+  }
+}

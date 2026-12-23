@@ -1,0 +1,14 @@
+[workspace]
+changelog_update = false
+git_release_enable = false
+git_tag_enable = false
+
+[[package]]
+name = "truenas-cli"
+changelog_update = true
+changelog_path = "CHANGELOG.md"
+changelog_include = ["truenas-core", "truenas-frontend", "truenas-mcp"]
+git_release_enable = true
+git_release_name = "truenas v{{ version }}"
+git_tag_enable = true
+git_tag_name = "v{{ version }}"

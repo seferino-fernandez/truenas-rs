@@ -1,0 +1,64 @@
+# TrueNAS example configuration
+#
+# Copy to ~/.config/truenas/config.toml, or pass --config / TRUENAS_CONFIG (a file
+# named either way must exist; the default location may be absent).
+# Precedence: CLI flag > TRUENAS_* env > TRUENAS_*_FILE env > this file > defaults.
+# A secret is read only from the layer that wins, so a lower layer's *_file is
+# never opened. Invalid values fail at startup naming their source; TOML errors
+# give the line and column but never echo the line, which may hold a secret.
+
+# Required TrueNAS browser address without a path. wss:// is equivalent to https://.
+# TrueNAS would revoke a key used over plain HTTP, even on loopback.
+# Flag: --base-url. Env: TRUENAS_BASE_URL.
+base_url = "https://nas.example"
+
+# Required WebSocket login key. Supply it directly or through the file below.
+# Flag: --api-key. Env: TRUENAS_API_KEY.
+# api_key = "your-api-key"
+
+# Secret-file alternative (Docker secret convention; trimmed on read).
+# Mutually exclusive with api_key. Env: TRUENAS_API_KEY_FILE
+# api_key_file = "/run/secrets/truenas-api-key"
+
+# Required login username. Flag: --username. Env: TRUENAS_USERNAME.
+username = "truenas_admin"
+
+# Exact version or "current". Unset uses the pinned API version.
+# Flag: --api-version. Env: TRUENAS_API_VERSION.
+# api_version = "v25.10.5"
+
+[tls]
+# Unset uses system trust. Set either ca_file or fingerprint.
+# Flag: --tls-ca-file. Env: TRUENAS_TLS_CA_FILE.
+# ca_file = "/etc/ssl/certs/truenas-ca.pem"
+# SHA-256 certificate fingerprint (64 hex digits with optional colons).
+# Flag: --tls-fingerprint. Env: TRUENAS_TLS_FINGERPRINT.
+# fingerprint = ""
+
+[log]
+# trace|debug|info|warn|error|off. Env: TRUENAS_LOG_LEVEL
+# Unset by default: the truenas CLI then logs errors only and truenas-mcp logs info.
+# -v/-q override this; RUST_LOG overrides everything. An invalid value prints a
+# warning and falls back to the binary's default.
+# level = "info"
+
+[timeouts]
+# Seconds (minimum 1). Flag: --connect-timeout. Env: TRUENAS_TIMEOUTS_CONNECT_SECS.
+connect_secs = 10
+# Seconds (minimum 1). Flag: --call-timeout. Env: TRUENAS_TIMEOUTS_CALL_SECS.
+call_secs = 60
+
+[mcp]
+# Restrict the MCP server to read-only tools.
+# Flag: --read-only. Env: TRUENAS_MCP_READ_ONLY.
+# read_only = false
+
+# Largest response payload a tool may return. Minimum 1 KiB (1024 bytes).
+# Env: TRUENAS_MCP_MAX_RESPONSE_BYTES
+# max_response_bytes = 65536  # default: 64 KiB
+
+# Ask for confirmation before running destructive tools: "auto", "require" or "off".
+# Defaults to "auto".
+# Env: TRUENAS_MCP_CONFIRM_DESTRUCTIVE
+# confirm_destructive = "auto"
+

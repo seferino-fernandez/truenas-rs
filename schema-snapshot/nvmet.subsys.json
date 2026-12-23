@@ -1,0 +1,1123 @@
+{
+  "nvmet.subsys.create": {
+    "accepts": [
+      {
+        "_name_": "nvmet_subsys_create",
+        "_required_": true,
+        "type": "object",
+        "properties": {
+          "allow_any_host": {
+            "_name_": "allow_any_host",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "ana": {
+            "_name_": "ana",
+            "_required_": false,
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "ieee_oui": {
+            "_name_": "ieee_oui",
+            "_required_": false,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "name": {
+            "_name_": "name",
+            "_required_": true,
+            "type": "string"
+          },
+          "pi_enable": {
+            "_name_": "pi_enable",
+            "_required_": false,
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "qid_max": {
+            "_name_": "qid_max",
+            "_required_": false,
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "subnqn": {
+            "_name_": "subnqn",
+            "_required_": false,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "name"
+        ],
+        "additionalProperties": false
+      }
+    ],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "object",
+        "properties": {
+          "allow_any_host": {
+            "_name_": "allow_any_host",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "ana": {
+            "_name_": "ana",
+            "_required_": false,
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "hosts": {
+            "_name_": "hosts",
+            "_required_": false,
+            "anyOf": [
+              {
+                "type": "array",
+                "items": [
+                  {
+                    "type": "integer"
+                  }
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "id": {
+            "_name_": "id",
+            "_required_": true,
+            "type": "integer"
+          },
+          "ieee_oui": {
+            "_name_": "ieee_oui",
+            "_required_": false,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "name": {
+            "_name_": "name",
+            "_required_": true,
+            "type": "string"
+          },
+          "namespaces": {
+            "_name_": "namespaces",
+            "_required_": false,
+            "anyOf": [
+              {
+                "type": "array",
+                "items": [
+                  {
+                    "type": "integer"
+                  }
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "pi_enable": {
+            "_name_": "pi_enable",
+            "_required_": false,
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "ports": {
+            "_name_": "ports",
+            "_required_": false,
+            "anyOf": [
+              {
+                "type": "array",
+                "items": [
+                  {
+                    "type": "integer"
+                  }
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "qid_max": {
+            "_name_": "qid_max",
+            "_required_": false,
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "serial": {
+            "_name_": "serial",
+            "_required_": true,
+            "type": "string"
+          },
+          "subnqn": {
+            "_name_": "subnqn",
+            "_required_": false,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "serial"
+        ],
+        "additionalProperties": false
+      }
+    ],
+    "roles": [
+      "SHARING_ADMIN",
+      "SHARING_NVME_TARGET_WRITE",
+      "SHARING_WRITE"
+    ]
+  },
+  "nvmet.subsys.delete": {
+    "accepts": [
+      {
+        "_name_": "id",
+        "_required_": true,
+        "type": "integer"
+      },
+      {
+        "_name_": "options",
+        "_required_": false,
+        "type": "object",
+        "properties": {
+          "force": {
+            "_name_": "force",
+            "_required_": false,
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false
+      }
+    ],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "boolean",
+        "enum": [
+          true
+        ],
+        "const": true
+      }
+    ],
+    "roles": [
+      "SHARING_ADMIN",
+      "SHARING_NVME_TARGET_WRITE",
+      "SHARING_WRITE"
+    ]
+  },
+  "nvmet.subsys.get_instance": {
+    "accepts": [
+      {
+        "_name_": "id",
+        "_required_": true,
+        "type": "integer"
+      },
+      {
+        "_name_": "options",
+        "_required_": false,
+        "type": "object",
+        "properties": {
+          "count": {
+            "_name_": "count",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "extra": {
+            "_name_": "extra",
+            "_required_": false,
+            "type": "object"
+          },
+          "force_sql_filters": {
+            "_name_": "force_sql_filters",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "get": {
+            "_name_": "get",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "limit": {
+            "_name_": "limit",
+            "_required_": false,
+            "type": "integer"
+          },
+          "offset": {
+            "_name_": "offset",
+            "_required_": false,
+            "type": "integer"
+          },
+          "order_by": {
+            "_name_": "order_by",
+            "_required_": false,
+            "type": "array",
+            "items": [
+              {
+                "type": "string"
+              }
+            ]
+          },
+          "select": {
+            "_name_": "select",
+            "_required_": false,
+            "type": "array",
+            "items": [
+              {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "array",
+                    "items": [
+                      {}
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "additionalProperties": false
+      }
+    ],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "object",
+        "properties": {
+          "allow_any_host": {
+            "_name_": "allow_any_host",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "ana": {
+            "_name_": "ana",
+            "_required_": false,
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "hosts": {
+            "_name_": "hosts",
+            "_required_": false,
+            "anyOf": [
+              {
+                "type": "array",
+                "items": [
+                  {
+                    "type": "integer"
+                  }
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "id": {
+            "_name_": "id",
+            "_required_": true,
+            "type": "integer"
+          },
+          "ieee_oui": {
+            "_name_": "ieee_oui",
+            "_required_": false,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "name": {
+            "_name_": "name",
+            "_required_": true,
+            "type": "string"
+          },
+          "namespaces": {
+            "_name_": "namespaces",
+            "_required_": false,
+            "anyOf": [
+              {
+                "type": "array",
+                "items": [
+                  {
+                    "type": "integer"
+                  }
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "pi_enable": {
+            "_name_": "pi_enable",
+            "_required_": false,
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "ports": {
+            "_name_": "ports",
+            "_required_": false,
+            "anyOf": [
+              {
+                "type": "array",
+                "items": [
+                  {
+                    "type": "integer"
+                  }
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "qid_max": {
+            "_name_": "qid_max",
+            "_required_": false,
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "serial": {
+            "_name_": "serial",
+            "_required_": true,
+            "type": "string"
+          },
+          "subnqn": {
+            "_name_": "subnqn",
+            "_required_": false,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "serial"
+        ],
+        "additionalProperties": false
+      }
+    ],
+    "roles": [
+      "READONLY_ADMIN",
+      "SHARING_ADMIN",
+      "SHARING_NVME_TARGET_READ",
+      "SHARING_NVME_TARGET_WRITE",
+      "SHARING_READ",
+      "SHARING_WRITE"
+    ]
+  },
+  "nvmet.subsys.query": {
+    "accepts": [
+      {
+        "_name_": "filters",
+        "_required_": false,
+        "type": "array",
+        "items": [
+          {}
+        ]
+      },
+      {
+        "_name_": "options",
+        "_required_": false,
+        "type": "object",
+        "properties": {
+          "count": {
+            "_name_": "count",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "extra": {
+            "_name_": "extra",
+            "_required_": false,
+            "type": "object"
+          },
+          "force_sql_filters": {
+            "_name_": "force_sql_filters",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "get": {
+            "_name_": "get",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "limit": {
+            "_name_": "limit",
+            "_required_": false,
+            "type": "integer"
+          },
+          "offset": {
+            "_name_": "offset",
+            "_required_": false,
+            "type": "integer"
+          },
+          "order_by": {
+            "_name_": "order_by",
+            "_required_": false,
+            "type": "array",
+            "items": [
+              {
+                "type": "string"
+              }
+            ]
+          },
+          "select": {
+            "_name_": "select",
+            "_required_": false,
+            "type": "array",
+            "items": [
+              {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "array",
+                    "items": [
+                      {}
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "additionalProperties": false
+      }
+    ],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "anyOf": [
+          {
+            "type": "array",
+            "items": [
+              {
+                "type": "object",
+                "properties": {
+                  "allow_any_host": {
+                    "_name_": "allow_any_host",
+                    "_required_": false,
+                    "type": "boolean"
+                  },
+                  "ana": {
+                    "_name_": "ana",
+                    "_required_": false,
+                    "anyOf": [
+                      {
+                        "type": "boolean"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "hosts": {
+                    "_name_": "hosts",
+                    "_required_": false,
+                    "anyOf": [
+                      {
+                        "type": "array",
+                        "items": [
+                          {
+                            "type": "integer"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "id": {
+                    "_name_": "id",
+                    "_required_": false,
+                    "type": "integer"
+                  },
+                  "ieee_oui": {
+                    "_name_": "ieee_oui",
+                    "_required_": false,
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "name": {
+                    "_name_": "name",
+                    "_required_": false,
+                    "type": "string"
+                  },
+                  "namespaces": {
+                    "_name_": "namespaces",
+                    "_required_": false,
+                    "anyOf": [
+                      {
+                        "type": "array",
+                        "items": [
+                          {
+                            "type": "integer"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "pi_enable": {
+                    "_name_": "pi_enable",
+                    "_required_": false,
+                    "anyOf": [
+                      {
+                        "type": "boolean"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "ports": {
+                    "_name_": "ports",
+                    "_required_": false,
+                    "anyOf": [
+                      {
+                        "type": "array",
+                        "items": [
+                          {
+                            "type": "integer"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "qid_max": {
+                    "_name_": "qid_max",
+                    "_required_": false,
+                    "anyOf": [
+                      {
+                        "type": "integer"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "serial": {
+                    "_name_": "serial",
+                    "_required_": false,
+                    "type": "string"
+                  },
+                  "subnqn": {
+                    "_name_": "subnqn",
+                    "_required_": false,
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "additionalProperties": false
+              }
+            ]
+          },
+          {
+            "type": "object",
+            "properties": {
+              "allow_any_host": {
+                "_name_": "allow_any_host",
+                "_required_": false,
+                "type": "boolean"
+              },
+              "ana": {
+                "_name_": "ana",
+                "_required_": false,
+                "anyOf": [
+                  {
+                    "type": "boolean"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "hosts": {
+                "_name_": "hosts",
+                "_required_": false,
+                "anyOf": [
+                  {
+                    "type": "array",
+                    "items": [
+                      {
+                        "type": "integer"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "id": {
+                "_name_": "id",
+                "_required_": false,
+                "type": "integer"
+              },
+              "ieee_oui": {
+                "_name_": "ieee_oui",
+                "_required_": false,
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "name": {
+                "_name_": "name",
+                "_required_": false,
+                "type": "string"
+              },
+              "namespaces": {
+                "_name_": "namespaces",
+                "_required_": false,
+                "anyOf": [
+                  {
+                    "type": "array",
+                    "items": [
+                      {
+                        "type": "integer"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "pi_enable": {
+                "_name_": "pi_enable",
+                "_required_": false,
+                "anyOf": [
+                  {
+                    "type": "boolean"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "ports": {
+                "_name_": "ports",
+                "_required_": false,
+                "anyOf": [
+                  {
+                    "type": "array",
+                    "items": [
+                      {
+                        "type": "integer"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "qid_max": {
+                "_name_": "qid_max",
+                "_required_": false,
+                "anyOf": [
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "serial": {
+                "_name_": "serial",
+                "_required_": false,
+                "type": "string"
+              },
+              "subnqn": {
+                "_name_": "subnqn",
+                "_required_": false,
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            },
+            "additionalProperties": false
+          },
+          {
+            "type": "integer"
+          }
+        ]
+      }
+    ],
+    "roles": [
+      "READONLY_ADMIN",
+      "SHARING_ADMIN",
+      "SHARING_NVME_TARGET_READ",
+      "SHARING_NVME_TARGET_WRITE",
+      "SHARING_READ",
+      "SHARING_WRITE"
+    ]
+  },
+  "nvmet.subsys.update": {
+    "accepts": [
+      {
+        "_name_": "id",
+        "_required_": true,
+        "type": "integer"
+      },
+      {
+        "_name_": "nvmet_subsys_update",
+        "_required_": true,
+        "type": "object",
+        "properties": {
+          "allow_any_host": {
+            "_name_": "allow_any_host",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "ana": {
+            "_name_": "ana",
+            "_required_": false,
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "ieee_oui": {
+            "_name_": "ieee_oui",
+            "_required_": false,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "name": {
+            "_name_": "name",
+            "_required_": false,
+            "type": "string"
+          },
+          "pi_enable": {
+            "_name_": "pi_enable",
+            "_required_": false,
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "qid_max": {
+            "_name_": "qid_max",
+            "_required_": false,
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "subnqn": {
+            "_name_": "subnqn",
+            "_required_": false,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "additionalProperties": false
+      }
+    ],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "object",
+        "properties": {
+          "allow_any_host": {
+            "_name_": "allow_any_host",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "ana": {
+            "_name_": "ana",
+            "_required_": false,
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "hosts": {
+            "_name_": "hosts",
+            "_required_": false,
+            "anyOf": [
+              {
+                "type": "array",
+                "items": [
+                  {
+                    "type": "integer"
+                  }
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "id": {
+            "_name_": "id",
+            "_required_": true,
+            "type": "integer"
+          },
+          "ieee_oui": {
+            "_name_": "ieee_oui",
+            "_required_": false,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "name": {
+            "_name_": "name",
+            "_required_": true,
+            "type": "string"
+          },
+          "namespaces": {
+            "_name_": "namespaces",
+            "_required_": false,
+            "anyOf": [
+              {
+                "type": "array",
+                "items": [
+                  {
+                    "type": "integer"
+                  }
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "pi_enable": {
+            "_name_": "pi_enable",
+            "_required_": false,
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "ports": {
+            "_name_": "ports",
+            "_required_": false,
+            "anyOf": [
+              {
+                "type": "array",
+                "items": [
+                  {
+                    "type": "integer"
+                  }
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "qid_max": {
+            "_name_": "qid_max",
+            "_required_": false,
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "serial": {
+            "_name_": "serial",
+            "_required_": true,
+            "type": "string"
+          },
+          "subnqn": {
+            "_name_": "subnqn",
+            "_required_": false,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "serial"
+        ],
+        "additionalProperties": false
+      }
+    ],
+    "roles": [
+      "SHARING_ADMIN",
+      "SHARING_NVME_TARGET_WRITE",
+      "SHARING_WRITE"
+    ]
+  }
+}

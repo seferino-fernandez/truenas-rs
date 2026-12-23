@@ -1,0 +1,40 @@
+---
+source: crates/truenas-mcp/src/tools/server/tests.rs
+expression: "serde_json::to_string_pretty(tool).unwrap()"
+---
+{
+  "name": "truenas_update_service",
+  "title": "Set service startup",
+  "description": "Set whether a service starts at boot and read its record. Use dry_run to preview the call. (write)",
+  "inputSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "additionalProperties": false,
+    "properties": {
+      "dry_run": {
+        "default": false,
+        "type": "boolean"
+      },
+      "enable": {
+        "description": "Start this service at boot.",
+        "type": "boolean"
+      },
+      "service": {
+        "description": "Service name used by the system (cifs is SMB).",
+        "type": "string"
+      }
+    },
+    "required": [
+      "service",
+      "enable"
+    ],
+    "title": "UpdateService",
+    "type": "object"
+  },
+  "annotations": {
+    "title": "Set service startup",
+    "readOnlyHint": false,
+    "destructiveHint": false,
+    "idempotentHint": false,
+    "openWorldHint": false
+  }
+}

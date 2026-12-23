@@ -1,0 +1,27 @@
+[
+  {
+    "abortable": false,
+    "error": null,
+    "id": 89,
+    "method": "core.bulk",
+    "progress": {
+      "description": "[recorded text]",
+      "extra": null,
+      "percent": 100
+    },
+    "result": [
+      {
+        "error": null,
+        "job_id": null,
+        "result": "pong"
+      }
+    ],
+    "state": "SUCCESS",
+    "time_finished": {
+      "$date": 1796067549000
+    },
+    "time_started": {
+      "$date": 1796067549000
+    }
+  }
+]

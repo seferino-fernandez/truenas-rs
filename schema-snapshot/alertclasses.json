@@ -1,0 +1,187 @@
+{
+  "alertclasses.config": {
+    "accepts": [],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "object",
+        "properties": {
+          "classes": {
+            "_name_": "classes",
+            "_required_": true,
+            "type": "object",
+            "additionalProperties": {
+              "type": "object",
+              "properties": {
+                "level": {
+                  "_name_": "level",
+                  "_required_": false,
+                  "type": "string",
+                  "enum": [
+                    "INFO",
+                    "NOTICE",
+                    "WARNING",
+                    "ERROR",
+                    "CRITICAL",
+                    "ALERT",
+                    "EMERGENCY"
+                  ]
+                },
+                "policy": {
+                  "_name_": "policy",
+                  "_required_": false,
+                  "type": "string",
+                  "enum": [
+                    "IMMEDIATELY",
+                    "HOURLY",
+                    "DAILY",
+                    "NEVER"
+                  ]
+                },
+                "proactive_support": {
+                  "_name_": "proactive_support",
+                  "_required_": false,
+                  "type": "boolean"
+                }
+              },
+              "additionalProperties": false
+            }
+          },
+          "id": {
+            "_name_": "id",
+            "_required_": true,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "classes",
+          "id"
+        ],
+        "additionalProperties": false
+      }
+    ],
+    "roles": [
+      "ALERT_READ",
+      "ALERT_WRITE",
+      "READONLY_ADMIN",
+      "SHARING_ADMIN"
+    ]
+  },
+  "alertclasses.update": {
+    "accepts": [
+      {
+        "_name_": "alert_class_update",
+        "_required_": true,
+        "type": "object",
+        "properties": {
+          "classes": {
+            "_name_": "classes",
+            "_required_": false,
+            "type": "object",
+            "additionalProperties": {
+              "type": "object",
+              "properties": {
+                "level": {
+                  "_name_": "level",
+                  "_required_": false,
+                  "type": "string",
+                  "enum": [
+                    "INFO",
+                    "NOTICE",
+                    "WARNING",
+                    "ERROR",
+                    "CRITICAL",
+                    "ALERT",
+                    "EMERGENCY"
+                  ]
+                },
+                "policy": {
+                  "_name_": "policy",
+                  "_required_": false,
+                  "type": "string",
+                  "enum": [
+                    "IMMEDIATELY",
+                    "HOURLY",
+                    "DAILY",
+                    "NEVER"
+                  ]
+                },
+                "proactive_support": {
+                  "_name_": "proactive_support",
+                  "_required_": false,
+                  "type": "boolean"
+                }
+              },
+              "additionalProperties": false
+            }
+          }
+        },
+        "additionalProperties": false
+      }
+    ],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "object",
+        "properties": {
+          "classes": {
+            "_name_": "classes",
+            "_required_": true,
+            "type": "object",
+            "additionalProperties": {
+              "type": "object",
+              "properties": {
+                "level": {
+                  "_name_": "level",
+                  "_required_": false,
+                  "type": "string",
+                  "enum": [
+                    "INFO",
+                    "NOTICE",
+                    "WARNING",
+                    "ERROR",
+                    "CRITICAL",
+                    "ALERT",
+                    "EMERGENCY"
+                  ]
+                },
+                "policy": {
+                  "_name_": "policy",
+                  "_required_": false,
+                  "type": "string",
+                  "enum": [
+                    "IMMEDIATELY",
+                    "HOURLY",
+                    "DAILY",
+                    "NEVER"
+                  ]
+                },
+                "proactive_support": {
+                  "_name_": "proactive_support",
+                  "_required_": false,
+                  "type": "boolean"
+                }
+              },
+              "additionalProperties": false
+            }
+          },
+          "id": {
+            "_name_": "id",
+            "_required_": true,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "classes",
+          "id"
+        ],
+        "additionalProperties": false
+      }
+    ],
+    "roles": [
+      "ALERT_WRITE"
+    ]
+  }
+}

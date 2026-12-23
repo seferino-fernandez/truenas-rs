@@ -1,0 +1,327 @@
+{
+  "system.boot_id": {
+    "accepts": [],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "string"
+      }
+    ],
+    "roles": []
+  },
+  "system.debug": {
+    "accepts": [],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "null"
+      }
+    ],
+    "roles": [
+      "READONLY_ADMIN",
+      "SHARING_ADMIN"
+    ]
+  },
+  "system.host_id": {
+    "accepts": [],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "string"
+      }
+    ],
+    "roles": [
+      "READONLY_ADMIN",
+      "SHARING_ADMIN"
+    ]
+  },
+  "system.info": {
+    "accepts": [],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "object",
+        "properties": {
+          "boottime": {
+            "_name_": "boottime",
+            "_required_": true,
+            "type": "string"
+          },
+          "buildtime": {
+            "_name_": "buildtime",
+            "_required_": true,
+            "type": "string"
+          },
+          "cores": {
+            "_name_": "cores",
+            "_required_": true,
+            "type": "integer"
+          },
+          "datetime": {
+            "_name_": "datetime",
+            "_required_": true,
+            "type": "string"
+          },
+          "ecc_memory": {
+            "_name_": "ecc_memory",
+            "_required_": true,
+            "type": "boolean"
+          },
+          "hostname": {
+            "_name_": "hostname",
+            "_required_": true,
+            "type": "string"
+          },
+          "license": {
+            "_name_": "license",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "loadavg": {
+            "_name_": "loadavg",
+            "_required_": true,
+            "type": "array",
+            "items": [
+              {}
+            ]
+          },
+          "model": {
+            "_name_": "model",
+            "_required_": true,
+            "type": "string"
+          },
+          "physical_cores": {
+            "_name_": "physical_cores",
+            "_required_": true,
+            "type": "integer"
+          },
+          "physmem": {
+            "_name_": "physmem",
+            "_required_": true,
+            "type": "integer"
+          },
+          "system_manufacturer": {
+            "_name_": "system_manufacturer",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "system_product": {
+            "_name_": "system_product",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "system_product_version": {
+            "_name_": "system_product_version",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "system_serial": {
+            "_name_": "system_serial",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "timezone": {
+            "_name_": "timezone",
+            "_required_": true,
+            "type": "string"
+          },
+          "uptime": {
+            "_name_": "uptime",
+            "_required_": true,
+            "type": "string"
+          },
+          "uptime_seconds": {
+            "_name_": "uptime_seconds",
+            "_required_": true,
+            "type": "number"
+          },
+          "version": {
+            "_name_": "version",
+            "_required_": true,
+            "type": "string"
+          }
+        },
+        "required": [
+          "boottime",
+          "buildtime",
+          "cores",
+          "datetime",
+          "ecc_memory",
+          "hostname",
+          "license",
+          "loadavg",
+          "model",
+          "physical_cores",
+          "physmem",
+          "system_manufacturer",
+          "system_product",
+          "system_product_version",
+          "system_serial",
+          "timezone",
+          "uptime",
+          "uptime_seconds",
+          "version"
+        ],
+        "additionalProperties": false
+      }
+    ],
+    "roles": [
+      "READONLY_ADMIN",
+      "SHARING_ADMIN"
+    ]
+  },
+  "system.ready": {
+    "accepts": [],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "boolean"
+      }
+    ],
+    "roles": [
+      "READONLY_ADMIN",
+      "SHARING_ADMIN",
+      "SYSTEM_GENERAL_READ",
+      "SYSTEM_GENERAL_WRITE"
+    ]
+  },
+  "system.reboot": {
+    "accepts": [
+      {
+        "_name_": "reason",
+        "_required_": true,
+        "type": "string"
+      },
+      {
+        "_name_": "options",
+        "_required_": false,
+        "type": "object",
+        "properties": {
+          "delay": {
+            "_name_": "delay",
+            "_required_": false,
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "additionalProperties": false
+      }
+    ],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "null"
+      }
+    ],
+    "roles": [
+      "FULL_ADMIN"
+    ]
+  },
+  "system.shutdown": {
+    "accepts": [
+      {
+        "_name_": "reason",
+        "_required_": true,
+        "type": "string"
+      },
+      {
+        "_name_": "options",
+        "_required_": false,
+        "type": "object",
+        "properties": {
+          "delay": {
+            "_name_": "delay",
+            "_required_": false,
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "additionalProperties": false
+      }
+    ],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "null"
+      }
+    ],
+    "roles": [
+      "FULL_ADMIN"
+    ]
+  },
+  "system.state": {
+    "accepts": [],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "string",
+        "enum": [
+          "BOOTING",
+          "READY",
+          "SHUTTING_DOWN"
+        ]
+      }
+    ],
+    "roles": [
+      "READONLY_ADMIN",
+      "SHARING_ADMIN",
+      "SYSTEM_GENERAL_READ",
+      "SYSTEM_GENERAL_WRITE"
+    ]
+  }
+}

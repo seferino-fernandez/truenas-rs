@@ -1,0 +1,459 @@
+{
+  "alert.dismiss": {
+    "accepts": [
+      {
+        "_name_": "uuid",
+        "_required_": true,
+        "description": "[recorded text]",
+        "title": "uuid",
+        "type": "string"
+      }
+    ],
+    "check_pipes": false,
+    "cli_description": "[recorded text]",
+    "cli_private": false,
+    "description": "[recorded text]",
+    "downloadable": false,
+    "examples": {},
+    "filterable": false,
+    "filterable_schema": null,
+    "job": false,
+    "no_auth_required": false,
+    "no_authz_required": false,
+    "pass_application": false,
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "description": "[recorded text]",
+        "title": "result",
+        "type": "null"
+      }
+    ],
+    "roles": [
+      "ALERT_LIST_WRITE",
+      "ALERT_WRITE"
+    ],
+    "uploadable": false
+  },
+  "alert.list": {
+    "accepts": [],
+    "check_pipes": false,
+    "cli_description": "[recorded text]",
+    "cli_private": false,
+    "description": "[recorded text]",
+    "downloadable": false,
+    "examples": {},
+    "filterable": false,
+    "filterable_schema": null,
+    "job": false,
+    "no_auth_required": false,
+    "no_authz_required": false,
+    "pass_application": false,
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "description": "[recorded text]",
+        "items": [
+          {
+            "_attrs_order_": [
+              "id",
+              "uuid",
+              "source",
+              "klass",
+              "args",
+              "node",
+              "key",
+              "datetime",
+              "last_occurrence",
+              "dismissed",
+              "mail",
+              "text",
+              "level",
+              "formatted",
+              "one_shot"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "args": {
+                "_name_": "args",
+                "_required_": true,
+                "description": "[recorded text]",
+                "title": "args"
+              },
+              "datetime": {
+                "_name_": "datetime",
+                "_required_": true,
+                "description": "[recorded text]",
+                "format": "date-time",
+                "title": "datetime",
+                "type": "string"
+              },
+              "dismissed": {
+                "_name_": "dismissed",
+                "_required_": true,
+                "description": "[recorded text]",
+                "title": "dismissed",
+                "type": "boolean"
+              },
+              "formatted": {
+                "_name_": "formatted",
+                "_required_": true,
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "[recorded text]",
+                "title": "formatted"
+              },
+              "id": {
+                "_name_": "id",
+                "_required_": true,
+                "description": "[recorded text]",
+                "title": "id",
+                "type": "string"
+              },
+              "key": {
+                "_name_": "key",
+                "_required_": true,
+                "description": "[recorded text]",
+                "title": "key",
+                "type": "string"
+              },
+              "klass": {
+                "_name_": "klass",
+                "_required_": true,
+                "description": "[recorded text]",
+                "title": "klass",
+                "type": "string"
+              },
+              "last_occurrence": {
+                "_name_": "last_occurrence",
+                "_required_": true,
+                "description": "[recorded text]",
+                "format": "date-time",
+                "title": "last_occurrence",
+                "type": "string"
+              },
+              "level": {
+                "_name_": "level",
+                "_required_": true,
+                "description": "[recorded text]",
+                "title": "level",
+                "type": "string"
+              },
+              "mail": {
+                "_name_": "mail",
+                "_required_": true,
+                "description": "[recorded text]",
+                "title": "mail"
+              },
+              "node": {
+                "_name_": "node",
+                "_required_": true,
+                "description": "[recorded text]",
+                "title": "node",
+                "type": "string"
+              },
+              "one_shot": {
+                "_name_": "one_shot",
+                "_required_": true,
+                "description": "[recorded text]",
+                "title": "one_shot",
+                "type": "boolean"
+              },
+              "source": {
+                "_name_": "source",
+                "_required_": true,
+                "description": "[recorded text]",
+                "title": "source",
+                "type": "string"
+              },
+              "text": {
+                "_name_": "text",
+                "_required_": true,
+                "description": "[recorded text]",
+                "title": "text",
+                "type": "string"
+              },
+              "uuid": {
+                "_name_": "uuid",
+                "_required_": true,
+                "description": "[recorded text]",
+                "title": "uuid",
+                "type": "string"
+              }
+            },
+            "required": [
+              "id",
+              "uuid",
+              "source",
+              "klass",
+              "args",
+              "node",
+              "key",
+              "datetime",
+              "last_occurrence",
+              "dismissed",
+              "mail",
+              "text",
+              "level",
+              "formatted",
+              "one_shot"
+            ],
+            "title": "Alert",
+            "type": "object"
+          }
+        ],
+        "title": "result",
+        "type": "array"
+      }
+    ],
+    "roles": [
+      "ALERT_LIST_READ",
+      "ALERT_LIST_WRITE",
+      "ALERT_READ",
+      "ALERT_WRITE",
+      "READONLY_ADMIN",
+      "SHARING_ADMIN"
+    ],
+    "uploadable": false
+  },
+  "alert.list_categories": {
+    "accepts": [
+      {
+        "_attrs_order_": [
+          "include_all_products",
+          "include_hidden_classes"
+        ],
+        "_name_": "options",
+        "_required_": false,
+        "additionalProperties": false,
+        "default": {
+          "include_all_products": false,
+          "include_hidden_classes": false
+        },
+        "description": "[recorded text]",
+        "properties": {
+          "include_all_products": {
+            "_name_": "include_all_products",
+            "_required_": false,
+            "default": false,
+            "description": "[recorded text]",
+            "title": "include_all_products",
+            "type": "boolean"
+          },
+          "include_hidden_classes": {
+            "_name_": "include_hidden_classes",
+            "_required_": false,
+            "default": false,
+            "description": "[recorded text]",
+            "title": "include_hidden_classes",
+            "type": "boolean"
+          }
+        },
+        "title": "options",
+        "type": "object"
+      }
+    ],
+    "check_pipes": false,
+    "cli_description": "[recorded text]",
+    "cli_private": false,
+    "description": "[recorded text]",
+    "downloadable": false,
+    "examples": {},
+    "filterable": false,
+    "filterable_schema": null,
+    "job": false,
+    "no_auth_required": false,
+    "no_authz_required": false,
+    "pass_application": false,
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "description": "[recorded text]",
+        "items": [
+          {
+            "_attrs_order_": [
+              "id",
+              "title",
+              "classes"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "classes": {
+                "_name_": "classes",
+                "_required_": true,
+                "description": "[recorded text]",
+                "items": [
+                  {
+                    "_attrs_order_": [
+                      "id",
+                      "title",
+                      "level",
+                      "proactive_support"
+                    ],
+                    "additionalProperties": false,
+                    "properties": {
+                      "id": {
+                        "_name_": "id",
+                        "_required_": true,
+                        "description": "[recorded text]",
+                        "title": "id",
+                        "type": "string"
+                      },
+                      "level": {
+                        "_name_": "level",
+                        "_required_": true,
+                        "description": "[recorded text]",
+                        "title": "level",
+                        "type": "string"
+                      },
+                      "proactive_support": {
+                        "_name_": "proactive_support",
+                        "_required_": true,
+                        "description": "[recorded text]",
+                        "title": "proactive_support",
+                        "type": "boolean"
+                      },
+                      "title": {
+                        "_name_": "title",
+                        "_required_": true,
+                        "description": "[recorded text]",
+                        "title": "title",
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "title",
+                      "level",
+                      "proactive_support"
+                    ],
+                    "title": "AlertCategoryClass",
+                    "type": "object"
+                  }
+                ],
+                "title": "classes",
+                "type": "array"
+              },
+              "id": {
+                "_name_": "id",
+                "_required_": true,
+                "description": "[recorded text]",
+                "title": "id",
+                "type": "string"
+              },
+              "title": {
+                "_name_": "title",
+                "_required_": true,
+                "description": "[recorded text]",
+                "title": "title",
+                "type": "string"
+              }
+            },
+            "required": [
+              "id",
+              "title",
+              "classes"
+            ],
+            "title": "AlertCategory",
+            "type": "object"
+          }
+        ],
+        "title": "result",
+        "type": "array"
+      }
+    ],
+    "roles": [
+      "ALERT_LIST_READ",
+      "ALERT_LIST_WRITE",
+      "ALERT_READ",
+      "ALERT_WRITE",
+      "READONLY_ADMIN",
+      "SHARING_ADMIN"
+    ],
+    "uploadable": false
+  },
+  "alert.list_policies": {
+    "accepts": [],
+    "check_pipes": false,
+    "cli_description": "[recorded text]",
+    "cli_private": false,
+    "description": "[recorded text]",
+    "downloadable": false,
+    "examples": {},
+    "filterable": false,
+    "filterable_schema": null,
+    "job": false,
+    "no_auth_required": false,
+    "no_authz_required": false,
+    "pass_application": false,
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "description": "[recorded text]",
+        "items": [
+          {
+            "type": "string"
+          }
+        ],
+        "title": "result",
+        "type": "array"
+      }
+    ],
+    "roles": [
+      "ALERT_LIST_READ",
+      "ALERT_LIST_WRITE",
+      "ALERT_READ",
+      "ALERT_WRITE",
+      "READONLY_ADMIN",
+      "SHARING_ADMIN"
+    ],
+    "uploadable": false
+  },
+  "alert.restore": {
+    "accepts": [
+      {
+        "_name_": "uuid",
+        "_required_": true,
+        "description": "[recorded text]",
+        "title": "uuid",
+        "type": "string"
+      }
+    ],
+    "check_pipes": false,
+    "cli_description": "[recorded text]",
+    "cli_private": false,
+    "description": "[recorded text]",
+    "downloadable": false,
+    "examples": {},
+    "filterable": false,
+    "filterable_schema": null,
+    "job": false,
+    "no_auth_required": false,
+    "no_authz_required": false,
+    "pass_application": false,
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "description": "[recorded text]",
+        "title": "result",
+        "type": "null"
+      }
+    ],
+    "roles": [
+      "ALERT_LIST_WRITE",
+      "ALERT_WRITE"
+    ],
+    "uploadable": false
+  }
+}

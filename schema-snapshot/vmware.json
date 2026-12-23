@@ -1,0 +1,749 @@
+{
+  "vmware.create": {
+    "accepts": [
+      {
+        "_name_": "vmware_create",
+        "_required_": true,
+        "type": "object",
+        "properties": {
+          "datastore": {
+            "_name_": "datastore",
+            "_required_": true,
+            "type": "string"
+          },
+          "filesystem": {
+            "_name_": "filesystem",
+            "_required_": true,
+            "type": "string"
+          },
+          "hostname": {
+            "_name_": "hostname",
+            "_required_": true,
+            "type": "string"
+          },
+          "password": {
+            "_name_": "password",
+            "_required_": true,
+            "type": "string"
+          },
+          "username": {
+            "_name_": "username",
+            "_required_": true,
+            "type": "string"
+          }
+        },
+        "required": [
+          "datastore",
+          "filesystem",
+          "hostname",
+          "password",
+          "username"
+        ],
+        "additionalProperties": false
+      }
+    ],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "object",
+        "properties": {
+          "datastore": {
+            "_name_": "datastore",
+            "_required_": true,
+            "type": "string"
+          },
+          "filesystem": {
+            "_name_": "filesystem",
+            "_required_": true,
+            "type": "string"
+          },
+          "hostname": {
+            "_name_": "hostname",
+            "_required_": true,
+            "type": "string"
+          },
+          "id": {
+            "_name_": "id",
+            "_required_": true,
+            "type": "integer"
+          },
+          "password": {
+            "_name_": "password",
+            "_required_": true,
+            "type": "string"
+          },
+          "state": {
+            "_name_": "state",
+            "_required_": true,
+            "type": "object"
+          },
+          "username": {
+            "_name_": "username",
+            "_required_": true,
+            "type": "string"
+          }
+        },
+        "required": [
+          "datastore",
+          "filesystem",
+          "hostname",
+          "id",
+          "password",
+          "state",
+          "username"
+        ],
+        "additionalProperties": false
+      }
+    ],
+    "roles": [
+      "REPLICATION_ADMIN",
+      "SNAPSHOT_TASK_WRITE"
+    ]
+  },
+  "vmware.dataset_has_vms": {
+    "accepts": [
+      {
+        "_name_": "dataset",
+        "_required_": true,
+        "type": "string"
+      },
+      {
+        "_name_": "recursive",
+        "_required_": true,
+        "type": "boolean"
+      }
+    ],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "boolean"
+      }
+    ],
+    "roles": [
+      "READONLY_ADMIN",
+      "SHARING_ADMIN"
+    ]
+  },
+  "vmware.delete": {
+    "accepts": [
+      {
+        "_name_": "id",
+        "_required_": true,
+        "type": "integer"
+      }
+    ],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "boolean",
+        "enum": [
+          true
+        ],
+        "const": true
+      }
+    ],
+    "roles": [
+      "REPLICATION_ADMIN",
+      "SNAPSHOT_TASK_WRITE"
+    ]
+  },
+  "vmware.get_datastores": {
+    "accepts": [
+      {
+        "_name_": "vmware-creds",
+        "_required_": true,
+        "type": "object",
+        "properties": {
+          "hostname": {
+            "_name_": "hostname",
+            "_required_": true,
+            "type": "string"
+          },
+          "password": {
+            "_name_": "password",
+            "_required_": true,
+            "type": "string"
+          },
+          "username": {
+            "_name_": "username",
+            "_required_": true,
+            "type": "string"
+          }
+        },
+        "required": [
+          "hostname",
+          "password",
+          "username"
+        ],
+        "additionalProperties": false
+      }
+    ],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "array",
+        "items": [
+          {
+            "type": "string"
+          }
+        ]
+      }
+    ],
+    "roles": [
+      "READONLY_ADMIN",
+      "SHARING_ADMIN"
+    ]
+  },
+  "vmware.get_instance": {
+    "accepts": [
+      {
+        "_name_": "id",
+        "_required_": true,
+        "type": "integer"
+      },
+      {
+        "_name_": "options",
+        "_required_": false,
+        "type": "object",
+        "properties": {
+          "count": {
+            "_name_": "count",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "extra": {
+            "_name_": "extra",
+            "_required_": false,
+            "type": "object"
+          },
+          "force_sql_filters": {
+            "_name_": "force_sql_filters",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "get": {
+            "_name_": "get",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "limit": {
+            "_name_": "limit",
+            "_required_": false,
+            "type": "integer"
+          },
+          "offset": {
+            "_name_": "offset",
+            "_required_": false,
+            "type": "integer"
+          },
+          "order_by": {
+            "_name_": "order_by",
+            "_required_": false,
+            "type": "array",
+            "items": [
+              {
+                "type": "string"
+              }
+            ]
+          },
+          "select": {
+            "_name_": "select",
+            "_required_": false,
+            "type": "array",
+            "items": [
+              {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "array",
+                    "items": [
+                      {}
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "additionalProperties": false
+      }
+    ],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "object",
+        "properties": {
+          "datastore": {
+            "_name_": "datastore",
+            "_required_": true,
+            "type": "string"
+          },
+          "filesystem": {
+            "_name_": "filesystem",
+            "_required_": true,
+            "type": "string"
+          },
+          "hostname": {
+            "_name_": "hostname",
+            "_required_": true,
+            "type": "string"
+          },
+          "id": {
+            "_name_": "id",
+            "_required_": true,
+            "type": "integer"
+          },
+          "password": {
+            "_name_": "password",
+            "_required_": true,
+            "type": "string"
+          },
+          "state": {
+            "_name_": "state",
+            "_required_": true,
+            "type": "object"
+          },
+          "username": {
+            "_name_": "username",
+            "_required_": true,
+            "type": "string"
+          }
+        },
+        "required": [
+          "datastore",
+          "filesystem",
+          "hostname",
+          "id",
+          "password",
+          "state",
+          "username"
+        ],
+        "additionalProperties": false
+      }
+    ],
+    "roles": [
+      "READONLY_ADMIN",
+      "REPLICATION_ADMIN",
+      "SHARING_ADMIN",
+      "SNAPSHOT_TASK_READ",
+      "SNAPSHOT_TASK_WRITE"
+    ]
+  },
+  "vmware.match_datastores_with_datasets": {
+    "accepts": [
+      {
+        "_name_": "vmware-creds",
+        "_required_": true,
+        "type": "object",
+        "properties": {
+          "hostname": {
+            "_name_": "hostname",
+            "_required_": true,
+            "type": "string"
+          },
+          "password": {
+            "_name_": "password",
+            "_required_": true,
+            "type": "string"
+          },
+          "username": {
+            "_name_": "username",
+            "_required_": true,
+            "type": "string"
+          }
+        },
+        "required": [
+          "hostname",
+          "password",
+          "username"
+        ],
+        "additionalProperties": false
+      }
+    ],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "object",
+        "properties": {
+          "datastores": {
+            "_name_": "datastores",
+            "_required_": true,
+            "type": "array",
+            "items": [
+              {
+                "type": "object",
+                "properties": {
+                  "description": {
+                    "_name_": "description",
+                    "_required_": true,
+                    "type": "string"
+                  },
+                  "filesystems": {
+                    "_name_": "filesystems",
+                    "_required_": true,
+                    "type": "array",
+                    "items": [
+                      {
+                        "type": "string"
+                      }
+                    ]
+                  },
+                  "name": {
+                    "_name_": "name",
+                    "_required_": true,
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "description",
+                  "filesystems",
+                  "name"
+                ],
+                "additionalProperties": false
+              }
+            ]
+          },
+          "filesystems": {
+            "_name_": "filesystems",
+            "_required_": true,
+            "type": "array",
+            "items": [
+              {
+                "type": "object",
+                "properties": {
+                  "description": {
+                    "_name_": "description",
+                    "_required_": true,
+                    "type": "string"
+                  },
+                  "name": {
+                    "_name_": "name",
+                    "_required_": true,
+                    "type": "string"
+                  },
+                  "type": {
+                    "_name_": "type",
+                    "_required_": true,
+                    "type": "string",
+                    "enum": [
+                      "FILESYSTEM",
+                      "VOLUME"
+                    ]
+                  }
+                },
+                "required": [
+                  "description",
+                  "name",
+                  "type"
+                ],
+                "additionalProperties": false
+              }
+            ]
+          }
+        },
+        "required": [
+          "datastores",
+          "filesystems"
+        ],
+        "additionalProperties": false
+      }
+    ],
+    "roles": [
+      "READONLY_ADMIN",
+      "SHARING_ADMIN"
+    ]
+  },
+  "vmware.query": {
+    "accepts": [
+      {
+        "_name_": "filters",
+        "_required_": false,
+        "type": "array",
+        "items": [
+          {}
+        ]
+      },
+      {
+        "_name_": "options",
+        "_required_": false,
+        "type": "object",
+        "properties": {
+          "count": {
+            "_name_": "count",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "extra": {
+            "_name_": "extra",
+            "_required_": false,
+            "type": "object"
+          },
+          "force_sql_filters": {
+            "_name_": "force_sql_filters",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "get": {
+            "_name_": "get",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "limit": {
+            "_name_": "limit",
+            "_required_": false,
+            "type": "integer"
+          },
+          "offset": {
+            "_name_": "offset",
+            "_required_": false,
+            "type": "integer"
+          },
+          "order_by": {
+            "_name_": "order_by",
+            "_required_": false,
+            "type": "array",
+            "items": [
+              {
+                "type": "string"
+              }
+            ]
+          },
+          "select": {
+            "_name_": "select",
+            "_required_": false,
+            "type": "array",
+            "items": [
+              {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "array",
+                    "items": [
+                      {}
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "additionalProperties": false
+      }
+    ],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "anyOf": [
+          {
+            "type": "array",
+            "items": [
+              {
+                "type": "object",
+                "properties": {
+                  "datastore": {
+                    "_name_": "datastore",
+                    "_required_": false,
+                    "type": "string"
+                  },
+                  "filesystem": {
+                    "_name_": "filesystem",
+                    "_required_": false,
+                    "type": "string"
+                  },
+                  "hostname": {
+                    "_name_": "hostname",
+                    "_required_": false,
+                    "type": "string"
+                  },
+                  "id": {
+                    "_name_": "id",
+                    "_required_": false,
+                    "type": "integer"
+                  },
+                  "password": {
+                    "_name_": "password",
+                    "_required_": false,
+                    "type": "string"
+                  },
+                  "state": {
+                    "_name_": "state",
+                    "_required_": false,
+                    "type": "object"
+                  },
+                  "username": {
+                    "_name_": "username",
+                    "_required_": false,
+                    "type": "string"
+                  }
+                },
+                "additionalProperties": false
+              }
+            ]
+          },
+          {
+            "type": "object",
+            "properties": {
+              "datastore": {
+                "_name_": "datastore",
+                "_required_": false,
+                "type": "string"
+              },
+              "filesystem": {
+                "_name_": "filesystem",
+                "_required_": false,
+                "type": "string"
+              },
+              "hostname": {
+                "_name_": "hostname",
+                "_required_": false,
+                "type": "string"
+              },
+              "id": {
+                "_name_": "id",
+                "_required_": false,
+                "type": "integer"
+              },
+              "password": {
+                "_name_": "password",
+                "_required_": false,
+                "type": "string"
+              },
+              "state": {
+                "_name_": "state",
+                "_required_": false,
+                "type": "object"
+              },
+              "username": {
+                "_name_": "username",
+                "_required_": false,
+                "type": "string"
+              }
+            },
+            "additionalProperties": false
+          },
+          {
+            "type": "integer"
+          }
+        ]
+      }
+    ],
+    "roles": [
+      "READONLY_ADMIN",
+      "REPLICATION_ADMIN",
+      "SHARING_ADMIN",
+      "SNAPSHOT_TASK_READ",
+      "SNAPSHOT_TASK_WRITE"
+    ]
+  },
+  "vmware.update": {
+    "accepts": [
+      {
+        "_name_": "id",
+        "_required_": true,
+        "type": "integer"
+      },
+      {
+        "_name_": "vmware_update",
+        "_required_": true,
+        "type": "object",
+        "properties": {
+          "datastore": {
+            "_name_": "datastore",
+            "_required_": false,
+            "type": "string"
+          },
+          "filesystem": {
+            "_name_": "filesystem",
+            "_required_": false,
+            "type": "string"
+          },
+          "hostname": {
+            "_name_": "hostname",
+            "_required_": false,
+            "type": "string"
+          },
+          "password": {
+            "_name_": "password",
+            "_required_": false,
+            "type": "string"
+          },
+          "username": {
+            "_name_": "username",
+            "_required_": false,
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      }
+    ],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "object",
+        "properties": {
+          "datastore": {
+            "_name_": "datastore",
+            "_required_": true,
+            "type": "string"
+          },
+          "filesystem": {
+            "_name_": "filesystem",
+            "_required_": true,
+            "type": "string"
+          },
+          "hostname": {
+            "_name_": "hostname",
+            "_required_": true,
+            "type": "string"
+          },
+          "id": {
+            "_name_": "id",
+            "_required_": true,
+            "type": "integer"
+          },
+          "password": {
+            "_name_": "password",
+            "_required_": true,
+            "type": "string"
+          },
+          "state": {
+            "_name_": "state",
+            "_required_": true,
+            "type": "object"
+          },
+          "username": {
+            "_name_": "username",
+            "_required_": true,
+            "type": "string"
+          }
+        },
+        "required": [
+          "datastore",
+          "filesystem",
+          "hostname",
+          "id",
+          "password",
+          "state",
+          "username"
+        ],
+        "additionalProperties": false
+      }
+    ],
+    "roles": [
+      "REPLICATION_ADMIN",
+      "SNAPSHOT_TASK_WRITE"
+    ]
+  }
+}

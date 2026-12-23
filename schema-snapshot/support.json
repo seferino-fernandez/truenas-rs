@@ -1,0 +1,579 @@
+{
+  "support.attach_ticket": {
+    "accepts": [
+      {
+        "_name_": "data",
+        "_required_": true,
+        "type": "object",
+        "properties": {
+          "filename": {
+            "_name_": "filename",
+            "_required_": true,
+            "type": "string"
+          },
+          "ticket": {
+            "_name_": "ticket",
+            "_required_": true,
+            "type": "integer"
+          },
+          "token": {
+            "_name_": "token",
+            "_required_": false,
+            "type": "string"
+          }
+        },
+        "required": [
+          "filename",
+          "ticket"
+        ],
+        "additionalProperties": false
+      }
+    ],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "null"
+      }
+    ],
+    "roles": [
+      "READONLY_ADMIN",
+      "SHARING_ADMIN",
+      "SUPPORT_WRITE"
+    ]
+  },
+  "support.attach_ticket_max_size": {
+    "accepts": [],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "integer"
+      }
+    ],
+    "roles": [
+      "READONLY_ADMIN",
+      "SHARING_ADMIN",
+      "SUPPORT_READ",
+      "SUPPORT_WRITE"
+    ]
+  },
+  "support.config": {
+    "accepts": [],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "object",
+        "properties": {
+          "email": {
+            "_name_": "email",
+            "_required_": true,
+            "type": "string"
+          },
+          "enabled": {
+            "_name_": "enabled",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "id": {
+            "_name_": "id",
+            "_required_": true,
+            "type": "integer"
+          },
+          "name": {
+            "_name_": "name",
+            "_required_": true,
+            "type": "string"
+          },
+          "phone": {
+            "_name_": "phone",
+            "_required_": true,
+            "type": "string"
+          },
+          "secondary_email": {
+            "_name_": "secondary_email",
+            "_required_": true,
+            "type": "string"
+          },
+          "secondary_name": {
+            "_name_": "secondary_name",
+            "_required_": true,
+            "type": "string"
+          },
+          "secondary_phone": {
+            "_name_": "secondary_phone",
+            "_required_": true,
+            "type": "string"
+          },
+          "secondary_title": {
+            "_name_": "secondary_title",
+            "_required_": true,
+            "type": "string"
+          },
+          "title": {
+            "_name_": "title",
+            "_required_": true,
+            "type": "string"
+          }
+        },
+        "required": [
+          "email",
+          "enabled",
+          "id",
+          "name",
+          "phone",
+          "secondary_email",
+          "secondary_name",
+          "secondary_phone",
+          "secondary_title",
+          "title"
+        ],
+        "additionalProperties": false
+      }
+    ],
+    "roles": [
+      "READONLY_ADMIN",
+      "SHARING_ADMIN",
+      "SUPPORT_READ",
+      "SUPPORT_WRITE"
+    ]
+  },
+  "support.fields": {
+    "accepts": [],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "array",
+        "items": [
+          {
+            "type": "array",
+            "items": [
+              {
+                "type": "string"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "roles": [
+      "READONLY_ADMIN",
+      "SHARING_ADMIN",
+      "SUPPORT_READ",
+      "SUPPORT_WRITE"
+    ]
+  },
+  "support.is_available": {
+    "accepts": [],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "boolean"
+      }
+    ],
+    "roles": [
+      "READONLY_ADMIN",
+      "SHARING_ADMIN",
+      "SUPPORT_READ",
+      "SUPPORT_WRITE"
+    ]
+  },
+  "support.is_available_and_enabled": {
+    "accepts": [],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "boolean"
+      }
+    ],
+    "roles": [
+      "READONLY_ADMIN",
+      "SHARING_ADMIN",
+      "SUPPORT_READ",
+      "SUPPORT_WRITE"
+    ]
+  },
+  "support.new_ticket": {
+    "accepts": [
+      {
+        "_name_": "data",
+        "_required_": true,
+        "anyOf": [
+          {
+            "type": "object",
+            "properties": {
+              "attach_debug": {
+                "_name_": "attach_debug",
+                "_required_": false,
+                "type": "boolean"
+              },
+              "body": {
+                "_name_": "body",
+                "_required_": true,
+                "type": "string"
+              },
+              "category": {
+                "_name_": "category",
+                "_required_": true,
+                "type": "string"
+              },
+              "cc": {
+                "_name_": "cc",
+                "_required_": false,
+                "type": "array",
+                "items": [
+                  {
+                    "type": "string"
+                  }
+                ]
+              },
+              "criticality": {
+                "_name_": "criticality",
+                "_required_": true,
+                "type": "string"
+              },
+              "email": {
+                "_name_": "email",
+                "_required_": true,
+                "type": "string"
+              },
+              "environment": {
+                "_name_": "environment",
+                "_required_": true,
+                "type": "string"
+              },
+              "name": {
+                "_name_": "name",
+                "_required_": true,
+                "type": "string"
+              },
+              "phone": {
+                "_name_": "phone",
+                "_required_": true,
+                "type": "string"
+              },
+              "title": {
+                "_name_": "title",
+                "_required_": true,
+                "type": "string"
+              }
+            },
+            "required": [
+              "body",
+              "category",
+              "criticality",
+              "email",
+              "environment",
+              "name",
+              "phone",
+              "title"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "attach_debug": {
+                "_name_": "attach_debug",
+                "_required_": false,
+                "type": "boolean"
+              },
+              "body": {
+                "_name_": "body",
+                "_required_": true,
+                "type": "string"
+              },
+              "cc": {
+                "_name_": "cc",
+                "_required_": false,
+                "type": "array",
+                "items": [
+                  {
+                    "type": "string"
+                  }
+                ]
+              },
+              "title": {
+                "_name_": "title",
+                "_required_": true,
+                "type": "string"
+              },
+              "token": {
+                "_name_": "token",
+                "_required_": true,
+                "type": "string"
+              },
+              "type": {
+                "_name_": "type",
+                "_required_": true,
+                "type": "string",
+                "enum": [
+                  "BUG",
+                  "FEATURE"
+                ]
+              }
+            },
+            "required": [
+              "body",
+              "title",
+              "token",
+              "type"
+            ],
+            "additionalProperties": false
+          }
+        ]
+      }
+    ],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "object",
+        "properties": {
+          "has_debug": {
+            "_name_": "has_debug",
+            "_required_": true,
+            "type": "boolean"
+          },
+          "ticket": {
+            "_name_": "ticket",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "url": {
+            "_name_": "url",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "has_debug",
+          "ticket",
+          "url"
+        ],
+        "additionalProperties": false
+      }
+    ],
+    "roles": [
+      "READONLY_ADMIN",
+      "SHARING_ADMIN",
+      "SUPPORT_WRITE"
+    ]
+  },
+  "support.similar_issues": {
+    "accepts": [
+      {
+        "_name_": "query",
+        "_required_": true,
+        "type": "string"
+      }
+    ],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "array",
+        "items": [
+          {
+            "type": "object",
+            "properties": {
+              "summary": {
+                "_name_": "summary",
+                "_required_": false,
+                "type": "string"
+              },
+              "url": {
+                "_name_": "url",
+                "_required_": false,
+                "type": "string"
+              }
+            },
+            "additionalProperties": true
+          }
+        ]
+      }
+    ],
+    "roles": [
+      "READONLY_ADMIN",
+      "SHARING_ADMIN",
+      "SUPPORT_READ",
+      "SUPPORT_WRITE"
+    ]
+  },
+  "support.update": {
+    "accepts": [
+      {
+        "_name_": "data",
+        "_required_": true,
+        "type": "object",
+        "properties": {
+          "email": {
+            "_name_": "email",
+            "_required_": false,
+            "type": "string"
+          },
+          "enabled": {
+            "_name_": "enabled",
+            "_required_": false,
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "id": {
+            "_name_": "id",
+            "_required_": false,
+            "type": "integer"
+          },
+          "name": {
+            "_name_": "name",
+            "_required_": false,
+            "type": "string"
+          },
+          "phone": {
+            "_name_": "phone",
+            "_required_": false,
+            "type": "string"
+          },
+          "secondary_email": {
+            "_name_": "secondary_email",
+            "_required_": false,
+            "type": "string"
+          },
+          "secondary_name": {
+            "_name_": "secondary_name",
+            "_required_": false,
+            "type": "string"
+          },
+          "secondary_phone": {
+            "_name_": "secondary_phone",
+            "_required_": false,
+            "type": "string"
+          },
+          "secondary_title": {
+            "_name_": "secondary_title",
+            "_required_": false,
+            "type": "string"
+          },
+          "title": {
+            "_name_": "title",
+            "_required_": false,
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      }
+    ],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "object",
+        "properties": {
+          "email": {
+            "_name_": "email",
+            "_required_": true,
+            "type": "string"
+          },
+          "enabled": {
+            "_name_": "enabled",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "id": {
+            "_name_": "id",
+            "_required_": true,
+            "type": "integer"
+          },
+          "name": {
+            "_name_": "name",
+            "_required_": true,
+            "type": "string"
+          },
+          "phone": {
+            "_name_": "phone",
+            "_required_": true,
+            "type": "string"
+          },
+          "secondary_email": {
+            "_name_": "secondary_email",
+            "_required_": true,
+            "type": "string"
+          },
+          "secondary_name": {
+            "_name_": "secondary_name",
+            "_required_": true,
+            "type": "string"
+          },
+          "secondary_phone": {
+            "_name_": "secondary_phone",
+            "_required_": true,
+            "type": "string"
+          },
+          "secondary_title": {
+            "_name_": "secondary_title",
+            "_required_": true,
+            "type": "string"
+          },
+          "title": {
+            "_name_": "title",
+            "_required_": true,
+            "type": "string"
+          }
+        },
+        "required": [
+          "email",
+          "enabled",
+          "id",
+          "name",
+          "phone",
+          "secondary_email",
+          "secondary_name",
+          "secondary_phone",
+          "secondary_title",
+          "title"
+        ],
+        "additionalProperties": false
+      }
+    ],
+    "roles": [
+      "SUPPORT_WRITE"
+    ]
+  }
+}

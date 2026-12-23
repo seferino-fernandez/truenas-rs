@@ -1,0 +1,137 @@
+{
+  "auth.twofactor.config": {
+    "accepts": [],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "object",
+        "properties": {
+          "enabled": {
+            "_name_": "enabled",
+            "_required_": true,
+            "type": "boolean"
+          },
+          "id": {
+            "_name_": "id",
+            "_required_": true,
+            "type": "integer"
+          },
+          "services": {
+            "_name_": "services",
+            "_required_": true,
+            "type": "object",
+            "properties": {
+              "ssh": {
+                "_name_": "ssh",
+                "_required_": false,
+                "type": "boolean"
+              }
+            },
+            "additionalProperties": false
+          },
+          "window": {
+            "_name_": "window",
+            "_required_": true,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "enabled",
+          "id",
+          "services",
+          "window"
+        ],
+        "additionalProperties": false
+      }
+    ],
+    "roles": [
+      "READONLY_ADMIN",
+      "SHARING_ADMIN",
+      "SYSTEM_SECURITY_READ",
+      "SYSTEM_SECURITY_WRITE"
+    ]
+  },
+  "auth.twofactor.update": {
+    "accepts": [
+      {
+        "_name_": "auth_twofactor_update",
+        "_required_": true,
+        "type": "object",
+        "properties": {
+          "enabled": {
+            "_name_": "enabled",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "services": {
+            "_name_": "services",
+            "_required_": false,
+            "type": "object",
+            "properties": {
+              "ssh": {
+                "_name_": "ssh",
+                "_required_": false,
+                "type": "boolean"
+              }
+            },
+            "additionalProperties": false
+          },
+          "window": {
+            "_name_": "window",
+            "_required_": false,
+            "type": "integer"
+          }
+        },
+        "additionalProperties": false
+      }
+    ],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "object",
+        "properties": {
+          "enabled": {
+            "_name_": "enabled",
+            "_required_": true,
+            "type": "boolean"
+          },
+          "id": {
+            "_name_": "id",
+            "_required_": true,
+            "type": "integer"
+          },
+          "services": {
+            "_name_": "services",
+            "_required_": true,
+            "type": "object",
+            "properties": {
+              "ssh": {
+                "_name_": "ssh",
+                "_required_": false,
+                "type": "boolean"
+              }
+            },
+            "additionalProperties": false
+          },
+          "window": {
+            "_name_": "window",
+            "_required_": true,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "enabled",
+          "id",
+          "services",
+          "window"
+        ],
+        "additionalProperties": false
+      }
+    ],
+    "roles": [
+      "SYSTEM_SECURITY_WRITE"
+    ]
+  }
+}

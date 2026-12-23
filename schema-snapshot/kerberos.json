@@ -1,0 +1,96 @@
+{
+  "kerberos.config": {
+    "accepts": [],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "object",
+        "properties": {
+          "appdefaults_aux": {
+            "_name_": "appdefaults_aux",
+            "_required_": true,
+            "type": "string"
+          },
+          "id": {
+            "_name_": "id",
+            "_required_": true,
+            "type": "integer"
+          },
+          "libdefaults_aux": {
+            "_name_": "libdefaults_aux",
+            "_required_": true,
+            "type": "string"
+          }
+        },
+        "required": [
+          "appdefaults_aux",
+          "id",
+          "libdefaults_aux"
+        ],
+        "additionalProperties": false
+      }
+    ],
+    "roles": [
+      "DIRECTORY_SERVICE_READ",
+      "DIRECTORY_SERVICE_WRITE",
+      "READONLY_ADMIN",
+      "SHARING_ADMIN"
+    ]
+  },
+  "kerberos.update": {
+    "accepts": [
+      {
+        "_name_": "kerberos_update",
+        "_required_": true,
+        "type": "object",
+        "properties": {
+          "appdefaults_aux": {
+            "_name_": "appdefaults_aux",
+            "_required_": false,
+            "type": "string"
+          },
+          "libdefaults_aux": {
+            "_name_": "libdefaults_aux",
+            "_required_": false,
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      }
+    ],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "object",
+        "properties": {
+          "appdefaults_aux": {
+            "_name_": "appdefaults_aux",
+            "_required_": true,
+            "type": "string"
+          },
+          "id": {
+            "_name_": "id",
+            "_required_": true,
+            "type": "integer"
+          },
+          "libdefaults_aux": {
+            "_name_": "libdefaults_aux",
+            "_required_": true,
+            "type": "string"
+          }
+        },
+        "required": [
+          "appdefaults_aux",
+          "id",
+          "libdefaults_aux"
+        ],
+        "additionalProperties": false
+      }
+    ],
+    "roles": [
+      "DIRECTORY_SERVICE_WRITE"
+    ]
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "enclosure.label.set": {
+    "accepts": [
+      {
+        "_name_": "id",
+        "_required_": true,
+        "type": "string"
+      },
+      {
+        "_name_": "label",
+        "_required_": true,
+        "type": "string"
+      }
+    ],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "null"
+      }
+    ],
+    "roles": [
+      "ENCLOSURE_WRITE"
+    ]
+  }
+}

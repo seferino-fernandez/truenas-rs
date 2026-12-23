@@ -1,0 +1,58 @@
+[
+  {
+    "enable": false,
+    "id": 4,
+    "pids": [],
+    "service": "cifs",
+    "state": "STOPPED"
+  },
+  {
+    "enable": false,
+    "id": 6,
+    "pids": [],
+    "service": "ftp",
+    "state": "STOPPED"
+  },
+  {
+    "enable": false,
+    "id": 7,
+    "pids": [],
+    "service": "iscsitarget",
+    "state": "STOPPED"
+  },
+  {
+    "enable": false,
+    "id": 9,
+    "pids": [],
+    "service": "nfs",
+    "state": "STOPPED"
+  },
+  {
+    "enable": false,
+    "id": 10,
+    "pids": [],
+    "service": "snmp",
+    "state": "STOPPED"
+  },
+  {
+    "enable": false,
+    "id": 11,
+    "pids": [],
+    "service": "ssh",
+    "state": "STOPPED"
+  },
+  {
+    "enable": false,
+    "id": 14,
+    "pids": [],
+    "service": "ups",
+    "state": "STOPPED"
+  },
+  {
+    "enable": false,
+    "id": 27,
+    "pids": [],
+    "service": "nvmet",
+    "state": "STOPPED"
+  }
+]

@@ -1,0 +1,69 @@
+---
+source: crates/truenas-mcp/src/tools/server/tests.rs
+expression: "serde_json::to_string_pretty(tool).unwrap()"
+---
+{
+  "name": "truenas_update_dataset",
+  "title": "Update a dataset",
+  "description": "Change dataset properties and return its record. With confirmation enabled, destructive calls request confirmation with a preview before sending. (destructive)",
+  "inputSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "additionalProperties": false,
+    "anyOf": [
+      {
+        "required": [
+          "comments"
+        ]
+      },
+      {
+        "required": [
+          "quota"
+        ]
+      },
+      {
+        "required": [
+          "readonly"
+        ]
+      }
+    ],
+    "properties": {
+      "comments": {
+        "description": "Replace the dataset comment.",
+        "type": "string"
+      },
+      "dry_run": {
+        "default": false,
+        "type": "boolean"
+      },
+      "id": {
+        "description": "Full dataset name, including its pool.",
+        "type": "string"
+      },
+      "quota": {
+        "description": "Set or clear the dataset space limit.",
+        "format": "uint64",
+        "minimum": 0,
+        "type": [
+          "integer",
+          "null"
+        ]
+      },
+      "readonly": {
+        "description": "Enable or disable read-only access.",
+        "type": "boolean"
+      }
+    },
+    "required": [
+      "id"
+    ],
+    "title": "UpdateDataset",
+    "type": "object"
+  },
+  "annotations": {
+    "title": "Update a dataset",
+    "readOnlyHint": false,
+    "destructiveHint": true,
+    "idempotentHint": false,
+    "openWorldHint": false
+  }
+}

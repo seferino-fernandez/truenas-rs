@@ -1,0 +1,351 @@
+{
+  "tn_connect.config": {
+    "accepts": [],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "object",
+        "properties": {
+          "account_service_base_url": {
+            "_name_": "account_service_base_url",
+            "_required_": true,
+            "type": "string"
+          },
+          "certificate": {
+            "_name_": "certificate",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "enabled": {
+            "_name_": "enabled",
+            "_required_": true,
+            "type": "boolean"
+          },
+          "heartbeat_url": {
+            "_name_": "heartbeat_url",
+            "_required_": true,
+            "type": "string"
+          },
+          "id": {
+            "_name_": "id",
+            "_required_": true,
+            "type": "integer"
+          },
+          "interfaces": {
+            "_name_": "interfaces",
+            "_required_": true,
+            "type": "array",
+            "items": [
+              {
+                "type": "string"
+              }
+            ]
+          },
+          "interfaces_ips": {
+            "_name_": "interfaces_ips",
+            "_required_": true,
+            "type": "array",
+            "items": [
+              {
+                "type": "string"
+              }
+            ]
+          },
+          "ips": {
+            "_name_": "ips",
+            "_required_": true,
+            "type": "array",
+            "items": [
+              {
+                "type": "string"
+              }
+            ]
+          },
+          "leca_service_base_url": {
+            "_name_": "leca_service_base_url",
+            "_required_": true,
+            "type": "string"
+          },
+          "registration_details": {
+            "_name_": "registration_details",
+            "_required_": true,
+            "type": "object"
+          },
+          "status": {
+            "_name_": "status",
+            "_required_": true,
+            "type": "string"
+          },
+          "status_reason": {
+            "_name_": "status_reason",
+            "_required_": true,
+            "type": "string"
+          },
+          "tnc_base_url": {
+            "_name_": "tnc_base_url",
+            "_required_": true,
+            "type": "string"
+          },
+          "use_all_interfaces": {
+            "_name_": "use_all_interfaces",
+            "_required_": true,
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "account_service_base_url",
+          "certificate",
+          "enabled",
+          "heartbeat_url",
+          "id",
+          "interfaces",
+          "interfaces_ips",
+          "ips",
+          "leca_service_base_url",
+          "registration_details",
+          "status",
+          "status_reason",
+          "tnc_base_url",
+          "use_all_interfaces"
+        ],
+        "additionalProperties": false
+      }
+    ],
+    "roles": [
+      "READONLY_ADMIN",
+      "SHARING_ADMIN",
+      "TRUENAS_CONNECT_READ",
+      "TRUENAS_CONNECT_WRITE"
+    ]
+  },
+  "tn_connect.generate_claim_token": {
+    "accepts": [],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "string"
+      }
+    ],
+    "roles": [
+      "TRUENAS_CONNECT_WRITE"
+    ]
+  },
+  "tn_connect.get_registration_uri": {
+    "accepts": [],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "string"
+      }
+    ],
+    "roles": [
+      "READONLY_ADMIN",
+      "SHARING_ADMIN",
+      "TRUENAS_CONNECT_READ",
+      "TRUENAS_CONNECT_WRITE"
+    ]
+  },
+  "tn_connect.ip_choices": {
+    "accepts": [],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "object",
+        "additionalProperties": {
+          "type": "string"
+        }
+      }
+    ],
+    "roles": [
+      "READONLY_ADMIN",
+      "SHARING_ADMIN",
+      "TRUENAS_CONNECT_READ",
+      "TRUENAS_CONNECT_WRITE"
+    ]
+  },
+  "tn_connect.update": {
+    "accepts": [
+      {
+        "_name_": "tn_connect_update",
+        "_required_": true,
+        "type": "object",
+        "properties": {
+          "enabled": {
+            "_name_": "enabled",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "interfaces": {
+            "_name_": "interfaces",
+            "_required_": false,
+            "type": "array",
+            "items": [
+              {
+                "type": "string"
+              }
+            ]
+          },
+          "ips": {
+            "_name_": "ips",
+            "_required_": false,
+            "type": "array",
+            "items": [
+              {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "enum": [
+                      ""
+                    ],
+                    "const": ""
+                  },
+                  {
+                    "type": "string"
+                  }
+                ]
+              }
+            ]
+          },
+          "use_all_interfaces": {
+            "_name_": "use_all_interfaces",
+            "_required_": false,
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false
+      }
+    ],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "object",
+        "properties": {
+          "account_service_base_url": {
+            "_name_": "account_service_base_url",
+            "_required_": true,
+            "type": "string"
+          },
+          "certificate": {
+            "_name_": "certificate",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "enabled": {
+            "_name_": "enabled",
+            "_required_": true,
+            "type": "boolean"
+          },
+          "heartbeat_url": {
+            "_name_": "heartbeat_url",
+            "_required_": true,
+            "type": "string"
+          },
+          "id": {
+            "_name_": "id",
+            "_required_": true,
+            "type": "integer"
+          },
+          "interfaces": {
+            "_name_": "interfaces",
+            "_required_": true,
+            "type": "array",
+            "items": [
+              {
+                "type": "string"
+              }
+            ]
+          },
+          "interfaces_ips": {
+            "_name_": "interfaces_ips",
+            "_required_": true,
+            "type": "array",
+            "items": [
+              {
+                "type": "string"
+              }
+            ]
+          },
+          "ips": {
+            "_name_": "ips",
+            "_required_": true,
+            "type": "array",
+            "items": [
+              {
+                "type": "string"
+              }
+            ]
+          },
+          "leca_service_base_url": {
+            "_name_": "leca_service_base_url",
+            "_required_": true,
+            "type": "string"
+          },
+          "registration_details": {
+            "_name_": "registration_details",
+            "_required_": true,
+            "type": "object"
+          },
+          "status": {
+            "_name_": "status",
+            "_required_": true,
+            "type": "string"
+          },
+          "status_reason": {
+            "_name_": "status_reason",
+            "_required_": true,
+            "type": "string"
+          },
+          "tnc_base_url": {
+            "_name_": "tnc_base_url",
+            "_required_": true,
+            "type": "string"
+          },
+          "use_all_interfaces": {
+            "_name_": "use_all_interfaces",
+            "_required_": true,
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "account_service_base_url",
+          "certificate",
+          "enabled",
+          "heartbeat_url",
+          "id",
+          "interfaces",
+          "interfaces_ips",
+          "ips",
+          "leca_service_base_url",
+          "registration_details",
+          "status",
+          "status_reason",
+          "tnc_base_url",
+          "use_all_interfaces"
+        ],
+        "additionalProperties": false
+      }
+    ],
+    "roles": [
+      "TRUENAS_CONNECT_WRITE"
+    ]
+  }
+}

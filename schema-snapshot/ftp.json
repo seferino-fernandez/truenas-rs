@@ -1,0 +1,810 @@
+{
+  "ftp.config": {
+    "accepts": [],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "object",
+        "properties": {
+          "anonpath": {
+            "_name_": "anonpath",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "anonuserbw": {
+            "_name_": "anonuserbw",
+            "_required_": true,
+            "type": "integer"
+          },
+          "anonuserdlbw": {
+            "_name_": "anonuserdlbw",
+            "_required_": true,
+            "type": "integer"
+          },
+          "banner": {
+            "_name_": "banner",
+            "_required_": true,
+            "type": "string"
+          },
+          "clients": {
+            "_name_": "clients",
+            "_required_": true,
+            "type": "integer"
+          },
+          "defaultroot": {
+            "_name_": "defaultroot",
+            "_required_": true,
+            "type": "boolean"
+          },
+          "dirmask": {
+            "_name_": "dirmask",
+            "_required_": true,
+            "type": "string"
+          },
+          "filemask": {
+            "_name_": "filemask",
+            "_required_": true,
+            "type": "string"
+          },
+          "fxp": {
+            "_name_": "fxp",
+            "_required_": true,
+            "type": "boolean"
+          },
+          "id": {
+            "_name_": "id",
+            "_required_": true,
+            "type": "integer"
+          },
+          "ident": {
+            "_name_": "ident",
+            "_required_": true,
+            "type": "boolean"
+          },
+          "ipconnections": {
+            "_name_": "ipconnections",
+            "_required_": true,
+            "type": "integer"
+          },
+          "localuserbw": {
+            "_name_": "localuserbw",
+            "_required_": true,
+            "type": "integer"
+          },
+          "localuserdlbw": {
+            "_name_": "localuserdlbw",
+            "_required_": true,
+            "type": "integer"
+          },
+          "loginattempt": {
+            "_name_": "loginattempt",
+            "_required_": true,
+            "type": "integer"
+          },
+          "masqaddress": {
+            "_name_": "masqaddress",
+            "_required_": true,
+            "type": "string"
+          },
+          "onlyanonymous": {
+            "_name_": "onlyanonymous",
+            "_required_": true,
+            "type": "boolean"
+          },
+          "onlylocal": {
+            "_name_": "onlylocal",
+            "_required_": true,
+            "type": "boolean"
+          },
+          "options": {
+            "_name_": "options",
+            "_required_": true,
+            "type": "string"
+          },
+          "passiveportsmax": {
+            "_name_": "passiveportsmax",
+            "_required_": true,
+            "type": "integer"
+          },
+          "passiveportsmin": {
+            "_name_": "passiveportsmin",
+            "_required_": true,
+            "type": "integer"
+          },
+          "port": {
+            "_name_": "port",
+            "_required_": true,
+            "type": "integer"
+          },
+          "resume": {
+            "_name_": "resume",
+            "_required_": true,
+            "type": "boolean"
+          },
+          "reversedns": {
+            "_name_": "reversedns",
+            "_required_": true,
+            "type": "boolean"
+          },
+          "ssltls_certificate": {
+            "_name_": "ssltls_certificate",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "timeout": {
+            "_name_": "timeout",
+            "_required_": true,
+            "type": "integer"
+          },
+          "timeout_notransfer": {
+            "_name_": "timeout_notransfer",
+            "_required_": true,
+            "type": "integer"
+          },
+          "tls": {
+            "_name_": "tls",
+            "_required_": true,
+            "type": "boolean"
+          },
+          "tls_opt_allow_client_renegotiations": {
+            "_name_": "tls_opt_allow_client_renegotiations",
+            "_required_": true,
+            "type": "boolean"
+          },
+          "tls_opt_allow_dot_login": {
+            "_name_": "tls_opt_allow_dot_login",
+            "_required_": true,
+            "type": "boolean"
+          },
+          "tls_opt_allow_per_user": {
+            "_name_": "tls_opt_allow_per_user",
+            "_required_": true,
+            "type": "boolean"
+          },
+          "tls_opt_common_name_required": {
+            "_name_": "tls_opt_common_name_required",
+            "_required_": true,
+            "type": "boolean"
+          },
+          "tls_opt_dns_name_required": {
+            "_name_": "tls_opt_dns_name_required",
+            "_required_": true,
+            "type": "boolean"
+          },
+          "tls_opt_enable_diags": {
+            "_name_": "tls_opt_enable_diags",
+            "_required_": true,
+            "type": "boolean"
+          },
+          "tls_opt_export_cert_data": {
+            "_name_": "tls_opt_export_cert_data",
+            "_required_": true,
+            "type": "boolean"
+          },
+          "tls_opt_ip_address_required": {
+            "_name_": "tls_opt_ip_address_required",
+            "_required_": true,
+            "type": "boolean"
+          },
+          "tls_opt_no_empty_fragments": {
+            "_name_": "tls_opt_no_empty_fragments",
+            "_required_": true,
+            "type": "boolean"
+          },
+          "tls_opt_no_session_reuse_required": {
+            "_name_": "tls_opt_no_session_reuse_required",
+            "_required_": true,
+            "type": "boolean"
+          },
+          "tls_opt_stdenvvars": {
+            "_name_": "tls_opt_stdenvvars",
+            "_required_": true,
+            "type": "boolean"
+          },
+          "tls_policy": {
+            "_name_": "tls_policy",
+            "_required_": true,
+            "type": "string",
+            "enum": [
+              "",
+              "on",
+              "off",
+              "data",
+              "!data",
+              "auth",
+              "ctrl",
+              "ctrl+data",
+              "ctrl+!data",
+              "auth+data",
+              "auth+!data"
+            ]
+          }
+        },
+        "required": [
+          "anonpath",
+          "anonuserbw",
+          "anonuserdlbw",
+          "banner",
+          "clients",
+          "defaultroot",
+          "dirmask",
+          "filemask",
+          "fxp",
+          "id",
+          "ident",
+          "ipconnections",
+          "localuserbw",
+          "localuserdlbw",
+          "loginattempt",
+          "masqaddress",
+          "onlyanonymous",
+          "onlylocal",
+          "options",
+          "passiveportsmax",
+          "passiveportsmin",
+          "port",
+          "resume",
+          "reversedns",
+          "ssltls_certificate",
+          "timeout",
+          "timeout_notransfer",
+          "tls",
+          "tls_opt_allow_client_renegotiations",
+          "tls_opt_allow_dot_login",
+          "tls_opt_allow_per_user",
+          "tls_opt_common_name_required",
+          "tls_opt_dns_name_required",
+          "tls_opt_enable_diags",
+          "tls_opt_export_cert_data",
+          "tls_opt_ip_address_required",
+          "tls_opt_no_empty_fragments",
+          "tls_opt_no_session_reuse_required",
+          "tls_opt_stdenvvars",
+          "tls_policy"
+        ],
+        "additionalProperties": false
+      }
+    ],
+    "roles": [
+      "READONLY_ADMIN",
+      "SHARING_ADMIN",
+      "SHARING_FTP_READ",
+      "SHARING_FTP_WRITE",
+      "SHARING_READ",
+      "SHARING_WRITE"
+    ]
+  },
+  "ftp.update": {
+    "accepts": [
+      {
+        "_name_": "ftp_update",
+        "_required_": true,
+        "type": "object",
+        "properties": {
+          "anonpath": {
+            "_name_": "anonpath",
+            "_required_": false,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "anonuserbw": {
+            "_name_": "anonuserbw",
+            "_required_": false,
+            "type": "integer"
+          },
+          "anonuserdlbw": {
+            "_name_": "anonuserdlbw",
+            "_required_": false,
+            "type": "integer"
+          },
+          "banner": {
+            "_name_": "banner",
+            "_required_": false,
+            "type": "string"
+          },
+          "clients": {
+            "_name_": "clients",
+            "_required_": false,
+            "type": "integer"
+          },
+          "defaultroot": {
+            "_name_": "defaultroot",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "dirmask": {
+            "_name_": "dirmask",
+            "_required_": false,
+            "type": "string"
+          },
+          "filemask": {
+            "_name_": "filemask",
+            "_required_": false,
+            "type": "string"
+          },
+          "fxp": {
+            "_name_": "fxp",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "ident": {
+            "_name_": "ident",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "ipconnections": {
+            "_name_": "ipconnections",
+            "_required_": false,
+            "type": "integer"
+          },
+          "localuserbw": {
+            "_name_": "localuserbw",
+            "_required_": false,
+            "type": "integer"
+          },
+          "localuserdlbw": {
+            "_name_": "localuserdlbw",
+            "_required_": false,
+            "type": "integer"
+          },
+          "loginattempt": {
+            "_name_": "loginattempt",
+            "_required_": false,
+            "type": "integer"
+          },
+          "masqaddress": {
+            "_name_": "masqaddress",
+            "_required_": false,
+            "type": "string"
+          },
+          "onlyanonymous": {
+            "_name_": "onlyanonymous",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "onlylocal": {
+            "_name_": "onlylocal",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "options": {
+            "_name_": "options",
+            "_required_": false,
+            "type": "string"
+          },
+          "passiveportsmax": {
+            "_name_": "passiveportsmax",
+            "_required_": false,
+            "type": "integer"
+          },
+          "passiveportsmin": {
+            "_name_": "passiveportsmin",
+            "_required_": false,
+            "type": "integer"
+          },
+          "port": {
+            "_name_": "port",
+            "_required_": false,
+            "type": "integer"
+          },
+          "resume": {
+            "_name_": "resume",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "reversedns": {
+            "_name_": "reversedns",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "ssltls_certificate": {
+            "_name_": "ssltls_certificate",
+            "_required_": false,
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "timeout": {
+            "_name_": "timeout",
+            "_required_": false,
+            "type": "integer"
+          },
+          "timeout_notransfer": {
+            "_name_": "timeout_notransfer",
+            "_required_": false,
+            "type": "integer"
+          },
+          "tls": {
+            "_name_": "tls",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "tls_opt_allow_client_renegotiations": {
+            "_name_": "tls_opt_allow_client_renegotiations",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "tls_opt_allow_dot_login": {
+            "_name_": "tls_opt_allow_dot_login",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "tls_opt_allow_per_user": {
+            "_name_": "tls_opt_allow_per_user",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "tls_opt_common_name_required": {
+            "_name_": "tls_opt_common_name_required",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "tls_opt_dns_name_required": {
+            "_name_": "tls_opt_dns_name_required",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "tls_opt_enable_diags": {
+            "_name_": "tls_opt_enable_diags",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "tls_opt_export_cert_data": {
+            "_name_": "tls_opt_export_cert_data",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "tls_opt_ip_address_required": {
+            "_name_": "tls_opt_ip_address_required",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "tls_opt_no_empty_fragments": {
+            "_name_": "tls_opt_no_empty_fragments",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "tls_opt_no_session_reuse_required": {
+            "_name_": "tls_opt_no_session_reuse_required",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "tls_opt_stdenvvars": {
+            "_name_": "tls_opt_stdenvvars",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "tls_policy": {
+            "_name_": "tls_policy",
+            "_required_": false,
+            "type": "string",
+            "enum": [
+              "",
+              "on",
+              "off",
+              "data",
+              "!data",
+              "auth",
+              "ctrl",
+              "ctrl+data",
+              "ctrl+!data",
+              "auth+data",
+              "auth+!data"
+            ]
+          }
+        },
+        "additionalProperties": false
+      }
+    ],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "object",
+        "properties": {
+          "anonpath": {
+            "_name_": "anonpath",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "anonuserbw": {
+            "_name_": "anonuserbw",
+            "_required_": true,
+            "type": "integer"
+          },
+          "anonuserdlbw": {
+            "_name_": "anonuserdlbw",
+            "_required_": true,
+            "type": "integer"
+          },
+          "banner": {
+            "_name_": "banner",
+            "_required_": true,
+            "type": "string"
+          },
+          "clients": {
+            "_name_": "clients",
+            "_required_": true,
+            "type": "integer"
+          },
+          "defaultroot": {
+            "_name_": "defaultroot",
+            "_required_": true,
+            "type": "boolean"
+          },
+          "dirmask": {
+            "_name_": "dirmask",
+            "_required_": true,
+            "type": "string"
+          },
+          "filemask": {
+            "_name_": "filemask",
+            "_required_": true,
+            "type": "string"
+          },
+          "fxp": {
+            "_name_": "fxp",
+            "_required_": true,
+            "type": "boolean"
+          },
+          "id": {
+            "_name_": "id",
+            "_required_": true,
+            "type": "integer"
+          },
+          "ident": {
+            "_name_": "ident",
+            "_required_": true,
+            "type": "boolean"
+          },
+          "ipconnections": {
+            "_name_": "ipconnections",
+            "_required_": true,
+            "type": "integer"
+          },
+          "localuserbw": {
+            "_name_": "localuserbw",
+            "_required_": true,
+            "type": "integer"
+          },
+          "localuserdlbw": {
+            "_name_": "localuserdlbw",
+            "_required_": true,
+            "type": "integer"
+          },
+          "loginattempt": {
+            "_name_": "loginattempt",
+            "_required_": true,
+            "type": "integer"
+          },
+          "masqaddress": {
+            "_name_": "masqaddress",
+            "_required_": true,
+            "type": "string"
+          },
+          "onlyanonymous": {
+            "_name_": "onlyanonymous",
+            "_required_": true,
+            "type": "boolean"
+          },
+          "onlylocal": {
+            "_name_": "onlylocal",
+            "_required_": true,
+            "type": "boolean"
+          },
+          "options": {
+            "_name_": "options",
+            "_required_": true,
+            "type": "string"
+          },
+          "passiveportsmax": {
+            "_name_": "passiveportsmax",
+            "_required_": true,
+            "type": "integer"
+          },
+          "passiveportsmin": {
+            "_name_": "passiveportsmin",
+            "_required_": true,
+            "type": "integer"
+          },
+          "port": {
+            "_name_": "port",
+            "_required_": true,
+            "type": "integer"
+          },
+          "resume": {
+            "_name_": "resume",
+            "_required_": true,
+            "type": "boolean"
+          },
+          "reversedns": {
+            "_name_": "reversedns",
+            "_required_": true,
+            "type": "boolean"
+          },
+          "ssltls_certificate": {
+            "_name_": "ssltls_certificate",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "timeout": {
+            "_name_": "timeout",
+            "_required_": true,
+            "type": "integer"
+          },
+          "timeout_notransfer": {
+            "_name_": "timeout_notransfer",
+            "_required_": true,
+            "type": "integer"
+          },
+          "tls": {
+            "_name_": "tls",
+            "_required_": true,
+            "type": "boolean"
+          },
+          "tls_opt_allow_client_renegotiations": {
+            "_name_": "tls_opt_allow_client_renegotiations",
+            "_required_": true,
+            "type": "boolean"
+          },
+          "tls_opt_allow_dot_login": {
+            "_name_": "tls_opt_allow_dot_login",
+            "_required_": true,
+            "type": "boolean"
+          },
+          "tls_opt_allow_per_user": {
+            "_name_": "tls_opt_allow_per_user",
+            "_required_": true,
+            "type": "boolean"
+          },
+          "tls_opt_common_name_required": {
+            "_name_": "tls_opt_common_name_required",
+            "_required_": true,
+            "type": "boolean"
+          },
+          "tls_opt_dns_name_required": {
+            "_name_": "tls_opt_dns_name_required",
+            "_required_": true,
+            "type": "boolean"
+          },
+          "tls_opt_enable_diags": {
+            "_name_": "tls_opt_enable_diags",
+            "_required_": true,
+            "type": "boolean"
+          },
+          "tls_opt_export_cert_data": {
+            "_name_": "tls_opt_export_cert_data",
+            "_required_": true,
+            "type": "boolean"
+          },
+          "tls_opt_ip_address_required": {
+            "_name_": "tls_opt_ip_address_required",
+            "_required_": true,
+            "type": "boolean"
+          },
+          "tls_opt_no_empty_fragments": {
+            "_name_": "tls_opt_no_empty_fragments",
+            "_required_": true,
+            "type": "boolean"
+          },
+          "tls_opt_no_session_reuse_required": {
+            "_name_": "tls_opt_no_session_reuse_required",
+            "_required_": true,
+            "type": "boolean"
+          },
+          "tls_opt_stdenvvars": {
+            "_name_": "tls_opt_stdenvvars",
+            "_required_": true,
+            "type": "boolean"
+          },
+          "tls_policy": {
+            "_name_": "tls_policy",
+            "_required_": true,
+            "type": "string",
+            "enum": [
+              "",
+              "on",
+              "off",
+              "data",
+              "!data",
+              "auth",
+              "ctrl",
+              "ctrl+data",
+              "ctrl+!data",
+              "auth+data",
+              "auth+!data"
+            ]
+          }
+        },
+        "required": [
+          "anonpath",
+          "anonuserbw",
+          "anonuserdlbw",
+          "banner",
+          "clients",
+          "defaultroot",
+          "dirmask",
+          "filemask",
+          "fxp",
+          "id",
+          "ident",
+          "ipconnections",
+          "localuserbw",
+          "localuserdlbw",
+          "loginattempt",
+          "masqaddress",
+          "onlyanonymous",
+          "onlylocal",
+          "options",
+          "passiveportsmax",
+          "passiveportsmin",
+          "port",
+          "resume",
+          "reversedns",
+          "ssltls_certificate",
+          "timeout",
+          "timeout_notransfer",
+          "tls",
+          "tls_opt_allow_client_renegotiations",
+          "tls_opt_allow_dot_login",
+          "tls_opt_allow_per_user",
+          "tls_opt_common_name_required",
+          "tls_opt_dns_name_required",
+          "tls_opt_enable_diags",
+          "tls_opt_export_cert_data",
+          "tls_opt_ip_address_required",
+          "tls_opt_no_empty_fragments",
+          "tls_opt_no_session_reuse_required",
+          "tls_opt_stdenvvars",
+          "tls_policy"
+        ],
+        "additionalProperties": false
+      }
+    ],
+    "roles": [
+      "SHARING_ADMIN",
+      "SHARING_FTP_WRITE",
+      "SHARING_WRITE"
+    ]
+  }
+}

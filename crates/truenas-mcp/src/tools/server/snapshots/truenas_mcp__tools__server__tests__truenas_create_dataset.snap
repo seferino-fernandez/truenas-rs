@@ -1,0 +1,75 @@
+---
+source: crates/truenas-mcp/src/tools/server/tests.rs
+expression: "serde_json::to_string_pretty(tool).unwrap()"
+---
+{
+  "name": "truenas_create_dataset",
+  "title": "Create a filesystem dataset",
+  "description": "Create a filesystem with inherited encryption. Use dry_run to preview the call. (write)",
+  "inputSchema": {
+    "$defs": {
+      "ShareType": {
+        "description": "Permission preset for a new filesystem.",
+        "oneOf": [
+          {
+            "const": "generic",
+            "description": "General-purpose filesystem.",
+            "type": "string"
+          },
+          {
+            "const": "smb",
+            "description": "SMB share.",
+            "type": "string"
+          },
+          {
+            "const": "nfs",
+            "description": "NFS share.",
+            "type": "string"
+          }
+        ]
+      }
+    },
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "additionalProperties": false,
+    "properties": {
+      "comments": {
+        "description": "Comment to store on the dataset.",
+        "type": "string"
+      },
+      "create_ancestors": {
+        "description": "Create missing parent datasets.",
+        "type": "boolean"
+      },
+      "dry_run": {
+        "default": false,
+        "type": "boolean"
+      },
+      "name": {
+        "description": "Full dataset name, including its pool.",
+        "type": "string"
+      },
+      "quota": {
+        "description": "Space limit for the dataset in bytes.",
+        "format": "uint64",
+        "minimum": 0,
+        "type": "integer"
+      },
+      "share_type": {
+        "$ref": "#/$defs/ShareType",
+        "description": "Permission preset for this filesystem."
+      }
+    },
+    "required": [
+      "name"
+    ],
+    "title": "NewDataset",
+    "type": "object"
+  },
+  "annotations": {
+    "title": "Create a filesystem dataset",
+    "readOnlyHint": false,
+    "destructiveHint": false,
+    "idempotentHint": false,
+    "openWorldHint": false
+  }
+}

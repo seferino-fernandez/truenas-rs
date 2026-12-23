@@ -1,0 +1,35 @@
+---
+source: crates/truenas-mcp/src/tools/server/tests.rs
+expression: "serde_json::to_string_pretty(tool).unwrap()"
+---
+{
+  "name": "truenas_start_service",
+  "title": "Start a service",
+  "description": "Start a named service and read its state. Use dry_run to preview the call. (write)",
+  "inputSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "additionalProperties": false,
+    "properties": {
+      "dry_run": {
+        "default": false,
+        "type": "boolean"
+      },
+      "service": {
+        "description": "Service name used by the system (cifs is SMB).",
+        "type": "string"
+      }
+    },
+    "required": [
+      "service"
+    ],
+    "title": "StartService",
+    "type": "object"
+  },
+  "annotations": {
+    "title": "Start a service",
+    "readOnlyHint": false,
+    "destructiveHint": false,
+    "idempotentHint": false,
+    "openWorldHint": false
+  }
+}

@@ -1,0 +1,37 @@
+---
+source: crates/truenas-mcp/src/tools/server/tests.rs
+expression: "serde_json::to_string_pretty(tool).unwrap()"
+---
+{
+  "name": "truenas_abort_job",
+  "title": "Request a job abort",
+  "description": "Ask TrueNAS to abort a job. This is a request and the work may carry on or be left partly done. With confirmation enabled, destructive calls request confirmation with a preview before sending. (destructive)",
+  "inputSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "additionalProperties": false,
+    "properties": {
+      "dry_run": {
+        "default": false,
+        "type": "boolean"
+      },
+      "id": {
+        "description": "Job id reported by the server.",
+        "format": "uint64",
+        "minimum": 0,
+        "type": "integer"
+      }
+    },
+    "required": [
+      "id"
+    ],
+    "title": "AbortJob",
+    "type": "object"
+  },
+  "annotations": {
+    "title": "Request a job abort",
+    "readOnlyHint": false,
+    "destructiveHint": true,
+    "idempotentHint": false,
+    "openWorldHint": false
+  }
+}

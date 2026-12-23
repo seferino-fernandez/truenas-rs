@@ -1,0 +1,126 @@
+name: Release Binaries
+
+on:
+  release:
+    types: [published]
+
+permissions: {}
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  upload-assets:
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 45
+    permissions:
+      contents: write
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            target: x86_64-unknown-linux-gnu
+          - os: ubuntu-24.04-arm
+            target: aarch64-unknown-linux-gnu
+          - os: macos-latest
+            target: x86_64-apple-darwin
+          - os: macos-latest
+            target: aarch64-apple-darwin
+          - os: windows-latest
+            target: x86_64-pc-windows-msvc
+          - os: windows-11-arm
+            target: aarch64-pc-windows-msvc
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Install Rust toolchain and target
+        shell: bash
+        run: |
+          rustup toolchain install
+          rustup target add "${{ matrix.target }}"
+          rustc --version
+
+      - name: Build and upload truenas
+        uses: taiki-e/upload-rust-binary-action@f0d45ae91ee7b8ee928de7a9d04d893a08bcbec6 # v1.30.2
+        with:
+          bin: truenas
+          target: ${{ matrix.target }}
+          include: LICENSE,README.md
+          tar: unix
+          zip: windows
+          checksum: sha256
+          locked: true
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Build and upload truenas-mcp
+        uses: taiki-e/upload-rust-binary-action@f0d45ae91ee7b8ee928de7a9d04d893a08bcbec6 # v1.30.2
+        with:
+          bin: truenas-mcp
+          target: ${{ matrix.target }}
+          include: LICENSE,README.md
+          tar: unix
+          zip: windows
+          checksum: sha256
+          locked: true
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+  homebrew:
+    needs: upload-assets
+    if: github.repository_owner == 'seferino-fernandez'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Checkout Homebrew tap
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: seferino-fernandez/homebrew-tools
+          token: ${{ secrets.HOMEBREW_TAP_TOKEN }}
+          path: homebrew-tools
+
+      - name: Download release checksums
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.event.release.tag_name }}
+        run: |
+          mkdir -p checksums
+          gh release download "${TAG}" --pattern '*.sha256' --dir checksums
+
+      - name: Render and validate Homebrew formulas
+        env:
+          TAG: ${{ github.event.release.tag_name }}
+        run: |
+          mkdir -p homebrew-tools/Formula
+          .github/scripts/homebrew-formula.sh truenas "${TAG}" checksums > homebrew-tools/Formula/truenas.rb
+          .github/scripts/homebrew-formula.sh truenas-mcp "${TAG}" checksums > homebrew-tools/Formula/truenas-mcp.rb
+          ruby -c homebrew-tools/Formula/truenas.rb
+          ruby -c homebrew-tools/Formula/truenas-mcp.rb
+
+      - name: Commit and push Homebrew formulas
+        env:
+          TAG: ${{ github.event.release.tag_name }}
+        run: |
+          cd homebrew-tools
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add Formula/truenas.rb Formula/truenas-mcp.rb
+          if git diff --cached --quiet; then
+            echo "No formula changes to commit."
+            exit 0
+          fi
+          git commit -m "truenas ${TAG}"
+          for attempt in 1 2 3; do
+            if git push origin HEAD; then
+              exit 0
+            fi
+            if [ "${attempt}" -eq 3 ]; then
+              echo "Failed to push Homebrew formulas after 3 attempts." >&2
+              exit 1
+            fi
+            git pull --rebase origin HEAD
+          done

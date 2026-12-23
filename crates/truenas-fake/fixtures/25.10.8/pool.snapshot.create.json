@@ -1,0 +1,325 @@
+{
+  "createtxg": "55",
+  "dataset": "tank/rs-test-snapshots",
+  "id": "tank/rs-test-snapshots@early",
+  "name": "tank/rs-test-snapshots@early",
+  "pool": "tank",
+  "properties": {
+    "acltype": {
+      "parsed": "posix",
+      "rawvalue": "posix",
+      "source": "INHERITED",
+      "value": "posix"
+    },
+    "casesensitivity": {
+      "parsed": "sensitive",
+      "rawvalue": "sensitive",
+      "source": "NONE",
+      "value": "sensitive"
+    },
+    "clones": {
+      "parsed": "",
+      "rawvalue": "",
+      "source": "NONE",
+      "value": ""
+    },
+    "compressratio": {
+      "parsed": "1.00",
+      "rawvalue": "1.00",
+      "source": "NONE",
+      "value": "1.00x"
+    },
+    "context": {
+      "parsed": "none",
+      "rawvalue": "none",
+      "source": "DEFAULT",
+      "value": "none"
+    },
+    "createtxg": {
+      "parsed": "55",
+      "rawvalue": "55",
+      "source": "NONE",
+      "value": "55"
+    },
+    "creation": {
+      "parsed": {
+        "$date": 1796067537000
+      },
+      "rawvalue": "1796067537",
+      "source": "NONE",
+      "value": "Mon Nov 30 11:38 2026"
+    },
+    "defaultgroupobjquota": {
+      "parsed": "0",
+      "rawvalue": "0",
+      "source": "NONE",
+      "value": "0"
+    },
+    "defaultgroupquota": {
+      "parsed": "0",
+      "rawvalue": "0",
+      "source": "NONE",
+      "value": "0"
+    },
+    "defaultprojectobjquota": {
+      "parsed": "0",
+      "rawvalue": "0",
+      "source": "NONE",
+      "value": "0"
+    },
+    "defaultprojectquota": {
+      "parsed": "0",
+      "rawvalue": "0",
+      "source": "NONE",
+      "value": "0"
+    },
+    "defaultuserobjquota": {
+      "parsed": "0",
+      "rawvalue": "0",
+      "source": "NONE",
+      "value": "0"
+    },
+    "defaultuserquota": {
+      "parsed": "0",
+      "rawvalue": "0",
+      "source": "NONE",
+      "value": "0"
+    },
+    "defcontext": {
+      "parsed": "none",
+      "rawvalue": "none",
+      "source": "DEFAULT",
+      "value": "none"
+    },
+    "defer_destroy": {
+      "parsed": "off",
+      "rawvalue": "off",
+      "source": "NONE",
+      "value": "off"
+    },
+    "devices": {
+      "parsed": true,
+      "rawvalue": "on",
+      "source": "DEFAULT",
+      "value": "on"
+    },
+    "encryption": {
+      "parsed": "off",
+      "rawvalue": "off",
+      "source": "DEFAULT",
+      "value": "off"
+    },
+    "encryptionroot": {
+      "parsed": "",
+      "rawvalue": "",
+      "source": "NONE",
+      "value": ""
+    },
+    "exec": {
+      "parsed": true,
+      "rawvalue": "on",
+      "source": "DEFAULT",
+      "value": "on"
+    },
+    "fscontext": {
+      "parsed": "none",
+      "rawvalue": "none",
+      "source": "DEFAULT",
+      "value": "none"
+    },
+    "guid": {
+      "parsed": "5708671164769916993",
+      "rawvalue": "5708671164769916993",
+      "source": "NONE",
+      "value": "5708671164769916993"
+    },
+    "inconsistent": {
+      "parsed": "0",
+      "rawvalue": "0",
+      "source": "NONE",
+      "value": "0"
+    },
+    "ivsetguid": {
+      "parsed": "",
+      "rawvalue": "",
+      "source": "NONE",
+      "value": ""
+    },
+    "keyguid": {
+      "parsed": "",
+      "rawvalue": "",
+      "source": "NONE",
+      "value": ""
+    },
+    "keystatus": {
+      "parsed": "",
+      "rawvalue": "",
+      "source": "NONE",
+      "value": ""
+    },
+    "logicalreferenced": {
+      "parsed": 43520,
+      "rawvalue": "43520",
+      "source": "NONE",
+      "value": "42.5K"
+    },
+    "mlslabel": {
+      "parsed": "none",
+      "rawvalue": "none",
+      "source": "DEFAULT",
+      "value": "none"
+    },
+    "name": {
+      "parsed": "tank/rs-test-snapshots@early",
+      "rawvalue": "tank/rs-test-snapshots@early",
+      "source": "NONE",
+      "value": "tank/rs-test-snapshots@early"
+    },
+    "nbmand": {
+      "parsed": false,
+      "rawvalue": "off",
+      "source": "DEFAULT",
+      "value": "off"
+    },
+    "normalization": {
+      "parsed": "none",
+      "rawvalue": "none",
+      "source": "NONE",
+      "value": "none"
+    },
+    "numclones": {
+      "parsed": "0",
+      "rawvalue": "0",
+      "source": "NONE",
+      "value": "0"
+    },
+    "objsetid": {
+      "parsed": "137",
+      "rawvalue": "137",
+      "source": "NONE",
+      "value": "137"
+    },
+    "prefetch": {
+      "parsed": "all",
+      "rawvalue": "all",
+      "source": "DEFAULT",
+      "value": "all"
+    },
+    "primarycache": {
+      "parsed": "all",
+      "rawvalue": "all",
+      "source": "DEFAULT",
+      "value": "all"
+    },
+    "redact_snaps": {
+      "parsed": "",
+      "rawvalue": "",
+      "source": "NONE",
+      "value": ""
+    },
+    "redacted": {
+      "parsed": "0",
+      "rawvalue": "0",
+      "source": "NONE",
+      "value": "0"
+    },
+    "refcompressratio": {
+      "parsed": "1.00",
+      "rawvalue": "1.00",
+      "source": "NONE",
+      "value": "1.00x"
+    },
+    "referenced": {
+      "parsed": 98304,
+      "rawvalue": "98304",
+      "source": "NONE",
+      "value": "96K"
+    },
+    "remaptxg": {
+      "parsed": "",
+      "rawvalue": "",
+      "source": "NONE",
+      "value": ""
+    },
+    "rootcontext": {
+      "parsed": "none",
+      "rawvalue": "none",
+      "source": "DEFAULT",
+      "value": "none"
+    },
+    "secondarycache": {
+      "parsed": "all",
+      "rawvalue": "all",
+      "source": "DEFAULT",
+      "value": "all"
+    },
+    "setuid": {
+      "parsed": true,
+      "rawvalue": "on",
+      "source": "DEFAULT",
+      "value": "on"
+    },
+    "type": {
+      "parsed": "snapshot",
+      "rawvalue": "snapshot",
+      "source": "NONE",
+      "value": "snapshot"
+    },
+    "unique": {
+      "parsed": "0",
+      "rawvalue": "0",
+      "source": "NONE",
+      "value": "0"
+    },
+    "used": {
+      "parsed": 0,
+      "rawvalue": "0",
+      "source": "NONE",
+      "value": "0B"
+    },
+    "useraccounting": {
+      "parsed": "1",
+      "rawvalue": "1",
+      "source": "NONE",
+      "value": "1"
+    },
+    "userrefs": {
+      "parsed": "0",
+      "rawvalue": "0",
+      "source": "NONE",
+      "value": "0"
+    },
+    "utf8only": {
+      "parsed": false,
+      "rawvalue": "off",
+      "source": "NONE",
+      "value": "off"
+    },
+    "version": {
+      "parsed": 5,
+      "rawvalue": "5",
+      "source": "NONE",
+      "value": "5"
+    },
+    "volsize": {
+      "parsed": null,
+      "rawvalue": "",
+      "source": "NONE",
+      "value": ""
+    },
+    "written": {
+      "parsed": 98304,
+      "rawvalue": "98304",
+      "source": "NONE",
+      "value": "96K"
+    },
+    "xattr": {
+      "parsed": true,
+      "rawvalue": "on",
+      "source": "INHERITED",
+      "value": "on"
+    }
+  },
+  "snapshot_name": "early",
+  "type": "SNAPSHOT"
+}

@@ -1,0 +1,4255 @@
+{
+  "vm.device.bind_choices": {
+    "accepts": [],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "object",
+        "properties": {},
+        "additionalProperties": true
+      }
+    ],
+    "roles": [
+      "READONLY_ADMIN",
+      "SHARING_ADMIN",
+      "VM_DEVICE_READ",
+      "VM_DEVICE_WRITE"
+    ]
+  },
+  "vm.device.convert": {
+    "accepts": [
+      {
+        "_name_": "vm_convert",
+        "_required_": true,
+        "type": "object",
+        "properties": {
+          "destination": {
+            "_name_": "destination",
+            "_required_": true,
+            "type": "string"
+          },
+          "source": {
+            "_name_": "source",
+            "_required_": true,
+            "type": "string"
+          }
+        },
+        "required": [
+          "destination",
+          "source"
+        ],
+        "additionalProperties": false
+      }
+    ],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "boolean"
+      }
+    ],
+    "roles": [
+      "VM_DEVICE_WRITE"
+    ]
+  },
+  "vm.device.create": {
+    "accepts": [
+      {
+        "_name_": "vm_device_create",
+        "_required_": true,
+        "type": "object",
+        "properties": {
+          "attributes": {
+            "_name_": "attributes",
+            "_required_": true,
+            "oneOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "dtype": {
+                    "_name_": "dtype",
+                    "_required_": true,
+                    "type": "string",
+                    "enum": [
+                      "CDROM"
+                    ],
+                    "const": "CDROM"
+                  },
+                  "path": {
+                    "_name_": "path",
+                    "_required_": true,
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "dtype",
+                  "path"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "bind": {
+                    "_name_": "bind",
+                    "_required_": false,
+                    "type": "string"
+                  },
+                  "dtype": {
+                    "_name_": "dtype",
+                    "_required_": true,
+                    "type": "string",
+                    "enum": [
+                      "DISPLAY"
+                    ],
+                    "const": "DISPLAY"
+                  },
+                  "password": {
+                    "_name_": "password",
+                    "_required_": false,
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "port": {
+                    "_name_": "port",
+                    "_required_": false,
+                    "anyOf": [
+                      {
+                        "type": "integer"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "resolution": {
+                    "_name_": "resolution",
+                    "_required_": false,
+                    "type": "string",
+                    "enum": [
+                      "1920x1200",
+                      "1920x1080",
+                      "1600x1200",
+                      "1600x900",
+                      "1400x1050",
+                      "1280x1024",
+                      "1280x720",
+                      "1024x768",
+                      "800x600",
+                      "640x480"
+                    ]
+                  },
+                  "type": {
+                    "_name_": "type",
+                    "_required_": false,
+                    "type": "string",
+                    "enum": [
+                      "SPICE",
+                      "VNC"
+                    ]
+                  },
+                  "wait": {
+                    "_name_": "wait",
+                    "_required_": false,
+                    "type": "boolean"
+                  },
+                  "web": {
+                    "_name_": "web",
+                    "_required_": false,
+                    "type": "boolean"
+                  },
+                  "web_port": {
+                    "_name_": "web_port",
+                    "_required_": false,
+                    "anyOf": [
+                      {
+                        "type": "integer"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "dtype"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "dtype": {
+                    "_name_": "dtype",
+                    "_required_": true,
+                    "type": "string",
+                    "enum": [
+                      "NIC"
+                    ],
+                    "const": "NIC"
+                  },
+                  "mac": {
+                    "_name_": "mac",
+                    "_required_": false,
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "nic_attach": {
+                    "_name_": "nic_attach",
+                    "_required_": false,
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "trust_guest_rx_filters": {
+                    "_name_": "trust_guest_rx_filters",
+                    "_required_": false,
+                    "type": "boolean"
+                  },
+                  "type": {
+                    "_name_": "type",
+                    "_required_": false,
+                    "type": "string",
+                    "enum": [
+                      "E1000",
+                      "VIRTIO"
+                    ]
+                  }
+                },
+                "required": [
+                  "dtype"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "dtype": {
+                    "_name_": "dtype",
+                    "_required_": true,
+                    "type": "string",
+                    "enum": [
+                      "PCI"
+                    ],
+                    "const": "PCI"
+                  },
+                  "pptdev": {
+                    "_name_": "pptdev",
+                    "_required_": true,
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "dtype",
+                  "pptdev"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "boot": {
+                    "_name_": "boot",
+                    "_required_": false,
+                    "type": "boolean"
+                  },
+                  "dtype": {
+                    "_name_": "dtype",
+                    "_required_": true,
+                    "type": "string",
+                    "enum": [
+                      "RAW"
+                    ],
+                    "const": "RAW"
+                  },
+                  "exists": {
+                    "_name_": "exists",
+                    "_required_": false,
+                    "type": "boolean"
+                  },
+                  "iotype": {
+                    "_name_": "iotype",
+                    "_required_": false,
+                    "type": "string",
+                    "enum": [
+                      "NATIVE",
+                      "THREADS",
+                      "IO_URING"
+                    ]
+                  },
+                  "logical_sectorsize": {
+                    "_name_": "logical_sectorsize",
+                    "_required_": false,
+                    "anyOf": [
+                      {
+                        "enum": [
+                          null,
+                          512,
+                          4096
+                        ]
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "path": {
+                    "_name_": "path",
+                    "_required_": true,
+                    "type": "string"
+                  },
+                  "physical_sectorsize": {
+                    "_name_": "physical_sectorsize",
+                    "_required_": false,
+                    "anyOf": [
+                      {
+                        "enum": [
+                          null,
+                          512,
+                          4096
+                        ]
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "serial": {
+                    "_name_": "serial",
+                    "_required_": false,
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "size": {
+                    "_name_": "size",
+                    "_required_": false,
+                    "anyOf": [
+                      {
+                        "type": "integer"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "type": {
+                    "_name_": "type",
+                    "_required_": false,
+                    "type": "string",
+                    "enum": [
+                      "AHCI",
+                      "VIRTIO"
+                    ]
+                  }
+                },
+                "required": [
+                  "dtype",
+                  "path"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "create_zvol": {
+                    "_name_": "create_zvol",
+                    "_required_": false,
+                    "type": "boolean"
+                  },
+                  "dtype": {
+                    "_name_": "dtype",
+                    "_required_": true,
+                    "type": "string",
+                    "enum": [
+                      "DISK"
+                    ],
+                    "const": "DISK"
+                  },
+                  "iotype": {
+                    "_name_": "iotype",
+                    "_required_": false,
+                    "type": "string",
+                    "enum": [
+                      "NATIVE",
+                      "THREADS",
+                      "IO_URING"
+                    ]
+                  },
+                  "logical_sectorsize": {
+                    "_name_": "logical_sectorsize",
+                    "_required_": false,
+                    "anyOf": [
+                      {
+                        "enum": [
+                          null,
+                          512,
+                          4096
+                        ]
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "path": {
+                    "_name_": "path",
+                    "_required_": false,
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "physical_sectorsize": {
+                    "_name_": "physical_sectorsize",
+                    "_required_": false,
+                    "anyOf": [
+                      {
+                        "enum": [
+                          null,
+                          512,
+                          4096
+                        ]
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "serial": {
+                    "_name_": "serial",
+                    "_required_": false,
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "type": {
+                    "_name_": "type",
+                    "_required_": false,
+                    "type": "string",
+                    "enum": [
+                      "AHCI",
+                      "VIRTIO"
+                    ]
+                  },
+                  "zvol_name": {
+                    "_name_": "zvol_name",
+                    "_required_": false,
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "zvol_volsize": {
+                    "_name_": "zvol_volsize",
+                    "_required_": false,
+                    "anyOf": [
+                      {
+                        "type": "integer"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "dtype"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "controller_type": {
+                    "_name_": "controller_type",
+                    "_required_": false,
+                    "type": "string",
+                    "enum": [
+                      "piix3-uhci",
+                      "piix4-uhci",
+                      "ehci",
+                      "ich9-ehci1",
+                      "vt82c686b-uhci",
+                      "pci-ohci",
+                      "nec-xhci",
+                      "qemu-xhci"
+                    ]
+                  },
+                  "device": {
+                    "_name_": "device",
+                    "_required_": false,
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "dtype": {
+                    "_name_": "dtype",
+                    "_required_": true,
+                    "type": "string",
+                    "enum": [
+                      "USB"
+                    ],
+                    "const": "USB"
+                  },
+                  "usb": {
+                    "_name_": "usb",
+                    "_required_": false,
+                    "anyOf": [
+                      {
+                        "type": "object",
+                        "properties": {
+                          "product_id": {
+                            "_name_": "product_id",
+                            "_required_": true,
+                            "type": "string"
+                          },
+                          "vendor_id": {
+                            "_name_": "vendor_id",
+                            "_required_": true,
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "product_id",
+                          "vendor_id"
+                        ],
+                        "additionalProperties": false
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "dtype"
+                ],
+                "additionalProperties": false
+              }
+            ]
+          },
+          "order": {
+            "_name_": "order",
+            "_required_": false,
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "vm": {
+            "_name_": "vm",
+            "_required_": true,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "attributes",
+          "vm"
+        ],
+        "additionalProperties": false
+      }
+    ],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "object",
+        "properties": {
+          "attributes": {
+            "_name_": "attributes",
+            "_required_": true,
+            "oneOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "dtype": {
+                    "_name_": "dtype",
+                    "_required_": true,
+                    "type": "string",
+                    "enum": [
+                      "CDROM"
+                    ],
+                    "const": "CDROM"
+                  },
+                  "path": {
+                    "_name_": "path",
+                    "_required_": true,
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "dtype",
+                  "path"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "bind": {
+                    "_name_": "bind",
+                    "_required_": false,
+                    "type": "string"
+                  },
+                  "dtype": {
+                    "_name_": "dtype",
+                    "_required_": true,
+                    "type": "string",
+                    "enum": [
+                      "DISPLAY"
+                    ],
+                    "const": "DISPLAY"
+                  },
+                  "password": {
+                    "_name_": "password",
+                    "_required_": false,
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "port": {
+                    "_name_": "port",
+                    "_required_": false,
+                    "anyOf": [
+                      {
+                        "type": "integer"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "resolution": {
+                    "_name_": "resolution",
+                    "_required_": false,
+                    "type": "string",
+                    "enum": [
+                      "1920x1200",
+                      "1920x1080",
+                      "1600x1200",
+                      "1600x900",
+                      "1400x1050",
+                      "1280x1024",
+                      "1280x720",
+                      "1024x768",
+                      "800x600",
+                      "640x480"
+                    ]
+                  },
+                  "type": {
+                    "_name_": "type",
+                    "_required_": false,
+                    "type": "string",
+                    "enum": [
+                      "SPICE",
+                      "VNC"
+                    ]
+                  },
+                  "wait": {
+                    "_name_": "wait",
+                    "_required_": false,
+                    "type": "boolean"
+                  },
+                  "web": {
+                    "_name_": "web",
+                    "_required_": false,
+                    "type": "boolean"
+                  },
+                  "web_port": {
+                    "_name_": "web_port",
+                    "_required_": false,
+                    "anyOf": [
+                      {
+                        "type": "integer"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "dtype"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "dtype": {
+                    "_name_": "dtype",
+                    "_required_": true,
+                    "type": "string",
+                    "enum": [
+                      "NIC"
+                    ],
+                    "const": "NIC"
+                  },
+                  "mac": {
+                    "_name_": "mac",
+                    "_required_": false,
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "nic_attach": {
+                    "_name_": "nic_attach",
+                    "_required_": false,
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "trust_guest_rx_filters": {
+                    "_name_": "trust_guest_rx_filters",
+                    "_required_": false,
+                    "type": "boolean"
+                  },
+                  "type": {
+                    "_name_": "type",
+                    "_required_": false,
+                    "type": "string",
+                    "enum": [
+                      "E1000",
+                      "VIRTIO"
+                    ]
+                  }
+                },
+                "required": [
+                  "dtype"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "dtype": {
+                    "_name_": "dtype",
+                    "_required_": true,
+                    "type": "string",
+                    "enum": [
+                      "PCI"
+                    ],
+                    "const": "PCI"
+                  },
+                  "pptdev": {
+                    "_name_": "pptdev",
+                    "_required_": true,
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "dtype",
+                  "pptdev"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "boot": {
+                    "_name_": "boot",
+                    "_required_": false,
+                    "type": "boolean"
+                  },
+                  "dtype": {
+                    "_name_": "dtype",
+                    "_required_": true,
+                    "type": "string",
+                    "enum": [
+                      "RAW"
+                    ],
+                    "const": "RAW"
+                  },
+                  "exists": {
+                    "_name_": "exists",
+                    "_required_": false,
+                    "type": "boolean"
+                  },
+                  "iotype": {
+                    "_name_": "iotype",
+                    "_required_": false,
+                    "type": "string",
+                    "enum": [
+                      "NATIVE",
+                      "THREADS",
+                      "IO_URING"
+                    ]
+                  },
+                  "logical_sectorsize": {
+                    "_name_": "logical_sectorsize",
+                    "_required_": false,
+                    "anyOf": [
+                      {
+                        "enum": [
+                          null,
+                          512,
+                          4096
+                        ]
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "path": {
+                    "_name_": "path",
+                    "_required_": true,
+                    "type": "string"
+                  },
+                  "physical_sectorsize": {
+                    "_name_": "physical_sectorsize",
+                    "_required_": false,
+                    "anyOf": [
+                      {
+                        "enum": [
+                          null,
+                          512,
+                          4096
+                        ]
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "serial": {
+                    "_name_": "serial",
+                    "_required_": false,
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "size": {
+                    "_name_": "size",
+                    "_required_": false,
+                    "anyOf": [
+                      {
+                        "type": "integer"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "type": {
+                    "_name_": "type",
+                    "_required_": false,
+                    "type": "string",
+                    "enum": [
+                      "AHCI",
+                      "VIRTIO"
+                    ]
+                  }
+                },
+                "required": [
+                  "dtype",
+                  "path"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "create_zvol": {
+                    "_name_": "create_zvol",
+                    "_required_": false,
+                    "type": "boolean"
+                  },
+                  "dtype": {
+                    "_name_": "dtype",
+                    "_required_": true,
+                    "type": "string",
+                    "enum": [
+                      "DISK"
+                    ],
+                    "const": "DISK"
+                  },
+                  "iotype": {
+                    "_name_": "iotype",
+                    "_required_": false,
+                    "type": "string",
+                    "enum": [
+                      "NATIVE",
+                      "THREADS",
+                      "IO_URING"
+                    ]
+                  },
+                  "logical_sectorsize": {
+                    "_name_": "logical_sectorsize",
+                    "_required_": false,
+                    "anyOf": [
+                      {
+                        "enum": [
+                          null,
+                          512,
+                          4096
+                        ]
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "path": {
+                    "_name_": "path",
+                    "_required_": false,
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "physical_sectorsize": {
+                    "_name_": "physical_sectorsize",
+                    "_required_": false,
+                    "anyOf": [
+                      {
+                        "enum": [
+                          null,
+                          512,
+                          4096
+                        ]
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "serial": {
+                    "_name_": "serial",
+                    "_required_": false,
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "type": {
+                    "_name_": "type",
+                    "_required_": false,
+                    "type": "string",
+                    "enum": [
+                      "AHCI",
+                      "VIRTIO"
+                    ]
+                  },
+                  "zvol_name": {
+                    "_name_": "zvol_name",
+                    "_required_": false,
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "zvol_volsize": {
+                    "_name_": "zvol_volsize",
+                    "_required_": false,
+                    "anyOf": [
+                      {
+                        "type": "integer"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "dtype"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "controller_type": {
+                    "_name_": "controller_type",
+                    "_required_": false,
+                    "type": "string",
+                    "enum": [
+                      "piix3-uhci",
+                      "piix4-uhci",
+                      "ehci",
+                      "ich9-ehci1",
+                      "vt82c686b-uhci",
+                      "pci-ohci",
+                      "nec-xhci",
+                      "qemu-xhci"
+                    ]
+                  },
+                  "device": {
+                    "_name_": "device",
+                    "_required_": false,
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "dtype": {
+                    "_name_": "dtype",
+                    "_required_": true,
+                    "type": "string",
+                    "enum": [
+                      "USB"
+                    ],
+                    "const": "USB"
+                  },
+                  "usb": {
+                    "_name_": "usb",
+                    "_required_": false,
+                    "anyOf": [
+                      {
+                        "type": "object",
+                        "properties": {
+                          "product_id": {
+                            "_name_": "product_id",
+                            "_required_": true,
+                            "type": "string"
+                          },
+                          "vendor_id": {
+                            "_name_": "vendor_id",
+                            "_required_": true,
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "product_id",
+                          "vendor_id"
+                        ],
+                        "additionalProperties": false
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "dtype"
+                ],
+                "additionalProperties": false
+              }
+            ]
+          },
+          "id": {
+            "_name_": "id",
+            "_required_": true,
+            "type": "integer"
+          },
+          "order": {
+            "_name_": "order",
+            "_required_": true,
+            "type": "integer"
+          },
+          "vm": {
+            "_name_": "vm",
+            "_required_": true,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "attributes",
+          "id",
+          "order",
+          "vm"
+        ],
+        "additionalProperties": false
+      }
+    ],
+    "roles": [
+      "VM_DEVICE_WRITE"
+    ]
+  },
+  "vm.device.delete": {
+    "accepts": [
+      {
+        "_name_": "id",
+        "_required_": true,
+        "type": "integer"
+      },
+      {
+        "_name_": "options",
+        "_required_": false,
+        "type": "object",
+        "properties": {
+          "force": {
+            "_name_": "force",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "raw_file": {
+            "_name_": "raw_file",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "zvol": {
+            "_name_": "zvol",
+            "_required_": false,
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false
+      }
+    ],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "boolean"
+      }
+    ],
+    "roles": [
+      "VM_DEVICE_WRITE"
+    ]
+  },
+  "vm.device.disk_choices": {
+    "accepts": [],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "object",
+        "properties": {},
+        "additionalProperties": true
+      }
+    ],
+    "roles": [
+      "READONLY_ADMIN",
+      "SHARING_ADMIN",
+      "VM_DEVICE_READ",
+      "VM_DEVICE_WRITE"
+    ]
+  },
+  "vm.device.get_instance": {
+    "accepts": [
+      {
+        "_name_": "id",
+        "_required_": true,
+        "type": "integer"
+      },
+      {
+        "_name_": "options",
+        "_required_": false,
+        "type": "object",
+        "properties": {
+          "count": {
+            "_name_": "count",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "extra": {
+            "_name_": "extra",
+            "_required_": false,
+            "type": "object"
+          },
+          "force_sql_filters": {
+            "_name_": "force_sql_filters",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "get": {
+            "_name_": "get",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "limit": {
+            "_name_": "limit",
+            "_required_": false,
+            "type": "integer"
+          },
+          "offset": {
+            "_name_": "offset",
+            "_required_": false,
+            "type": "integer"
+          },
+          "order_by": {
+            "_name_": "order_by",
+            "_required_": false,
+            "type": "array",
+            "items": [
+              {
+                "type": "string"
+              }
+            ]
+          },
+          "select": {
+            "_name_": "select",
+            "_required_": false,
+            "type": "array",
+            "items": [
+              {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "array",
+                    "items": [
+                      {}
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "additionalProperties": false
+      }
+    ],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "object",
+        "properties": {
+          "attributes": {
+            "_name_": "attributes",
+            "_required_": true,
+            "oneOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "dtype": {
+                    "_name_": "dtype",
+                    "_required_": true,
+                    "type": "string",
+                    "enum": [
+                      "CDROM"
+                    ],
+                    "const": "CDROM"
+                  },
+                  "path": {
+                    "_name_": "path",
+                    "_required_": true,
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "dtype",
+                  "path"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "bind": {
+                    "_name_": "bind",
+                    "_required_": false,
+                    "type": "string"
+                  },
+                  "dtype": {
+                    "_name_": "dtype",
+                    "_required_": true,
+                    "type": "string",
+                    "enum": [
+                      "DISPLAY"
+                    ],
+                    "const": "DISPLAY"
+                  },
+                  "password": {
+                    "_name_": "password",
+                    "_required_": false,
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "port": {
+                    "_name_": "port",
+                    "_required_": false,
+                    "anyOf": [
+                      {
+                        "type": "integer"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "resolution": {
+                    "_name_": "resolution",
+                    "_required_": false,
+                    "type": "string",
+                    "enum": [
+                      "1920x1200",
+                      "1920x1080",
+                      "1600x1200",
+                      "1600x900",
+                      "1400x1050",
+                      "1280x1024",
+                      "1280x720",
+                      "1024x768",
+                      "800x600",
+                      "640x480"
+                    ]
+                  },
+                  "type": {
+                    "_name_": "type",
+                    "_required_": false,
+                    "type": "string",
+                    "enum": [
+                      "SPICE",
+                      "VNC"
+                    ]
+                  },
+                  "wait": {
+                    "_name_": "wait",
+                    "_required_": false,
+                    "type": "boolean"
+                  },
+                  "web": {
+                    "_name_": "web",
+                    "_required_": false,
+                    "type": "boolean"
+                  },
+                  "web_port": {
+                    "_name_": "web_port",
+                    "_required_": false,
+                    "anyOf": [
+                      {
+                        "type": "integer"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "dtype"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "dtype": {
+                    "_name_": "dtype",
+                    "_required_": true,
+                    "type": "string",
+                    "enum": [
+                      "NIC"
+                    ],
+                    "const": "NIC"
+                  },
+                  "mac": {
+                    "_name_": "mac",
+                    "_required_": false,
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "nic_attach": {
+                    "_name_": "nic_attach",
+                    "_required_": false,
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "trust_guest_rx_filters": {
+                    "_name_": "trust_guest_rx_filters",
+                    "_required_": false,
+                    "type": "boolean"
+                  },
+                  "type": {
+                    "_name_": "type",
+                    "_required_": false,
+                    "type": "string",
+                    "enum": [
+                      "E1000",
+                      "VIRTIO"
+                    ]
+                  }
+                },
+                "required": [
+                  "dtype"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "dtype": {
+                    "_name_": "dtype",
+                    "_required_": true,
+                    "type": "string",
+                    "enum": [
+                      "PCI"
+                    ],
+                    "const": "PCI"
+                  },
+                  "pptdev": {
+                    "_name_": "pptdev",
+                    "_required_": true,
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "dtype",
+                  "pptdev"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "boot": {
+                    "_name_": "boot",
+                    "_required_": false,
+                    "type": "boolean"
+                  },
+                  "dtype": {
+                    "_name_": "dtype",
+                    "_required_": true,
+                    "type": "string",
+                    "enum": [
+                      "RAW"
+                    ],
+                    "const": "RAW"
+                  },
+                  "exists": {
+                    "_name_": "exists",
+                    "_required_": false,
+                    "type": "boolean"
+                  },
+                  "iotype": {
+                    "_name_": "iotype",
+                    "_required_": false,
+                    "type": "string",
+                    "enum": [
+                      "NATIVE",
+                      "THREADS",
+                      "IO_URING"
+                    ]
+                  },
+                  "logical_sectorsize": {
+                    "_name_": "logical_sectorsize",
+                    "_required_": false,
+                    "anyOf": [
+                      {
+                        "enum": [
+                          null,
+                          512,
+                          4096
+                        ]
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "path": {
+                    "_name_": "path",
+                    "_required_": true,
+                    "type": "string"
+                  },
+                  "physical_sectorsize": {
+                    "_name_": "physical_sectorsize",
+                    "_required_": false,
+                    "anyOf": [
+                      {
+                        "enum": [
+                          null,
+                          512,
+                          4096
+                        ]
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "serial": {
+                    "_name_": "serial",
+                    "_required_": false,
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "size": {
+                    "_name_": "size",
+                    "_required_": false,
+                    "anyOf": [
+                      {
+                        "type": "integer"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "type": {
+                    "_name_": "type",
+                    "_required_": false,
+                    "type": "string",
+                    "enum": [
+                      "AHCI",
+                      "VIRTIO"
+                    ]
+                  }
+                },
+                "required": [
+                  "dtype",
+                  "path"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "create_zvol": {
+                    "_name_": "create_zvol",
+                    "_required_": false,
+                    "type": "boolean"
+                  },
+                  "dtype": {
+                    "_name_": "dtype",
+                    "_required_": true,
+                    "type": "string",
+                    "enum": [
+                      "DISK"
+                    ],
+                    "const": "DISK"
+                  },
+                  "iotype": {
+                    "_name_": "iotype",
+                    "_required_": false,
+                    "type": "string",
+                    "enum": [
+                      "NATIVE",
+                      "THREADS",
+                      "IO_URING"
+                    ]
+                  },
+                  "logical_sectorsize": {
+                    "_name_": "logical_sectorsize",
+                    "_required_": false,
+                    "anyOf": [
+                      {
+                        "enum": [
+                          null,
+                          512,
+                          4096
+                        ]
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "path": {
+                    "_name_": "path",
+                    "_required_": false,
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "physical_sectorsize": {
+                    "_name_": "physical_sectorsize",
+                    "_required_": false,
+                    "anyOf": [
+                      {
+                        "enum": [
+                          null,
+                          512,
+                          4096
+                        ]
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "serial": {
+                    "_name_": "serial",
+                    "_required_": false,
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "type": {
+                    "_name_": "type",
+                    "_required_": false,
+                    "type": "string",
+                    "enum": [
+                      "AHCI",
+                      "VIRTIO"
+                    ]
+                  },
+                  "zvol_name": {
+                    "_name_": "zvol_name",
+                    "_required_": false,
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "zvol_volsize": {
+                    "_name_": "zvol_volsize",
+                    "_required_": false,
+                    "anyOf": [
+                      {
+                        "type": "integer"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "dtype"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "controller_type": {
+                    "_name_": "controller_type",
+                    "_required_": false,
+                    "type": "string",
+                    "enum": [
+                      "piix3-uhci",
+                      "piix4-uhci",
+                      "ehci",
+                      "ich9-ehci1",
+                      "vt82c686b-uhci",
+                      "pci-ohci",
+                      "nec-xhci",
+                      "qemu-xhci"
+                    ]
+                  },
+                  "device": {
+                    "_name_": "device",
+                    "_required_": false,
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "dtype": {
+                    "_name_": "dtype",
+                    "_required_": true,
+                    "type": "string",
+                    "enum": [
+                      "USB"
+                    ],
+                    "const": "USB"
+                  },
+                  "usb": {
+                    "_name_": "usb",
+                    "_required_": false,
+                    "anyOf": [
+                      {
+                        "type": "object",
+                        "properties": {
+                          "product_id": {
+                            "_name_": "product_id",
+                            "_required_": true,
+                            "type": "string"
+                          },
+                          "vendor_id": {
+                            "_name_": "vendor_id",
+                            "_required_": true,
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "product_id",
+                          "vendor_id"
+                        ],
+                        "additionalProperties": false
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "dtype"
+                ],
+                "additionalProperties": false
+              }
+            ]
+          },
+          "id": {
+            "_name_": "id",
+            "_required_": true,
+            "type": "integer"
+          },
+          "order": {
+            "_name_": "order",
+            "_required_": true,
+            "type": "integer"
+          },
+          "vm": {
+            "_name_": "vm",
+            "_required_": true,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "attributes",
+          "id",
+          "order",
+          "vm"
+        ],
+        "additionalProperties": false
+      }
+    ],
+    "roles": [
+      "READONLY_ADMIN",
+      "SHARING_ADMIN",
+      "VM_DEVICE_READ",
+      "VM_DEVICE_WRITE"
+    ]
+  },
+  "vm.device.iommu_enabled": {
+    "accepts": [],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "boolean"
+      }
+    ],
+    "roles": [
+      "READONLY_ADMIN",
+      "SHARING_ADMIN",
+      "VM_DEVICE_READ",
+      "VM_DEVICE_WRITE"
+    ]
+  },
+  "vm.device.iotype_choices": {
+    "accepts": [],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "object",
+        "properties": {
+          "IO_URING": {
+            "_name_": "IO_URING",
+            "_required_": false,
+            "type": "string"
+          },
+          "NATIVE": {
+            "_name_": "NATIVE",
+            "_required_": false,
+            "type": "string"
+          },
+          "THREADS": {
+            "_name_": "THREADS",
+            "_required_": false,
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      }
+    ],
+    "roles": [
+      "READONLY_ADMIN",
+      "SHARING_ADMIN",
+      "VM_DEVICE_READ",
+      "VM_DEVICE_WRITE"
+    ]
+  },
+  "vm.device.nic_attach_choices": {
+    "accepts": [],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "object",
+        "properties": {},
+        "additionalProperties": true
+      }
+    ],
+    "roles": [
+      "READONLY_ADMIN",
+      "SHARING_ADMIN",
+      "VM_DEVICE_READ",
+      "VM_DEVICE_WRITE"
+    ]
+  },
+  "vm.device.passthrough_device": {
+    "accepts": [
+      {
+        "_name_": "device",
+        "_required_": true,
+        "type": "string"
+      }
+    ],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "object",
+        "properties": {
+          "available": {
+            "_name_": "available",
+            "_required_": true,
+            "type": "boolean"
+          },
+          "capability": {
+            "_name_": "capability",
+            "_required_": true,
+            "type": "object",
+            "properties": {
+              "bus": {
+                "_name_": "bus",
+                "_required_": true,
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "class": {
+                "_name_": "class",
+                "_required_": true,
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "domain": {
+                "_name_": "domain",
+                "_required_": true,
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "function": {
+                "_name_": "function",
+                "_required_": true,
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "product": {
+                "_name_": "product",
+                "_required_": true,
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "slot": {
+                "_name_": "slot",
+                "_required_": true,
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "vendor": {
+                "_name_": "vendor",
+                "_required_": true,
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            },
+            "required": [
+              "bus",
+              "class",
+              "domain",
+              "function",
+              "product",
+              "slot",
+              "vendor"
+            ],
+            "additionalProperties": false
+          },
+          "controller_type": {
+            "_name_": "controller_type",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "critical": {
+            "_name_": "critical",
+            "_required_": true,
+            "type": "boolean"
+          },
+          "description": {
+            "_name_": "description",
+            "_required_": true,
+            "type": "string"
+          },
+          "device_path": {
+            "_name_": "device_path",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "drivers": {
+            "_name_": "drivers",
+            "_required_": true,
+            "type": "array",
+            "items": [
+              {
+                "type": "string"
+              }
+            ]
+          },
+          "error": {
+            "_name_": "error",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "iommu_group": {
+            "_name_": "iommu_group",
+            "_required_": false,
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "addresses": {
+                    "_name_": "addresses",
+                    "_required_": true,
+                    "type": "array",
+                    "items": [
+                      {
+                        "type": "object",
+                        "properties": {
+                          "bus": {
+                            "_name_": "bus",
+                            "_required_": true,
+                            "type": "string"
+                          },
+                          "domain": {
+                            "_name_": "domain",
+                            "_required_": true,
+                            "type": "string"
+                          },
+                          "function": {
+                            "_name_": "function",
+                            "_required_": true,
+                            "type": "string"
+                          },
+                          "slot": {
+                            "_name_": "slot",
+                            "_required_": true,
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "bus",
+                          "domain",
+                          "function",
+                          "slot"
+                        ],
+                        "additionalProperties": false
+                      }
+                    ]
+                  },
+                  "number": {
+                    "_name_": "number",
+                    "_required_": true,
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "addresses",
+                  "number"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "reset_mechanism_defined": {
+            "_name_": "reset_mechanism_defined",
+            "_required_": true,
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "available",
+          "capability",
+          "controller_type",
+          "critical",
+          "description",
+          "device_path",
+          "drivers",
+          "error",
+          "reset_mechanism_defined"
+        ],
+        "additionalProperties": false
+      }
+    ],
+    "roles": [
+      "READONLY_ADMIN",
+      "SHARING_ADMIN",
+      "VM_DEVICE_READ",
+      "VM_DEVICE_WRITE"
+    ]
+  },
+  "vm.device.passthrough_device_choices": {
+    "accepts": [],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "object",
+        "additionalProperties": {
+          "type": "object",
+          "properties": {
+            "available": {
+              "_name_": "available",
+              "_required_": true,
+              "type": "boolean"
+            },
+            "capability": {
+              "_name_": "capability",
+              "_required_": true,
+              "type": "object",
+              "properties": {
+                "bus": {
+                  "_name_": "bus",
+                  "_required_": true,
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "class": {
+                  "_name_": "class",
+                  "_required_": true,
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "domain": {
+                  "_name_": "domain",
+                  "_required_": true,
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "function": {
+                  "_name_": "function",
+                  "_required_": true,
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "product": {
+                  "_name_": "product",
+                  "_required_": true,
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "slot": {
+                  "_name_": "slot",
+                  "_required_": true,
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "vendor": {
+                  "_name_": "vendor",
+                  "_required_": true,
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "bus",
+                "class",
+                "domain",
+                "function",
+                "product",
+                "slot",
+                "vendor"
+              ],
+              "additionalProperties": false
+            },
+            "controller_type": {
+              "_name_": "controller_type",
+              "_required_": true,
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "critical": {
+              "_name_": "critical",
+              "_required_": true,
+              "type": "boolean"
+            },
+            "description": {
+              "_name_": "description",
+              "_required_": true,
+              "type": "string"
+            },
+            "device_path": {
+              "_name_": "device_path",
+              "_required_": true,
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "drivers": {
+              "_name_": "drivers",
+              "_required_": true,
+              "type": "array",
+              "items": [
+                {
+                  "type": "string"
+                }
+              ]
+            },
+            "error": {
+              "_name_": "error",
+              "_required_": true,
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "iommu_group": {
+              "_name_": "iommu_group",
+              "_required_": false,
+              "anyOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "addresses": {
+                      "_name_": "addresses",
+                      "_required_": true,
+                      "type": "array",
+                      "items": [
+                        {
+                          "type": "object",
+                          "properties": {
+                            "bus": {
+                              "_name_": "bus",
+                              "_required_": true,
+                              "type": "string"
+                            },
+                            "domain": {
+                              "_name_": "domain",
+                              "_required_": true,
+                              "type": "string"
+                            },
+                            "function": {
+                              "_name_": "function",
+                              "_required_": true,
+                              "type": "string"
+                            },
+                            "slot": {
+                              "_name_": "slot",
+                              "_required_": true,
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "bus",
+                            "domain",
+                            "function",
+                            "slot"
+                          ],
+                          "additionalProperties": false
+                        }
+                      ]
+                    },
+                    "number": {
+                      "_name_": "number",
+                      "_required_": true,
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "addresses",
+                    "number"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "reset_mechanism_defined": {
+              "_name_": "reset_mechanism_defined",
+              "_required_": true,
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "available",
+            "capability",
+            "controller_type",
+            "critical",
+            "description",
+            "device_path",
+            "drivers",
+            "error",
+            "reset_mechanism_defined"
+          ],
+          "additionalProperties": false
+        }
+      }
+    ],
+    "roles": [
+      "READONLY_ADMIN",
+      "SHARING_ADMIN",
+      "VM_DEVICE_READ",
+      "VM_DEVICE_WRITE"
+    ]
+  },
+  "vm.device.pptdev_choices": {
+    "accepts": [],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "object",
+        "additionalProperties": {
+          "type": "object",
+          "properties": {
+            "available": {
+              "_name_": "available",
+              "_required_": true,
+              "type": "boolean"
+            },
+            "capability": {
+              "_name_": "capability",
+              "_required_": true,
+              "type": "object",
+              "properties": {
+                "bus": {
+                  "_name_": "bus",
+                  "_required_": true,
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "class": {
+                  "_name_": "class",
+                  "_required_": true,
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "domain": {
+                  "_name_": "domain",
+                  "_required_": true,
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "function": {
+                  "_name_": "function",
+                  "_required_": true,
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "product": {
+                  "_name_": "product",
+                  "_required_": true,
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "slot": {
+                  "_name_": "slot",
+                  "_required_": true,
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "vendor": {
+                  "_name_": "vendor",
+                  "_required_": true,
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "bus",
+                "class",
+                "domain",
+                "function",
+                "product",
+                "slot",
+                "vendor"
+              ],
+              "additionalProperties": false
+            },
+            "controller_type": {
+              "_name_": "controller_type",
+              "_required_": true,
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "critical": {
+              "_name_": "critical",
+              "_required_": true,
+              "type": "boolean"
+            },
+            "description": {
+              "_name_": "description",
+              "_required_": true,
+              "type": "string"
+            },
+            "device_path": {
+              "_name_": "device_path",
+              "_required_": true,
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "drivers": {
+              "_name_": "drivers",
+              "_required_": true,
+              "type": "array",
+              "items": [
+                {
+                  "type": "string"
+                }
+              ]
+            },
+            "error": {
+              "_name_": "error",
+              "_required_": true,
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "iommu_group": {
+              "_name_": "iommu_group",
+              "_required_": false,
+              "anyOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "addresses": {
+                      "_name_": "addresses",
+                      "_required_": true,
+                      "type": "array",
+                      "items": [
+                        {
+                          "type": "object",
+                          "properties": {
+                            "bus": {
+                              "_name_": "bus",
+                              "_required_": true,
+                              "type": "string"
+                            },
+                            "domain": {
+                              "_name_": "domain",
+                              "_required_": true,
+                              "type": "string"
+                            },
+                            "function": {
+                              "_name_": "function",
+                              "_required_": true,
+                              "type": "string"
+                            },
+                            "slot": {
+                              "_name_": "slot",
+                              "_required_": true,
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "bus",
+                            "domain",
+                            "function",
+                            "slot"
+                          ],
+                          "additionalProperties": false
+                        }
+                      ]
+                    },
+                    "number": {
+                      "_name_": "number",
+                      "_required_": true,
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "addresses",
+                    "number"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "reset_mechanism_defined": {
+              "_name_": "reset_mechanism_defined",
+              "_required_": true,
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "available",
+            "capability",
+            "controller_type",
+            "critical",
+            "description",
+            "device_path",
+            "drivers",
+            "error",
+            "reset_mechanism_defined"
+          ],
+          "additionalProperties": false
+        }
+      }
+    ],
+    "roles": [
+      "READONLY_ADMIN",
+      "SHARING_ADMIN",
+      "VM_DEVICE_READ",
+      "VM_DEVICE_WRITE"
+    ]
+  },
+  "vm.device.query": {
+    "accepts": [
+      {
+        "_name_": "filters",
+        "_required_": false,
+        "type": "array",
+        "items": [
+          {}
+        ]
+      },
+      {
+        "_name_": "options",
+        "_required_": false,
+        "type": "object",
+        "properties": {
+          "count": {
+            "_name_": "count",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "extra": {
+            "_name_": "extra",
+            "_required_": false,
+            "type": "object"
+          },
+          "force_sql_filters": {
+            "_name_": "force_sql_filters",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "get": {
+            "_name_": "get",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "limit": {
+            "_name_": "limit",
+            "_required_": false,
+            "type": "integer"
+          },
+          "offset": {
+            "_name_": "offset",
+            "_required_": false,
+            "type": "integer"
+          },
+          "order_by": {
+            "_name_": "order_by",
+            "_required_": false,
+            "type": "array",
+            "items": [
+              {
+                "type": "string"
+              }
+            ]
+          },
+          "select": {
+            "_name_": "select",
+            "_required_": false,
+            "type": "array",
+            "items": [
+              {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "array",
+                    "items": [
+                      {}
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "additionalProperties": false
+      }
+    ],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "anyOf": [
+          {
+            "type": "array",
+            "items": [
+              {
+                "type": "object",
+                "properties": {
+                  "attributes": {
+                    "_name_": "attributes",
+                    "_required_": false,
+                    "oneOf": [
+                      {
+                        "type": "object",
+                        "properties": {
+                          "dtype": {
+                            "_name_": "dtype",
+                            "_required_": true,
+                            "type": "string",
+                            "enum": [
+                              "CDROM"
+                            ],
+                            "const": "CDROM"
+                          },
+                          "path": {
+                            "_name_": "path",
+                            "_required_": true,
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "dtype",
+                          "path"
+                        ],
+                        "additionalProperties": false
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "bind": {
+                            "_name_": "bind",
+                            "_required_": false,
+                            "type": "string"
+                          },
+                          "dtype": {
+                            "_name_": "dtype",
+                            "_required_": true,
+                            "type": "string",
+                            "enum": [
+                              "DISPLAY"
+                            ],
+                            "const": "DISPLAY"
+                          },
+                          "password": {
+                            "_name_": "password",
+                            "_required_": false,
+                            "anyOf": [
+                              {
+                                "type": "string"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "port": {
+                            "_name_": "port",
+                            "_required_": false,
+                            "anyOf": [
+                              {
+                                "type": "integer"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "resolution": {
+                            "_name_": "resolution",
+                            "_required_": false,
+                            "type": "string",
+                            "enum": [
+                              "1920x1200",
+                              "1920x1080",
+                              "1600x1200",
+                              "1600x900",
+                              "1400x1050",
+                              "1280x1024",
+                              "1280x720",
+                              "1024x768",
+                              "800x600",
+                              "640x480"
+                            ]
+                          },
+                          "type": {
+                            "_name_": "type",
+                            "_required_": false,
+                            "type": "string",
+                            "enum": [
+                              "SPICE",
+                              "VNC"
+                            ]
+                          },
+                          "wait": {
+                            "_name_": "wait",
+                            "_required_": false,
+                            "type": "boolean"
+                          },
+                          "web": {
+                            "_name_": "web",
+                            "_required_": false,
+                            "type": "boolean"
+                          },
+                          "web_port": {
+                            "_name_": "web_port",
+                            "_required_": false,
+                            "anyOf": [
+                              {
+                                "type": "integer"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          }
+                        },
+                        "required": [
+                          "dtype"
+                        ],
+                        "additionalProperties": false
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "dtype": {
+                            "_name_": "dtype",
+                            "_required_": true,
+                            "type": "string",
+                            "enum": [
+                              "NIC"
+                            ],
+                            "const": "NIC"
+                          },
+                          "mac": {
+                            "_name_": "mac",
+                            "_required_": false,
+                            "anyOf": [
+                              {
+                                "type": "string"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "nic_attach": {
+                            "_name_": "nic_attach",
+                            "_required_": false,
+                            "anyOf": [
+                              {
+                                "type": "string"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "trust_guest_rx_filters": {
+                            "_name_": "trust_guest_rx_filters",
+                            "_required_": false,
+                            "type": "boolean"
+                          },
+                          "type": {
+                            "_name_": "type",
+                            "_required_": false,
+                            "type": "string",
+                            "enum": [
+                              "E1000",
+                              "VIRTIO"
+                            ]
+                          }
+                        },
+                        "required": [
+                          "dtype"
+                        ],
+                        "additionalProperties": false
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "dtype": {
+                            "_name_": "dtype",
+                            "_required_": true,
+                            "type": "string",
+                            "enum": [
+                              "PCI"
+                            ],
+                            "const": "PCI"
+                          },
+                          "pptdev": {
+                            "_name_": "pptdev",
+                            "_required_": true,
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "dtype",
+                          "pptdev"
+                        ],
+                        "additionalProperties": false
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "boot": {
+                            "_name_": "boot",
+                            "_required_": false,
+                            "type": "boolean"
+                          },
+                          "dtype": {
+                            "_name_": "dtype",
+                            "_required_": true,
+                            "type": "string",
+                            "enum": [
+                              "RAW"
+                            ],
+                            "const": "RAW"
+                          },
+                          "exists": {
+                            "_name_": "exists",
+                            "_required_": false,
+                            "type": "boolean"
+                          },
+                          "iotype": {
+                            "_name_": "iotype",
+                            "_required_": false,
+                            "type": "string",
+                            "enum": [
+                              "NATIVE",
+                              "THREADS",
+                              "IO_URING"
+                            ]
+                          },
+                          "logical_sectorsize": {
+                            "_name_": "logical_sectorsize",
+                            "_required_": false,
+                            "anyOf": [
+                              {
+                                "enum": [
+                                  null,
+                                  512,
+                                  4096
+                                ]
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "path": {
+                            "_name_": "path",
+                            "_required_": true,
+                            "type": "string"
+                          },
+                          "physical_sectorsize": {
+                            "_name_": "physical_sectorsize",
+                            "_required_": false,
+                            "anyOf": [
+                              {
+                                "enum": [
+                                  null,
+                                  512,
+                                  4096
+                                ]
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "serial": {
+                            "_name_": "serial",
+                            "_required_": false,
+                            "anyOf": [
+                              {
+                                "type": "string"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "size": {
+                            "_name_": "size",
+                            "_required_": false,
+                            "anyOf": [
+                              {
+                                "type": "integer"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "type": {
+                            "_name_": "type",
+                            "_required_": false,
+                            "type": "string",
+                            "enum": [
+                              "AHCI",
+                              "VIRTIO"
+                            ]
+                          }
+                        },
+                        "required": [
+                          "dtype",
+                          "path"
+                        ],
+                        "additionalProperties": false
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "create_zvol": {
+                            "_name_": "create_zvol",
+                            "_required_": false,
+                            "type": "boolean"
+                          },
+                          "dtype": {
+                            "_name_": "dtype",
+                            "_required_": true,
+                            "type": "string",
+                            "enum": [
+                              "DISK"
+                            ],
+                            "const": "DISK"
+                          },
+                          "iotype": {
+                            "_name_": "iotype",
+                            "_required_": false,
+                            "type": "string",
+                            "enum": [
+                              "NATIVE",
+                              "THREADS",
+                              "IO_URING"
+                            ]
+                          },
+                          "logical_sectorsize": {
+                            "_name_": "logical_sectorsize",
+                            "_required_": false,
+                            "anyOf": [
+                              {
+                                "enum": [
+                                  null,
+                                  512,
+                                  4096
+                                ]
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "path": {
+                            "_name_": "path",
+                            "_required_": false,
+                            "anyOf": [
+                              {
+                                "type": "string"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "physical_sectorsize": {
+                            "_name_": "physical_sectorsize",
+                            "_required_": false,
+                            "anyOf": [
+                              {
+                                "enum": [
+                                  null,
+                                  512,
+                                  4096
+                                ]
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "serial": {
+                            "_name_": "serial",
+                            "_required_": false,
+                            "anyOf": [
+                              {
+                                "type": "string"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "type": {
+                            "_name_": "type",
+                            "_required_": false,
+                            "type": "string",
+                            "enum": [
+                              "AHCI",
+                              "VIRTIO"
+                            ]
+                          },
+                          "zvol_name": {
+                            "_name_": "zvol_name",
+                            "_required_": false,
+                            "anyOf": [
+                              {
+                                "type": "string"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "zvol_volsize": {
+                            "_name_": "zvol_volsize",
+                            "_required_": false,
+                            "anyOf": [
+                              {
+                                "type": "integer"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          }
+                        },
+                        "required": [
+                          "dtype"
+                        ],
+                        "additionalProperties": false
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "controller_type": {
+                            "_name_": "controller_type",
+                            "_required_": false,
+                            "type": "string",
+                            "enum": [
+                              "piix3-uhci",
+                              "piix4-uhci",
+                              "ehci",
+                              "ich9-ehci1",
+                              "vt82c686b-uhci",
+                              "pci-ohci",
+                              "nec-xhci",
+                              "qemu-xhci"
+                            ]
+                          },
+                          "device": {
+                            "_name_": "device",
+                            "_required_": false,
+                            "anyOf": [
+                              {
+                                "type": "string"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "dtype": {
+                            "_name_": "dtype",
+                            "_required_": true,
+                            "type": "string",
+                            "enum": [
+                              "USB"
+                            ],
+                            "const": "USB"
+                          },
+                          "usb": {
+                            "_name_": "usb",
+                            "_required_": false,
+                            "anyOf": [
+                              {
+                                "type": "object",
+                                "properties": {
+                                  "product_id": {
+                                    "_name_": "product_id",
+                                    "_required_": true,
+                                    "type": "string"
+                                  },
+                                  "vendor_id": {
+                                    "_name_": "vendor_id",
+                                    "_required_": true,
+                                    "type": "string"
+                                  }
+                                },
+                                "required": [
+                                  "product_id",
+                                  "vendor_id"
+                                ],
+                                "additionalProperties": false
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          }
+                        },
+                        "required": [
+                          "dtype"
+                        ],
+                        "additionalProperties": false
+                      }
+                    ]
+                  },
+                  "id": {
+                    "_name_": "id",
+                    "_required_": false,
+                    "type": "integer"
+                  },
+                  "order": {
+                    "_name_": "order",
+                    "_required_": false,
+                    "type": "integer"
+                  },
+                  "vm": {
+                    "_name_": "vm",
+                    "_required_": false,
+                    "type": "integer"
+                  }
+                },
+                "additionalProperties": false
+              }
+            ]
+          },
+          {
+            "type": "object",
+            "properties": {
+              "attributes": {
+                "_name_": "attributes",
+                "_required_": false,
+                "oneOf": [
+                  {},
+                  {},
+                  {},
+                  {},
+                  {},
+                  {},
+                  {}
+                ]
+              },
+              "id": {
+                "_name_": "id",
+                "_required_": false,
+                "type": "integer"
+              },
+              "order": {
+                "_name_": "order",
+                "_required_": false,
+                "type": "integer"
+              },
+              "vm": {
+                "_name_": "vm",
+                "_required_": false,
+                "type": "integer"
+              }
+            },
+            "additionalProperties": false
+          },
+          {
+            "type": "integer"
+          }
+        ]
+      }
+    ],
+    "roles": [
+      "READONLY_ADMIN",
+      "SHARING_ADMIN",
+      "VM_DEVICE_READ",
+      "VM_DEVICE_WRITE"
+    ]
+  },
+  "vm.device.update": {
+    "accepts": [
+      {
+        "_name_": "id",
+        "_required_": true,
+        "type": "integer"
+      },
+      {
+        "_name_": "vm_device_update",
+        "_required_": true,
+        "type": "object",
+        "properties": {
+          "attributes": {
+            "_name_": "attributes",
+            "_required_": false,
+            "type": "object"
+          },
+          "order": {
+            "_name_": "order",
+            "_required_": false,
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "vm": {
+            "_name_": "vm",
+            "_required_": false,
+            "type": "integer"
+          }
+        },
+        "additionalProperties": false
+      }
+    ],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "object",
+        "properties": {
+          "attributes": {
+            "_name_": "attributes",
+            "_required_": true,
+            "oneOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "dtype": {
+                    "_name_": "dtype",
+                    "_required_": true,
+                    "type": "string",
+                    "enum": [
+                      "CDROM"
+                    ],
+                    "const": "CDROM"
+                  },
+                  "path": {
+                    "_name_": "path",
+                    "_required_": true,
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "dtype",
+                  "path"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "bind": {
+                    "_name_": "bind",
+                    "_required_": false,
+                    "type": "string"
+                  },
+                  "dtype": {
+                    "_name_": "dtype",
+                    "_required_": true,
+                    "type": "string",
+                    "enum": [
+                      "DISPLAY"
+                    ],
+                    "const": "DISPLAY"
+                  },
+                  "password": {
+                    "_name_": "password",
+                    "_required_": false,
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "port": {
+                    "_name_": "port",
+                    "_required_": false,
+                    "anyOf": [
+                      {
+                        "type": "integer"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "resolution": {
+                    "_name_": "resolution",
+                    "_required_": false,
+                    "type": "string",
+                    "enum": [
+                      "1920x1200",
+                      "1920x1080",
+                      "1600x1200",
+                      "1600x900",
+                      "1400x1050",
+                      "1280x1024",
+                      "1280x720",
+                      "1024x768",
+                      "800x600",
+                      "640x480"
+                    ]
+                  },
+                  "type": {
+                    "_name_": "type",
+                    "_required_": false,
+                    "type": "string",
+                    "enum": [
+                      "SPICE",
+                      "VNC"
+                    ]
+                  },
+                  "wait": {
+                    "_name_": "wait",
+                    "_required_": false,
+                    "type": "boolean"
+                  },
+                  "web": {
+                    "_name_": "web",
+                    "_required_": false,
+                    "type": "boolean"
+                  },
+                  "web_port": {
+                    "_name_": "web_port",
+                    "_required_": false,
+                    "anyOf": [
+                      {
+                        "type": "integer"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "dtype"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "dtype": {
+                    "_name_": "dtype",
+                    "_required_": true,
+                    "type": "string",
+                    "enum": [
+                      "NIC"
+                    ],
+                    "const": "NIC"
+                  },
+                  "mac": {
+                    "_name_": "mac",
+                    "_required_": false,
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "nic_attach": {
+                    "_name_": "nic_attach",
+                    "_required_": false,
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "trust_guest_rx_filters": {
+                    "_name_": "trust_guest_rx_filters",
+                    "_required_": false,
+                    "type": "boolean"
+                  },
+                  "type": {
+                    "_name_": "type",
+                    "_required_": false,
+                    "type": "string",
+                    "enum": [
+                      "E1000",
+                      "VIRTIO"
+                    ]
+                  }
+                },
+                "required": [
+                  "dtype"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "dtype": {
+                    "_name_": "dtype",
+                    "_required_": true,
+                    "type": "string",
+                    "enum": [
+                      "PCI"
+                    ],
+                    "const": "PCI"
+                  },
+                  "pptdev": {
+                    "_name_": "pptdev",
+                    "_required_": true,
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "dtype",
+                  "pptdev"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "boot": {
+                    "_name_": "boot",
+                    "_required_": false,
+                    "type": "boolean"
+                  },
+                  "dtype": {
+                    "_name_": "dtype",
+                    "_required_": true,
+                    "type": "string",
+                    "enum": [
+                      "RAW"
+                    ],
+                    "const": "RAW"
+                  },
+                  "exists": {
+                    "_name_": "exists",
+                    "_required_": false,
+                    "type": "boolean"
+                  },
+                  "iotype": {
+                    "_name_": "iotype",
+                    "_required_": false,
+                    "type": "string",
+                    "enum": [
+                      "NATIVE",
+                      "THREADS",
+                      "IO_URING"
+                    ]
+                  },
+                  "logical_sectorsize": {
+                    "_name_": "logical_sectorsize",
+                    "_required_": false,
+                    "anyOf": [
+                      {
+                        "enum": [
+                          null,
+                          512,
+                          4096
+                        ]
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "path": {
+                    "_name_": "path",
+                    "_required_": true,
+                    "type": "string"
+                  },
+                  "physical_sectorsize": {
+                    "_name_": "physical_sectorsize",
+                    "_required_": false,
+                    "anyOf": [
+                      {
+                        "enum": [
+                          null,
+                          512,
+                          4096
+                        ]
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "serial": {
+                    "_name_": "serial",
+                    "_required_": false,
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "size": {
+                    "_name_": "size",
+                    "_required_": false,
+                    "anyOf": [
+                      {
+                        "type": "integer"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "type": {
+                    "_name_": "type",
+                    "_required_": false,
+                    "type": "string",
+                    "enum": [
+                      "AHCI",
+                      "VIRTIO"
+                    ]
+                  }
+                },
+                "required": [
+                  "dtype",
+                  "path"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "create_zvol": {
+                    "_name_": "create_zvol",
+                    "_required_": false,
+                    "type": "boolean"
+                  },
+                  "dtype": {
+                    "_name_": "dtype",
+                    "_required_": true,
+                    "type": "string",
+                    "enum": [
+                      "DISK"
+                    ],
+                    "const": "DISK"
+                  },
+                  "iotype": {
+                    "_name_": "iotype",
+                    "_required_": false,
+                    "type": "string",
+                    "enum": [
+                      "NATIVE",
+                      "THREADS",
+                      "IO_URING"
+                    ]
+                  },
+                  "logical_sectorsize": {
+                    "_name_": "logical_sectorsize",
+                    "_required_": false,
+                    "anyOf": [
+                      {
+                        "enum": [
+                          null,
+                          512,
+                          4096
+                        ]
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "path": {
+                    "_name_": "path",
+                    "_required_": false,
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "physical_sectorsize": {
+                    "_name_": "physical_sectorsize",
+                    "_required_": false,
+                    "anyOf": [
+                      {
+                        "enum": [
+                          null,
+                          512,
+                          4096
+                        ]
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "serial": {
+                    "_name_": "serial",
+                    "_required_": false,
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "type": {
+                    "_name_": "type",
+                    "_required_": false,
+                    "type": "string",
+                    "enum": [
+                      "AHCI",
+                      "VIRTIO"
+                    ]
+                  },
+                  "zvol_name": {
+                    "_name_": "zvol_name",
+                    "_required_": false,
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "zvol_volsize": {
+                    "_name_": "zvol_volsize",
+                    "_required_": false,
+                    "anyOf": [
+                      {
+                        "type": "integer"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "dtype"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "controller_type": {
+                    "_name_": "controller_type",
+                    "_required_": false,
+                    "type": "string",
+                    "enum": [
+                      "piix3-uhci",
+                      "piix4-uhci",
+                      "ehci",
+                      "ich9-ehci1",
+                      "vt82c686b-uhci",
+                      "pci-ohci",
+                      "nec-xhci",
+                      "qemu-xhci"
+                    ]
+                  },
+                  "device": {
+                    "_name_": "device",
+                    "_required_": false,
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "dtype": {
+                    "_name_": "dtype",
+                    "_required_": true,
+                    "type": "string",
+                    "enum": [
+                      "USB"
+                    ],
+                    "const": "USB"
+                  },
+                  "usb": {
+                    "_name_": "usb",
+                    "_required_": false,
+                    "anyOf": [
+                      {
+                        "type": "object",
+                        "properties": {
+                          "product_id": {
+                            "_name_": "product_id",
+                            "_required_": true,
+                            "type": "string"
+                          },
+                          "vendor_id": {
+                            "_name_": "vendor_id",
+                            "_required_": true,
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "product_id",
+                          "vendor_id"
+                        ],
+                        "additionalProperties": false
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "dtype"
+                ],
+                "additionalProperties": false
+              }
+            ]
+          },
+          "id": {
+            "_name_": "id",
+            "_required_": true,
+            "type": "integer"
+          },
+          "order": {
+            "_name_": "order",
+            "_required_": true,
+            "type": "integer"
+          },
+          "vm": {
+            "_name_": "vm",
+            "_required_": true,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "attributes",
+          "id",
+          "order",
+          "vm"
+        ],
+        "additionalProperties": false
+      }
+    ],
+    "roles": [
+      "VM_DEVICE_WRITE"
+    ]
+  },
+  "vm.device.usb_controller_choices": {
+    "accepts": [],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "object",
+        "properties": {},
+        "additionalProperties": true
+      }
+    ],
+    "roles": [
+      "READONLY_ADMIN",
+      "SHARING_ADMIN",
+      "VM_DEVICE_READ",
+      "VM_DEVICE_WRITE"
+    ]
+  },
+  "vm.device.usb_passthrough_choices": {
+    "accepts": [],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "object",
+        "additionalProperties": {
+          "type": "object",
+          "properties": {
+            "available": {
+              "_name_": "available",
+              "_required_": true,
+              "type": "boolean"
+            },
+            "capability": {
+              "_name_": "capability",
+              "_required_": true,
+              "type": "object",
+              "properties": {
+                "bus": {
+                  "_name_": "bus",
+                  "_required_": true,
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "device": {
+                  "_name_": "device",
+                  "_required_": true,
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "product": {
+                  "_name_": "product",
+                  "_required_": true,
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "product_id": {
+                  "_name_": "product_id",
+                  "_required_": true,
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "vendor": {
+                  "_name_": "vendor",
+                  "_required_": true,
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "vendor_id": {
+                  "_name_": "vendor_id",
+                  "_required_": true,
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "bus",
+                "device",
+                "product",
+                "product_id",
+                "vendor",
+                "vendor_id"
+              ],
+              "additionalProperties": false
+            },
+            "error": {
+              "_name_": "error",
+              "_required_": true,
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "available",
+            "capability",
+            "error"
+          ],
+          "additionalProperties": false
+        }
+      }
+    ],
+    "roles": [
+      "READONLY_ADMIN",
+      "SHARING_ADMIN",
+      "VM_DEVICE_READ",
+      "VM_DEVICE_WRITE"
+    ]
+  },
+  "vm.device.usb_passthrough_device": {
+    "accepts": [
+      {
+        "_name_": "device",
+        "_required_": true,
+        "type": "string"
+      }
+    ],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "object",
+        "properties": {
+          "available": {
+            "_name_": "available",
+            "_required_": true,
+            "type": "boolean"
+          },
+          "capability": {
+            "_name_": "capability",
+            "_required_": true,
+            "type": "object",
+            "properties": {
+              "bus": {
+                "_name_": "bus",
+                "_required_": true,
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "device": {
+                "_name_": "device",
+                "_required_": true,
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "product": {
+                "_name_": "product",
+                "_required_": true,
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "product_id": {
+                "_name_": "product_id",
+                "_required_": true,
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "vendor": {
+                "_name_": "vendor",
+                "_required_": true,
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "vendor_id": {
+                "_name_": "vendor_id",
+                "_required_": true,
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            },
+            "required": [
+              "bus",
+              "device",
+              "product",
+              "product_id",
+              "vendor",
+              "vendor_id"
+            ],
+            "additionalProperties": false
+          },
+          "error": {
+            "_name_": "error",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "available",
+          "capability",
+          "error"
+        ],
+        "additionalProperties": false
+      }
+    ],
+    "roles": [
+      "READONLY_ADMIN",
+      "SHARING_ADMIN",
+      "VM_DEVICE_READ",
+      "VM_DEVICE_WRITE"
+    ]
+  },
+  "vm.device.virtual_size": {
+    "accepts": [
+      {
+        "_name_": "vm_virtual_size",
+        "_required_": true,
+        "type": "object",
+        "properties": {
+          "path": {
+            "_name_": "path",
+            "_required_": true,
+            "type": "string"
+          }
+        },
+        "required": [
+          "path"
+        ],
+        "additionalProperties": false
+      }
+    ],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "integer"
+      }
+    ],
+    "roles": [
+      "READONLY_ADMIN",
+      "SHARING_ADMIN",
+      "VM_DEVICE_READ",
+      "VM_DEVICE_WRITE"
+    ]
+  }
+}

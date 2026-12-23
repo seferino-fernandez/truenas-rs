@@ -1,0 +1,57 @@
+{
+  "system.reboot.info": {
+    "accepts": [],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "object",
+        "properties": {
+          "boot_id": {
+            "_name_": "boot_id",
+            "_required_": true,
+            "type": "string"
+          },
+          "reboot_required_reasons": {
+            "_name_": "reboot_required_reasons",
+            "_required_": true,
+            "type": "array",
+            "items": [
+              {
+                "type": "object",
+                "properties": {
+                  "code": {
+                    "_name_": "code",
+                    "_required_": true,
+                    "type": "string"
+                  },
+                  "reason": {
+                    "_name_": "reason",
+                    "_required_": true,
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "code",
+                  "reason"
+                ],
+                "additionalProperties": false
+              }
+            ]
+          }
+        },
+        "required": [
+          "boot_id",
+          "reboot_required_reasons"
+        ],
+        "additionalProperties": false
+      }
+    ],
+    "roles": [
+      "READONLY_ADMIN",
+      "SHARING_ADMIN",
+      "SYSTEM_GENERAL_READ",
+      "SYSTEM_GENERAL_WRITE"
+    ]
+  }
+}

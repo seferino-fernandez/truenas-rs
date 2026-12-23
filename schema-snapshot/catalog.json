@@ -1,0 +1,698 @@
+{
+  "catalog.apps": {
+    "accepts": [
+      {
+        "_name_": "catalog_apps_options",
+        "_required_": true,
+        "type": "object",
+        "properties": {
+          "cache": {
+            "_name_": "cache",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "cache_only": {
+            "_name_": "cache_only",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "retrieve_all_trains": {
+            "_name_": "retrieve_all_trains",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "trains": {
+            "_name_": "trains",
+            "_required_": false,
+            "type": "array",
+            "items": [
+              {
+                "type": "string"
+              }
+            ]
+          }
+        },
+        "additionalProperties": false
+      }
+    ],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "object",
+        "additionalProperties": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "properties": {
+              "app_readme": {
+                "_name_": "app_readme",
+                "_required_": true,
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "categories": {
+                "_name_": "categories",
+                "_required_": true,
+                "type": "array",
+                "items": [
+                  {
+                    "type": "string"
+                  }
+                ]
+              },
+              "description": {
+                "_name_": "description",
+                "_required_": true,
+                "type": "string"
+              },
+              "healthy": {
+                "_name_": "healthy",
+                "_required_": true,
+                "type": "boolean"
+              },
+              "healthy_error": {
+                "_name_": "healthy_error",
+                "_required_": false,
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "home": {
+                "_name_": "home",
+                "_required_": true,
+                "type": "string"
+              },
+              "icon_url": {
+                "_name_": "icon_url",
+                "_required_": false,
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "last_update": {
+                "_name_": "last_update",
+                "_required_": true,
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "latest_app_version": {
+                "_name_": "latest_app_version",
+                "_required_": true,
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "latest_human_version": {
+                "_name_": "latest_human_version",
+                "_required_": true,
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "latest_version": {
+                "_name_": "latest_version",
+                "_required_": true,
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "location": {
+                "_name_": "location",
+                "_required_": true,
+                "type": "string"
+              },
+              "maintainers": {
+                "_name_": "maintainers",
+                "_required_": true,
+                "type": "array",
+                "items": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "email": {
+                        "_name_": "email",
+                        "_required_": true,
+                        "type": "string"
+                      },
+                      "name": {
+                        "_name_": "name",
+                        "_required_": true,
+                        "type": "string"
+                      },
+                      "url": {
+                        "_name_": "url",
+                        "_required_": true,
+                        "anyOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      }
+                    },
+                    "required": [
+                      "email",
+                      "name",
+                      "url"
+                    ],
+                    "additionalProperties": false
+                  }
+                ]
+              },
+              "name": {
+                "_name_": "name",
+                "_required_": true,
+                "type": "string"
+              },
+              "recommended": {
+                "_name_": "recommended",
+                "_required_": true,
+                "type": "boolean"
+              },
+              "screenshots": {
+                "_name_": "screenshots",
+                "_required_": true,
+                "type": "array",
+                "items": [
+                  {
+                    "type": "string"
+                  }
+                ]
+              },
+              "sources": {
+                "_name_": "sources",
+                "_required_": true,
+                "type": "array",
+                "items": [
+                  {
+                    "type": "string"
+                  }
+                ]
+              },
+              "tags": {
+                "_name_": "tags",
+                "_required_": true,
+                "type": "array",
+                "items": [
+                  {
+                    "type": "string"
+                  }
+                ]
+              },
+              "title": {
+                "_name_": "title",
+                "_required_": true,
+                "type": "string"
+              }
+            },
+            "required": [
+              "app_readme",
+              "categories",
+              "description",
+              "healthy",
+              "home",
+              "last_update",
+              "latest_app_version",
+              "latest_human_version",
+              "latest_version",
+              "location",
+              "maintainers",
+              "name",
+              "recommended",
+              "screenshots",
+              "sources",
+              "tags",
+              "title"
+            ],
+            "additionalProperties": true
+          }
+        }
+      }
+    ],
+    "roles": [
+      "APPS_READ",
+      "APPS_WRITE",
+      "CATALOG_READ",
+      "CATALOG_WRITE",
+      "READONLY_ADMIN",
+      "SHARING_ADMIN"
+    ]
+  },
+  "catalog.config": {
+    "accepts": [],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "object",
+        "properties": {
+          "id": {
+            "_name_": "id",
+            "_required_": true,
+            "type": "string"
+          },
+          "label": {
+            "_name_": "label",
+            "_required_": true,
+            "type": "string"
+          },
+          "location": {
+            "_name_": "location",
+            "_required_": true,
+            "type": "string"
+          },
+          "preferred_trains": {
+            "_name_": "preferred_trains",
+            "_required_": true,
+            "type": "array",
+            "items": [
+              {
+                "type": "string"
+              }
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "label",
+          "location",
+          "preferred_trains"
+        ],
+        "additionalProperties": false
+      }
+    ],
+    "roles": [
+      "APPS_READ",
+      "APPS_WRITE",
+      "CATALOG_READ",
+      "CATALOG_WRITE",
+      "READONLY_ADMIN",
+      "SHARING_ADMIN"
+    ]
+  },
+  "catalog.get_app_details": {
+    "accepts": [
+      {
+        "_name_": "app_name",
+        "_required_": true,
+        "type": "string"
+      },
+      {
+        "_name_": "app_version_details",
+        "_required_": true,
+        "type": "object",
+        "properties": {
+          "train": {
+            "_name_": "train",
+            "_required_": true,
+            "type": "string"
+          }
+        },
+        "required": [
+          "train"
+        ],
+        "additionalProperties": false
+      }
+    ],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "object",
+        "properties": {
+          "app_readme": {
+            "_name_": "app_readme",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "categories": {
+            "_name_": "categories",
+            "_required_": true,
+            "type": "array",
+            "items": [
+              {
+                "type": "string"
+              }
+            ]
+          },
+          "description": {
+            "_name_": "description",
+            "_required_": true,
+            "type": "string"
+          },
+          "healthy": {
+            "_name_": "healthy",
+            "_required_": true,
+            "type": "boolean"
+          },
+          "healthy_error": {
+            "_name_": "healthy_error",
+            "_required_": false,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "home": {
+            "_name_": "home",
+            "_required_": true,
+            "type": "string"
+          },
+          "icon_url": {
+            "_name_": "icon_url",
+            "_required_": false,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "last_update": {
+            "_name_": "last_update",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "latest_app_version": {
+            "_name_": "latest_app_version",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "latest_human_version": {
+            "_name_": "latest_human_version",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "latest_version": {
+            "_name_": "latest_version",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "location": {
+            "_name_": "location",
+            "_required_": true,
+            "type": "string"
+          },
+          "maintainers": {
+            "_name_": "maintainers",
+            "_required_": true,
+            "type": "array",
+            "items": [
+              {
+                "type": "object",
+                "properties": {
+                  "email": {
+                    "_name_": "email",
+                    "_required_": true,
+                    "type": "string"
+                  },
+                  "name": {
+                    "_name_": "name",
+                    "_required_": true,
+                    "type": "string"
+                  },
+                  "url": {
+                    "_name_": "url",
+                    "_required_": true,
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "email",
+                  "name",
+                  "url"
+                ],
+                "additionalProperties": false
+              }
+            ]
+          },
+          "name": {
+            "_name_": "name",
+            "_required_": true,
+            "type": "string"
+          },
+          "recommended": {
+            "_name_": "recommended",
+            "_required_": true,
+            "type": "boolean"
+          },
+          "screenshots": {
+            "_name_": "screenshots",
+            "_required_": true,
+            "type": "array",
+            "items": [
+              {
+                "type": "string"
+              }
+            ]
+          },
+          "sources": {
+            "_name_": "sources",
+            "_required_": true,
+            "type": "array",
+            "items": [
+              {
+                "type": "string"
+              }
+            ]
+          },
+          "tags": {
+            "_name_": "tags",
+            "_required_": true,
+            "type": "array",
+            "items": [
+              {
+                "type": "string"
+              }
+            ]
+          },
+          "title": {
+            "_name_": "title",
+            "_required_": true,
+            "type": "string"
+          }
+        },
+        "required": [
+          "app_readme",
+          "categories",
+          "description",
+          "healthy",
+          "home",
+          "last_update",
+          "latest_app_version",
+          "latest_human_version",
+          "latest_version",
+          "location",
+          "maintainers",
+          "name",
+          "recommended",
+          "screenshots",
+          "sources",
+          "tags",
+          "title"
+        ],
+        "additionalProperties": true
+      }
+    ],
+    "roles": [
+      "APPS_READ",
+      "APPS_WRITE",
+      "CATALOG_READ",
+      "CATALOG_WRITE",
+      "READONLY_ADMIN",
+      "SHARING_ADMIN"
+    ]
+  },
+  "catalog.sync": {
+    "accepts": [],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "null"
+      }
+    ],
+    "roles": [
+      "APPS_WRITE",
+      "CATALOG_WRITE"
+    ]
+  },
+  "catalog.trains": {
+    "accepts": [],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "array",
+        "items": [
+          {
+            "type": "string"
+          }
+        ]
+      }
+    ],
+    "roles": [
+      "APPS_READ",
+      "APPS_WRITE",
+      "CATALOG_READ",
+      "CATALOG_WRITE",
+      "READONLY_ADMIN",
+      "SHARING_ADMIN"
+    ]
+  },
+  "catalog.update": {
+    "accepts": [
+      {
+        "_name_": "catalog_update",
+        "_required_": true,
+        "type": "object",
+        "properties": {
+          "preferred_trains": {
+            "_name_": "preferred_trains",
+            "_required_": false,
+            "type": "array",
+            "items": [
+              {
+                "type": "string"
+              }
+            ]
+          }
+        },
+        "additionalProperties": false
+      }
+    ],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "object",
+        "properties": {
+          "id": {
+            "_name_": "id",
+            "_required_": true,
+            "type": "string"
+          },
+          "label": {
+            "_name_": "label",
+            "_required_": true,
+            "type": "string"
+          },
+          "location": {
+            "_name_": "location",
+            "_required_": true,
+            "type": "string"
+          },
+          "preferred_trains": {
+            "_name_": "preferred_trains",
+            "_required_": true,
+            "type": "array",
+            "items": [
+              {
+                "type": "string"
+              }
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "label",
+          "location",
+          "preferred_trains"
+        ],
+        "additionalProperties": false
+      }
+    ],
+    "roles": [
+      "APPS_WRITE",
+      "CATALOG_WRITE"
+    ]
+  }
+}

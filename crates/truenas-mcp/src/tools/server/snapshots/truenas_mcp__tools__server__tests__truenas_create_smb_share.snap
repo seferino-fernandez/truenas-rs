@@ -1,0 +1,48 @@
+---
+source: crates/truenas-mcp/src/tools/server/tests.rs
+expression: "serde_json::to_string_pretty(tool).unwrap()"
+---
+{
+  "name": "truenas_create_smb_share",
+  "title": "Create an SMB share",
+  "description": "Create an SMB share for a directory. This does not start the SMB service: check `truenas_list_services`, and start `cifs` with `truenas_start_service` if it is not running. (write)",
+  "inputSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "additionalProperties": false,
+    "properties": {
+      "comment": {
+        "description": "Set the share comment.",
+        "type": "string"
+      },
+      "dry_run": {
+        "default": false,
+        "type": "boolean"
+      },
+      "name": {
+        "description": "Network share name.",
+        "type": "string"
+      },
+      "path": {
+        "description": "Directory to share.",
+        "type": "string"
+      },
+      "readonly": {
+        "description": "Set read-only access.",
+        "type": "boolean"
+      }
+    },
+    "required": [
+      "name",
+      "path"
+    ],
+    "title": "NewSmbShare",
+    "type": "object"
+  },
+  "annotations": {
+    "title": "Create an SMB share",
+    "readOnlyHint": false,
+    "destructiveHint": false,
+    "idempotentHint": false,
+    "openWorldHint": false
+  }
+}

@@ -1,0 +1,609 @@
+{
+  "update.available_versions": {
+    "accepts": [],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "array",
+        "items": [
+          {
+            "type": "object",
+            "properties": {
+              "train": {
+                "_name_": "train",
+                "_required_": true,
+                "type": "string"
+              },
+              "version": {
+                "_name_": "version",
+                "_required_": true,
+                "type": "object",
+                "properties": {
+                  "manifest": {
+                    "_name_": "manifest",
+                    "_required_": true,
+                    "type": "object"
+                  },
+                  "release_notes": {
+                    "_name_": "release_notes",
+                    "_required_": true,
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "release_notes_url": {
+                    "_name_": "release_notes_url",
+                    "_required_": true,
+                    "type": "string"
+                  },
+                  "version": {
+                    "_name_": "version",
+                    "_required_": true,
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "manifest",
+                  "release_notes",
+                  "release_notes_url",
+                  "version"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "train",
+              "version"
+            ],
+            "additionalProperties": false
+          }
+        ]
+      }
+    ],
+    "roles": [
+      "READONLY_ADMIN",
+      "SHARING_ADMIN",
+      "SYSTEM_UPDATE_READ",
+      "SYSTEM_UPDATE_WRITE"
+    ]
+  },
+  "update.config": {
+    "accepts": [],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "object",
+        "properties": {
+          "autocheck": {
+            "_name_": "autocheck",
+            "_required_": true,
+            "type": "boolean"
+          },
+          "id": {
+            "_name_": "id",
+            "_required_": true,
+            "type": "integer"
+          },
+          "profile": {
+            "_name_": "profile",
+            "_required_": true,
+            "type": "string"
+          }
+        },
+        "required": [
+          "autocheck",
+          "id",
+          "profile"
+        ],
+        "additionalProperties": false
+      }
+    ],
+    "roles": [
+      "READONLY_ADMIN",
+      "SHARING_ADMIN",
+      "SYSTEM_UPDATE_READ",
+      "SYSTEM_UPDATE_WRITE"
+    ]
+  },
+  "update.download": {
+    "accepts": [
+      {
+        "_name_": "train",
+        "_required_": false,
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      {
+        "_name_": "version",
+        "_required_": false,
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      }
+    ],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "boolean"
+      }
+    ],
+    "roles": [
+      "SYSTEM_UPDATE_WRITE"
+    ]
+  },
+  "update.file": {
+    "accepts": [
+      {
+        "_name_": "options",
+        "_required_": false,
+        "type": "object",
+        "properties": {
+          "destination": {
+            "_name_": "destination",
+            "_required_": false,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "resume": {
+            "_name_": "resume",
+            "_required_": false,
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false
+      }
+    ],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "null"
+      }
+    ],
+    "roles": [
+      "SYSTEM_UPDATE_WRITE"
+    ]
+  },
+  "update.manual": {
+    "accepts": [
+      {
+        "_name_": "path",
+        "_required_": true,
+        "type": "string"
+      },
+      {
+        "_name_": "options",
+        "_required_": false,
+        "type": "object",
+        "properties": {
+          "cleanup": {
+            "_name_": "cleanup",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "dataset_name": {
+            "_name_": "dataset_name",
+            "_required_": false,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "resume": {
+            "_name_": "resume",
+            "_required_": false,
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false
+      }
+    ],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "null"
+      }
+    ],
+    "roles": [
+      "SYSTEM_UPDATE_WRITE"
+    ]
+  },
+  "update.profile_choices": {
+    "accepts": [],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "object",
+        "additionalProperties": {
+          "type": "object",
+          "properties": {
+            "available": {
+              "_name_": "available",
+              "_required_": true,
+              "type": "boolean"
+            },
+            "description": {
+              "_name_": "description",
+              "_required_": true,
+              "type": "string"
+            },
+            "footnote": {
+              "_name_": "footnote",
+              "_required_": true,
+              "type": "string"
+            },
+            "name": {
+              "_name_": "name",
+              "_required_": true,
+              "type": "string"
+            }
+          },
+          "required": [
+            "available",
+            "description",
+            "footnote",
+            "name"
+          ],
+          "additionalProperties": false
+        }
+      }
+    ],
+    "roles": [
+      "READONLY_ADMIN",
+      "SHARING_ADMIN",
+      "SYSTEM_UPDATE_READ",
+      "SYSTEM_UPDATE_WRITE"
+    ]
+  },
+  "update.run": {
+    "accepts": [
+      {
+        "_name_": "attrs",
+        "_required_": false,
+        "type": "object",
+        "properties": {
+          "dataset_name": {
+            "_name_": "dataset_name",
+            "_required_": false,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "reboot": {
+            "_name_": "reboot",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "resume": {
+            "_name_": "resume",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "train": {
+            "_name_": "train",
+            "_required_": false,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "version": {
+            "_name_": "version",
+            "_required_": false,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "additionalProperties": false
+      }
+    ],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "boolean",
+        "enum": [
+          true
+        ],
+        "const": true
+      }
+    ],
+    "roles": [
+      "SYSTEM_UPDATE_WRITE"
+    ]
+  },
+  "update.status": {
+    "accepts": [],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "object",
+        "properties": {
+          "code": {
+            "_name_": "code",
+            "_required_": true,
+            "type": "string",
+            "enum": [
+              "NORMAL",
+              "ERROR"
+            ]
+          },
+          "error": {
+            "_name_": "error",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "errname": {
+                    "_name_": "errname",
+                    "_required_": true,
+                    "type": "string"
+                  },
+                  "reason": {
+                    "_name_": "reason",
+                    "_required_": true,
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "errname",
+                  "reason"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "status": {
+            "_name_": "status",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "current_version": {
+                    "_name_": "current_version",
+                    "_required_": true,
+                    "type": "object",
+                    "properties": {
+                      "matches_profile": {
+                        "_name_": "matches_profile",
+                        "_required_": true,
+                        "type": "boolean"
+                      },
+                      "profile": {
+                        "_name_": "profile",
+                        "_required_": true,
+                        "type": "string"
+                      },
+                      "train": {
+                        "_name_": "train",
+                        "_required_": true,
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "matches_profile",
+                      "profile",
+                      "train"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "new_version": {
+                    "_name_": "new_version",
+                    "_required_": true,
+                    "anyOf": [
+                      {
+                        "type": "object",
+                        "properties": {
+                          "manifest": {
+                            "_name_": "manifest",
+                            "_required_": true,
+                            "type": "object"
+                          },
+                          "release_notes": {
+                            "_name_": "release_notes",
+                            "_required_": true,
+                            "anyOf": [
+                              {
+                                "type": "string"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "release_notes_url": {
+                            "_name_": "release_notes_url",
+                            "_required_": true,
+                            "type": "string"
+                          },
+                          "version": {
+                            "_name_": "version",
+                            "_required_": true,
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "manifest",
+                          "release_notes",
+                          "release_notes_url",
+                          "version"
+                        ],
+                        "additionalProperties": false
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "current_version",
+                  "new_version"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "update_download_progress": {
+            "_name_": "update_download_progress",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "description": {
+                    "_name_": "description",
+                    "_required_": true,
+                    "type": "string"
+                  },
+                  "percent": {
+                    "_name_": "percent",
+                    "_required_": true,
+                    "type": "number"
+                  },
+                  "version": {
+                    "_name_": "version",
+                    "_required_": true,
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "description",
+                  "percent",
+                  "version"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "code",
+          "error",
+          "status",
+          "update_download_progress"
+        ],
+        "additionalProperties": false
+      }
+    ],
+    "roles": [
+      "READONLY_ADMIN",
+      "SHARING_ADMIN",
+      "SYSTEM_UPDATE_READ",
+      "SYSTEM_UPDATE_WRITE"
+    ]
+  },
+  "update.update": {
+    "accepts": [
+      {
+        "_name_": "data",
+        "_required_": true,
+        "type": "object",
+        "properties": {
+          "autocheck": {
+            "_name_": "autocheck",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "profile": {
+            "_name_": "profile",
+            "_required_": false,
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      }
+    ],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "object",
+        "properties": {
+          "autocheck": {
+            "_name_": "autocheck",
+            "_required_": true,
+            "type": "boolean"
+          },
+          "id": {
+            "_name_": "id",
+            "_required_": true,
+            "type": "integer"
+          },
+          "profile": {
+            "_name_": "profile",
+            "_required_": true,
+            "type": "string"
+          }
+        },
+        "required": [
+          "autocheck",
+          "id",
+          "profile"
+        ],
+        "additionalProperties": false
+      }
+    ],
+    "roles": [
+      "SYSTEM_UPDATE_WRITE"
+    ]
+  }
+}

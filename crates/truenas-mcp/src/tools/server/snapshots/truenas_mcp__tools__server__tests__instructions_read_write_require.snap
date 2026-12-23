@@ -1,0 +1,19 @@
+---
+source: crates/truenas-mcp/src/tools/server/tests.rs
+expression: instructions
+---
+This unofficial MCP server administers one TrueNAS system through its API. It is running in read-write (`read_only = false`) mode with `confirm_destructive = "require"`. The API key's role determines what TrueNAS itself allows.
+
+A read changes nothing. A write makes a reversible change without data loss or loss of access. A destructive method can lose data or interrupt access. Methods with no known class are treated as destructive.
+
+Changes. Use `dry_run: true` to get `status: preview` without sending the change. Check the preview against what was asked before sending or confirming. `status: done` reports a completed request.
+
+Confirmation. Destructive methods require confirmation via form elicitation. Without form elicitation, the server returns a `confirmation_required` error. Use a client with form elicitation or set `confirm_destructive = "auto"` or `"off"`.
+
+Raw requests take positional JSON arguments. Use the connected system's method schema to check the arguments it accepts.
+
+Lists return `items` and `more`. Where `offset` is supported and `more` is true, advance by the number of items returned.
+
+Job starts return an id. Following a job waits for completion or returns the latest available progress when `wait_secs` runs out.
+
+Tool errors are returned as plain text with `hint:` lines. If `outcome_unknown: true` is present, the change may have happened. Read the current state before trying again.

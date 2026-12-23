@@ -1,0 +1,156 @@
+[workspace]
+resolver = "3"
+members = [
+  "crates/truenas-core",
+  "crates/truenas-frontend",
+  "crates/truenas-fake",
+  "crates/truenas-cli",
+  "crates/truenas-mcp",
+  "crates/truenas-schema-snapshot",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+homepage = "https://github.com/seferino-fernandez/truenas-rs#readme"
+repository = "https://github.com/seferino-fernandez/truenas-rs"
+rust-version = "1.100"
+
+[workspace.dependencies]
+truenas-frontend = { version = "=0.1.0", path = "crates/truenas-frontend" }
+truenas-core = { version = "=0.1.0", path = "crates/truenas-core" }
+jiff = { version = "1.1.1", default-features = false, features = ["std"] }
+secrecy = { version = "0.10.3", features = ["serde"] }
+comfy-table = "8.0.1"
+anstream = "1.0.1"
+tokio = { version = "1.55.0", features = ["macros", "net", "rt-multi-thread", "signal", "sync", "time"] }
+tokio-tungstenite = { version = "0.30.0", default-features = false, features = ["handshake"] }
+httparse = "1.10.1"
+rustls = { version = "0.23.49", features = ["aws-lc-rs"] }
+tokio-rustls = "0.26.6"
+aws-lc-rs = "1.20.0"
+x509-parser = "0.18.1"
+rustls-native-certs = "0.8.5"
+futures-util = { version = "0.3.34", features = ["sink"] }
+rcgen = { version = "0.14.12", default-features = false, features = ["aws_lc_rs", "pem"] }
+serde = { version = "1.0.230", features = ["derive"] }
+serde_json = "1.0.157"
+thiserror = "2.0.21"
+dirs = "7.0.0"
+uuid = { version = "1.29.3", features = ["v4", "serde"] }
+tracing = "0.1.45"
+tracing-subscriber = { version = "0.3.24", features = ["env-filter"] }
+anyhow = "1.0.105"
+toml = "1.2.3"
+schemars = { version = "1.2.3", features = ["uuid1"] }
+clap = { version = "4.6.10", features = ["derive"] }
+clap_complete = { version = "4.6.12", features = ["unstable-dynamic"] }
+clap_complete_nushell = "4.6.3"
+clap_mangen = "0.3.4"
+clap-verbosity-flag = { version = "3.0.4", default-features = false, features = ["tracing"] }
+rmcp = "3.16.0"
+base64 = "0.23.1"
+jsonschema = { version = "0.67.0", default-features = false }
+tempfile = "3.27.0"
+url = "2.5.9"
+assert_cmd = "2.2.2"
+predicates = "3.1.4"
+insta = { version = "1.49.0", default-features = false }
+
+[workspace.lints.rust]
+missing_docs = "warn"
+rust_2018_idioms = { level = "warn", priority = -1 }
+unreachable_pub = "warn"
+unsafe_code = "forbid"
+unused_lifetimes = "warn"
+unused_qualifications = "warn"
+
+[workspace.lints.rustdoc]
+bare_urls = "deny"
+broken_intra_doc_links = "deny"
+invalid_html_tags = "deny"
+invalid_rust_codeblocks = "deny"
+missing_crate_level_docs = "warn"
+private_intra_doc_links = "warn"
+# Absolute README links and the enum@ links docs.rs needs look redundant to rustdoc.
+redundant_explicit_links = "allow"
+unescaped_backticks = "warn"
+
+[workspace.lints.clippy]
+pedantic = { level = "warn", priority = -1 }
+# Public accessors and builders do not need a must_use annotation on every return value.
+must_use_candidate = "allow"
+# Domain names such as config/configs and request/response remain readable together.
+similar_names = "allow"
+
+# Keep functions small, matches exhaustive, and output deliberate
+clone_on_ref_ptr = "warn"
+cognitive_complexity = "warn"
+exit = "warn"
+infinite_loop = "warn"
+print_stderr = "warn"
+print_stdout = "warn"
+redundant_clone = "warn"
+shadow_unrelated = "warn"
+wildcard_enum_match_arm = "warn"
+too_long_first_doc_paragraph = "warn"
+
+# Prevent panics from unwraps and unsafe slicing or indexing
+arithmetic_side_effects = "warn"
+expect_used = "warn"
+get_unwrap = "warn"
+indexing_slicing = "warn"
+panic = "warn"
+panic_in_result_fn = "warn"
+string_slice = "warn"
+todo = "warn"
+unimplemented = "warn"
+unreachable = "warn"
+unwrap_in_result = "warn"
+unwrap_used = "warn"
+
+# Prevent dropped futures and swallowed errors
+assertions_on_result_states = "warn"
+let_underscore_must_use = "warn"
+map_err_ignore = "warn"
+unused_result_ok = "warn"
+
+# Prevent unsafe things with memory
+mem_forget = "warn"
+multiple_unsafe_ops_per_block = "warn"
+undocumented_unsafe_blocks = "warn"
+unnecessary_safety_comment = "warn"
+unnecessary_safety_doc = "warn"
+
+# Prevent potentially incorrect things with numbers
+float_cmp_const = "warn"
+lossy_float_literal = "warn"
+
+# Don't Do Bad Things That are Easy to Avoid
+dbg_macro = "warn"
+debug_assert_with_mut_call = "warn"
+infallible_try_from = "warn"
+rc_mutex = "warn"
+
+# Don't `allow` Your Way Around These Lints - every suppression must be
+# a deliberate #[expect(..., reason = "…")] rather than a silent #[allow]
+allow_attributes = "warn"
+allow_attributes_without_reason = "warn"
+
+[profile.release]
+opt-level = 3  # Optimize for speed.
+strip = true  # Automatically strip symbols from the binary.
+lto = true  # Enable Link Time Optimization (LTO)
+codegen-units = 1  # Reduce Parallel Code Generation Units to Increase Optimization
+
+# Release build that keeps debug info for profilers such as samply or perf.
+[profile.profiling]
+inherits = "release"
+debug = true
+strip = false
+
+# Build profile for `cargo mutants` (see .cargo/mutants.toml).
+[profile.mutants]
+inherits = "test"
+debug = "none"

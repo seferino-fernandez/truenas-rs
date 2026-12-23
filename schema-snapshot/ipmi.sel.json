@@ -1,0 +1,311 @@
+{
+  "ipmi.sel.clear": {
+    "accepts": [],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "null"
+      }
+    ],
+    "roles": [
+      "IPMI_WRITE"
+    ]
+  },
+  "ipmi.sel.elist": {
+    "accepts": [
+      {
+        "_name_": "filters",
+        "_required_": false,
+        "type": "array",
+        "items": [
+          {}
+        ]
+      },
+      {
+        "_name_": "options",
+        "_required_": false,
+        "type": "object",
+        "properties": {
+          "count": {
+            "_name_": "count",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "extra": {
+            "_name_": "extra",
+            "_required_": false,
+            "type": "object"
+          },
+          "force_sql_filters": {
+            "_name_": "force_sql_filters",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "get": {
+            "_name_": "get",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "limit": {
+            "_name_": "limit",
+            "_required_": false,
+            "type": "integer"
+          },
+          "offset": {
+            "_name_": "offset",
+            "_required_": false,
+            "type": "integer"
+          },
+          "order_by": {
+            "_name_": "order_by",
+            "_required_": false,
+            "type": "array",
+            "items": [
+              {
+                "type": "string"
+              }
+            ]
+          },
+          "select": {
+            "_name_": "select",
+            "_required_": false,
+            "type": "array",
+            "items": [
+              {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "array",
+                    "items": [
+                      {}
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "additionalProperties": false
+      }
+    ],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "anyOf": [
+          {
+            "type": "array",
+            "items": [
+              {
+                "type": "object",
+                "properties": {
+                  "date": {
+                    "_name_": "date",
+                    "_required_": false,
+                    "type": "string"
+                  },
+                  "event": {
+                    "_name_": "event",
+                    "_required_": false,
+                    "type": "string"
+                  },
+                  "event_direction": {
+                    "_name_": "event_direction",
+                    "_required_": false,
+                    "type": "string"
+                  },
+                  "id": {
+                    "_name_": "id",
+                    "_required_": false,
+                    "type": "string"
+                  },
+                  "name": {
+                    "_name_": "name",
+                    "_required_": false,
+                    "type": "string"
+                  },
+                  "time": {
+                    "_name_": "time",
+                    "_required_": false,
+                    "type": "string"
+                  },
+                  "type": {
+                    "_name_": "type",
+                    "_required_": false,
+                    "type": "string"
+                  }
+                },
+                "additionalProperties": false
+              }
+            ]
+          },
+          {
+            "type": "object",
+            "properties": {
+              "date": {
+                "_name_": "date",
+                "_required_": false,
+                "type": "string"
+              },
+              "event": {
+                "_name_": "event",
+                "_required_": false,
+                "type": "string"
+              },
+              "event_direction": {
+                "_name_": "event_direction",
+                "_required_": false,
+                "type": "string"
+              },
+              "id": {
+                "_name_": "id",
+                "_required_": false,
+                "type": "string"
+              },
+              "name": {
+                "_name_": "name",
+                "_required_": false,
+                "type": "string"
+              },
+              "time": {
+                "_name_": "time",
+                "_required_": false,
+                "type": "string"
+              },
+              "type": {
+                "_name_": "type",
+                "_required_": false,
+                "type": "string"
+              }
+            },
+            "additionalProperties": false
+          },
+          {
+            "type": "integer"
+          }
+        ]
+      }
+    ],
+    "roles": [
+      "IPMI_READ",
+      "IPMI_WRITE",
+      "READONLY_ADMIN",
+      "SHARING_ADMIN"
+    ]
+  },
+  "ipmi.sel.info": {
+    "accepts": [],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "anyOf": [
+          {
+            "type": "object",
+            "properties": {
+              "allocation_unit_size": {
+                "_name_": "allocation_unit_size",
+                "_required_": true,
+                "type": "string"
+              },
+              "delete_sel_command": {
+                "_name_": "delete_sel_command",
+                "_required_": true,
+                "type": "string"
+              },
+              "events_dropped_due_to_lack_of_space": {
+                "_name_": "events_dropped_due_to_lack_of_space",
+                "_required_": true,
+                "type": "string"
+              },
+              "free_space_remaining": {
+                "_name_": "free_space_remaining",
+                "_required_": true,
+                "type": "string"
+              },
+              "get_sel_allocation_information_command": {
+                "_name_": "get_sel_allocation_information_command",
+                "_required_": true,
+                "type": "string"
+              },
+              "largest_free_block": {
+                "_name_": "largest_free_block",
+                "_required_": true,
+                "type": "string"
+              },
+              "maximum_record_size": {
+                "_name_": "maximum_record_size",
+                "_required_": true,
+                "type": "string"
+              },
+              "number_of_free_allocation_units": {
+                "_name_": "number_of_free_allocation_units",
+                "_required_": true,
+                "type": "string"
+              },
+              "number_of_log_entries": {
+                "_name_": "number_of_log_entries",
+                "_required_": true,
+                "type": "string"
+              },
+              "number_of_possible_allocation_units": {
+                "_name_": "number_of_possible_allocation_units",
+                "_required_": true,
+                "type": "string"
+              },
+              "partial_add_sel_entry_command": {
+                "_name_": "partial_add_sel_entry_command",
+                "_required_": true,
+                "type": "string"
+              },
+              "recent_erase_timestamp": {
+                "_name_": "recent_erase_timestamp",
+                "_required_": true,
+                "type": "string"
+              },
+              "reserve_sel_command": {
+                "_name_": "reserve_sel_command",
+                "_required_": true,
+                "type": "string"
+              },
+              "sel_version": {
+                "_name_": "sel_version",
+                "_required_": true,
+                "type": "string"
+              }
+            },
+            "required": [
+              "allocation_unit_size",
+              "delete_sel_command",
+              "events_dropped_due_to_lack_of_space",
+              "free_space_remaining",
+              "get_sel_allocation_information_command",
+              "largest_free_block",
+              "maximum_record_size",
+              "number_of_free_allocation_units",
+              "number_of_log_entries",
+              "number_of_possible_allocation_units",
+              "partial_add_sel_entry_command",
+              "recent_erase_timestamp",
+              "reserve_sel_command",
+              "sel_version"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object"
+          }
+        ]
+      }
+    ],
+    "roles": [
+      "IPMI_READ",
+      "IPMI_WRITE",
+      "READONLY_ADMIN",
+      "SHARING_ADMIN"
+    ]
+  }
+}

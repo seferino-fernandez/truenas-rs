@@ -1,0 +1,22 @@
+{
+  "access_based_share_enumeration": false,
+  "audit": {
+    "enable": false,
+    "ignore_list": [],
+    "watch_list": []
+  },
+  "browsable": true,
+  "comment": "",
+  "enabled": true,
+  "id": 1,
+  "locked": false,
+  "name": "rs-test-smb-share",
+  "options": {
+    "aapl_name_mangling": false,
+    "hostsallow": [],
+    "hostsdeny": []
+  },
+  "path": "/mnt/tank/rs-test-smb-share",
+  "purpose": "DEFAULT_SHARE",
+  "readonly": false
+}

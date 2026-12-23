@@ -1,0 +1,5916 @@
+{
+  "app.available": {
+    "accepts": [
+      {
+        "_name_": "filters",
+        "_required_": false,
+        "type": "array",
+        "items": [
+          {}
+        ]
+      },
+      {
+        "_name_": "options",
+        "_required_": false,
+        "type": "object",
+        "properties": {
+          "count": {
+            "_name_": "count",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "extra": {
+            "_name_": "extra",
+            "_required_": false,
+            "type": "object"
+          },
+          "force_sql_filters": {
+            "_name_": "force_sql_filters",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "get": {
+            "_name_": "get",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "limit": {
+            "_name_": "limit",
+            "_required_": false,
+            "type": "integer"
+          },
+          "offset": {
+            "_name_": "offset",
+            "_required_": false,
+            "type": "integer"
+          },
+          "order_by": {
+            "_name_": "order_by",
+            "_required_": false,
+            "type": "array",
+            "items": [
+              {
+                "type": "string"
+              }
+            ]
+          },
+          "select": {
+            "_name_": "select",
+            "_required_": false,
+            "type": "array",
+            "items": [
+              {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "array",
+                    "items": [
+                      {}
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "additionalProperties": false
+      }
+    ],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "anyOf": [
+          {
+            "type": "array",
+            "items": [
+              {
+                "type": "object",
+                "properties": {
+                  "app_readme": {
+                    "_name_": "app_readme",
+                    "_required_": false,
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "catalog": {
+                    "_name_": "catalog",
+                    "_required_": false,
+                    "type": "string"
+                  },
+                  "categories": {
+                    "_name_": "categories",
+                    "_required_": false,
+                    "type": "array",
+                    "items": [
+                      {
+                        "type": "string"
+                      }
+                    ]
+                  },
+                  "description": {
+                    "_name_": "description",
+                    "_required_": false,
+                    "type": "string"
+                  },
+                  "healthy": {
+                    "_name_": "healthy",
+                    "_required_": false,
+                    "type": "boolean"
+                  },
+                  "healthy_error": {
+                    "_name_": "healthy_error",
+                    "_required_": false,
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "home": {
+                    "_name_": "home",
+                    "_required_": false,
+                    "type": "string"
+                  },
+                  "icon_url": {
+                    "_name_": "icon_url",
+                    "_required_": false,
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "installed": {
+                    "_name_": "installed",
+                    "_required_": false,
+                    "type": "boolean"
+                  },
+                  "last_update": {
+                    "_name_": "last_update",
+                    "_required_": false,
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "latest_app_version": {
+                    "_name_": "latest_app_version",
+                    "_required_": false,
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "latest_human_version": {
+                    "_name_": "latest_human_version",
+                    "_required_": false,
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "latest_version": {
+                    "_name_": "latest_version",
+                    "_required_": false,
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "location": {
+                    "_name_": "location",
+                    "_required_": false,
+                    "type": "string"
+                  },
+                  "maintainers": {
+                    "_name_": "maintainers",
+                    "_required_": false,
+                    "type": "array",
+                    "items": [
+                      {
+                        "type": "object",
+                        "properties": {
+                          "email": {
+                            "_name_": "email",
+                            "_required_": true,
+                            "type": "string"
+                          },
+                          "name": {
+                            "_name_": "name",
+                            "_required_": true,
+                            "type": "string"
+                          },
+                          "url": {
+                            "_name_": "url",
+                            "_required_": true,
+                            "anyOf": [
+                              {
+                                "type": "string"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          }
+                        },
+                        "required": [
+                          "email",
+                          "name",
+                          "url"
+                        ],
+                        "additionalProperties": false
+                      }
+                    ]
+                  },
+                  "name": {
+                    "_name_": "name",
+                    "_required_": false,
+                    "type": "string"
+                  },
+                  "popularity_rank": {
+                    "_name_": "popularity_rank",
+                    "_required_": false,
+                    "anyOf": [
+                      {
+                        "type": "integer"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "recommended": {
+                    "_name_": "recommended",
+                    "_required_": false,
+                    "type": "boolean"
+                  },
+                  "screenshots": {
+                    "_name_": "screenshots",
+                    "_required_": false,
+                    "type": "array",
+                    "items": [
+                      {
+                        "type": "string"
+                      }
+                    ]
+                  },
+                  "sources": {
+                    "_name_": "sources",
+                    "_required_": false,
+                    "type": "array",
+                    "items": [
+                      {
+                        "type": "string"
+                      }
+                    ]
+                  },
+                  "tags": {
+                    "_name_": "tags",
+                    "_required_": false,
+                    "type": "array",
+                    "items": [
+                      {
+                        "type": "string"
+                      }
+                    ]
+                  },
+                  "title": {
+                    "_name_": "title",
+                    "_required_": false,
+                    "type": "string"
+                  },
+                  "train": {
+                    "_name_": "train",
+                    "_required_": false,
+                    "type": "string"
+                  }
+                },
+                "additionalProperties": true
+              }
+            ]
+          },
+          {
+            "type": "object",
+            "properties": {
+              "app_readme": {
+                "_name_": "app_readme",
+                "_required_": false,
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "catalog": {
+                "_name_": "catalog",
+                "_required_": false,
+                "type": "string"
+              },
+              "categories": {
+                "_name_": "categories",
+                "_required_": false,
+                "type": "array",
+                "items": [
+                  {
+                    "type": "string"
+                  }
+                ]
+              },
+              "description": {
+                "_name_": "description",
+                "_required_": false,
+                "type": "string"
+              },
+              "healthy": {
+                "_name_": "healthy",
+                "_required_": false,
+                "type": "boolean"
+              },
+              "healthy_error": {
+                "_name_": "healthy_error",
+                "_required_": false,
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "home": {
+                "_name_": "home",
+                "_required_": false,
+                "type": "string"
+              },
+              "icon_url": {
+                "_name_": "icon_url",
+                "_required_": false,
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "installed": {
+                "_name_": "installed",
+                "_required_": false,
+                "type": "boolean"
+              },
+              "last_update": {
+                "_name_": "last_update",
+                "_required_": false,
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "latest_app_version": {
+                "_name_": "latest_app_version",
+                "_required_": false,
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "latest_human_version": {
+                "_name_": "latest_human_version",
+                "_required_": false,
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "latest_version": {
+                "_name_": "latest_version",
+                "_required_": false,
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "location": {
+                "_name_": "location",
+                "_required_": false,
+                "type": "string"
+              },
+              "maintainers": {
+                "_name_": "maintainers",
+                "_required_": false,
+                "type": "array",
+                "items": [
+                  {}
+                ]
+              },
+              "name": {
+                "_name_": "name",
+                "_required_": false,
+                "type": "string"
+              },
+              "popularity_rank": {
+                "_name_": "popularity_rank",
+                "_required_": false,
+                "anyOf": [
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "recommended": {
+                "_name_": "recommended",
+                "_required_": false,
+                "type": "boolean"
+              },
+              "screenshots": {
+                "_name_": "screenshots",
+                "_required_": false,
+                "type": "array",
+                "items": [
+                  {
+                    "type": "string"
+                  }
+                ]
+              },
+              "sources": {
+                "_name_": "sources",
+                "_required_": false,
+                "type": "array",
+                "items": [
+                  {
+                    "type": "string"
+                  }
+                ]
+              },
+              "tags": {
+                "_name_": "tags",
+                "_required_": false,
+                "type": "array",
+                "items": [
+                  {
+                    "type": "string"
+                  }
+                ]
+              },
+              "title": {
+                "_name_": "title",
+                "_required_": false,
+                "type": "string"
+              },
+              "train": {
+                "_name_": "train",
+                "_required_": false,
+                "type": "string"
+              }
+            },
+            "additionalProperties": true
+          },
+          {
+            "type": "integer"
+          }
+        ]
+      }
+    ],
+    "roles": [
+      "APPS_READ",
+      "APPS_WRITE",
+      "CATALOG_READ",
+      "CATALOG_WRITE",
+      "READONLY_ADMIN",
+      "SHARING_ADMIN"
+    ]
+  },
+  "app.available_space": {
+    "accepts": [],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "integer"
+      }
+    ],
+    "roles": [
+      "APPS_READ",
+      "APPS_WRITE",
+      "CATALOG_READ",
+      "CATALOG_WRITE",
+      "READONLY_ADMIN",
+      "SHARING_ADMIN"
+    ]
+  },
+  "app.categories": {
+    "accepts": [],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "array",
+        "items": [
+          {
+            "type": "string"
+          }
+        ]
+      }
+    ],
+    "roles": [
+      "APPS_READ",
+      "APPS_WRITE",
+      "CATALOG_READ",
+      "CATALOG_WRITE",
+      "READONLY_ADMIN",
+      "SHARING_ADMIN"
+    ]
+  },
+  "app.certificate_choices": {
+    "accepts": [],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "array",
+        "items": [
+          {
+            "type": "object",
+            "properties": {
+              "id": {
+                "_name_": "id",
+                "_required_": true,
+                "type": "integer"
+              },
+              "name": {
+                "_name_": "name",
+                "_required_": true,
+                "type": "string"
+              }
+            },
+            "required": [
+              "id",
+              "name"
+            ],
+            "additionalProperties": false
+          }
+        ]
+      }
+    ],
+    "roles": [
+      "APPS_READ",
+      "APPS_WRITE",
+      "READONLY_ADMIN",
+      "SHARING_ADMIN"
+    ]
+  },
+  "app.config": {
+    "accepts": [
+      {
+        "_name_": "app_name",
+        "_required_": true,
+        "type": "string"
+      }
+    ],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "object"
+      }
+    ],
+    "roles": [
+      "APPS_READ",
+      "APPS_WRITE",
+      "READONLY_ADMIN",
+      "SHARING_ADMIN"
+    ]
+  },
+  "app.container_console_choices": {
+    "accepts": [
+      {
+        "_name_": "app_name",
+        "_required_": true,
+        "type": "string"
+      }
+    ],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "object",
+        "additionalProperties": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "_name_": "id",
+              "_required_": true,
+              "type": "string"
+            },
+            "image": {
+              "_name_": "image",
+              "_required_": true,
+              "type": "string"
+            },
+            "service_name": {
+              "_name_": "service_name",
+              "_required_": true,
+              "type": "string"
+            },
+            "state": {
+              "_name_": "state",
+              "_required_": true,
+              "type": "string",
+              "enum": [
+                "crashed",
+                "created",
+                "exited",
+                "running",
+                "starting"
+              ]
+            }
+          },
+          "required": [
+            "id",
+            "image",
+            "service_name",
+            "state"
+          ],
+          "additionalProperties": false
+        }
+      }
+    ],
+    "roles": [
+      "APPS_READ",
+      "APPS_WRITE",
+      "READONLY_ADMIN",
+      "SHARING_ADMIN"
+    ]
+  },
+  "app.container_ids": {
+    "accepts": [
+      {
+        "_name_": "app_name",
+        "_required_": true,
+        "type": "string"
+      },
+      {
+        "_name_": "options",
+        "_required_": false,
+        "type": "object",
+        "properties": {
+          "alive_only": {
+            "_name_": "alive_only",
+            "_required_": false,
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false
+      }
+    ],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "object",
+        "additionalProperties": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "_name_": "id",
+              "_required_": true,
+              "type": "string"
+            },
+            "image": {
+              "_name_": "image",
+              "_required_": true,
+              "type": "string"
+            },
+            "service_name": {
+              "_name_": "service_name",
+              "_required_": true,
+              "type": "string"
+            },
+            "state": {
+              "_name_": "state",
+              "_required_": true,
+              "type": "string",
+              "enum": [
+                "crashed",
+                "created",
+                "exited",
+                "running",
+                "starting"
+              ]
+            }
+          },
+          "required": [
+            "id",
+            "image",
+            "service_name",
+            "state"
+          ],
+          "additionalProperties": false
+        }
+      }
+    ],
+    "roles": [
+      "APPS_READ",
+      "APPS_WRITE",
+      "READONLY_ADMIN",
+      "SHARING_ADMIN"
+    ]
+  },
+  "app.convert_to_custom": {
+    "accepts": [
+      {
+        "_name_": "app_name",
+        "_required_": true,
+        "type": "string"
+      }
+    ],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "object",
+        "properties": {
+          "active_workloads": {
+            "_name_": "active_workloads",
+            "_required_": true,
+            "type": "object",
+            "properties": {
+              "container_details": {
+                "_name_": "container_details",
+                "_required_": true,
+                "type": "array",
+                "items": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "_name_": "id",
+                        "_required_": true,
+                        "type": "string"
+                      },
+                      "image": {
+                        "_name_": "image",
+                        "_required_": true,
+                        "type": "string"
+                      },
+                      "port_config": {
+                        "_name_": "port_config",
+                        "_required_": true,
+                        "type": "array",
+                        "items": [
+                          {
+                            "type": "object",
+                            "properties": {
+                              "container_port": {
+                                "_name_": "container_port",
+                                "_required_": true,
+                                "type": "integer"
+                              },
+                              "host_ports": {
+                                "_name_": "host_ports",
+                                "_required_": true,
+                                "type": "array",
+                                "items": [
+                                  {}
+                                ]
+                              },
+                              "protocol": {
+                                "_name_": "protocol",
+                                "_required_": true,
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "container_port",
+                              "host_ports",
+                              "protocol"
+                            ],
+                            "additionalProperties": false
+                          }
+                        ]
+                      },
+                      "service_name": {
+                        "_name_": "service_name",
+                        "_required_": true,
+                        "type": "string"
+                      },
+                      "state": {
+                        "_name_": "state",
+                        "_required_": true,
+                        "type": "string",
+                        "enum": [
+                          "crashed",
+                          "created",
+                          "exited",
+                          "running",
+                          "starting"
+                        ]
+                      },
+                      "volume_mounts": {
+                        "_name_": "volume_mounts",
+                        "_required_": true,
+                        "type": "array",
+                        "items": [
+                          {
+                            "type": "object",
+                            "properties": {
+                              "destination": {
+                                "_name_": "destination",
+                                "_required_": true,
+                                "type": "string"
+                              },
+                              "mode": {
+                                "_name_": "mode",
+                                "_required_": true,
+                                "type": "string"
+                              },
+                              "source": {
+                                "_name_": "source",
+                                "_required_": true,
+                                "type": "string"
+                              },
+                              "type": {
+                                "_name_": "type",
+                                "_required_": true,
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "destination",
+                              "mode",
+                              "source",
+                              "type"
+                            ],
+                            "additionalProperties": false
+                          }
+                        ]
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "image",
+                      "port_config",
+                      "service_name",
+                      "state",
+                      "volume_mounts"
+                    ],
+                    "additionalProperties": false
+                  }
+                ]
+              },
+              "containers": {
+                "_name_": "containers",
+                "_required_": true,
+                "type": "integer"
+              },
+              "images": {
+                "_name_": "images",
+                "_required_": true,
+                "type": "array",
+                "items": [
+                  {
+                    "type": "string"
+                  }
+                ]
+              },
+              "networks": {
+                "_name_": "networks",
+                "_required_": true,
+                "type": "array",
+                "items": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "Id": {
+                        "_name_": "Id",
+                        "_required_": true,
+                        "type": "string"
+                      },
+                      "Labels": {
+                        "_name_": "Labels",
+                        "_required_": true,
+                        "type": "object"
+                      },
+                      "Name": {
+                        "_name_": "Name",
+                        "_required_": true,
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "Id",
+                      "Labels",
+                      "Name"
+                    ],
+                    "additionalProperties": true
+                  }
+                ]
+              },
+              "used_host_ips": {
+                "_name_": "used_host_ips",
+                "_required_": true,
+                "type": "array",
+                "items": [
+                  {
+                    "type": "string"
+                  }
+                ]
+              },
+              "used_ports": {
+                "_name_": "used_ports",
+                "_required_": true,
+                "type": "array",
+                "items": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "container_port": {
+                        "_name_": "container_port",
+                        "_required_": true,
+                        "type": "integer"
+                      },
+                      "host_ports": {
+                        "_name_": "host_ports",
+                        "_required_": true,
+                        "type": "array",
+                        "items": [
+                          {
+                            "type": "object",
+                            "properties": {
+                              "host_ip": {
+                                "_name_": "host_ip",
+                                "_required_": true,
+                                "type": "string"
+                              },
+                              "host_port": {
+                                "_name_": "host_port",
+                                "_required_": true,
+                                "type": "integer"
+                              }
+                            },
+                            "required": [
+                              "host_ip",
+                              "host_port"
+                            ],
+                            "additionalProperties": false
+                          }
+                        ]
+                      },
+                      "protocol": {
+                        "_name_": "protocol",
+                        "_required_": true,
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "container_port",
+                      "host_ports",
+                      "protocol"
+                    ],
+                    "additionalProperties": false
+                  }
+                ]
+              },
+              "volumes": {
+                "_name_": "volumes",
+                "_required_": true,
+                "type": "array",
+                "items": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "destination": {
+                        "_name_": "destination",
+                        "_required_": true,
+                        "type": "string"
+                      },
+                      "mode": {
+                        "_name_": "mode",
+                        "_required_": true,
+                        "type": "string"
+                      },
+                      "source": {
+                        "_name_": "source",
+                        "_required_": true,
+                        "type": "string"
+                      },
+                      "type": {
+                        "_name_": "type",
+                        "_required_": true,
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "destination",
+                      "mode",
+                      "source",
+                      "type"
+                    ],
+                    "additionalProperties": false
+                  }
+                ]
+              }
+            },
+            "required": [
+              "container_details",
+              "containers",
+              "images",
+              "networks",
+              "used_host_ips",
+              "used_ports",
+              "volumes"
+            ],
+            "additionalProperties": false
+          },
+          "config": {
+            "_name_": "config",
+            "_required_": false,
+            "anyOf": [
+              {
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "custom_app": {
+            "_name_": "custom_app",
+            "_required_": true,
+            "type": "boolean"
+          },
+          "human_version": {
+            "_name_": "human_version",
+            "_required_": true,
+            "type": "string"
+          },
+          "id": {
+            "_name_": "id",
+            "_required_": true,
+            "type": "string"
+          },
+          "image_updates_available": {
+            "_name_": "image_updates_available",
+            "_required_": true,
+            "type": "boolean"
+          },
+          "latest_version": {
+            "_name_": "latest_version",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "metadata": {
+            "_name_": "metadata",
+            "_required_": true,
+            "type": "object"
+          },
+          "migrated": {
+            "_name_": "migrated",
+            "_required_": true,
+            "type": "boolean"
+          },
+          "name": {
+            "_name_": "name",
+            "_required_": true,
+            "type": "string"
+          },
+          "notes": {
+            "_name_": "notes",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "portals": {
+            "_name_": "portals",
+            "_required_": true,
+            "type": "object"
+          },
+          "state": {
+            "_name_": "state",
+            "_required_": true,
+            "type": "string",
+            "enum": [
+              "CRASHED",
+              "DEPLOYING",
+              "RUNNING",
+              "STOPPED",
+              "STOPPING"
+            ]
+          },
+          "upgrade_available": {
+            "_name_": "upgrade_available",
+            "_required_": true,
+            "type": "boolean"
+          },
+          "version": {
+            "_name_": "version",
+            "_required_": true,
+            "type": "string"
+          },
+          "version_details": {
+            "_name_": "version_details",
+            "_required_": false,
+            "anyOf": [
+              {
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "active_workloads",
+          "custom_app",
+          "human_version",
+          "id",
+          "image_updates_available",
+          "latest_version",
+          "metadata",
+          "migrated",
+          "name",
+          "notes",
+          "portals",
+          "state",
+          "upgrade_available",
+          "version"
+        ],
+        "additionalProperties": false
+      }
+    ],
+    "roles": [
+      "APPS_WRITE"
+    ]
+  },
+  "app.create": {
+    "accepts": [
+      {
+        "_name_": "app_create",
+        "_required_": true,
+        "type": "object",
+        "properties": {
+          "app_name": {
+            "_name_": "app_name",
+            "_required_": true,
+            "type": "string"
+          },
+          "catalog_app": {
+            "_name_": "catalog_app",
+            "_required_": false,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "custom_app": {
+            "_name_": "custom_app",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "custom_compose_config": {
+            "_name_": "custom_compose_config",
+            "_required_": false,
+            "type": "object"
+          },
+          "custom_compose_config_string": {
+            "_name_": "custom_compose_config_string",
+            "_required_": false,
+            "type": "string"
+          },
+          "train": {
+            "_name_": "train",
+            "_required_": false,
+            "type": "string"
+          },
+          "values": {
+            "_name_": "values",
+            "_required_": false,
+            "type": "object"
+          },
+          "version": {
+            "_name_": "version",
+            "_required_": false,
+            "type": "string"
+          }
+        },
+        "required": [
+          "app_name"
+        ],
+        "additionalProperties": false
+      }
+    ],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "object",
+        "properties": {
+          "active_workloads": {
+            "_name_": "active_workloads",
+            "_required_": true,
+            "type": "object",
+            "properties": {
+              "container_details": {
+                "_name_": "container_details",
+                "_required_": true,
+                "type": "array",
+                "items": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "_name_": "id",
+                        "_required_": true,
+                        "type": "string"
+                      },
+                      "image": {
+                        "_name_": "image",
+                        "_required_": true,
+                        "type": "string"
+                      },
+                      "port_config": {
+                        "_name_": "port_config",
+                        "_required_": true,
+                        "type": "array",
+                        "items": [
+                          {
+                            "type": "object",
+                            "properties": {
+                              "container_port": {
+                                "_name_": "container_port",
+                                "_required_": true,
+                                "type": "integer"
+                              },
+                              "host_ports": {
+                                "_name_": "host_ports",
+                                "_required_": true,
+                                "type": "array",
+                                "items": [
+                                  {}
+                                ]
+                              },
+                              "protocol": {
+                                "_name_": "protocol",
+                                "_required_": true,
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "container_port",
+                              "host_ports",
+                              "protocol"
+                            ],
+                            "additionalProperties": false
+                          }
+                        ]
+                      },
+                      "service_name": {
+                        "_name_": "service_name",
+                        "_required_": true,
+                        "type": "string"
+                      },
+                      "state": {
+                        "_name_": "state",
+                        "_required_": true,
+                        "type": "string",
+                        "enum": [
+                          "crashed",
+                          "created",
+                          "exited",
+                          "running",
+                          "starting"
+                        ]
+                      },
+                      "volume_mounts": {
+                        "_name_": "volume_mounts",
+                        "_required_": true,
+                        "type": "array",
+                        "items": [
+                          {
+                            "type": "object",
+                            "properties": {
+                              "destination": {
+                                "_name_": "destination",
+                                "_required_": true,
+                                "type": "string"
+                              },
+                              "mode": {
+                                "_name_": "mode",
+                                "_required_": true,
+                                "type": "string"
+                              },
+                              "source": {
+                                "_name_": "source",
+                                "_required_": true,
+                                "type": "string"
+                              },
+                              "type": {
+                                "_name_": "type",
+                                "_required_": true,
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "destination",
+                              "mode",
+                              "source",
+                              "type"
+                            ],
+                            "additionalProperties": false
+                          }
+                        ]
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "image",
+                      "port_config",
+                      "service_name",
+                      "state",
+                      "volume_mounts"
+                    ],
+                    "additionalProperties": false
+                  }
+                ]
+              },
+              "containers": {
+                "_name_": "containers",
+                "_required_": true,
+                "type": "integer"
+              },
+              "images": {
+                "_name_": "images",
+                "_required_": true,
+                "type": "array",
+                "items": [
+                  {
+                    "type": "string"
+                  }
+                ]
+              },
+              "networks": {
+                "_name_": "networks",
+                "_required_": true,
+                "type": "array",
+                "items": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "Id": {
+                        "_name_": "Id",
+                        "_required_": true,
+                        "type": "string"
+                      },
+                      "Labels": {
+                        "_name_": "Labels",
+                        "_required_": true,
+                        "type": "object"
+                      },
+                      "Name": {
+                        "_name_": "Name",
+                        "_required_": true,
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "Id",
+                      "Labels",
+                      "Name"
+                    ],
+                    "additionalProperties": true
+                  }
+                ]
+              },
+              "used_host_ips": {
+                "_name_": "used_host_ips",
+                "_required_": true,
+                "type": "array",
+                "items": [
+                  {
+                    "type": "string"
+                  }
+                ]
+              },
+              "used_ports": {
+                "_name_": "used_ports",
+                "_required_": true,
+                "type": "array",
+                "items": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "container_port": {
+                        "_name_": "container_port",
+                        "_required_": true,
+                        "type": "integer"
+                      },
+                      "host_ports": {
+                        "_name_": "host_ports",
+                        "_required_": true,
+                        "type": "array",
+                        "items": [
+                          {
+                            "type": "object",
+                            "properties": {
+                              "host_ip": {
+                                "_name_": "host_ip",
+                                "_required_": true,
+                                "type": "string"
+                              },
+                              "host_port": {
+                                "_name_": "host_port",
+                                "_required_": true,
+                                "type": "integer"
+                              }
+                            },
+                            "required": [
+                              "host_ip",
+                              "host_port"
+                            ],
+                            "additionalProperties": false
+                          }
+                        ]
+                      },
+                      "protocol": {
+                        "_name_": "protocol",
+                        "_required_": true,
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "container_port",
+                      "host_ports",
+                      "protocol"
+                    ],
+                    "additionalProperties": false
+                  }
+                ]
+              },
+              "volumes": {
+                "_name_": "volumes",
+                "_required_": true,
+                "type": "array",
+                "items": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "destination": {
+                        "_name_": "destination",
+                        "_required_": true,
+                        "type": "string"
+                      },
+                      "mode": {
+                        "_name_": "mode",
+                        "_required_": true,
+                        "type": "string"
+                      },
+                      "source": {
+                        "_name_": "source",
+                        "_required_": true,
+                        "type": "string"
+                      },
+                      "type": {
+                        "_name_": "type",
+                        "_required_": true,
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "destination",
+                      "mode",
+                      "source",
+                      "type"
+                    ],
+                    "additionalProperties": false
+                  }
+                ]
+              }
+            },
+            "required": [
+              "container_details",
+              "containers",
+              "images",
+              "networks",
+              "used_host_ips",
+              "used_ports",
+              "volumes"
+            ],
+            "additionalProperties": false
+          },
+          "config": {
+            "_name_": "config",
+            "_required_": false,
+            "anyOf": [
+              {
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "custom_app": {
+            "_name_": "custom_app",
+            "_required_": true,
+            "type": "boolean"
+          },
+          "human_version": {
+            "_name_": "human_version",
+            "_required_": true,
+            "type": "string"
+          },
+          "id": {
+            "_name_": "id",
+            "_required_": true,
+            "type": "string"
+          },
+          "image_updates_available": {
+            "_name_": "image_updates_available",
+            "_required_": true,
+            "type": "boolean"
+          },
+          "latest_version": {
+            "_name_": "latest_version",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "metadata": {
+            "_name_": "metadata",
+            "_required_": true,
+            "type": "object"
+          },
+          "migrated": {
+            "_name_": "migrated",
+            "_required_": true,
+            "type": "boolean"
+          },
+          "name": {
+            "_name_": "name",
+            "_required_": true,
+            "type": "string"
+          },
+          "notes": {
+            "_name_": "notes",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "portals": {
+            "_name_": "portals",
+            "_required_": true,
+            "type": "object"
+          },
+          "state": {
+            "_name_": "state",
+            "_required_": true,
+            "type": "string",
+            "enum": [
+              "CRASHED",
+              "DEPLOYING",
+              "RUNNING",
+              "STOPPED",
+              "STOPPING"
+            ]
+          },
+          "upgrade_available": {
+            "_name_": "upgrade_available",
+            "_required_": true,
+            "type": "boolean"
+          },
+          "version": {
+            "_name_": "version",
+            "_required_": true,
+            "type": "string"
+          },
+          "version_details": {
+            "_name_": "version_details",
+            "_required_": false,
+            "anyOf": [
+              {
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "active_workloads",
+          "custom_app",
+          "human_version",
+          "id",
+          "image_updates_available",
+          "latest_version",
+          "metadata",
+          "migrated",
+          "name",
+          "notes",
+          "portals",
+          "state",
+          "upgrade_available",
+          "version"
+        ],
+        "additionalProperties": false
+      }
+    ],
+    "roles": [
+      "APPS_WRITE"
+    ]
+  },
+  "app.delete": {
+    "accepts": [
+      {
+        "_name_": "app_name",
+        "_required_": true,
+        "type": "string"
+      },
+      {
+        "_name_": "options",
+        "_required_": false,
+        "type": "object",
+        "properties": {
+          "force_remove_custom_app": {
+            "_name_": "force_remove_custom_app",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "force_remove_ix_volumes": {
+            "_name_": "force_remove_ix_volumes",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "remove_images": {
+            "_name_": "remove_images",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "remove_ix_volumes": {
+            "_name_": "remove_ix_volumes",
+            "_required_": false,
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false
+      }
+    ],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "boolean",
+        "enum": [
+          true
+        ],
+        "const": true
+      }
+    ],
+    "roles": [
+      "APPS_WRITE"
+    ]
+  },
+  "app.get_instance": {
+    "accepts": [
+      {
+        "_name_": "id",
+        "_required_": true,
+        "type": "string"
+      },
+      {
+        "_name_": "options",
+        "_required_": false,
+        "type": "object",
+        "properties": {
+          "count": {
+            "_name_": "count",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "extra": {
+            "_name_": "extra",
+            "_required_": false,
+            "type": "object"
+          },
+          "force_sql_filters": {
+            "_name_": "force_sql_filters",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "get": {
+            "_name_": "get",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "limit": {
+            "_name_": "limit",
+            "_required_": false,
+            "type": "integer"
+          },
+          "offset": {
+            "_name_": "offset",
+            "_required_": false,
+            "type": "integer"
+          },
+          "order_by": {
+            "_name_": "order_by",
+            "_required_": false,
+            "type": "array",
+            "items": [
+              {
+                "type": "string"
+              }
+            ]
+          },
+          "select": {
+            "_name_": "select",
+            "_required_": false,
+            "type": "array",
+            "items": [
+              {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "array",
+                    "items": [
+                      {}
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "additionalProperties": false
+      }
+    ],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "object",
+        "properties": {
+          "active_workloads": {
+            "_name_": "active_workloads",
+            "_required_": true,
+            "type": "object",
+            "properties": {
+              "container_details": {
+                "_name_": "container_details",
+                "_required_": true,
+                "type": "array",
+                "items": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "_name_": "id",
+                        "_required_": true,
+                        "type": "string"
+                      },
+                      "image": {
+                        "_name_": "image",
+                        "_required_": true,
+                        "type": "string"
+                      },
+                      "port_config": {
+                        "_name_": "port_config",
+                        "_required_": true,
+                        "type": "array",
+                        "items": [
+                          {
+                            "type": "object",
+                            "properties": {
+                              "container_port": {
+                                "_name_": "container_port",
+                                "_required_": true,
+                                "type": "integer"
+                              },
+                              "host_ports": {
+                                "_name_": "host_ports",
+                                "_required_": true,
+                                "type": "array",
+                                "items": [
+                                  {}
+                                ]
+                              },
+                              "protocol": {
+                                "_name_": "protocol",
+                                "_required_": true,
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "container_port",
+                              "host_ports",
+                              "protocol"
+                            ],
+                            "additionalProperties": false
+                          }
+                        ]
+                      },
+                      "service_name": {
+                        "_name_": "service_name",
+                        "_required_": true,
+                        "type": "string"
+                      },
+                      "state": {
+                        "_name_": "state",
+                        "_required_": true,
+                        "type": "string",
+                        "enum": [
+                          "crashed",
+                          "created",
+                          "exited",
+                          "running",
+                          "starting"
+                        ]
+                      },
+                      "volume_mounts": {
+                        "_name_": "volume_mounts",
+                        "_required_": true,
+                        "type": "array",
+                        "items": [
+                          {
+                            "type": "object",
+                            "properties": {
+                              "destination": {
+                                "_name_": "destination",
+                                "_required_": true,
+                                "type": "string"
+                              },
+                              "mode": {
+                                "_name_": "mode",
+                                "_required_": true,
+                                "type": "string"
+                              },
+                              "source": {
+                                "_name_": "source",
+                                "_required_": true,
+                                "type": "string"
+                              },
+                              "type": {
+                                "_name_": "type",
+                                "_required_": true,
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "destination",
+                              "mode",
+                              "source",
+                              "type"
+                            ],
+                            "additionalProperties": false
+                          }
+                        ]
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "image",
+                      "port_config",
+                      "service_name",
+                      "state",
+                      "volume_mounts"
+                    ],
+                    "additionalProperties": false
+                  }
+                ]
+              },
+              "containers": {
+                "_name_": "containers",
+                "_required_": true,
+                "type": "integer"
+              },
+              "images": {
+                "_name_": "images",
+                "_required_": true,
+                "type": "array",
+                "items": [
+                  {
+                    "type": "string"
+                  }
+                ]
+              },
+              "networks": {
+                "_name_": "networks",
+                "_required_": true,
+                "type": "array",
+                "items": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "Id": {
+                        "_name_": "Id",
+                        "_required_": true,
+                        "type": "string"
+                      },
+                      "Labels": {
+                        "_name_": "Labels",
+                        "_required_": true,
+                        "type": "object"
+                      },
+                      "Name": {
+                        "_name_": "Name",
+                        "_required_": true,
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "Id",
+                      "Labels",
+                      "Name"
+                    ],
+                    "additionalProperties": true
+                  }
+                ]
+              },
+              "used_host_ips": {
+                "_name_": "used_host_ips",
+                "_required_": true,
+                "type": "array",
+                "items": [
+                  {
+                    "type": "string"
+                  }
+                ]
+              },
+              "used_ports": {
+                "_name_": "used_ports",
+                "_required_": true,
+                "type": "array",
+                "items": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "container_port": {
+                        "_name_": "container_port",
+                        "_required_": true,
+                        "type": "integer"
+                      },
+                      "host_ports": {
+                        "_name_": "host_ports",
+                        "_required_": true,
+                        "type": "array",
+                        "items": [
+                          {
+                            "type": "object",
+                            "properties": {
+                              "host_ip": {
+                                "_name_": "host_ip",
+                                "_required_": true,
+                                "type": "string"
+                              },
+                              "host_port": {
+                                "_name_": "host_port",
+                                "_required_": true,
+                                "type": "integer"
+                              }
+                            },
+                            "required": [
+                              "host_ip",
+                              "host_port"
+                            ],
+                            "additionalProperties": false
+                          }
+                        ]
+                      },
+                      "protocol": {
+                        "_name_": "protocol",
+                        "_required_": true,
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "container_port",
+                      "host_ports",
+                      "protocol"
+                    ],
+                    "additionalProperties": false
+                  }
+                ]
+              },
+              "volumes": {
+                "_name_": "volumes",
+                "_required_": true,
+                "type": "array",
+                "items": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "destination": {
+                        "_name_": "destination",
+                        "_required_": true,
+                        "type": "string"
+                      },
+                      "mode": {
+                        "_name_": "mode",
+                        "_required_": true,
+                        "type": "string"
+                      },
+                      "source": {
+                        "_name_": "source",
+                        "_required_": true,
+                        "type": "string"
+                      },
+                      "type": {
+                        "_name_": "type",
+                        "_required_": true,
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "destination",
+                      "mode",
+                      "source",
+                      "type"
+                    ],
+                    "additionalProperties": false
+                  }
+                ]
+              }
+            },
+            "required": [
+              "container_details",
+              "containers",
+              "images",
+              "networks",
+              "used_host_ips",
+              "used_ports",
+              "volumes"
+            ],
+            "additionalProperties": false
+          },
+          "config": {
+            "_name_": "config",
+            "_required_": false,
+            "anyOf": [
+              {
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "custom_app": {
+            "_name_": "custom_app",
+            "_required_": true,
+            "type": "boolean"
+          },
+          "human_version": {
+            "_name_": "human_version",
+            "_required_": true,
+            "type": "string"
+          },
+          "id": {
+            "_name_": "id",
+            "_required_": true,
+            "type": "string"
+          },
+          "image_updates_available": {
+            "_name_": "image_updates_available",
+            "_required_": true,
+            "type": "boolean"
+          },
+          "latest_version": {
+            "_name_": "latest_version",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "metadata": {
+            "_name_": "metadata",
+            "_required_": true,
+            "type": "object"
+          },
+          "migrated": {
+            "_name_": "migrated",
+            "_required_": true,
+            "type": "boolean"
+          },
+          "name": {
+            "_name_": "name",
+            "_required_": true,
+            "type": "string"
+          },
+          "notes": {
+            "_name_": "notes",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "portals": {
+            "_name_": "portals",
+            "_required_": true,
+            "type": "object"
+          },
+          "state": {
+            "_name_": "state",
+            "_required_": true,
+            "type": "string",
+            "enum": [
+              "CRASHED",
+              "DEPLOYING",
+              "RUNNING",
+              "STOPPED",
+              "STOPPING"
+            ]
+          },
+          "upgrade_available": {
+            "_name_": "upgrade_available",
+            "_required_": true,
+            "type": "boolean"
+          },
+          "version": {
+            "_name_": "version",
+            "_required_": true,
+            "type": "string"
+          },
+          "version_details": {
+            "_name_": "version_details",
+            "_required_": false,
+            "anyOf": [
+              {
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "active_workloads",
+          "custom_app",
+          "human_version",
+          "id",
+          "image_updates_available",
+          "latest_version",
+          "metadata",
+          "migrated",
+          "name",
+          "notes",
+          "portals",
+          "state",
+          "upgrade_available",
+          "version"
+        ],
+        "additionalProperties": false
+      }
+    ],
+    "roles": [
+      "APPS_READ",
+      "APPS_WRITE",
+      "READONLY_ADMIN",
+      "SHARING_ADMIN"
+    ]
+  },
+  "app.gpu_choices": {
+    "accepts": [],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "object",
+        "additionalProperties": {
+          "type": "object",
+          "properties": {
+            "description": {
+              "_name_": "description",
+              "_required_": true,
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "error": {
+              "_name_": "error",
+              "_required_": true,
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "gpu_details": {
+              "_name_": "gpu_details",
+              "_required_": true,
+              "type": "object"
+            },
+            "pci_slot": {
+              "_name_": "pci_slot",
+              "_required_": true,
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "vendor": {
+              "_name_": "vendor",
+              "_required_": true,
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "vendor_specific_config": {
+              "_name_": "vendor_specific_config",
+              "_required_": true,
+              "type": "object"
+            }
+          },
+          "required": [
+            "description",
+            "error",
+            "gpu_details",
+            "pci_slot",
+            "vendor",
+            "vendor_specific_config"
+          ],
+          "additionalProperties": false
+        }
+      }
+    ],
+    "roles": [
+      "APPS_READ",
+      "APPS_WRITE",
+      "READONLY_ADMIN",
+      "SHARING_ADMIN"
+    ]
+  },
+  "app.ip_choices": {
+    "accepts": [],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "object",
+        "additionalProperties": {
+          "type": "string"
+        }
+      }
+    ],
+    "roles": [
+      "APPS_READ",
+      "APPS_WRITE",
+      "READONLY_ADMIN",
+      "SHARING_ADMIN"
+    ]
+  },
+  "app.latest": {
+    "accepts": [
+      {
+        "_name_": "filters",
+        "_required_": false,
+        "type": "array",
+        "items": [
+          {}
+        ]
+      },
+      {
+        "_name_": "options",
+        "_required_": false,
+        "type": "object",
+        "properties": {
+          "count": {
+            "_name_": "count",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "extra": {
+            "_name_": "extra",
+            "_required_": false,
+            "type": "object"
+          },
+          "force_sql_filters": {
+            "_name_": "force_sql_filters",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "get": {
+            "_name_": "get",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "limit": {
+            "_name_": "limit",
+            "_required_": false,
+            "type": "integer"
+          },
+          "offset": {
+            "_name_": "offset",
+            "_required_": false,
+            "type": "integer"
+          },
+          "order_by": {
+            "_name_": "order_by",
+            "_required_": false,
+            "type": "array",
+            "items": [
+              {
+                "type": "string"
+              }
+            ]
+          },
+          "select": {
+            "_name_": "select",
+            "_required_": false,
+            "type": "array",
+            "items": [
+              {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "array",
+                    "items": [
+                      {}
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "additionalProperties": false
+      }
+    ],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "anyOf": [
+          {
+            "type": "array",
+            "items": [
+              {
+                "type": "object",
+                "properties": {
+                  "app_readme": {
+                    "_name_": "app_readme",
+                    "_required_": false,
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "catalog": {
+                    "_name_": "catalog",
+                    "_required_": false,
+                    "type": "string"
+                  },
+                  "categories": {
+                    "_name_": "categories",
+                    "_required_": false,
+                    "type": "array",
+                    "items": [
+                      {
+                        "type": "string"
+                      }
+                    ]
+                  },
+                  "description": {
+                    "_name_": "description",
+                    "_required_": false,
+                    "type": "string"
+                  },
+                  "healthy": {
+                    "_name_": "healthy",
+                    "_required_": false,
+                    "type": "boolean"
+                  },
+                  "healthy_error": {
+                    "_name_": "healthy_error",
+                    "_required_": false,
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "home": {
+                    "_name_": "home",
+                    "_required_": false,
+                    "type": "string"
+                  },
+                  "icon_url": {
+                    "_name_": "icon_url",
+                    "_required_": false,
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "installed": {
+                    "_name_": "installed",
+                    "_required_": false,
+                    "type": "boolean"
+                  },
+                  "last_update": {
+                    "_name_": "last_update",
+                    "_required_": false,
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "latest_app_version": {
+                    "_name_": "latest_app_version",
+                    "_required_": false,
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "latest_human_version": {
+                    "_name_": "latest_human_version",
+                    "_required_": false,
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "latest_version": {
+                    "_name_": "latest_version",
+                    "_required_": false,
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "location": {
+                    "_name_": "location",
+                    "_required_": false,
+                    "type": "string"
+                  },
+                  "maintainers": {
+                    "_name_": "maintainers",
+                    "_required_": false,
+                    "type": "array",
+                    "items": [
+                      {
+                        "type": "object",
+                        "properties": {
+                          "email": {
+                            "_name_": "email",
+                            "_required_": true,
+                            "type": "string"
+                          },
+                          "name": {
+                            "_name_": "name",
+                            "_required_": true,
+                            "type": "string"
+                          },
+                          "url": {
+                            "_name_": "url",
+                            "_required_": true,
+                            "anyOf": [
+                              {
+                                "type": "string"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          }
+                        },
+                        "required": [
+                          "email",
+                          "name",
+                          "url"
+                        ],
+                        "additionalProperties": false
+                      }
+                    ]
+                  },
+                  "name": {
+                    "_name_": "name",
+                    "_required_": false,
+                    "type": "string"
+                  },
+                  "popularity_rank": {
+                    "_name_": "popularity_rank",
+                    "_required_": false,
+                    "anyOf": [
+                      {
+                        "type": "integer"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "recommended": {
+                    "_name_": "recommended",
+                    "_required_": false,
+                    "type": "boolean"
+                  },
+                  "screenshots": {
+                    "_name_": "screenshots",
+                    "_required_": false,
+                    "type": "array",
+                    "items": [
+                      {
+                        "type": "string"
+                      }
+                    ]
+                  },
+                  "sources": {
+                    "_name_": "sources",
+                    "_required_": false,
+                    "type": "array",
+                    "items": [
+                      {
+                        "type": "string"
+                      }
+                    ]
+                  },
+                  "tags": {
+                    "_name_": "tags",
+                    "_required_": false,
+                    "type": "array",
+                    "items": [
+                      {
+                        "type": "string"
+                      }
+                    ]
+                  },
+                  "title": {
+                    "_name_": "title",
+                    "_required_": false,
+                    "type": "string"
+                  },
+                  "train": {
+                    "_name_": "train",
+                    "_required_": false,
+                    "type": "string"
+                  }
+                },
+                "additionalProperties": true
+              }
+            ]
+          },
+          {
+            "type": "object",
+            "properties": {
+              "app_readme": {
+                "_name_": "app_readme",
+                "_required_": false,
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "catalog": {
+                "_name_": "catalog",
+                "_required_": false,
+                "type": "string"
+              },
+              "categories": {
+                "_name_": "categories",
+                "_required_": false,
+                "type": "array",
+                "items": [
+                  {
+                    "type": "string"
+                  }
+                ]
+              },
+              "description": {
+                "_name_": "description",
+                "_required_": false,
+                "type": "string"
+              },
+              "healthy": {
+                "_name_": "healthy",
+                "_required_": false,
+                "type": "boolean"
+              },
+              "healthy_error": {
+                "_name_": "healthy_error",
+                "_required_": false,
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "home": {
+                "_name_": "home",
+                "_required_": false,
+                "type": "string"
+              },
+              "icon_url": {
+                "_name_": "icon_url",
+                "_required_": false,
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "installed": {
+                "_name_": "installed",
+                "_required_": false,
+                "type": "boolean"
+              },
+              "last_update": {
+                "_name_": "last_update",
+                "_required_": false,
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "latest_app_version": {
+                "_name_": "latest_app_version",
+                "_required_": false,
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "latest_human_version": {
+                "_name_": "latest_human_version",
+                "_required_": false,
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "latest_version": {
+                "_name_": "latest_version",
+                "_required_": false,
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "location": {
+                "_name_": "location",
+                "_required_": false,
+                "type": "string"
+              },
+              "maintainers": {
+                "_name_": "maintainers",
+                "_required_": false,
+                "type": "array",
+                "items": [
+                  {}
+                ]
+              },
+              "name": {
+                "_name_": "name",
+                "_required_": false,
+                "type": "string"
+              },
+              "popularity_rank": {
+                "_name_": "popularity_rank",
+                "_required_": false,
+                "anyOf": [
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "recommended": {
+                "_name_": "recommended",
+                "_required_": false,
+                "type": "boolean"
+              },
+              "screenshots": {
+                "_name_": "screenshots",
+                "_required_": false,
+                "type": "array",
+                "items": [
+                  {
+                    "type": "string"
+                  }
+                ]
+              },
+              "sources": {
+                "_name_": "sources",
+                "_required_": false,
+                "type": "array",
+                "items": [
+                  {
+                    "type": "string"
+                  }
+                ]
+              },
+              "tags": {
+                "_name_": "tags",
+                "_required_": false,
+                "type": "array",
+                "items": [
+                  {
+                    "type": "string"
+                  }
+                ]
+              },
+              "title": {
+                "_name_": "title",
+                "_required_": false,
+                "type": "string"
+              },
+              "train": {
+                "_name_": "train",
+                "_required_": false,
+                "type": "string"
+              }
+            },
+            "additionalProperties": true
+          },
+          {
+            "type": "integer"
+          }
+        ]
+      }
+    ],
+    "roles": [
+      "APPS_READ",
+      "APPS_WRITE",
+      "CATALOG_READ",
+      "CATALOG_WRITE",
+      "READONLY_ADMIN",
+      "SHARING_ADMIN"
+    ]
+  },
+  "app.outdated_docker_images": {
+    "accepts": [
+      {
+        "_name_": "app_name",
+        "_required_": true,
+        "type": "string"
+      }
+    ],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "array",
+        "items": [
+          {
+            "type": "string"
+          }
+        ]
+      }
+    ],
+    "roles": [
+      "APPS_READ",
+      "APPS_WRITE",
+      "READONLY_ADMIN",
+      "SHARING_ADMIN"
+    ]
+  },
+  "app.pull_images": {
+    "accepts": [
+      {
+        "_name_": "app_name",
+        "_required_": true,
+        "type": "string"
+      },
+      {
+        "_name_": "options",
+        "_required_": false,
+        "type": "object",
+        "properties": {
+          "redeploy": {
+            "_name_": "redeploy",
+            "_required_": false,
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false
+      }
+    ],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "null"
+      }
+    ],
+    "roles": [
+      "APPS_WRITE"
+    ]
+  },
+  "app.query": {
+    "accepts": [
+      {
+        "_name_": "filters",
+        "_required_": false,
+        "type": "array",
+        "items": [
+          {}
+        ]
+      },
+      {
+        "_name_": "options",
+        "_required_": false,
+        "type": "object",
+        "properties": {
+          "count": {
+            "_name_": "count",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "extra": {
+            "_name_": "extra",
+            "_required_": false,
+            "type": "object"
+          },
+          "force_sql_filters": {
+            "_name_": "force_sql_filters",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "get": {
+            "_name_": "get",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "limit": {
+            "_name_": "limit",
+            "_required_": false,
+            "type": "integer"
+          },
+          "offset": {
+            "_name_": "offset",
+            "_required_": false,
+            "type": "integer"
+          },
+          "order_by": {
+            "_name_": "order_by",
+            "_required_": false,
+            "type": "array",
+            "items": [
+              {
+                "type": "string"
+              }
+            ]
+          },
+          "select": {
+            "_name_": "select",
+            "_required_": false,
+            "type": "array",
+            "items": [
+              {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "array",
+                    "items": [
+                      {}
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "additionalProperties": false
+      }
+    ],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "anyOf": [
+          {
+            "type": "array",
+            "items": [
+              {
+                "type": "object",
+                "properties": {
+                  "active_workloads": {
+                    "_name_": "active_workloads",
+                    "_required_": false,
+                    "type": "object",
+                    "properties": {
+                      "container_details": {
+                        "_name_": "container_details",
+                        "_required_": true,
+                        "type": "array",
+                        "items": [
+                          {
+                            "type": "object",
+                            "properties": {
+                              "id": {
+                                "_name_": "id",
+                                "_required_": true,
+                                "type": "string"
+                              },
+                              "image": {
+                                "_name_": "image",
+                                "_required_": true,
+                                "type": "string"
+                              },
+                              "port_config": {
+                                "_name_": "port_config",
+                                "_required_": true,
+                                "type": "array",
+                                "items": [
+                                  {
+                                    "type": "object",
+                                    "properties": {
+                                      "container_port": {
+                                        "_name_": "container_port",
+                                        "_required_": true,
+                                        "type": "integer"
+                                      },
+                                      "host_ports": {
+                                        "_name_": "host_ports",
+                                        "_required_": true,
+                                        "type": "array",
+                                        "items": [
+                                          {}
+                                        ]
+                                      },
+                                      "protocol": {
+                                        "_name_": "protocol",
+                                        "_required_": true,
+                                        "type": "string"
+                                      }
+                                    },
+                                    "required": [
+                                      "container_port",
+                                      "host_ports",
+                                      "protocol"
+                                    ],
+                                    "additionalProperties": false
+                                  }
+                                ]
+                              },
+                              "service_name": {
+                                "_name_": "service_name",
+                                "_required_": true,
+                                "type": "string"
+                              },
+                              "state": {
+                                "_name_": "state",
+                                "_required_": true,
+                                "type": "string",
+                                "enum": [
+                                  "crashed",
+                                  "created",
+                                  "exited",
+                                  "running",
+                                  "starting"
+                                ]
+                              },
+                              "volume_mounts": {
+                                "_name_": "volume_mounts",
+                                "_required_": true,
+                                "type": "array",
+                                "items": [
+                                  {
+                                    "type": "object",
+                                    "properties": {
+                                      "destination": {
+                                        "_name_": "destination",
+                                        "_required_": true,
+                                        "type": "string"
+                                      },
+                                      "mode": {
+                                        "_name_": "mode",
+                                        "_required_": true,
+                                        "type": "string"
+                                      },
+                                      "source": {
+                                        "_name_": "source",
+                                        "_required_": true,
+                                        "type": "string"
+                                      },
+                                      "type": {
+                                        "_name_": "type",
+                                        "_required_": true,
+                                        "type": "string"
+                                      }
+                                    },
+                                    "required": [
+                                      "destination",
+                                      "mode",
+                                      "source",
+                                      "type"
+                                    ],
+                                    "additionalProperties": false
+                                  }
+                                ]
+                              }
+                            },
+                            "required": [
+                              "id",
+                              "image",
+                              "port_config",
+                              "service_name",
+                              "state",
+                              "volume_mounts"
+                            ],
+                            "additionalProperties": false
+                          }
+                        ]
+                      },
+                      "containers": {
+                        "_name_": "containers",
+                        "_required_": true,
+                        "type": "integer"
+                      },
+                      "images": {
+                        "_name_": "images",
+                        "_required_": true,
+                        "type": "array",
+                        "items": [
+                          {
+                            "type": "string"
+                          }
+                        ]
+                      },
+                      "networks": {
+                        "_name_": "networks",
+                        "_required_": true,
+                        "type": "array",
+                        "items": [
+                          {
+                            "type": "object",
+                            "properties": {
+                              "Id": {
+                                "_name_": "Id",
+                                "_required_": true,
+                                "type": "string"
+                              },
+                              "Labels": {
+                                "_name_": "Labels",
+                                "_required_": true,
+                                "type": "object"
+                              },
+                              "Name": {
+                                "_name_": "Name",
+                                "_required_": true,
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "Id",
+                              "Labels",
+                              "Name"
+                            ],
+                            "additionalProperties": true
+                          }
+                        ]
+                      },
+                      "used_host_ips": {
+                        "_name_": "used_host_ips",
+                        "_required_": true,
+                        "type": "array",
+                        "items": [
+                          {
+                            "type": "string"
+                          }
+                        ]
+                      },
+                      "used_ports": {
+                        "_name_": "used_ports",
+                        "_required_": true,
+                        "type": "array",
+                        "items": [
+                          {
+                            "type": "object",
+                            "properties": {
+                              "container_port": {
+                                "_name_": "container_port",
+                                "_required_": true,
+                                "type": "integer"
+                              },
+                              "host_ports": {
+                                "_name_": "host_ports",
+                                "_required_": true,
+                                "type": "array",
+                                "items": [
+                                  {
+                                    "type": "object",
+                                    "properties": {
+                                      "host_ip": {
+                                        "_name_": "host_ip",
+                                        "_required_": true,
+                                        "type": "string"
+                                      },
+                                      "host_port": {
+                                        "_name_": "host_port",
+                                        "_required_": true,
+                                        "type": "integer"
+                                      }
+                                    },
+                                    "required": [
+                                      "host_ip",
+                                      "host_port"
+                                    ],
+                                    "additionalProperties": false
+                                  }
+                                ]
+                              },
+                              "protocol": {
+                                "_name_": "protocol",
+                                "_required_": true,
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "container_port",
+                              "host_ports",
+                              "protocol"
+                            ],
+                            "additionalProperties": false
+                          }
+                        ]
+                      },
+                      "volumes": {
+                        "_name_": "volumes",
+                        "_required_": true,
+                        "type": "array",
+                        "items": [
+                          {
+                            "type": "object",
+                            "properties": {
+                              "destination": {
+                                "_name_": "destination",
+                                "_required_": true,
+                                "type": "string"
+                              },
+                              "mode": {
+                                "_name_": "mode",
+                                "_required_": true,
+                                "type": "string"
+                              },
+                              "source": {
+                                "_name_": "source",
+                                "_required_": true,
+                                "type": "string"
+                              },
+                              "type": {
+                                "_name_": "type",
+                                "_required_": true,
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "destination",
+                              "mode",
+                              "source",
+                              "type"
+                            ],
+                            "additionalProperties": false
+                          }
+                        ]
+                      }
+                    },
+                    "required": [
+                      "container_details",
+                      "containers",
+                      "images",
+                      "networks",
+                      "used_host_ips",
+                      "used_ports",
+                      "volumes"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "config": {
+                    "_name_": "config",
+                    "_required_": false,
+                    "anyOf": [
+                      {
+                        "type": "object"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "custom_app": {
+                    "_name_": "custom_app",
+                    "_required_": false,
+                    "type": "boolean"
+                  },
+                  "human_version": {
+                    "_name_": "human_version",
+                    "_required_": false,
+                    "type": "string"
+                  },
+                  "id": {
+                    "_name_": "id",
+                    "_required_": false,
+                    "type": "string"
+                  },
+                  "image_updates_available": {
+                    "_name_": "image_updates_available",
+                    "_required_": false,
+                    "type": "boolean"
+                  },
+                  "latest_version": {
+                    "_name_": "latest_version",
+                    "_required_": false,
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "metadata": {
+                    "_name_": "metadata",
+                    "_required_": false,
+                    "type": "object"
+                  },
+                  "migrated": {
+                    "_name_": "migrated",
+                    "_required_": false,
+                    "type": "boolean"
+                  },
+                  "name": {
+                    "_name_": "name",
+                    "_required_": false,
+                    "type": "string"
+                  },
+                  "notes": {
+                    "_name_": "notes",
+                    "_required_": false,
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "portals": {
+                    "_name_": "portals",
+                    "_required_": false,
+                    "type": "object"
+                  },
+                  "state": {
+                    "_name_": "state",
+                    "_required_": false,
+                    "type": "string",
+                    "enum": [
+                      "CRASHED",
+                      "DEPLOYING",
+                      "RUNNING",
+                      "STOPPED",
+                      "STOPPING"
+                    ]
+                  },
+                  "upgrade_available": {
+                    "_name_": "upgrade_available",
+                    "_required_": false,
+                    "type": "boolean"
+                  },
+                  "version": {
+                    "_name_": "version",
+                    "_required_": false,
+                    "type": "string"
+                  },
+                  "version_details": {
+                    "_name_": "version_details",
+                    "_required_": false,
+                    "anyOf": [
+                      {
+                        "type": "object"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "additionalProperties": false
+              }
+            ]
+          },
+          {
+            "type": "object",
+            "properties": {
+              "active_workloads": {
+                "_name_": "active_workloads",
+                "_required_": false
+              },
+              "config": {
+                "_name_": "config",
+                "_required_": false,
+                "anyOf": [
+                  {
+                    "type": "object"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "custom_app": {
+                "_name_": "custom_app",
+                "_required_": false,
+                "type": "boolean"
+              },
+              "human_version": {
+                "_name_": "human_version",
+                "_required_": false,
+                "type": "string"
+              },
+              "id": {
+                "_name_": "id",
+                "_required_": false,
+                "type": "string"
+              },
+              "image_updates_available": {
+                "_name_": "image_updates_available",
+                "_required_": false,
+                "type": "boolean"
+              },
+              "latest_version": {
+                "_name_": "latest_version",
+                "_required_": false,
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "metadata": {
+                "_name_": "metadata",
+                "_required_": false,
+                "type": "object"
+              },
+              "migrated": {
+                "_name_": "migrated",
+                "_required_": false,
+                "type": "boolean"
+              },
+              "name": {
+                "_name_": "name",
+                "_required_": false,
+                "type": "string"
+              },
+              "notes": {
+                "_name_": "notes",
+                "_required_": false,
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "portals": {
+                "_name_": "portals",
+                "_required_": false,
+                "type": "object"
+              },
+              "state": {
+                "_name_": "state",
+                "_required_": false,
+                "type": "string",
+                "enum": [
+                  "CRASHED",
+                  "DEPLOYING",
+                  "RUNNING",
+                  "STOPPED",
+                  "STOPPING"
+                ]
+              },
+              "upgrade_available": {
+                "_name_": "upgrade_available",
+                "_required_": false,
+                "type": "boolean"
+              },
+              "version": {
+                "_name_": "version",
+                "_required_": false,
+                "type": "string"
+              },
+              "version_details": {
+                "_name_": "version_details",
+                "_required_": false,
+                "anyOf": [
+                  {
+                    "type": "object"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            },
+            "additionalProperties": false
+          },
+          {
+            "type": "integer"
+          }
+        ]
+      }
+    ],
+    "roles": [
+      "APPS_READ",
+      "APPS_WRITE",
+      "READONLY_ADMIN",
+      "SHARING_ADMIN"
+    ]
+  },
+  "app.redeploy": {
+    "accepts": [
+      {
+        "_name_": "app_name",
+        "_required_": true,
+        "type": "string"
+      }
+    ],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "object",
+        "properties": {
+          "active_workloads": {
+            "_name_": "active_workloads",
+            "_required_": true,
+            "type": "object",
+            "properties": {
+              "container_details": {
+                "_name_": "container_details",
+                "_required_": true,
+                "type": "array",
+                "items": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "_name_": "id",
+                        "_required_": true,
+                        "type": "string"
+                      },
+                      "image": {
+                        "_name_": "image",
+                        "_required_": true,
+                        "type": "string"
+                      },
+                      "port_config": {
+                        "_name_": "port_config",
+                        "_required_": true,
+                        "type": "array",
+                        "items": [
+                          {
+                            "type": "object",
+                            "properties": {
+                              "container_port": {
+                                "_name_": "container_port",
+                                "_required_": true,
+                                "type": "integer"
+                              },
+                              "host_ports": {
+                                "_name_": "host_ports",
+                                "_required_": true,
+                                "type": "array",
+                                "items": [
+                                  {}
+                                ]
+                              },
+                              "protocol": {
+                                "_name_": "protocol",
+                                "_required_": true,
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "container_port",
+                              "host_ports",
+                              "protocol"
+                            ],
+                            "additionalProperties": false
+                          }
+                        ]
+                      },
+                      "service_name": {
+                        "_name_": "service_name",
+                        "_required_": true,
+                        "type": "string"
+                      },
+                      "state": {
+                        "_name_": "state",
+                        "_required_": true,
+                        "type": "string",
+                        "enum": [
+                          "crashed",
+                          "created",
+                          "exited",
+                          "running",
+                          "starting"
+                        ]
+                      },
+                      "volume_mounts": {
+                        "_name_": "volume_mounts",
+                        "_required_": true,
+                        "type": "array",
+                        "items": [
+                          {
+                            "type": "object",
+                            "properties": {
+                              "destination": {
+                                "_name_": "destination",
+                                "_required_": true,
+                                "type": "string"
+                              },
+                              "mode": {
+                                "_name_": "mode",
+                                "_required_": true,
+                                "type": "string"
+                              },
+                              "source": {
+                                "_name_": "source",
+                                "_required_": true,
+                                "type": "string"
+                              },
+                              "type": {
+                                "_name_": "type",
+                                "_required_": true,
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "destination",
+                              "mode",
+                              "source",
+                              "type"
+                            ],
+                            "additionalProperties": false
+                          }
+                        ]
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "image",
+                      "port_config",
+                      "service_name",
+                      "state",
+                      "volume_mounts"
+                    ],
+                    "additionalProperties": false
+                  }
+                ]
+              },
+              "containers": {
+                "_name_": "containers",
+                "_required_": true,
+                "type": "integer"
+              },
+              "images": {
+                "_name_": "images",
+                "_required_": true,
+                "type": "array",
+                "items": [
+                  {
+                    "type": "string"
+                  }
+                ]
+              },
+              "networks": {
+                "_name_": "networks",
+                "_required_": true,
+                "type": "array",
+                "items": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "Id": {
+                        "_name_": "Id",
+                        "_required_": true,
+                        "type": "string"
+                      },
+                      "Labels": {
+                        "_name_": "Labels",
+                        "_required_": true,
+                        "type": "object"
+                      },
+                      "Name": {
+                        "_name_": "Name",
+                        "_required_": true,
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "Id",
+                      "Labels",
+                      "Name"
+                    ],
+                    "additionalProperties": true
+                  }
+                ]
+              },
+              "used_host_ips": {
+                "_name_": "used_host_ips",
+                "_required_": true,
+                "type": "array",
+                "items": [
+                  {
+                    "type": "string"
+                  }
+                ]
+              },
+              "used_ports": {
+                "_name_": "used_ports",
+                "_required_": true,
+                "type": "array",
+                "items": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "container_port": {
+                        "_name_": "container_port",
+                        "_required_": true,
+                        "type": "integer"
+                      },
+                      "host_ports": {
+                        "_name_": "host_ports",
+                        "_required_": true,
+                        "type": "array",
+                        "items": [
+                          {
+                            "type": "object",
+                            "properties": {
+                              "host_ip": {
+                                "_name_": "host_ip",
+                                "_required_": true,
+                                "type": "string"
+                              },
+                              "host_port": {
+                                "_name_": "host_port",
+                                "_required_": true,
+                                "type": "integer"
+                              }
+                            },
+                            "required": [
+                              "host_ip",
+                              "host_port"
+                            ],
+                            "additionalProperties": false
+                          }
+                        ]
+                      },
+                      "protocol": {
+                        "_name_": "protocol",
+                        "_required_": true,
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "container_port",
+                      "host_ports",
+                      "protocol"
+                    ],
+                    "additionalProperties": false
+                  }
+                ]
+              },
+              "volumes": {
+                "_name_": "volumes",
+                "_required_": true,
+                "type": "array",
+                "items": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "destination": {
+                        "_name_": "destination",
+                        "_required_": true,
+                        "type": "string"
+                      },
+                      "mode": {
+                        "_name_": "mode",
+                        "_required_": true,
+                        "type": "string"
+                      },
+                      "source": {
+                        "_name_": "source",
+                        "_required_": true,
+                        "type": "string"
+                      },
+                      "type": {
+                        "_name_": "type",
+                        "_required_": true,
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "destination",
+                      "mode",
+                      "source",
+                      "type"
+                    ],
+                    "additionalProperties": false
+                  }
+                ]
+              }
+            },
+            "required": [
+              "container_details",
+              "containers",
+              "images",
+              "networks",
+              "used_host_ips",
+              "used_ports",
+              "volumes"
+            ],
+            "additionalProperties": false
+          },
+          "config": {
+            "_name_": "config",
+            "_required_": false,
+            "anyOf": [
+              {
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "custom_app": {
+            "_name_": "custom_app",
+            "_required_": true,
+            "type": "boolean"
+          },
+          "human_version": {
+            "_name_": "human_version",
+            "_required_": true,
+            "type": "string"
+          },
+          "id": {
+            "_name_": "id",
+            "_required_": true,
+            "type": "string"
+          },
+          "image_updates_available": {
+            "_name_": "image_updates_available",
+            "_required_": true,
+            "type": "boolean"
+          },
+          "latest_version": {
+            "_name_": "latest_version",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "metadata": {
+            "_name_": "metadata",
+            "_required_": true,
+            "type": "object"
+          },
+          "migrated": {
+            "_name_": "migrated",
+            "_required_": true,
+            "type": "boolean"
+          },
+          "name": {
+            "_name_": "name",
+            "_required_": true,
+            "type": "string"
+          },
+          "notes": {
+            "_name_": "notes",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "portals": {
+            "_name_": "portals",
+            "_required_": true,
+            "type": "object"
+          },
+          "state": {
+            "_name_": "state",
+            "_required_": true,
+            "type": "string",
+            "enum": [
+              "CRASHED",
+              "DEPLOYING",
+              "RUNNING",
+              "STOPPED",
+              "STOPPING"
+            ]
+          },
+          "upgrade_available": {
+            "_name_": "upgrade_available",
+            "_required_": true,
+            "type": "boolean"
+          },
+          "version": {
+            "_name_": "version",
+            "_required_": true,
+            "type": "string"
+          },
+          "version_details": {
+            "_name_": "version_details",
+            "_required_": false,
+            "anyOf": [
+              {
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "active_workloads",
+          "custom_app",
+          "human_version",
+          "id",
+          "image_updates_available",
+          "latest_version",
+          "metadata",
+          "migrated",
+          "name",
+          "notes",
+          "portals",
+          "state",
+          "upgrade_available",
+          "version"
+        ],
+        "additionalProperties": false
+      }
+    ],
+    "roles": [
+      "APPS_WRITE"
+    ]
+  },
+  "app.rollback": {
+    "accepts": [
+      {
+        "_name_": "app_name",
+        "_required_": true,
+        "type": "string"
+      },
+      {
+        "_name_": "options",
+        "_required_": true,
+        "type": "object",
+        "properties": {
+          "app_version": {
+            "_name_": "app_version",
+            "_required_": true,
+            "type": "string"
+          },
+          "rollback_snapshot": {
+            "_name_": "rollback_snapshot",
+            "_required_": false,
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "app_version"
+        ],
+        "additionalProperties": false
+      }
+    ],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "object",
+        "properties": {
+          "active_workloads": {
+            "_name_": "active_workloads",
+            "_required_": true,
+            "type": "object",
+            "properties": {
+              "container_details": {
+                "_name_": "container_details",
+                "_required_": true,
+                "type": "array",
+                "items": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "_name_": "id",
+                        "_required_": true,
+                        "type": "string"
+                      },
+                      "image": {
+                        "_name_": "image",
+                        "_required_": true,
+                        "type": "string"
+                      },
+                      "port_config": {
+                        "_name_": "port_config",
+                        "_required_": true,
+                        "type": "array",
+                        "items": [
+                          {
+                            "type": "object",
+                            "properties": {
+                              "container_port": {
+                                "_name_": "container_port",
+                                "_required_": true,
+                                "type": "integer"
+                              },
+                              "host_ports": {
+                                "_name_": "host_ports",
+                                "_required_": true,
+                                "type": "array",
+                                "items": [
+                                  {}
+                                ]
+                              },
+                              "protocol": {
+                                "_name_": "protocol",
+                                "_required_": true,
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "container_port",
+                              "host_ports",
+                              "protocol"
+                            ],
+                            "additionalProperties": false
+                          }
+                        ]
+                      },
+                      "service_name": {
+                        "_name_": "service_name",
+                        "_required_": true,
+                        "type": "string"
+                      },
+                      "state": {
+                        "_name_": "state",
+                        "_required_": true,
+                        "type": "string",
+                        "enum": [
+                          "crashed",
+                          "created",
+                          "exited",
+                          "running",
+                          "starting"
+                        ]
+                      },
+                      "volume_mounts": {
+                        "_name_": "volume_mounts",
+                        "_required_": true,
+                        "type": "array",
+                        "items": [
+                          {
+                            "type": "object",
+                            "properties": {
+                              "destination": {
+                                "_name_": "destination",
+                                "_required_": true,
+                                "type": "string"
+                              },
+                              "mode": {
+                                "_name_": "mode",
+                                "_required_": true,
+                                "type": "string"
+                              },
+                              "source": {
+                                "_name_": "source",
+                                "_required_": true,
+                                "type": "string"
+                              },
+                              "type": {
+                                "_name_": "type",
+                                "_required_": true,
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "destination",
+                              "mode",
+                              "source",
+                              "type"
+                            ],
+                            "additionalProperties": false
+                          }
+                        ]
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "image",
+                      "port_config",
+                      "service_name",
+                      "state",
+                      "volume_mounts"
+                    ],
+                    "additionalProperties": false
+                  }
+                ]
+              },
+              "containers": {
+                "_name_": "containers",
+                "_required_": true,
+                "type": "integer"
+              },
+              "images": {
+                "_name_": "images",
+                "_required_": true,
+                "type": "array",
+                "items": [
+                  {
+                    "type": "string"
+                  }
+                ]
+              },
+              "networks": {
+                "_name_": "networks",
+                "_required_": true,
+                "type": "array",
+                "items": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "Id": {
+                        "_name_": "Id",
+                        "_required_": true,
+                        "type": "string"
+                      },
+                      "Labels": {
+                        "_name_": "Labels",
+                        "_required_": true,
+                        "type": "object"
+                      },
+                      "Name": {
+                        "_name_": "Name",
+                        "_required_": true,
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "Id",
+                      "Labels",
+                      "Name"
+                    ],
+                    "additionalProperties": true
+                  }
+                ]
+              },
+              "used_host_ips": {
+                "_name_": "used_host_ips",
+                "_required_": true,
+                "type": "array",
+                "items": [
+                  {
+                    "type": "string"
+                  }
+                ]
+              },
+              "used_ports": {
+                "_name_": "used_ports",
+                "_required_": true,
+                "type": "array",
+                "items": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "container_port": {
+                        "_name_": "container_port",
+                        "_required_": true,
+                        "type": "integer"
+                      },
+                      "host_ports": {
+                        "_name_": "host_ports",
+                        "_required_": true,
+                        "type": "array",
+                        "items": [
+                          {
+                            "type": "object",
+                            "properties": {
+                              "host_ip": {
+                                "_name_": "host_ip",
+                                "_required_": true,
+                                "type": "string"
+                              },
+                              "host_port": {
+                                "_name_": "host_port",
+                                "_required_": true,
+                                "type": "integer"
+                              }
+                            },
+                            "required": [
+                              "host_ip",
+                              "host_port"
+                            ],
+                            "additionalProperties": false
+                          }
+                        ]
+                      },
+                      "protocol": {
+                        "_name_": "protocol",
+                        "_required_": true,
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "container_port",
+                      "host_ports",
+                      "protocol"
+                    ],
+                    "additionalProperties": false
+                  }
+                ]
+              },
+              "volumes": {
+                "_name_": "volumes",
+                "_required_": true,
+                "type": "array",
+                "items": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "destination": {
+                        "_name_": "destination",
+                        "_required_": true,
+                        "type": "string"
+                      },
+                      "mode": {
+                        "_name_": "mode",
+                        "_required_": true,
+                        "type": "string"
+                      },
+                      "source": {
+                        "_name_": "source",
+                        "_required_": true,
+                        "type": "string"
+                      },
+                      "type": {
+                        "_name_": "type",
+                        "_required_": true,
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "destination",
+                      "mode",
+                      "source",
+                      "type"
+                    ],
+                    "additionalProperties": false
+                  }
+                ]
+              }
+            },
+            "required": [
+              "container_details",
+              "containers",
+              "images",
+              "networks",
+              "used_host_ips",
+              "used_ports",
+              "volumes"
+            ],
+            "additionalProperties": false
+          },
+          "config": {
+            "_name_": "config",
+            "_required_": false,
+            "anyOf": [
+              {
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "custom_app": {
+            "_name_": "custom_app",
+            "_required_": true,
+            "type": "boolean"
+          },
+          "human_version": {
+            "_name_": "human_version",
+            "_required_": true,
+            "type": "string"
+          },
+          "id": {
+            "_name_": "id",
+            "_required_": true,
+            "type": "string"
+          },
+          "image_updates_available": {
+            "_name_": "image_updates_available",
+            "_required_": true,
+            "type": "boolean"
+          },
+          "latest_version": {
+            "_name_": "latest_version",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "metadata": {
+            "_name_": "metadata",
+            "_required_": true,
+            "type": "object"
+          },
+          "migrated": {
+            "_name_": "migrated",
+            "_required_": true,
+            "type": "boolean"
+          },
+          "name": {
+            "_name_": "name",
+            "_required_": true,
+            "type": "string"
+          },
+          "notes": {
+            "_name_": "notes",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "portals": {
+            "_name_": "portals",
+            "_required_": true,
+            "type": "object"
+          },
+          "state": {
+            "_name_": "state",
+            "_required_": true,
+            "type": "string",
+            "enum": [
+              "CRASHED",
+              "DEPLOYING",
+              "RUNNING",
+              "STOPPED",
+              "STOPPING"
+            ]
+          },
+          "upgrade_available": {
+            "_name_": "upgrade_available",
+            "_required_": true,
+            "type": "boolean"
+          },
+          "version": {
+            "_name_": "version",
+            "_required_": true,
+            "type": "string"
+          },
+          "version_details": {
+            "_name_": "version_details",
+            "_required_": false,
+            "anyOf": [
+              {
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "active_workloads",
+          "custom_app",
+          "human_version",
+          "id",
+          "image_updates_available",
+          "latest_version",
+          "metadata",
+          "migrated",
+          "name",
+          "notes",
+          "portals",
+          "state",
+          "upgrade_available",
+          "version"
+        ],
+        "additionalProperties": false
+      }
+    ],
+    "roles": [
+      "APPS_WRITE"
+    ]
+  },
+  "app.rollback_versions": {
+    "accepts": [
+      {
+        "_name_": "app_name",
+        "_required_": true,
+        "type": "string"
+      }
+    ],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "array",
+        "items": [
+          {
+            "type": "string"
+          }
+        ]
+      }
+    ],
+    "roles": [
+      "APPS_READ",
+      "APPS_WRITE",
+      "READONLY_ADMIN",
+      "SHARING_ADMIN"
+    ]
+  },
+  "app.similar": {
+    "accepts": [
+      {
+        "_name_": "app_name",
+        "_required_": true,
+        "type": "string"
+      },
+      {
+        "_name_": "train",
+        "_required_": true,
+        "type": "string"
+      }
+    ],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "array",
+        "items": [
+          {
+            "type": "object",
+            "properties": {
+              "app_readme": {
+                "_name_": "app_readme",
+                "_required_": true,
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "catalog": {
+                "_name_": "catalog",
+                "_required_": true,
+                "type": "string"
+              },
+              "categories": {
+                "_name_": "categories",
+                "_required_": true,
+                "type": "array",
+                "items": [
+                  {
+                    "type": "string"
+                  }
+                ]
+              },
+              "description": {
+                "_name_": "description",
+                "_required_": true,
+                "type": "string"
+              },
+              "healthy": {
+                "_name_": "healthy",
+                "_required_": true,
+                "type": "boolean"
+              },
+              "healthy_error": {
+                "_name_": "healthy_error",
+                "_required_": false,
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "home": {
+                "_name_": "home",
+                "_required_": true,
+                "type": "string"
+              },
+              "icon_url": {
+                "_name_": "icon_url",
+                "_required_": false,
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "installed": {
+                "_name_": "installed",
+                "_required_": true,
+                "type": "boolean"
+              },
+              "last_update": {
+                "_name_": "last_update",
+                "_required_": true,
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "latest_app_version": {
+                "_name_": "latest_app_version",
+                "_required_": true,
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "latest_human_version": {
+                "_name_": "latest_human_version",
+                "_required_": true,
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "latest_version": {
+                "_name_": "latest_version",
+                "_required_": true,
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "location": {
+                "_name_": "location",
+                "_required_": true,
+                "type": "string"
+              },
+              "maintainers": {
+                "_name_": "maintainers",
+                "_required_": true,
+                "type": "array",
+                "items": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "email": {
+                        "_name_": "email",
+                        "_required_": true,
+                        "type": "string"
+                      },
+                      "name": {
+                        "_name_": "name",
+                        "_required_": true,
+                        "type": "string"
+                      },
+                      "url": {
+                        "_name_": "url",
+                        "_required_": true,
+                        "anyOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      }
+                    },
+                    "required": [
+                      "email",
+                      "name",
+                      "url"
+                    ],
+                    "additionalProperties": false
+                  }
+                ]
+              },
+              "name": {
+                "_name_": "name",
+                "_required_": true,
+                "type": "string"
+              },
+              "recommended": {
+                "_name_": "recommended",
+                "_required_": true,
+                "type": "boolean"
+              },
+              "screenshots": {
+                "_name_": "screenshots",
+                "_required_": true,
+                "type": "array",
+                "items": [
+                  {
+                    "type": "string"
+                  }
+                ]
+              },
+              "sources": {
+                "_name_": "sources",
+                "_required_": true,
+                "type": "array",
+                "items": [
+                  {
+                    "type": "string"
+                  }
+                ]
+              },
+              "tags": {
+                "_name_": "tags",
+                "_required_": true,
+                "type": "array",
+                "items": [
+                  {
+                    "type": "string"
+                  }
+                ]
+              },
+              "title": {
+                "_name_": "title",
+                "_required_": true,
+                "type": "string"
+              },
+              "train": {
+                "_name_": "train",
+                "_required_": true,
+                "type": "string"
+              }
+            },
+            "required": [
+              "app_readme",
+              "catalog",
+              "categories",
+              "description",
+              "healthy",
+              "home",
+              "installed",
+              "last_update",
+              "latest_app_version",
+              "latest_human_version",
+              "latest_version",
+              "location",
+              "maintainers",
+              "name",
+              "recommended",
+              "screenshots",
+              "sources",
+              "tags",
+              "title",
+              "train"
+            ],
+            "additionalProperties": true
+          }
+        ]
+      }
+    ],
+    "roles": [
+      "APPS_READ",
+      "APPS_WRITE",
+      "CATALOG_READ",
+      "CATALOG_WRITE",
+      "READONLY_ADMIN",
+      "SHARING_ADMIN"
+    ]
+  },
+  "app.start": {
+    "accepts": [
+      {
+        "_name_": "app_name",
+        "_required_": true,
+        "type": "string"
+      }
+    ],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "null"
+      }
+    ],
+    "roles": [
+      "APPS_WRITE"
+    ]
+  },
+  "app.stop": {
+    "accepts": [
+      {
+        "_name_": "app_name",
+        "_required_": true,
+        "type": "string"
+      }
+    ],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "null"
+      }
+    ],
+    "roles": [
+      "APPS_WRITE"
+    ]
+  },
+  "app.update": {
+    "accepts": [
+      {
+        "_name_": "app_name",
+        "_required_": true,
+        "type": "string"
+      },
+      {
+        "_name_": "update",
+        "_required_": false,
+        "type": "object",
+        "properties": {
+          "custom_compose_config": {
+            "_name_": "custom_compose_config",
+            "_required_": false,
+            "type": "object"
+          },
+          "custom_compose_config_string": {
+            "_name_": "custom_compose_config_string",
+            "_required_": false,
+            "type": "string"
+          },
+          "values": {
+            "_name_": "values",
+            "_required_": false,
+            "type": "object"
+          }
+        },
+        "additionalProperties": false
+      }
+    ],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "object",
+        "properties": {
+          "active_workloads": {
+            "_name_": "active_workloads",
+            "_required_": true,
+            "type": "object",
+            "properties": {
+              "container_details": {
+                "_name_": "container_details",
+                "_required_": true,
+                "type": "array",
+                "items": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "_name_": "id",
+                        "_required_": true,
+                        "type": "string"
+                      },
+                      "image": {
+                        "_name_": "image",
+                        "_required_": true,
+                        "type": "string"
+                      },
+                      "port_config": {
+                        "_name_": "port_config",
+                        "_required_": true,
+                        "type": "array",
+                        "items": [
+                          {
+                            "type": "object",
+                            "properties": {
+                              "container_port": {
+                                "_name_": "container_port",
+                                "_required_": true,
+                                "type": "integer"
+                              },
+                              "host_ports": {
+                                "_name_": "host_ports",
+                                "_required_": true,
+                                "type": "array",
+                                "items": [
+                                  {}
+                                ]
+                              },
+                              "protocol": {
+                                "_name_": "protocol",
+                                "_required_": true,
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "container_port",
+                              "host_ports",
+                              "protocol"
+                            ],
+                            "additionalProperties": false
+                          }
+                        ]
+                      },
+                      "service_name": {
+                        "_name_": "service_name",
+                        "_required_": true,
+                        "type": "string"
+                      },
+                      "state": {
+                        "_name_": "state",
+                        "_required_": true,
+                        "type": "string",
+                        "enum": [
+                          "crashed",
+                          "created",
+                          "exited",
+                          "running",
+                          "starting"
+                        ]
+                      },
+                      "volume_mounts": {
+                        "_name_": "volume_mounts",
+                        "_required_": true,
+                        "type": "array",
+                        "items": [
+                          {
+                            "type": "object",
+                            "properties": {
+                              "destination": {
+                                "_name_": "destination",
+                                "_required_": true,
+                                "type": "string"
+                              },
+                              "mode": {
+                                "_name_": "mode",
+                                "_required_": true,
+                                "type": "string"
+                              },
+                              "source": {
+                                "_name_": "source",
+                                "_required_": true,
+                                "type": "string"
+                              },
+                              "type": {
+                                "_name_": "type",
+                                "_required_": true,
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "destination",
+                              "mode",
+                              "source",
+                              "type"
+                            ],
+                            "additionalProperties": false
+                          }
+                        ]
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "image",
+                      "port_config",
+                      "service_name",
+                      "state",
+                      "volume_mounts"
+                    ],
+                    "additionalProperties": false
+                  }
+                ]
+              },
+              "containers": {
+                "_name_": "containers",
+                "_required_": true,
+                "type": "integer"
+              },
+              "images": {
+                "_name_": "images",
+                "_required_": true,
+                "type": "array",
+                "items": [
+                  {
+                    "type": "string"
+                  }
+                ]
+              },
+              "networks": {
+                "_name_": "networks",
+                "_required_": true,
+                "type": "array",
+                "items": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "Id": {
+                        "_name_": "Id",
+                        "_required_": true,
+                        "type": "string"
+                      },
+                      "Labels": {
+                        "_name_": "Labels",
+                        "_required_": true,
+                        "type": "object"
+                      },
+                      "Name": {
+                        "_name_": "Name",
+                        "_required_": true,
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "Id",
+                      "Labels",
+                      "Name"
+                    ],
+                    "additionalProperties": true
+                  }
+                ]
+              },
+              "used_host_ips": {
+                "_name_": "used_host_ips",
+                "_required_": true,
+                "type": "array",
+                "items": [
+                  {
+                    "type": "string"
+                  }
+                ]
+              },
+              "used_ports": {
+                "_name_": "used_ports",
+                "_required_": true,
+                "type": "array",
+                "items": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "container_port": {
+                        "_name_": "container_port",
+                        "_required_": true,
+                        "type": "integer"
+                      },
+                      "host_ports": {
+                        "_name_": "host_ports",
+                        "_required_": true,
+                        "type": "array",
+                        "items": [
+                          {
+                            "type": "object",
+                            "properties": {
+                              "host_ip": {
+                                "_name_": "host_ip",
+                                "_required_": true,
+                                "type": "string"
+                              },
+                              "host_port": {
+                                "_name_": "host_port",
+                                "_required_": true,
+                                "type": "integer"
+                              }
+                            },
+                            "required": [
+                              "host_ip",
+                              "host_port"
+                            ],
+                            "additionalProperties": false
+                          }
+                        ]
+                      },
+                      "protocol": {
+                        "_name_": "protocol",
+                        "_required_": true,
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "container_port",
+                      "host_ports",
+                      "protocol"
+                    ],
+                    "additionalProperties": false
+                  }
+                ]
+              },
+              "volumes": {
+                "_name_": "volumes",
+                "_required_": true,
+                "type": "array",
+                "items": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "destination": {
+                        "_name_": "destination",
+                        "_required_": true,
+                        "type": "string"
+                      },
+                      "mode": {
+                        "_name_": "mode",
+                        "_required_": true,
+                        "type": "string"
+                      },
+                      "source": {
+                        "_name_": "source",
+                        "_required_": true,
+                        "type": "string"
+                      },
+                      "type": {
+                        "_name_": "type",
+                        "_required_": true,
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "destination",
+                      "mode",
+                      "source",
+                      "type"
+                    ],
+                    "additionalProperties": false
+                  }
+                ]
+              }
+            },
+            "required": [
+              "container_details",
+              "containers",
+              "images",
+              "networks",
+              "used_host_ips",
+              "used_ports",
+              "volumes"
+            ],
+            "additionalProperties": false
+          },
+          "config": {
+            "_name_": "config",
+            "_required_": false,
+            "anyOf": [
+              {
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "custom_app": {
+            "_name_": "custom_app",
+            "_required_": true,
+            "type": "boolean"
+          },
+          "human_version": {
+            "_name_": "human_version",
+            "_required_": true,
+            "type": "string"
+          },
+          "id": {
+            "_name_": "id",
+            "_required_": true,
+            "type": "string"
+          },
+          "image_updates_available": {
+            "_name_": "image_updates_available",
+            "_required_": true,
+            "type": "boolean"
+          },
+          "latest_version": {
+            "_name_": "latest_version",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "metadata": {
+            "_name_": "metadata",
+            "_required_": true,
+            "type": "object"
+          },
+          "migrated": {
+            "_name_": "migrated",
+            "_required_": true,
+            "type": "boolean"
+          },
+          "name": {
+            "_name_": "name",
+            "_required_": true,
+            "type": "string"
+          },
+          "notes": {
+            "_name_": "notes",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "portals": {
+            "_name_": "portals",
+            "_required_": true,
+            "type": "object"
+          },
+          "state": {
+            "_name_": "state",
+            "_required_": true,
+            "type": "string",
+            "enum": [
+              "CRASHED",
+              "DEPLOYING",
+              "RUNNING",
+              "STOPPED",
+              "STOPPING"
+            ]
+          },
+          "upgrade_available": {
+            "_name_": "upgrade_available",
+            "_required_": true,
+            "type": "boolean"
+          },
+          "version": {
+            "_name_": "version",
+            "_required_": true,
+            "type": "string"
+          },
+          "version_details": {
+            "_name_": "version_details",
+            "_required_": false,
+            "anyOf": [
+              {
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "active_workloads",
+          "custom_app",
+          "human_version",
+          "id",
+          "image_updates_available",
+          "latest_version",
+          "metadata",
+          "migrated",
+          "name",
+          "notes",
+          "portals",
+          "state",
+          "upgrade_available",
+          "version"
+        ],
+        "additionalProperties": false
+      }
+    ],
+    "roles": [
+      "APPS_WRITE"
+    ]
+  },
+  "app.upgrade": {
+    "accepts": [
+      {
+        "_name_": "app_name",
+        "_required_": true,
+        "type": "string"
+      },
+      {
+        "_name_": "options",
+        "_required_": false,
+        "type": "object",
+        "properties": {
+          "app_version": {
+            "_name_": "app_version",
+            "_required_": false,
+            "type": "string"
+          },
+          "snapshot_hostpaths": {
+            "_name_": "snapshot_hostpaths",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "values": {
+            "_name_": "values",
+            "_required_": false,
+            "type": "object"
+          }
+        },
+        "additionalProperties": false
+      }
+    ],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "object",
+        "properties": {
+          "active_workloads": {
+            "_name_": "active_workloads",
+            "_required_": true,
+            "type": "object",
+            "properties": {
+              "container_details": {
+                "_name_": "container_details",
+                "_required_": true,
+                "type": "array",
+                "items": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "_name_": "id",
+                        "_required_": true,
+                        "type": "string"
+                      },
+                      "image": {
+                        "_name_": "image",
+                        "_required_": true,
+                        "type": "string"
+                      },
+                      "port_config": {
+                        "_name_": "port_config",
+                        "_required_": true,
+                        "type": "array",
+                        "items": [
+                          {
+                            "type": "object",
+                            "properties": {
+                              "container_port": {
+                                "_name_": "container_port",
+                                "_required_": true,
+                                "type": "integer"
+                              },
+                              "host_ports": {
+                                "_name_": "host_ports",
+                                "_required_": true,
+                                "type": "array",
+                                "items": [
+                                  {}
+                                ]
+                              },
+                              "protocol": {
+                                "_name_": "protocol",
+                                "_required_": true,
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "container_port",
+                              "host_ports",
+                              "protocol"
+                            ],
+                            "additionalProperties": false
+                          }
+                        ]
+                      },
+                      "service_name": {
+                        "_name_": "service_name",
+                        "_required_": true,
+                        "type": "string"
+                      },
+                      "state": {
+                        "_name_": "state",
+                        "_required_": true,
+                        "type": "string",
+                        "enum": [
+                          "crashed",
+                          "created",
+                          "exited",
+                          "running",
+                          "starting"
+                        ]
+                      },
+                      "volume_mounts": {
+                        "_name_": "volume_mounts",
+                        "_required_": true,
+                        "type": "array",
+                        "items": [
+                          {
+                            "type": "object",
+                            "properties": {
+                              "destination": {
+                                "_name_": "destination",
+                                "_required_": true,
+                                "type": "string"
+                              },
+                              "mode": {
+                                "_name_": "mode",
+                                "_required_": true,
+                                "type": "string"
+                              },
+                              "source": {
+                                "_name_": "source",
+                                "_required_": true,
+                                "type": "string"
+                              },
+                              "type": {
+                                "_name_": "type",
+                                "_required_": true,
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "destination",
+                              "mode",
+                              "source",
+                              "type"
+                            ],
+                            "additionalProperties": false
+                          }
+                        ]
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "image",
+                      "port_config",
+                      "service_name",
+                      "state",
+                      "volume_mounts"
+                    ],
+                    "additionalProperties": false
+                  }
+                ]
+              },
+              "containers": {
+                "_name_": "containers",
+                "_required_": true,
+                "type": "integer"
+              },
+              "images": {
+                "_name_": "images",
+                "_required_": true,
+                "type": "array",
+                "items": [
+                  {
+                    "type": "string"
+                  }
+                ]
+              },
+              "networks": {
+                "_name_": "networks",
+                "_required_": true,
+                "type": "array",
+                "items": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "Id": {
+                        "_name_": "Id",
+                        "_required_": true,
+                        "type": "string"
+                      },
+                      "Labels": {
+                        "_name_": "Labels",
+                        "_required_": true,
+                        "type": "object"
+                      },
+                      "Name": {
+                        "_name_": "Name",
+                        "_required_": true,
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "Id",
+                      "Labels",
+                      "Name"
+                    ],
+                    "additionalProperties": true
+                  }
+                ]
+              },
+              "used_host_ips": {
+                "_name_": "used_host_ips",
+                "_required_": true,
+                "type": "array",
+                "items": [
+                  {
+                    "type": "string"
+                  }
+                ]
+              },
+              "used_ports": {
+                "_name_": "used_ports",
+                "_required_": true,
+                "type": "array",
+                "items": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "container_port": {
+                        "_name_": "container_port",
+                        "_required_": true,
+                        "type": "integer"
+                      },
+                      "host_ports": {
+                        "_name_": "host_ports",
+                        "_required_": true,
+                        "type": "array",
+                        "items": [
+                          {
+                            "type": "object",
+                            "properties": {
+                              "host_ip": {
+                                "_name_": "host_ip",
+                                "_required_": true,
+                                "type": "string"
+                              },
+                              "host_port": {
+                                "_name_": "host_port",
+                                "_required_": true,
+                                "type": "integer"
+                              }
+                            },
+                            "required": [
+                              "host_ip",
+                              "host_port"
+                            ],
+                            "additionalProperties": false
+                          }
+                        ]
+                      },
+                      "protocol": {
+                        "_name_": "protocol",
+                        "_required_": true,
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "container_port",
+                      "host_ports",
+                      "protocol"
+                    ],
+                    "additionalProperties": false
+                  }
+                ]
+              },
+              "volumes": {
+                "_name_": "volumes",
+                "_required_": true,
+                "type": "array",
+                "items": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "destination": {
+                        "_name_": "destination",
+                        "_required_": true,
+                        "type": "string"
+                      },
+                      "mode": {
+                        "_name_": "mode",
+                        "_required_": true,
+                        "type": "string"
+                      },
+                      "source": {
+                        "_name_": "source",
+                        "_required_": true,
+                        "type": "string"
+                      },
+                      "type": {
+                        "_name_": "type",
+                        "_required_": true,
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "destination",
+                      "mode",
+                      "source",
+                      "type"
+                    ],
+                    "additionalProperties": false
+                  }
+                ]
+              }
+            },
+            "required": [
+              "container_details",
+              "containers",
+              "images",
+              "networks",
+              "used_host_ips",
+              "used_ports",
+              "volumes"
+            ],
+            "additionalProperties": false
+          },
+          "config": {
+            "_name_": "config",
+            "_required_": false,
+            "anyOf": [
+              {
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "custom_app": {
+            "_name_": "custom_app",
+            "_required_": true,
+            "type": "boolean"
+          },
+          "human_version": {
+            "_name_": "human_version",
+            "_required_": true,
+            "type": "string"
+          },
+          "id": {
+            "_name_": "id",
+            "_required_": true,
+            "type": "string"
+          },
+          "image_updates_available": {
+            "_name_": "image_updates_available",
+            "_required_": true,
+            "type": "boolean"
+          },
+          "latest_version": {
+            "_name_": "latest_version",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "metadata": {
+            "_name_": "metadata",
+            "_required_": true,
+            "type": "object"
+          },
+          "migrated": {
+            "_name_": "migrated",
+            "_required_": true,
+            "type": "boolean"
+          },
+          "name": {
+            "_name_": "name",
+            "_required_": true,
+            "type": "string"
+          },
+          "notes": {
+            "_name_": "notes",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "portals": {
+            "_name_": "portals",
+            "_required_": true,
+            "type": "object"
+          },
+          "state": {
+            "_name_": "state",
+            "_required_": true,
+            "type": "string",
+            "enum": [
+              "CRASHED",
+              "DEPLOYING",
+              "RUNNING",
+              "STOPPED",
+              "STOPPING"
+            ]
+          },
+          "upgrade_available": {
+            "_name_": "upgrade_available",
+            "_required_": true,
+            "type": "boolean"
+          },
+          "version": {
+            "_name_": "version",
+            "_required_": true,
+            "type": "string"
+          },
+          "version_details": {
+            "_name_": "version_details",
+            "_required_": false,
+            "anyOf": [
+              {
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "active_workloads",
+          "custom_app",
+          "human_version",
+          "id",
+          "image_updates_available",
+          "latest_version",
+          "metadata",
+          "migrated",
+          "name",
+          "notes",
+          "portals",
+          "state",
+          "upgrade_available",
+          "version"
+        ],
+        "additionalProperties": false
+      }
+    ],
+    "roles": [
+      "APPS_WRITE"
+    ]
+  },
+  "app.upgrade_summary": {
+    "accepts": [
+      {
+        "_name_": "app_name",
+        "_required_": true,
+        "type": "string"
+      },
+      {
+        "_name_": "options",
+        "_required_": false,
+        "type": "object",
+        "properties": {
+          "app_version": {
+            "_name_": "app_version",
+            "_required_": false,
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      }
+    ],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "object",
+        "properties": {
+          "available_versions_for_upgrade": {
+            "_name_": "available_versions_for_upgrade",
+            "_required_": true,
+            "type": "array",
+            "items": [
+              {
+                "type": "object",
+                "properties": {
+                  "human_version": {
+                    "_name_": "human_version",
+                    "_required_": true,
+                    "type": "string"
+                  },
+                  "version": {
+                    "_name_": "version",
+                    "_required_": true,
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "human_version",
+                  "version"
+                ],
+                "additionalProperties": false
+              }
+            ]
+          },
+          "changelog": {
+            "_name_": "changelog",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "latest_human_version": {
+            "_name_": "latest_human_version",
+            "_required_": true,
+            "type": "string"
+          },
+          "latest_version": {
+            "_name_": "latest_version",
+            "_required_": true,
+            "type": "string"
+          },
+          "upgrade_human_version": {
+            "_name_": "upgrade_human_version",
+            "_required_": true,
+            "type": "string"
+          },
+          "upgrade_version": {
+            "_name_": "upgrade_version",
+            "_required_": true,
+            "type": "string"
+          }
+        },
+        "required": [
+          "available_versions_for_upgrade",
+          "changelog",
+          "latest_human_version",
+          "latest_version",
+          "upgrade_human_version",
+          "upgrade_version"
+        ],
+        "additionalProperties": false
+      }
+    ],
+    "roles": [
+      "APPS_READ",
+      "APPS_WRITE",
+      "READONLY_ADMIN",
+      "SHARING_ADMIN"
+    ]
+  },
+  "app.used_host_ips": {
+    "accepts": [],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "object",
+        "additionalProperties": {
+          "type": "array",
+          "items": [
+            {
+              "type": "string"
+            }
+          ]
+        }
+      }
+    ],
+    "roles": [
+      "APPS_READ",
+      "APPS_WRITE",
+      "READONLY_ADMIN",
+      "SHARING_ADMIN"
+    ]
+  },
+  "app.used_ports": {
+    "accepts": [],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "array",
+        "items": [
+          {
+            "type": "integer"
+          }
+        ]
+      }
+    ],
+    "roles": [
+      "APPS_READ",
+      "APPS_WRITE",
+      "READONLY_ADMIN",
+      "SHARING_ADMIN"
+    ]
+  }
+}

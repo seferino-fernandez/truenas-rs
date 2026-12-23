@@ -1,0 +1,3679 @@
+{
+  "alertservice.create": {
+    "accepts": [
+      {
+        "_name_": "alert_service_create",
+        "_required_": true,
+        "type": "object",
+        "properties": {
+          "attributes": {
+            "_name_": "attributes",
+            "_required_": true,
+            "oneOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "aws_access_key_id": {
+                    "_name_": "aws_access_key_id",
+                    "_required_": true,
+                    "type": "string"
+                  },
+                  "aws_secret_access_key": {
+                    "_name_": "aws_secret_access_key",
+                    "_required_": true,
+                    "type": "string"
+                  },
+                  "region": {
+                    "_name_": "region",
+                    "_required_": true,
+                    "type": "string"
+                  },
+                  "topic_arn": {
+                    "_name_": "topic_arn",
+                    "_required_": true,
+                    "type": "string"
+                  },
+                  "type": {
+                    "_name_": "type",
+                    "_required_": true,
+                    "type": "string",
+                    "enum": [
+                      "AWSSNS"
+                    ],
+                    "const": "AWSSNS"
+                  }
+                },
+                "required": [
+                  "aws_access_key_id",
+                  "aws_secret_access_key",
+                  "region",
+                  "topic_arn",
+                  "type"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "database": {
+                    "_name_": "database",
+                    "_required_": true,
+                    "type": "string"
+                  },
+                  "host": {
+                    "_name_": "host",
+                    "_required_": true,
+                    "type": "string"
+                  },
+                  "password": {
+                    "_name_": "password",
+                    "_required_": true,
+                    "type": "string"
+                  },
+                  "series_name": {
+                    "_name_": "series_name",
+                    "_required_": true,
+                    "type": "string"
+                  },
+                  "type": {
+                    "_name_": "type",
+                    "_required_": true,
+                    "type": "string",
+                    "enum": [
+                      "InfluxDB"
+                    ],
+                    "const": "InfluxDB"
+                  },
+                  "username": {
+                    "_name_": "username",
+                    "_required_": true,
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "database",
+                  "host",
+                  "password",
+                  "series_name",
+                  "type",
+                  "username"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "email": {
+                    "_name_": "email",
+                    "_required_": false,
+                    "type": "string"
+                  },
+                  "type": {
+                    "_name_": "type",
+                    "_required_": true,
+                    "type": "string",
+                    "enum": [
+                      "Mail"
+                    ],
+                    "const": "Mail"
+                  }
+                },
+                "required": [
+                  "type"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "channel": {
+                    "_name_": "channel",
+                    "_required_": false,
+                    "type": "string"
+                  },
+                  "icon_url": {
+                    "_name_": "icon_url",
+                    "_required_": false,
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "enum": [
+                          ""
+                        ],
+                        "const": ""
+                      },
+                      {
+                        "type": "string"
+                      }
+                    ]
+                  },
+                  "type": {
+                    "_name_": "type",
+                    "_required_": true,
+                    "type": "string",
+                    "enum": [
+                      "Mattermost"
+                    ],
+                    "const": "Mattermost"
+                  },
+                  "url": {
+                    "_name_": "url",
+                    "_required_": true,
+                    "type": "string"
+                  },
+                  "username": {
+                    "_name_": "username",
+                    "_required_": true,
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "type",
+                  "url",
+                  "username"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "api_key": {
+                    "_name_": "api_key",
+                    "_required_": true,
+                    "type": "string"
+                  },
+                  "api_url": {
+                    "_name_": "api_url",
+                    "_required_": false,
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "enum": [
+                          ""
+                        ],
+                        "const": ""
+                      },
+                      {
+                        "type": "string"
+                      }
+                    ]
+                  },
+                  "type": {
+                    "_name_": "type",
+                    "_required_": true,
+                    "type": "string",
+                    "enum": [
+                      "OpsGenie"
+                    ],
+                    "const": "OpsGenie"
+                  }
+                },
+                "required": [
+                  "api_key",
+                  "type"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "client_name": {
+                    "_name_": "client_name",
+                    "_required_": true,
+                    "type": "string"
+                  },
+                  "service_key": {
+                    "_name_": "service_key",
+                    "_required_": true,
+                    "type": "string"
+                  },
+                  "type": {
+                    "_name_": "type",
+                    "_required_": true,
+                    "type": "string",
+                    "enum": [
+                      "PagerDuty"
+                    ],
+                    "const": "PagerDuty"
+                  }
+                },
+                "required": [
+                  "client_name",
+                  "service_key",
+                  "type"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "_name_": "type",
+                    "_required_": true,
+                    "type": "string",
+                    "enum": [
+                      "Slack"
+                    ],
+                    "const": "Slack"
+                  },
+                  "url": {
+                    "_name_": "url",
+                    "_required_": true,
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "type",
+                  "url"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "community": {
+                    "_name_": "community",
+                    "_required_": false,
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "host": {
+                    "_name_": "host",
+                    "_required_": true,
+                    "type": "string"
+                  },
+                  "port": {
+                    "_name_": "port",
+                    "_required_": true,
+                    "type": "integer"
+                  },
+                  "type": {
+                    "_name_": "type",
+                    "_required_": true,
+                    "type": "string",
+                    "enum": [
+                      "SNMPTrap"
+                    ],
+                    "const": "SNMPTrap"
+                  },
+                  "v3": {
+                    "_name_": "v3",
+                    "_required_": true,
+                    "type": "boolean"
+                  },
+                  "v3_authkey": {
+                    "_name_": "v3_authkey",
+                    "_required_": false,
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "v3_authprotocol": {
+                    "_name_": "v3_authprotocol",
+                    "_required_": false,
+                    "enum": [
+                      null,
+                      "MD5",
+                      "SHA",
+                      "128SHA224",
+                      "192SHA256",
+                      "256SHA384",
+                      "384SHA512"
+                    ]
+                  },
+                  "v3_privkey": {
+                    "_name_": "v3_privkey",
+                    "_required_": false,
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "v3_privprotocol": {
+                    "_name_": "v3_privprotocol",
+                    "_required_": false,
+                    "enum": [
+                      null,
+                      "DES",
+                      "3DESEDE",
+                      "AESCFB128",
+                      "AESCFB192",
+                      "AESCFB256",
+                      "AESBLUMENTHALCFB192",
+                      "AESBLUMENTHALCFB256"
+                    ]
+                  },
+                  "v3_username": {
+                    "_name_": "v3_username",
+                    "_required_": false,
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "host",
+                  "port",
+                  "type",
+                  "v3"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "bot_token": {
+                    "_name_": "bot_token",
+                    "_required_": true,
+                    "type": "string"
+                  },
+                  "chat_ids": {
+                    "_name_": "chat_ids",
+                    "_required_": true,
+                    "type": "array",
+                    "items": [
+                      {
+                        "type": "integer"
+                      }
+                    ]
+                  },
+                  "type": {
+                    "_name_": "type",
+                    "_required_": true,
+                    "type": "string",
+                    "enum": [
+                      "Telegram"
+                    ],
+                    "const": "Telegram"
+                  }
+                },
+                "required": [
+                  "bot_token",
+                  "chat_ids",
+                  "type"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "api_key": {
+                    "_name_": "api_key",
+                    "_required_": true,
+                    "type": "string"
+                  },
+                  "routing_key": {
+                    "_name_": "routing_key",
+                    "_required_": true,
+                    "type": "string"
+                  },
+                  "type": {
+                    "_name_": "type",
+                    "_required_": true,
+                    "type": "string",
+                    "enum": [
+                      "VictorOps"
+                    ],
+                    "const": "VictorOps"
+                  }
+                },
+                "required": [
+                  "api_key",
+                  "routing_key",
+                  "type"
+                ],
+                "additionalProperties": false
+              }
+            ]
+          },
+          "enabled": {
+            "_name_": "enabled",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "level": {
+            "_name_": "level",
+            "_required_": true,
+            "type": "string",
+            "enum": [
+              "INFO",
+              "NOTICE",
+              "WARNING",
+              "ERROR",
+              "CRITICAL",
+              "ALERT",
+              "EMERGENCY"
+            ]
+          },
+          "name": {
+            "_name_": "name",
+            "_required_": true,
+            "type": "string"
+          }
+        },
+        "required": [
+          "attributes",
+          "level",
+          "name"
+        ],
+        "additionalProperties": false
+      }
+    ],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "object",
+        "properties": {
+          "attributes": {
+            "_name_": "attributes",
+            "_required_": true,
+            "oneOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "aws_access_key_id": {
+                    "_name_": "aws_access_key_id",
+                    "_required_": true,
+                    "type": "string"
+                  },
+                  "aws_secret_access_key": {
+                    "_name_": "aws_secret_access_key",
+                    "_required_": true,
+                    "type": "string"
+                  },
+                  "region": {
+                    "_name_": "region",
+                    "_required_": true,
+                    "type": "string"
+                  },
+                  "topic_arn": {
+                    "_name_": "topic_arn",
+                    "_required_": true,
+                    "type": "string"
+                  },
+                  "type": {
+                    "_name_": "type",
+                    "_required_": true,
+                    "type": "string",
+                    "enum": [
+                      "AWSSNS"
+                    ],
+                    "const": "AWSSNS"
+                  }
+                },
+                "required": [
+                  "aws_access_key_id",
+                  "aws_secret_access_key",
+                  "region",
+                  "topic_arn",
+                  "type"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "database": {
+                    "_name_": "database",
+                    "_required_": true,
+                    "type": "string"
+                  },
+                  "host": {
+                    "_name_": "host",
+                    "_required_": true,
+                    "type": "string"
+                  },
+                  "password": {
+                    "_name_": "password",
+                    "_required_": true,
+                    "type": "string"
+                  },
+                  "series_name": {
+                    "_name_": "series_name",
+                    "_required_": true,
+                    "type": "string"
+                  },
+                  "type": {
+                    "_name_": "type",
+                    "_required_": true,
+                    "type": "string",
+                    "enum": [
+                      "InfluxDB"
+                    ],
+                    "const": "InfluxDB"
+                  },
+                  "username": {
+                    "_name_": "username",
+                    "_required_": true,
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "database",
+                  "host",
+                  "password",
+                  "series_name",
+                  "type",
+                  "username"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "email": {
+                    "_name_": "email",
+                    "_required_": false,
+                    "type": "string"
+                  },
+                  "type": {
+                    "_name_": "type",
+                    "_required_": true,
+                    "type": "string",
+                    "enum": [
+                      "Mail"
+                    ],
+                    "const": "Mail"
+                  }
+                },
+                "required": [
+                  "type"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "channel": {
+                    "_name_": "channel",
+                    "_required_": false,
+                    "type": "string"
+                  },
+                  "icon_url": {
+                    "_name_": "icon_url",
+                    "_required_": false,
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "enum": [
+                          ""
+                        ],
+                        "const": ""
+                      },
+                      {
+                        "type": "string"
+                      }
+                    ]
+                  },
+                  "type": {
+                    "_name_": "type",
+                    "_required_": true,
+                    "type": "string",
+                    "enum": [
+                      "Mattermost"
+                    ],
+                    "const": "Mattermost"
+                  },
+                  "url": {
+                    "_name_": "url",
+                    "_required_": true,
+                    "type": "string"
+                  },
+                  "username": {
+                    "_name_": "username",
+                    "_required_": true,
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "type",
+                  "url",
+                  "username"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "api_key": {
+                    "_name_": "api_key",
+                    "_required_": true,
+                    "type": "string"
+                  },
+                  "api_url": {
+                    "_name_": "api_url",
+                    "_required_": false,
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "enum": [
+                          ""
+                        ],
+                        "const": ""
+                      },
+                      {
+                        "type": "string"
+                      }
+                    ]
+                  },
+                  "type": {
+                    "_name_": "type",
+                    "_required_": true,
+                    "type": "string",
+                    "enum": [
+                      "OpsGenie"
+                    ],
+                    "const": "OpsGenie"
+                  }
+                },
+                "required": [
+                  "api_key",
+                  "type"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "client_name": {
+                    "_name_": "client_name",
+                    "_required_": true,
+                    "type": "string"
+                  },
+                  "service_key": {
+                    "_name_": "service_key",
+                    "_required_": true,
+                    "type": "string"
+                  },
+                  "type": {
+                    "_name_": "type",
+                    "_required_": true,
+                    "type": "string",
+                    "enum": [
+                      "PagerDuty"
+                    ],
+                    "const": "PagerDuty"
+                  }
+                },
+                "required": [
+                  "client_name",
+                  "service_key",
+                  "type"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "_name_": "type",
+                    "_required_": true,
+                    "type": "string",
+                    "enum": [
+                      "Slack"
+                    ],
+                    "const": "Slack"
+                  },
+                  "url": {
+                    "_name_": "url",
+                    "_required_": true,
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "type",
+                  "url"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "community": {
+                    "_name_": "community",
+                    "_required_": false,
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "host": {
+                    "_name_": "host",
+                    "_required_": true,
+                    "type": "string"
+                  },
+                  "port": {
+                    "_name_": "port",
+                    "_required_": true,
+                    "type": "integer"
+                  },
+                  "type": {
+                    "_name_": "type",
+                    "_required_": true,
+                    "type": "string",
+                    "enum": [
+                      "SNMPTrap"
+                    ],
+                    "const": "SNMPTrap"
+                  },
+                  "v3": {
+                    "_name_": "v3",
+                    "_required_": true,
+                    "type": "boolean"
+                  },
+                  "v3_authkey": {
+                    "_name_": "v3_authkey",
+                    "_required_": false,
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "v3_authprotocol": {
+                    "_name_": "v3_authprotocol",
+                    "_required_": false,
+                    "enum": [
+                      null,
+                      "MD5",
+                      "SHA",
+                      "128SHA224",
+                      "192SHA256",
+                      "256SHA384",
+                      "384SHA512"
+                    ]
+                  },
+                  "v3_privkey": {
+                    "_name_": "v3_privkey",
+                    "_required_": false,
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "v3_privprotocol": {
+                    "_name_": "v3_privprotocol",
+                    "_required_": false,
+                    "enum": [
+                      null,
+                      "DES",
+                      "3DESEDE",
+                      "AESCFB128",
+                      "AESCFB192",
+                      "AESCFB256",
+                      "AESBLUMENTHALCFB192",
+                      "AESBLUMENTHALCFB256"
+                    ]
+                  },
+                  "v3_username": {
+                    "_name_": "v3_username",
+                    "_required_": false,
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "host",
+                  "port",
+                  "type",
+                  "v3"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "bot_token": {
+                    "_name_": "bot_token",
+                    "_required_": true,
+                    "type": "string"
+                  },
+                  "chat_ids": {
+                    "_name_": "chat_ids",
+                    "_required_": true,
+                    "type": "array",
+                    "items": [
+                      {
+                        "type": "integer"
+                      }
+                    ]
+                  },
+                  "type": {
+                    "_name_": "type",
+                    "_required_": true,
+                    "type": "string",
+                    "enum": [
+                      "Telegram"
+                    ],
+                    "const": "Telegram"
+                  }
+                },
+                "required": [
+                  "bot_token",
+                  "chat_ids",
+                  "type"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "api_key": {
+                    "_name_": "api_key",
+                    "_required_": true,
+                    "type": "string"
+                  },
+                  "routing_key": {
+                    "_name_": "routing_key",
+                    "_required_": true,
+                    "type": "string"
+                  },
+                  "type": {
+                    "_name_": "type",
+                    "_required_": true,
+                    "type": "string",
+                    "enum": [
+                      "VictorOps"
+                    ],
+                    "const": "VictorOps"
+                  }
+                },
+                "required": [
+                  "api_key",
+                  "routing_key",
+                  "type"
+                ],
+                "additionalProperties": false
+              }
+            ]
+          },
+          "enabled": {
+            "_name_": "enabled",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "id": {
+            "_name_": "id",
+            "_required_": true,
+            "type": "integer"
+          },
+          "level": {
+            "_name_": "level",
+            "_required_": true,
+            "type": "string",
+            "enum": [
+              "INFO",
+              "NOTICE",
+              "WARNING",
+              "ERROR",
+              "CRITICAL",
+              "ALERT",
+              "EMERGENCY"
+            ]
+          },
+          "name": {
+            "_name_": "name",
+            "_required_": true,
+            "type": "string"
+          },
+          "type__title": {
+            "_name_": "type__title",
+            "_required_": true,
+            "type": "string"
+          }
+        },
+        "required": [
+          "attributes",
+          "id",
+          "level",
+          "name",
+          "type__title"
+        ],
+        "additionalProperties": false
+      }
+    ],
+    "roles": [
+      "ALERT_WRITE"
+    ]
+  },
+  "alertservice.delete": {
+    "accepts": [
+      {
+        "_name_": "id",
+        "_required_": true,
+        "type": "integer"
+      }
+    ],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "boolean"
+      }
+    ],
+    "roles": [
+      "ALERT_WRITE"
+    ]
+  },
+  "alertservice.get_instance": {
+    "accepts": [
+      {
+        "_name_": "id",
+        "_required_": true,
+        "type": "integer"
+      },
+      {
+        "_name_": "options",
+        "_required_": false,
+        "type": "object",
+        "properties": {
+          "count": {
+            "_name_": "count",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "extra": {
+            "_name_": "extra",
+            "_required_": false,
+            "type": "object"
+          },
+          "force_sql_filters": {
+            "_name_": "force_sql_filters",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "get": {
+            "_name_": "get",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "limit": {
+            "_name_": "limit",
+            "_required_": false,
+            "type": "integer"
+          },
+          "offset": {
+            "_name_": "offset",
+            "_required_": false,
+            "type": "integer"
+          },
+          "order_by": {
+            "_name_": "order_by",
+            "_required_": false,
+            "type": "array",
+            "items": [
+              {
+                "type": "string"
+              }
+            ]
+          },
+          "select": {
+            "_name_": "select",
+            "_required_": false,
+            "type": "array",
+            "items": [
+              {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "array",
+                    "items": [
+                      {}
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "additionalProperties": false
+      }
+    ],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "object",
+        "properties": {
+          "attributes": {
+            "_name_": "attributes",
+            "_required_": true,
+            "oneOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "aws_access_key_id": {
+                    "_name_": "aws_access_key_id",
+                    "_required_": true,
+                    "type": "string"
+                  },
+                  "aws_secret_access_key": {
+                    "_name_": "aws_secret_access_key",
+                    "_required_": true,
+                    "type": "string"
+                  },
+                  "region": {
+                    "_name_": "region",
+                    "_required_": true,
+                    "type": "string"
+                  },
+                  "topic_arn": {
+                    "_name_": "topic_arn",
+                    "_required_": true,
+                    "type": "string"
+                  },
+                  "type": {
+                    "_name_": "type",
+                    "_required_": true,
+                    "type": "string",
+                    "enum": [
+                      "AWSSNS"
+                    ],
+                    "const": "AWSSNS"
+                  }
+                },
+                "required": [
+                  "aws_access_key_id",
+                  "aws_secret_access_key",
+                  "region",
+                  "topic_arn",
+                  "type"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "database": {
+                    "_name_": "database",
+                    "_required_": true,
+                    "type": "string"
+                  },
+                  "host": {
+                    "_name_": "host",
+                    "_required_": true,
+                    "type": "string"
+                  },
+                  "password": {
+                    "_name_": "password",
+                    "_required_": true,
+                    "type": "string"
+                  },
+                  "series_name": {
+                    "_name_": "series_name",
+                    "_required_": true,
+                    "type": "string"
+                  },
+                  "type": {
+                    "_name_": "type",
+                    "_required_": true,
+                    "type": "string",
+                    "enum": [
+                      "InfluxDB"
+                    ],
+                    "const": "InfluxDB"
+                  },
+                  "username": {
+                    "_name_": "username",
+                    "_required_": true,
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "database",
+                  "host",
+                  "password",
+                  "series_name",
+                  "type",
+                  "username"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "email": {
+                    "_name_": "email",
+                    "_required_": false,
+                    "type": "string"
+                  },
+                  "type": {
+                    "_name_": "type",
+                    "_required_": true,
+                    "type": "string",
+                    "enum": [
+                      "Mail"
+                    ],
+                    "const": "Mail"
+                  }
+                },
+                "required": [
+                  "type"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "channel": {
+                    "_name_": "channel",
+                    "_required_": false,
+                    "type": "string"
+                  },
+                  "icon_url": {
+                    "_name_": "icon_url",
+                    "_required_": false,
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "enum": [
+                          ""
+                        ],
+                        "const": ""
+                      },
+                      {
+                        "type": "string"
+                      }
+                    ]
+                  },
+                  "type": {
+                    "_name_": "type",
+                    "_required_": true,
+                    "type": "string",
+                    "enum": [
+                      "Mattermost"
+                    ],
+                    "const": "Mattermost"
+                  },
+                  "url": {
+                    "_name_": "url",
+                    "_required_": true,
+                    "type": "string"
+                  },
+                  "username": {
+                    "_name_": "username",
+                    "_required_": true,
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "type",
+                  "url",
+                  "username"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "api_key": {
+                    "_name_": "api_key",
+                    "_required_": true,
+                    "type": "string"
+                  },
+                  "api_url": {
+                    "_name_": "api_url",
+                    "_required_": false,
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "enum": [
+                          ""
+                        ],
+                        "const": ""
+                      },
+                      {
+                        "type": "string"
+                      }
+                    ]
+                  },
+                  "type": {
+                    "_name_": "type",
+                    "_required_": true,
+                    "type": "string",
+                    "enum": [
+                      "OpsGenie"
+                    ],
+                    "const": "OpsGenie"
+                  }
+                },
+                "required": [
+                  "api_key",
+                  "type"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "client_name": {
+                    "_name_": "client_name",
+                    "_required_": true,
+                    "type": "string"
+                  },
+                  "service_key": {
+                    "_name_": "service_key",
+                    "_required_": true,
+                    "type": "string"
+                  },
+                  "type": {
+                    "_name_": "type",
+                    "_required_": true,
+                    "type": "string",
+                    "enum": [
+                      "PagerDuty"
+                    ],
+                    "const": "PagerDuty"
+                  }
+                },
+                "required": [
+                  "client_name",
+                  "service_key",
+                  "type"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "_name_": "type",
+                    "_required_": true,
+                    "type": "string",
+                    "enum": [
+                      "Slack"
+                    ],
+                    "const": "Slack"
+                  },
+                  "url": {
+                    "_name_": "url",
+                    "_required_": true,
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "type",
+                  "url"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "community": {
+                    "_name_": "community",
+                    "_required_": false,
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "host": {
+                    "_name_": "host",
+                    "_required_": true,
+                    "type": "string"
+                  },
+                  "port": {
+                    "_name_": "port",
+                    "_required_": true,
+                    "type": "integer"
+                  },
+                  "type": {
+                    "_name_": "type",
+                    "_required_": true,
+                    "type": "string",
+                    "enum": [
+                      "SNMPTrap"
+                    ],
+                    "const": "SNMPTrap"
+                  },
+                  "v3": {
+                    "_name_": "v3",
+                    "_required_": true,
+                    "type": "boolean"
+                  },
+                  "v3_authkey": {
+                    "_name_": "v3_authkey",
+                    "_required_": false,
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "v3_authprotocol": {
+                    "_name_": "v3_authprotocol",
+                    "_required_": false,
+                    "enum": [
+                      null,
+                      "MD5",
+                      "SHA",
+                      "128SHA224",
+                      "192SHA256",
+                      "256SHA384",
+                      "384SHA512"
+                    ]
+                  },
+                  "v3_privkey": {
+                    "_name_": "v3_privkey",
+                    "_required_": false,
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "v3_privprotocol": {
+                    "_name_": "v3_privprotocol",
+                    "_required_": false,
+                    "enum": [
+                      null,
+                      "DES",
+                      "3DESEDE",
+                      "AESCFB128",
+                      "AESCFB192",
+                      "AESCFB256",
+                      "AESBLUMENTHALCFB192",
+                      "AESBLUMENTHALCFB256"
+                    ]
+                  },
+                  "v3_username": {
+                    "_name_": "v3_username",
+                    "_required_": false,
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "host",
+                  "port",
+                  "type",
+                  "v3"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "bot_token": {
+                    "_name_": "bot_token",
+                    "_required_": true,
+                    "type": "string"
+                  },
+                  "chat_ids": {
+                    "_name_": "chat_ids",
+                    "_required_": true,
+                    "type": "array",
+                    "items": [
+                      {
+                        "type": "integer"
+                      }
+                    ]
+                  },
+                  "type": {
+                    "_name_": "type",
+                    "_required_": true,
+                    "type": "string",
+                    "enum": [
+                      "Telegram"
+                    ],
+                    "const": "Telegram"
+                  }
+                },
+                "required": [
+                  "bot_token",
+                  "chat_ids",
+                  "type"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "api_key": {
+                    "_name_": "api_key",
+                    "_required_": true,
+                    "type": "string"
+                  },
+                  "routing_key": {
+                    "_name_": "routing_key",
+                    "_required_": true,
+                    "type": "string"
+                  },
+                  "type": {
+                    "_name_": "type",
+                    "_required_": true,
+                    "type": "string",
+                    "enum": [
+                      "VictorOps"
+                    ],
+                    "const": "VictorOps"
+                  }
+                },
+                "required": [
+                  "api_key",
+                  "routing_key",
+                  "type"
+                ],
+                "additionalProperties": false
+              }
+            ]
+          },
+          "enabled": {
+            "_name_": "enabled",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "id": {
+            "_name_": "id",
+            "_required_": true,
+            "type": "integer"
+          },
+          "level": {
+            "_name_": "level",
+            "_required_": true,
+            "type": "string",
+            "enum": [
+              "INFO",
+              "NOTICE",
+              "WARNING",
+              "ERROR",
+              "CRITICAL",
+              "ALERT",
+              "EMERGENCY"
+            ]
+          },
+          "name": {
+            "_name_": "name",
+            "_required_": true,
+            "type": "string"
+          },
+          "type__title": {
+            "_name_": "type__title",
+            "_required_": true,
+            "type": "string"
+          }
+        },
+        "required": [
+          "attributes",
+          "id",
+          "level",
+          "name",
+          "type__title"
+        ],
+        "additionalProperties": false
+      }
+    ],
+    "roles": [
+      "ALERT_READ",
+      "ALERT_WRITE",
+      "READONLY_ADMIN",
+      "SHARING_ADMIN"
+    ]
+  },
+  "alertservice.query": {
+    "accepts": [
+      {
+        "_name_": "filters",
+        "_required_": false,
+        "type": "array",
+        "items": [
+          {}
+        ]
+      },
+      {
+        "_name_": "options",
+        "_required_": false,
+        "type": "object",
+        "properties": {
+          "count": {
+            "_name_": "count",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "extra": {
+            "_name_": "extra",
+            "_required_": false,
+            "type": "object"
+          },
+          "force_sql_filters": {
+            "_name_": "force_sql_filters",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "get": {
+            "_name_": "get",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "limit": {
+            "_name_": "limit",
+            "_required_": false,
+            "type": "integer"
+          },
+          "offset": {
+            "_name_": "offset",
+            "_required_": false,
+            "type": "integer"
+          },
+          "order_by": {
+            "_name_": "order_by",
+            "_required_": false,
+            "type": "array",
+            "items": [
+              {
+                "type": "string"
+              }
+            ]
+          },
+          "select": {
+            "_name_": "select",
+            "_required_": false,
+            "type": "array",
+            "items": [
+              {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "array",
+                    "items": [
+                      {}
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "additionalProperties": false
+      }
+    ],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "anyOf": [
+          {
+            "type": "array",
+            "items": [
+              {
+                "type": "object",
+                "properties": {
+                  "attributes": {
+                    "_name_": "attributes",
+                    "_required_": false,
+                    "oneOf": [
+                      {
+                        "type": "object",
+                        "properties": {
+                          "aws_access_key_id": {
+                            "_name_": "aws_access_key_id",
+                            "_required_": true,
+                            "type": "string"
+                          },
+                          "aws_secret_access_key": {
+                            "_name_": "aws_secret_access_key",
+                            "_required_": true,
+                            "type": "string"
+                          },
+                          "region": {
+                            "_name_": "region",
+                            "_required_": true,
+                            "type": "string"
+                          },
+                          "topic_arn": {
+                            "_name_": "topic_arn",
+                            "_required_": true,
+                            "type": "string"
+                          },
+                          "type": {
+                            "_name_": "type",
+                            "_required_": true,
+                            "type": "string",
+                            "enum": [
+                              "AWSSNS"
+                            ],
+                            "const": "AWSSNS"
+                          }
+                        },
+                        "required": [
+                          "aws_access_key_id",
+                          "aws_secret_access_key",
+                          "region",
+                          "topic_arn",
+                          "type"
+                        ],
+                        "additionalProperties": false
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "database": {
+                            "_name_": "database",
+                            "_required_": true,
+                            "type": "string"
+                          },
+                          "host": {
+                            "_name_": "host",
+                            "_required_": true,
+                            "type": "string"
+                          },
+                          "password": {
+                            "_name_": "password",
+                            "_required_": true,
+                            "type": "string"
+                          },
+                          "series_name": {
+                            "_name_": "series_name",
+                            "_required_": true,
+                            "type": "string"
+                          },
+                          "type": {
+                            "_name_": "type",
+                            "_required_": true,
+                            "type": "string",
+                            "enum": [
+                              "InfluxDB"
+                            ],
+                            "const": "InfluxDB"
+                          },
+                          "username": {
+                            "_name_": "username",
+                            "_required_": true,
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "database",
+                          "host",
+                          "password",
+                          "series_name",
+                          "type",
+                          "username"
+                        ],
+                        "additionalProperties": false
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "email": {
+                            "_name_": "email",
+                            "_required_": false,
+                            "type": "string"
+                          },
+                          "type": {
+                            "_name_": "type",
+                            "_required_": true,
+                            "type": "string",
+                            "enum": [
+                              "Mail"
+                            ],
+                            "const": "Mail"
+                          }
+                        },
+                        "required": [
+                          "type"
+                        ],
+                        "additionalProperties": false
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "channel": {
+                            "_name_": "channel",
+                            "_required_": false,
+                            "type": "string"
+                          },
+                          "icon_url": {
+                            "_name_": "icon_url",
+                            "_required_": false,
+                            "anyOf": [
+                              {
+                                "type": "string",
+                                "enum": [
+                                  ""
+                                ],
+                                "const": ""
+                              },
+                              {
+                                "type": "string"
+                              }
+                            ]
+                          },
+                          "type": {
+                            "_name_": "type",
+                            "_required_": true,
+                            "type": "string",
+                            "enum": [
+                              "Mattermost"
+                            ],
+                            "const": "Mattermost"
+                          },
+                          "url": {
+                            "_name_": "url",
+                            "_required_": true,
+                            "type": "string"
+                          },
+                          "username": {
+                            "_name_": "username",
+                            "_required_": true,
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "type",
+                          "url",
+                          "username"
+                        ],
+                        "additionalProperties": false
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "api_key": {
+                            "_name_": "api_key",
+                            "_required_": true,
+                            "type": "string"
+                          },
+                          "api_url": {
+                            "_name_": "api_url",
+                            "_required_": false,
+                            "anyOf": [
+                              {
+                                "type": "string",
+                                "enum": [
+                                  ""
+                                ],
+                                "const": ""
+                              },
+                              {
+                                "type": "string"
+                              }
+                            ]
+                          },
+                          "type": {
+                            "_name_": "type",
+                            "_required_": true,
+                            "type": "string",
+                            "enum": [
+                              "OpsGenie"
+                            ],
+                            "const": "OpsGenie"
+                          }
+                        },
+                        "required": [
+                          "api_key",
+                          "type"
+                        ],
+                        "additionalProperties": false
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "client_name": {
+                            "_name_": "client_name",
+                            "_required_": true,
+                            "type": "string"
+                          },
+                          "service_key": {
+                            "_name_": "service_key",
+                            "_required_": true,
+                            "type": "string"
+                          },
+                          "type": {
+                            "_name_": "type",
+                            "_required_": true,
+                            "type": "string",
+                            "enum": [
+                              "PagerDuty"
+                            ],
+                            "const": "PagerDuty"
+                          }
+                        },
+                        "required": [
+                          "client_name",
+                          "service_key",
+                          "type"
+                        ],
+                        "additionalProperties": false
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "type": {
+                            "_name_": "type",
+                            "_required_": true,
+                            "type": "string",
+                            "enum": [
+                              "Slack"
+                            ],
+                            "const": "Slack"
+                          },
+                          "url": {
+                            "_name_": "url",
+                            "_required_": true,
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "type",
+                          "url"
+                        ],
+                        "additionalProperties": false
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "community": {
+                            "_name_": "community",
+                            "_required_": false,
+                            "anyOf": [
+                              {
+                                "type": "string"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "host": {
+                            "_name_": "host",
+                            "_required_": true,
+                            "type": "string"
+                          },
+                          "port": {
+                            "_name_": "port",
+                            "_required_": true,
+                            "type": "integer"
+                          },
+                          "type": {
+                            "_name_": "type",
+                            "_required_": true,
+                            "type": "string",
+                            "enum": [
+                              "SNMPTrap"
+                            ],
+                            "const": "SNMPTrap"
+                          },
+                          "v3": {
+                            "_name_": "v3",
+                            "_required_": true,
+                            "type": "boolean"
+                          },
+                          "v3_authkey": {
+                            "_name_": "v3_authkey",
+                            "_required_": false,
+                            "anyOf": [
+                              {
+                                "type": "string"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "v3_authprotocol": {
+                            "_name_": "v3_authprotocol",
+                            "_required_": false,
+                            "enum": [
+                              null,
+                              "MD5",
+                              "SHA",
+                              "128SHA224",
+                              "192SHA256",
+                              "256SHA384",
+                              "384SHA512"
+                            ]
+                          },
+                          "v3_privkey": {
+                            "_name_": "v3_privkey",
+                            "_required_": false,
+                            "anyOf": [
+                              {
+                                "type": "string"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "v3_privprotocol": {
+                            "_name_": "v3_privprotocol",
+                            "_required_": false,
+                            "enum": [
+                              null,
+                              "DES",
+                              "3DESEDE",
+                              "AESCFB128",
+                              "AESCFB192",
+                              "AESCFB256",
+                              "AESBLUMENTHALCFB192",
+                              "AESBLUMENTHALCFB256"
+                            ]
+                          },
+                          "v3_username": {
+                            "_name_": "v3_username",
+                            "_required_": false,
+                            "anyOf": [
+                              {
+                                "type": "string"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          }
+                        },
+                        "required": [
+                          "host",
+                          "port",
+                          "type",
+                          "v3"
+                        ],
+                        "additionalProperties": false
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "bot_token": {
+                            "_name_": "bot_token",
+                            "_required_": true,
+                            "type": "string"
+                          },
+                          "chat_ids": {
+                            "_name_": "chat_ids",
+                            "_required_": true,
+                            "type": "array",
+                            "items": [
+                              {
+                                "type": "integer"
+                              }
+                            ]
+                          },
+                          "type": {
+                            "_name_": "type",
+                            "_required_": true,
+                            "type": "string",
+                            "enum": [
+                              "Telegram"
+                            ],
+                            "const": "Telegram"
+                          }
+                        },
+                        "required": [
+                          "bot_token",
+                          "chat_ids",
+                          "type"
+                        ],
+                        "additionalProperties": false
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "api_key": {
+                            "_name_": "api_key",
+                            "_required_": true,
+                            "type": "string"
+                          },
+                          "routing_key": {
+                            "_name_": "routing_key",
+                            "_required_": true,
+                            "type": "string"
+                          },
+                          "type": {
+                            "_name_": "type",
+                            "_required_": true,
+                            "type": "string",
+                            "enum": [
+                              "VictorOps"
+                            ],
+                            "const": "VictorOps"
+                          }
+                        },
+                        "required": [
+                          "api_key",
+                          "routing_key",
+                          "type"
+                        ],
+                        "additionalProperties": false
+                      }
+                    ]
+                  },
+                  "enabled": {
+                    "_name_": "enabled",
+                    "_required_": false,
+                    "type": "boolean"
+                  },
+                  "id": {
+                    "_name_": "id",
+                    "_required_": false,
+                    "type": "integer"
+                  },
+                  "level": {
+                    "_name_": "level",
+                    "_required_": false,
+                    "type": "string",
+                    "enum": [
+                      "INFO",
+                      "NOTICE",
+                      "WARNING",
+                      "ERROR",
+                      "CRITICAL",
+                      "ALERT",
+                      "EMERGENCY"
+                    ]
+                  },
+                  "name": {
+                    "_name_": "name",
+                    "_required_": false,
+                    "type": "string"
+                  },
+                  "type__title": {
+                    "_name_": "type__title",
+                    "_required_": false,
+                    "type": "string"
+                  }
+                },
+                "additionalProperties": false
+              }
+            ]
+          },
+          {
+            "type": "object",
+            "properties": {
+              "attributes": {
+                "_name_": "attributes",
+                "_required_": false,
+                "oneOf": [
+                  {},
+                  {},
+                  {},
+                  {},
+                  {},
+                  {},
+                  {},
+                  {},
+                  {},
+                  {}
+                ]
+              },
+              "enabled": {
+                "_name_": "enabled",
+                "_required_": false,
+                "type": "boolean"
+              },
+              "id": {
+                "_name_": "id",
+                "_required_": false,
+                "type": "integer"
+              },
+              "level": {
+                "_name_": "level",
+                "_required_": false,
+                "type": "string",
+                "enum": [
+                  "INFO",
+                  "NOTICE",
+                  "WARNING",
+                  "ERROR",
+                  "CRITICAL",
+                  "ALERT",
+                  "EMERGENCY"
+                ]
+              },
+              "name": {
+                "_name_": "name",
+                "_required_": false,
+                "type": "string"
+              },
+              "type__title": {
+                "_name_": "type__title",
+                "_required_": false,
+                "type": "string"
+              }
+            },
+            "additionalProperties": false
+          },
+          {
+            "type": "integer"
+          }
+        ]
+      }
+    ],
+    "roles": [
+      "ALERT_READ",
+      "ALERT_WRITE",
+      "READONLY_ADMIN",
+      "SHARING_ADMIN"
+    ]
+  },
+  "alertservice.test": {
+    "accepts": [
+      {
+        "_name_": "alert_service_create",
+        "_required_": true,
+        "type": "object",
+        "properties": {
+          "attributes": {
+            "_name_": "attributes",
+            "_required_": true,
+            "oneOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "aws_access_key_id": {
+                    "_name_": "aws_access_key_id",
+                    "_required_": true,
+                    "type": "string"
+                  },
+                  "aws_secret_access_key": {
+                    "_name_": "aws_secret_access_key",
+                    "_required_": true,
+                    "type": "string"
+                  },
+                  "region": {
+                    "_name_": "region",
+                    "_required_": true,
+                    "type": "string"
+                  },
+                  "topic_arn": {
+                    "_name_": "topic_arn",
+                    "_required_": true,
+                    "type": "string"
+                  },
+                  "type": {
+                    "_name_": "type",
+                    "_required_": true,
+                    "type": "string",
+                    "enum": [
+                      "AWSSNS"
+                    ],
+                    "const": "AWSSNS"
+                  }
+                },
+                "required": [
+                  "aws_access_key_id",
+                  "aws_secret_access_key",
+                  "region",
+                  "topic_arn",
+                  "type"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "database": {
+                    "_name_": "database",
+                    "_required_": true,
+                    "type": "string"
+                  },
+                  "host": {
+                    "_name_": "host",
+                    "_required_": true,
+                    "type": "string"
+                  },
+                  "password": {
+                    "_name_": "password",
+                    "_required_": true,
+                    "type": "string"
+                  },
+                  "series_name": {
+                    "_name_": "series_name",
+                    "_required_": true,
+                    "type": "string"
+                  },
+                  "type": {
+                    "_name_": "type",
+                    "_required_": true,
+                    "type": "string",
+                    "enum": [
+                      "InfluxDB"
+                    ],
+                    "const": "InfluxDB"
+                  },
+                  "username": {
+                    "_name_": "username",
+                    "_required_": true,
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "database",
+                  "host",
+                  "password",
+                  "series_name",
+                  "type",
+                  "username"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "email": {
+                    "_name_": "email",
+                    "_required_": false,
+                    "type": "string"
+                  },
+                  "type": {
+                    "_name_": "type",
+                    "_required_": true,
+                    "type": "string",
+                    "enum": [
+                      "Mail"
+                    ],
+                    "const": "Mail"
+                  }
+                },
+                "required": [
+                  "type"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "channel": {
+                    "_name_": "channel",
+                    "_required_": false,
+                    "type": "string"
+                  },
+                  "icon_url": {
+                    "_name_": "icon_url",
+                    "_required_": false,
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "enum": [
+                          ""
+                        ],
+                        "const": ""
+                      },
+                      {
+                        "type": "string"
+                      }
+                    ]
+                  },
+                  "type": {
+                    "_name_": "type",
+                    "_required_": true,
+                    "type": "string",
+                    "enum": [
+                      "Mattermost"
+                    ],
+                    "const": "Mattermost"
+                  },
+                  "url": {
+                    "_name_": "url",
+                    "_required_": true,
+                    "type": "string"
+                  },
+                  "username": {
+                    "_name_": "username",
+                    "_required_": true,
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "type",
+                  "url",
+                  "username"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "api_key": {
+                    "_name_": "api_key",
+                    "_required_": true,
+                    "type": "string"
+                  },
+                  "api_url": {
+                    "_name_": "api_url",
+                    "_required_": false,
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "enum": [
+                          ""
+                        ],
+                        "const": ""
+                      },
+                      {
+                        "type": "string"
+                      }
+                    ]
+                  },
+                  "type": {
+                    "_name_": "type",
+                    "_required_": true,
+                    "type": "string",
+                    "enum": [
+                      "OpsGenie"
+                    ],
+                    "const": "OpsGenie"
+                  }
+                },
+                "required": [
+                  "api_key",
+                  "type"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "client_name": {
+                    "_name_": "client_name",
+                    "_required_": true,
+                    "type": "string"
+                  },
+                  "service_key": {
+                    "_name_": "service_key",
+                    "_required_": true,
+                    "type": "string"
+                  },
+                  "type": {
+                    "_name_": "type",
+                    "_required_": true,
+                    "type": "string",
+                    "enum": [
+                      "PagerDuty"
+                    ],
+                    "const": "PagerDuty"
+                  }
+                },
+                "required": [
+                  "client_name",
+                  "service_key",
+                  "type"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "_name_": "type",
+                    "_required_": true,
+                    "type": "string",
+                    "enum": [
+                      "Slack"
+                    ],
+                    "const": "Slack"
+                  },
+                  "url": {
+                    "_name_": "url",
+                    "_required_": true,
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "type",
+                  "url"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "community": {
+                    "_name_": "community",
+                    "_required_": false,
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "host": {
+                    "_name_": "host",
+                    "_required_": true,
+                    "type": "string"
+                  },
+                  "port": {
+                    "_name_": "port",
+                    "_required_": true,
+                    "type": "integer"
+                  },
+                  "type": {
+                    "_name_": "type",
+                    "_required_": true,
+                    "type": "string",
+                    "enum": [
+                      "SNMPTrap"
+                    ],
+                    "const": "SNMPTrap"
+                  },
+                  "v3": {
+                    "_name_": "v3",
+                    "_required_": true,
+                    "type": "boolean"
+                  },
+                  "v3_authkey": {
+                    "_name_": "v3_authkey",
+                    "_required_": false,
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "v3_authprotocol": {
+                    "_name_": "v3_authprotocol",
+                    "_required_": false,
+                    "enum": [
+                      null,
+                      "MD5",
+                      "SHA",
+                      "128SHA224",
+                      "192SHA256",
+                      "256SHA384",
+                      "384SHA512"
+                    ]
+                  },
+                  "v3_privkey": {
+                    "_name_": "v3_privkey",
+                    "_required_": false,
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "v3_privprotocol": {
+                    "_name_": "v3_privprotocol",
+                    "_required_": false,
+                    "enum": [
+                      null,
+                      "DES",
+                      "3DESEDE",
+                      "AESCFB128",
+                      "AESCFB192",
+                      "AESCFB256",
+                      "AESBLUMENTHALCFB192",
+                      "AESBLUMENTHALCFB256"
+                    ]
+                  },
+                  "v3_username": {
+                    "_name_": "v3_username",
+                    "_required_": false,
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "host",
+                  "port",
+                  "type",
+                  "v3"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "bot_token": {
+                    "_name_": "bot_token",
+                    "_required_": true,
+                    "type": "string"
+                  },
+                  "chat_ids": {
+                    "_name_": "chat_ids",
+                    "_required_": true,
+                    "type": "array",
+                    "items": [
+                      {
+                        "type": "integer"
+                      }
+                    ]
+                  },
+                  "type": {
+                    "_name_": "type",
+                    "_required_": true,
+                    "type": "string",
+                    "enum": [
+                      "Telegram"
+                    ],
+                    "const": "Telegram"
+                  }
+                },
+                "required": [
+                  "bot_token",
+                  "chat_ids",
+                  "type"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "api_key": {
+                    "_name_": "api_key",
+                    "_required_": true,
+                    "type": "string"
+                  },
+                  "routing_key": {
+                    "_name_": "routing_key",
+                    "_required_": true,
+                    "type": "string"
+                  },
+                  "type": {
+                    "_name_": "type",
+                    "_required_": true,
+                    "type": "string",
+                    "enum": [
+                      "VictorOps"
+                    ],
+                    "const": "VictorOps"
+                  }
+                },
+                "required": [
+                  "api_key",
+                  "routing_key",
+                  "type"
+                ],
+                "additionalProperties": false
+              }
+            ]
+          },
+          "enabled": {
+            "_name_": "enabled",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "level": {
+            "_name_": "level",
+            "_required_": true,
+            "type": "string",
+            "enum": [
+              "INFO",
+              "NOTICE",
+              "WARNING",
+              "ERROR",
+              "CRITICAL",
+              "ALERT",
+              "EMERGENCY"
+            ]
+          },
+          "name": {
+            "_name_": "name",
+            "_required_": true,
+            "type": "string"
+          }
+        },
+        "required": [
+          "attributes",
+          "level",
+          "name"
+        ],
+        "additionalProperties": false
+      }
+    ],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "boolean"
+      }
+    ],
+    "roles": [
+      "ALERT_WRITE"
+    ]
+  },
+  "alertservice.update": {
+    "accepts": [
+      {
+        "_name_": "id",
+        "_required_": true,
+        "type": "integer"
+      },
+      {
+        "_name_": "alert_service_update",
+        "_required_": true,
+        "type": "object",
+        "properties": {
+          "attributes": {
+            "_name_": "attributes",
+            "_required_": true,
+            "oneOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "aws_access_key_id": {
+                    "_name_": "aws_access_key_id",
+                    "_required_": true,
+                    "type": "string"
+                  },
+                  "aws_secret_access_key": {
+                    "_name_": "aws_secret_access_key",
+                    "_required_": true,
+                    "type": "string"
+                  },
+                  "region": {
+                    "_name_": "region",
+                    "_required_": true,
+                    "type": "string"
+                  },
+                  "topic_arn": {
+                    "_name_": "topic_arn",
+                    "_required_": true,
+                    "type": "string"
+                  },
+                  "type": {
+                    "_name_": "type",
+                    "_required_": true,
+                    "type": "string",
+                    "enum": [
+                      "AWSSNS"
+                    ],
+                    "const": "AWSSNS"
+                  }
+                },
+                "required": [
+                  "aws_access_key_id",
+                  "aws_secret_access_key",
+                  "region",
+                  "topic_arn",
+                  "type"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "database": {
+                    "_name_": "database",
+                    "_required_": true,
+                    "type": "string"
+                  },
+                  "host": {
+                    "_name_": "host",
+                    "_required_": true,
+                    "type": "string"
+                  },
+                  "password": {
+                    "_name_": "password",
+                    "_required_": true,
+                    "type": "string"
+                  },
+                  "series_name": {
+                    "_name_": "series_name",
+                    "_required_": true,
+                    "type": "string"
+                  },
+                  "type": {
+                    "_name_": "type",
+                    "_required_": true,
+                    "type": "string",
+                    "enum": [
+                      "InfluxDB"
+                    ],
+                    "const": "InfluxDB"
+                  },
+                  "username": {
+                    "_name_": "username",
+                    "_required_": true,
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "database",
+                  "host",
+                  "password",
+                  "series_name",
+                  "type",
+                  "username"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "email": {
+                    "_name_": "email",
+                    "_required_": false,
+                    "type": "string"
+                  },
+                  "type": {
+                    "_name_": "type",
+                    "_required_": true,
+                    "type": "string",
+                    "enum": [
+                      "Mail"
+                    ],
+                    "const": "Mail"
+                  }
+                },
+                "required": [
+                  "type"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "channel": {
+                    "_name_": "channel",
+                    "_required_": false,
+                    "type": "string"
+                  },
+                  "icon_url": {
+                    "_name_": "icon_url",
+                    "_required_": false,
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "enum": [
+                          ""
+                        ],
+                        "const": ""
+                      },
+                      {
+                        "type": "string"
+                      }
+                    ]
+                  },
+                  "type": {
+                    "_name_": "type",
+                    "_required_": true,
+                    "type": "string",
+                    "enum": [
+                      "Mattermost"
+                    ],
+                    "const": "Mattermost"
+                  },
+                  "url": {
+                    "_name_": "url",
+                    "_required_": true,
+                    "type": "string"
+                  },
+                  "username": {
+                    "_name_": "username",
+                    "_required_": true,
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "type",
+                  "url",
+                  "username"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "api_key": {
+                    "_name_": "api_key",
+                    "_required_": true,
+                    "type": "string"
+                  },
+                  "api_url": {
+                    "_name_": "api_url",
+                    "_required_": false,
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "enum": [
+                          ""
+                        ],
+                        "const": ""
+                      },
+                      {
+                        "type": "string"
+                      }
+                    ]
+                  },
+                  "type": {
+                    "_name_": "type",
+                    "_required_": true,
+                    "type": "string",
+                    "enum": [
+                      "OpsGenie"
+                    ],
+                    "const": "OpsGenie"
+                  }
+                },
+                "required": [
+                  "api_key",
+                  "type"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "client_name": {
+                    "_name_": "client_name",
+                    "_required_": true,
+                    "type": "string"
+                  },
+                  "service_key": {
+                    "_name_": "service_key",
+                    "_required_": true,
+                    "type": "string"
+                  },
+                  "type": {
+                    "_name_": "type",
+                    "_required_": true,
+                    "type": "string",
+                    "enum": [
+                      "PagerDuty"
+                    ],
+                    "const": "PagerDuty"
+                  }
+                },
+                "required": [
+                  "client_name",
+                  "service_key",
+                  "type"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "_name_": "type",
+                    "_required_": true,
+                    "type": "string",
+                    "enum": [
+                      "Slack"
+                    ],
+                    "const": "Slack"
+                  },
+                  "url": {
+                    "_name_": "url",
+                    "_required_": true,
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "type",
+                  "url"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "community": {
+                    "_name_": "community",
+                    "_required_": false,
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "host": {
+                    "_name_": "host",
+                    "_required_": true,
+                    "type": "string"
+                  },
+                  "port": {
+                    "_name_": "port",
+                    "_required_": true,
+                    "type": "integer"
+                  },
+                  "type": {
+                    "_name_": "type",
+                    "_required_": true,
+                    "type": "string",
+                    "enum": [
+                      "SNMPTrap"
+                    ],
+                    "const": "SNMPTrap"
+                  },
+                  "v3": {
+                    "_name_": "v3",
+                    "_required_": true,
+                    "type": "boolean"
+                  },
+                  "v3_authkey": {
+                    "_name_": "v3_authkey",
+                    "_required_": false,
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "v3_authprotocol": {
+                    "_name_": "v3_authprotocol",
+                    "_required_": false,
+                    "enum": [
+                      null,
+                      "MD5",
+                      "SHA",
+                      "128SHA224",
+                      "192SHA256",
+                      "256SHA384",
+                      "384SHA512"
+                    ]
+                  },
+                  "v3_privkey": {
+                    "_name_": "v3_privkey",
+                    "_required_": false,
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "v3_privprotocol": {
+                    "_name_": "v3_privprotocol",
+                    "_required_": false,
+                    "enum": [
+                      null,
+                      "DES",
+                      "3DESEDE",
+                      "AESCFB128",
+                      "AESCFB192",
+                      "AESCFB256",
+                      "AESBLUMENTHALCFB192",
+                      "AESBLUMENTHALCFB256"
+                    ]
+                  },
+                  "v3_username": {
+                    "_name_": "v3_username",
+                    "_required_": false,
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "host",
+                  "port",
+                  "type",
+                  "v3"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "bot_token": {
+                    "_name_": "bot_token",
+                    "_required_": true,
+                    "type": "string"
+                  },
+                  "chat_ids": {
+                    "_name_": "chat_ids",
+                    "_required_": true,
+                    "type": "array",
+                    "items": [
+                      {
+                        "type": "integer"
+                      }
+                    ]
+                  },
+                  "type": {
+                    "_name_": "type",
+                    "_required_": true,
+                    "type": "string",
+                    "enum": [
+                      "Telegram"
+                    ],
+                    "const": "Telegram"
+                  }
+                },
+                "required": [
+                  "bot_token",
+                  "chat_ids",
+                  "type"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "api_key": {
+                    "_name_": "api_key",
+                    "_required_": true,
+                    "type": "string"
+                  },
+                  "routing_key": {
+                    "_name_": "routing_key",
+                    "_required_": true,
+                    "type": "string"
+                  },
+                  "type": {
+                    "_name_": "type",
+                    "_required_": true,
+                    "type": "string",
+                    "enum": [
+                      "VictorOps"
+                    ],
+                    "const": "VictorOps"
+                  }
+                },
+                "required": [
+                  "api_key",
+                  "routing_key",
+                  "type"
+                ],
+                "additionalProperties": false
+              }
+            ]
+          },
+          "enabled": {
+            "_name_": "enabled",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "level": {
+            "_name_": "level",
+            "_required_": true,
+            "type": "string",
+            "enum": [
+              "INFO",
+              "NOTICE",
+              "WARNING",
+              "ERROR",
+              "CRITICAL",
+              "ALERT",
+              "EMERGENCY"
+            ]
+          },
+          "name": {
+            "_name_": "name",
+            "_required_": true,
+            "type": "string"
+          }
+        },
+        "required": [
+          "attributes",
+          "level",
+          "name"
+        ],
+        "additionalProperties": false
+      }
+    ],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "object",
+        "properties": {
+          "attributes": {
+            "_name_": "attributes",
+            "_required_": true,
+            "oneOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "aws_access_key_id": {
+                    "_name_": "aws_access_key_id",
+                    "_required_": true,
+                    "type": "string"
+                  },
+                  "aws_secret_access_key": {
+                    "_name_": "aws_secret_access_key",
+                    "_required_": true,
+                    "type": "string"
+                  },
+                  "region": {
+                    "_name_": "region",
+                    "_required_": true,
+                    "type": "string"
+                  },
+                  "topic_arn": {
+                    "_name_": "topic_arn",
+                    "_required_": true,
+                    "type": "string"
+                  },
+                  "type": {
+                    "_name_": "type",
+                    "_required_": true,
+                    "type": "string",
+                    "enum": [
+                      "AWSSNS"
+                    ],
+                    "const": "AWSSNS"
+                  }
+                },
+                "required": [
+                  "aws_access_key_id",
+                  "aws_secret_access_key",
+                  "region",
+                  "topic_arn",
+                  "type"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "database": {
+                    "_name_": "database",
+                    "_required_": true,
+                    "type": "string"
+                  },
+                  "host": {
+                    "_name_": "host",
+                    "_required_": true,
+                    "type": "string"
+                  },
+                  "password": {
+                    "_name_": "password",
+                    "_required_": true,
+                    "type": "string"
+                  },
+                  "series_name": {
+                    "_name_": "series_name",
+                    "_required_": true,
+                    "type": "string"
+                  },
+                  "type": {
+                    "_name_": "type",
+                    "_required_": true,
+                    "type": "string",
+                    "enum": [
+                      "InfluxDB"
+                    ],
+                    "const": "InfluxDB"
+                  },
+                  "username": {
+                    "_name_": "username",
+                    "_required_": true,
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "database",
+                  "host",
+                  "password",
+                  "series_name",
+                  "type",
+                  "username"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "email": {
+                    "_name_": "email",
+                    "_required_": false,
+                    "type": "string"
+                  },
+                  "type": {
+                    "_name_": "type",
+                    "_required_": true,
+                    "type": "string",
+                    "enum": [
+                      "Mail"
+                    ],
+                    "const": "Mail"
+                  }
+                },
+                "required": [
+                  "type"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "channel": {
+                    "_name_": "channel",
+                    "_required_": false,
+                    "type": "string"
+                  },
+                  "icon_url": {
+                    "_name_": "icon_url",
+                    "_required_": false,
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "enum": [
+                          ""
+                        ],
+                        "const": ""
+                      },
+                      {
+                        "type": "string"
+                      }
+                    ]
+                  },
+                  "type": {
+                    "_name_": "type",
+                    "_required_": true,
+                    "type": "string",
+                    "enum": [
+                      "Mattermost"
+                    ],
+                    "const": "Mattermost"
+                  },
+                  "url": {
+                    "_name_": "url",
+                    "_required_": true,
+                    "type": "string"
+                  },
+                  "username": {
+                    "_name_": "username",
+                    "_required_": true,
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "type",
+                  "url",
+                  "username"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "api_key": {
+                    "_name_": "api_key",
+                    "_required_": true,
+                    "type": "string"
+                  },
+                  "api_url": {
+                    "_name_": "api_url",
+                    "_required_": false,
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "enum": [
+                          ""
+                        ],
+                        "const": ""
+                      },
+                      {
+                        "type": "string"
+                      }
+                    ]
+                  },
+                  "type": {
+                    "_name_": "type",
+                    "_required_": true,
+                    "type": "string",
+                    "enum": [
+                      "OpsGenie"
+                    ],
+                    "const": "OpsGenie"
+                  }
+                },
+                "required": [
+                  "api_key",
+                  "type"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "client_name": {
+                    "_name_": "client_name",
+                    "_required_": true,
+                    "type": "string"
+                  },
+                  "service_key": {
+                    "_name_": "service_key",
+                    "_required_": true,
+                    "type": "string"
+                  },
+                  "type": {
+                    "_name_": "type",
+                    "_required_": true,
+                    "type": "string",
+                    "enum": [
+                      "PagerDuty"
+                    ],
+                    "const": "PagerDuty"
+                  }
+                },
+                "required": [
+                  "client_name",
+                  "service_key",
+                  "type"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "_name_": "type",
+                    "_required_": true,
+                    "type": "string",
+                    "enum": [
+                      "Slack"
+                    ],
+                    "const": "Slack"
+                  },
+                  "url": {
+                    "_name_": "url",
+                    "_required_": true,
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "type",
+                  "url"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "community": {
+                    "_name_": "community",
+                    "_required_": false,
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "host": {
+                    "_name_": "host",
+                    "_required_": true,
+                    "type": "string"
+                  },
+                  "port": {
+                    "_name_": "port",
+                    "_required_": true,
+                    "type": "integer"
+                  },
+                  "type": {
+                    "_name_": "type",
+                    "_required_": true,
+                    "type": "string",
+                    "enum": [
+                      "SNMPTrap"
+                    ],
+                    "const": "SNMPTrap"
+                  },
+                  "v3": {
+                    "_name_": "v3",
+                    "_required_": true,
+                    "type": "boolean"
+                  },
+                  "v3_authkey": {
+                    "_name_": "v3_authkey",
+                    "_required_": false,
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "v3_authprotocol": {
+                    "_name_": "v3_authprotocol",
+                    "_required_": false,
+                    "enum": [
+                      null,
+                      "MD5",
+                      "SHA",
+                      "128SHA224",
+                      "192SHA256",
+                      "256SHA384",
+                      "384SHA512"
+                    ]
+                  },
+                  "v3_privkey": {
+                    "_name_": "v3_privkey",
+                    "_required_": false,
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "v3_privprotocol": {
+                    "_name_": "v3_privprotocol",
+                    "_required_": false,
+                    "enum": [
+                      null,
+                      "DES",
+                      "3DESEDE",
+                      "AESCFB128",
+                      "AESCFB192",
+                      "AESCFB256",
+                      "AESBLUMENTHALCFB192",
+                      "AESBLUMENTHALCFB256"
+                    ]
+                  },
+                  "v3_username": {
+                    "_name_": "v3_username",
+                    "_required_": false,
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "host",
+                  "port",
+                  "type",
+                  "v3"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "bot_token": {
+                    "_name_": "bot_token",
+                    "_required_": true,
+                    "type": "string"
+                  },
+                  "chat_ids": {
+                    "_name_": "chat_ids",
+                    "_required_": true,
+                    "type": "array",
+                    "items": [
+                      {
+                        "type": "integer"
+                      }
+                    ]
+                  },
+                  "type": {
+                    "_name_": "type",
+                    "_required_": true,
+                    "type": "string",
+                    "enum": [
+                      "Telegram"
+                    ],
+                    "const": "Telegram"
+                  }
+                },
+                "required": [
+                  "bot_token",
+                  "chat_ids",
+                  "type"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "api_key": {
+                    "_name_": "api_key",
+                    "_required_": true,
+                    "type": "string"
+                  },
+                  "routing_key": {
+                    "_name_": "routing_key",
+                    "_required_": true,
+                    "type": "string"
+                  },
+                  "type": {
+                    "_name_": "type",
+                    "_required_": true,
+                    "type": "string",
+                    "enum": [
+                      "VictorOps"
+                    ],
+                    "const": "VictorOps"
+                  }
+                },
+                "required": [
+                  "api_key",
+                  "routing_key",
+                  "type"
+                ],
+                "additionalProperties": false
+              }
+            ]
+          },
+          "enabled": {
+            "_name_": "enabled",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "id": {
+            "_name_": "id",
+            "_required_": true,
+            "type": "integer"
+          },
+          "level": {
+            "_name_": "level",
+            "_required_": true,
+            "type": "string",
+            "enum": [
+              "INFO",
+              "NOTICE",
+              "WARNING",
+              "ERROR",
+              "CRITICAL",
+              "ALERT",
+              "EMERGENCY"
+            ]
+          },
+          "name": {
+            "_name_": "name",
+            "_required_": true,
+            "type": "string"
+          },
+          "type__title": {
+            "_name_": "type__title",
+            "_required_": true,
+            "type": "string"
+          }
+        },
+        "required": [
+          "attributes",
+          "id",
+          "level",
+          "name",
+          "type__title"
+        ],
+        "additionalProperties": false
+      }
+    ],
+    "roles": [
+      "ALERT_WRITE"
+    ]
+  }
+}

@@ -1,0 +1,50 @@
+[
+  {
+    "createtxg": "73",
+    "dataset": "tank/rs-test-snapshots",
+    "holds": {},
+    "id": "tank/rs-test-snapshots@early",
+    "name": "tank/rs-test-snapshots@early",
+    "pool": "tank",
+    "properties": {
+      "creation": {
+        "parsed": 1796067555,
+        "rawvalue": "1796067555",
+        "source": "NONE",
+        "value": "1796067555"
+      },
+      "used": {
+        "parsed": 81920,
+        "rawvalue": "81920",
+        "source": "NONE",
+        "value": "81920"
+      }
+    },
+    "snapshot_name": "early",
+    "type": "SNAPSHOT"
+  },
+  {
+    "createtxg": "75",
+    "dataset": "tank/rs-test-snapshots",
+    "holds": {},
+    "id": "tank/rs-test-snapshots@late",
+    "name": "tank/rs-test-snapshots@late",
+    "pool": "tank",
+    "properties": {
+      "creation": {
+        "parsed": 1796067556,
+        "rawvalue": "1796067556",
+        "source": "NONE",
+        "value": "1796067556"
+      },
+      "used": {
+        "parsed": 0,
+        "rawvalue": "0",
+        "source": "NONE",
+        "value": "0"
+      }
+    },
+    "snapshot_name": "late",
+    "type": "SNAPSHOT"
+  }
+]

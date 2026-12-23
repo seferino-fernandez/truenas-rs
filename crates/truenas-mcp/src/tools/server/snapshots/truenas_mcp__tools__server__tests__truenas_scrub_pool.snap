@@ -1,0 +1,62 @@
+---
+source: crates/truenas-mcp/src/tools/server/tests.rs
+expression: "serde_json::to_string_pretty(tool).unwrap()"
+---
+{
+  "name": "truenas_scrub_pool",
+  "title": "Scrub a pool",
+  "description": "Start, pause or stop a pool scrub. Returns the job id immediately. Use truenas_follow_job to follow it. (write)",
+  "inputSchema": {
+    "$defs": {
+      "ScrubAction": {
+        "description": "Action sent to a pool scrub job.",
+        "oneOf": [
+          {
+            "const": "start",
+            "description": "Begin checking the pool.",
+            "type": "string"
+          },
+          {
+            "const": "pause",
+            "description": "Pause the current scan.",
+            "type": "string"
+          },
+          {
+            "const": "stop",
+            "description": "Stop the current scan.",
+            "type": "string"
+          }
+        ]
+      }
+    },
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "additionalProperties": false,
+    "properties": {
+      "action": {
+        "$ref": "#/$defs/ScrubAction",
+        "default": "start",
+        "description": "Action to perform."
+      },
+      "dry_run": {
+        "default": false,
+        "type": "boolean"
+      },
+      "name": {
+        "description": "Pool name as printed by pool list.",
+        "type": "string"
+      }
+    },
+    "required": [
+      "name"
+    ],
+    "title": "ScrubPool",
+    "type": "object"
+  },
+  "annotations": {
+    "title": "Scrub a pool",
+    "readOnlyHint": false,
+    "destructiveHint": false,
+    "idempotentHint": false,
+    "openWorldHint": false
+  }
+}

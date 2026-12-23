@@ -1,0 +1,682 @@
+{
+  "service.control": {
+    "accepts": [
+      {
+        "_name_": "verb",
+        "_required_": true,
+        "type": "string",
+        "enum": [
+          "START",
+          "STOP",
+          "RESTART",
+          "RELOAD"
+        ]
+      },
+      {
+        "_name_": "service",
+        "_required_": true,
+        "type": "string"
+      },
+      {
+        "_name_": "options",
+        "_required_": false,
+        "type": "object",
+        "properties": {
+          "ha_propagate": {
+            "_name_": "ha_propagate",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "silent": {
+            "_name_": "silent",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "timeout": {
+            "_name_": "timeout",
+            "_required_": false,
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "additionalProperties": false
+      }
+    ],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "boolean"
+      }
+    ],
+    "roles": [
+      "SERVICE_WRITE",
+      "SHARING_ADMIN",
+      "SHARING_FTP_WRITE",
+      "SHARING_ISCSI_WRITE",
+      "SHARING_NFS_WRITE",
+      "SHARING_NVME_TARGET_WRITE",
+      "SHARING_SMB_WRITE",
+      "SHARING_WRITE"
+    ]
+  },
+  "service.get_instance": {
+    "accepts": [
+      {
+        "_name_": "id",
+        "_required_": true,
+        "type": "integer"
+      },
+      {
+        "_name_": "options",
+        "_required_": false,
+        "type": "object",
+        "properties": {
+          "count": {
+            "_name_": "count",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "extra": {
+            "_name_": "extra",
+            "_required_": false,
+            "type": "object"
+          },
+          "force_sql_filters": {
+            "_name_": "force_sql_filters",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "get": {
+            "_name_": "get",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "limit": {
+            "_name_": "limit",
+            "_required_": false,
+            "type": "integer"
+          },
+          "offset": {
+            "_name_": "offset",
+            "_required_": false,
+            "type": "integer"
+          },
+          "order_by": {
+            "_name_": "order_by",
+            "_required_": false,
+            "type": "array",
+            "items": [
+              {
+                "type": "string"
+              }
+            ]
+          },
+          "select": {
+            "_name_": "select",
+            "_required_": false,
+            "type": "array",
+            "items": [
+              {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "array",
+                    "items": [
+                      {}
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "additionalProperties": false
+      }
+    ],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "object",
+        "properties": {
+          "enable": {
+            "_name_": "enable",
+            "_required_": true,
+            "type": "boolean"
+          },
+          "id": {
+            "_name_": "id",
+            "_required_": true,
+            "type": "integer"
+          },
+          "pids": {
+            "_name_": "pids",
+            "_required_": true,
+            "type": "array",
+            "items": [
+              {
+                "type": "integer"
+              }
+            ]
+          },
+          "service": {
+            "_name_": "service",
+            "_required_": true,
+            "type": "string"
+          },
+          "state": {
+            "_name_": "state",
+            "_required_": true,
+            "type": "string"
+          }
+        },
+        "required": [
+          "enable",
+          "id",
+          "pids",
+          "service",
+          "state"
+        ],
+        "additionalProperties": false
+      }
+    ],
+    "roles": [
+      "READONLY_ADMIN",
+      "SERVICE_READ",
+      "SHARING_ADMIN"
+    ]
+  },
+  "service.query": {
+    "accepts": [
+      {
+        "_name_": "filters",
+        "_required_": false,
+        "type": "array",
+        "items": [
+          {}
+        ]
+      },
+      {
+        "_name_": "options",
+        "_required_": false,
+        "type": "object",
+        "properties": {
+          "count": {
+            "_name_": "count",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "extra": {
+            "_name_": "extra",
+            "_required_": false,
+            "type": "object"
+          },
+          "force_sql_filters": {
+            "_name_": "force_sql_filters",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "get": {
+            "_name_": "get",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "limit": {
+            "_name_": "limit",
+            "_required_": false,
+            "type": "integer"
+          },
+          "offset": {
+            "_name_": "offset",
+            "_required_": false,
+            "type": "integer"
+          },
+          "order_by": {
+            "_name_": "order_by",
+            "_required_": false,
+            "type": "array",
+            "items": [
+              {
+                "type": "string"
+              }
+            ]
+          },
+          "select": {
+            "_name_": "select",
+            "_required_": false,
+            "type": "array",
+            "items": [
+              {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "array",
+                    "items": [
+                      {}
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "additionalProperties": false
+      }
+    ],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "anyOf": [
+          {
+            "type": "array",
+            "items": [
+              {
+                "type": "object",
+                "properties": {
+                  "enable": {
+                    "_name_": "enable",
+                    "_required_": false,
+                    "type": "boolean"
+                  },
+                  "id": {
+                    "_name_": "id",
+                    "_required_": false,
+                    "type": "integer"
+                  },
+                  "pids": {
+                    "_name_": "pids",
+                    "_required_": false,
+                    "type": "array",
+                    "items": [
+                      {
+                        "type": "integer"
+                      }
+                    ]
+                  },
+                  "service": {
+                    "_name_": "service",
+                    "_required_": false,
+                    "type": "string"
+                  },
+                  "state": {
+                    "_name_": "state",
+                    "_required_": false,
+                    "type": "string"
+                  }
+                },
+                "additionalProperties": false
+              }
+            ]
+          },
+          {
+            "type": "object",
+            "properties": {
+              "enable": {
+                "_name_": "enable",
+                "_required_": false,
+                "type": "boolean"
+              },
+              "id": {
+                "_name_": "id",
+                "_required_": false,
+                "type": "integer"
+              },
+              "pids": {
+                "_name_": "pids",
+                "_required_": false,
+                "type": "array",
+                "items": [
+                  {
+                    "type": "integer"
+                  }
+                ]
+              },
+              "service": {
+                "_name_": "service",
+                "_required_": false,
+                "type": "string"
+              },
+              "state": {
+                "_name_": "state",
+                "_required_": false,
+                "type": "string"
+              }
+            },
+            "additionalProperties": false
+          },
+          {
+            "type": "integer"
+          }
+        ]
+      }
+    ],
+    "roles": [
+      "READONLY_ADMIN",
+      "SERVICE_READ",
+      "SHARING_ADMIN"
+    ]
+  },
+  "service.reload": {
+    "accepts": [
+      {
+        "_name_": "service",
+        "_required_": true,
+        "type": "string"
+      },
+      {
+        "_name_": "options",
+        "_required_": false,
+        "type": "object",
+        "properties": {
+          "ha_propagate": {
+            "_name_": "ha_propagate",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "silent": {
+            "_name_": "silent",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "timeout": {
+            "_name_": "timeout",
+            "_required_": false,
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "additionalProperties": false
+      }
+    ],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "boolean"
+      }
+    ],
+    "roles": [
+      "SERVICE_WRITE",
+      "SHARING_ADMIN",
+      "SHARING_FTP_WRITE",
+      "SHARING_ISCSI_WRITE",
+      "SHARING_NFS_WRITE",
+      "SHARING_SMB_WRITE",
+      "SHARING_WRITE"
+    ]
+  },
+  "service.restart": {
+    "accepts": [
+      {
+        "_name_": "service",
+        "_required_": true,
+        "type": "string"
+      },
+      {
+        "_name_": "options",
+        "_required_": false,
+        "type": "object",
+        "properties": {
+          "ha_propagate": {
+            "_name_": "ha_propagate",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "silent": {
+            "_name_": "silent",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "timeout": {
+            "_name_": "timeout",
+            "_required_": false,
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "additionalProperties": false
+      }
+    ],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "boolean"
+      }
+    ],
+    "roles": [
+      "SERVICE_WRITE",
+      "SHARING_ADMIN",
+      "SHARING_FTP_WRITE",
+      "SHARING_ISCSI_WRITE",
+      "SHARING_NFS_WRITE",
+      "SHARING_SMB_WRITE",
+      "SHARING_WRITE"
+    ]
+  },
+  "service.start": {
+    "accepts": [
+      {
+        "_name_": "service",
+        "_required_": true,
+        "type": "string"
+      },
+      {
+        "_name_": "options",
+        "_required_": false,
+        "type": "object",
+        "properties": {
+          "ha_propagate": {
+            "_name_": "ha_propagate",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "silent": {
+            "_name_": "silent",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "timeout": {
+            "_name_": "timeout",
+            "_required_": false,
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "additionalProperties": false
+      }
+    ],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "boolean"
+      }
+    ],
+    "roles": [
+      "SERVICE_WRITE",
+      "SHARING_ADMIN",
+      "SHARING_FTP_WRITE",
+      "SHARING_ISCSI_WRITE",
+      "SHARING_NFS_WRITE",
+      "SHARING_SMB_WRITE",
+      "SHARING_WRITE"
+    ]
+  },
+  "service.started": {
+    "accepts": [
+      {
+        "_name_": "service",
+        "_required_": true,
+        "type": "string"
+      }
+    ],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "boolean"
+      }
+    ],
+    "roles": [
+      "READONLY_ADMIN",
+      "SERVICE_READ",
+      "SHARING_ADMIN"
+    ]
+  },
+  "service.started_or_enabled": {
+    "accepts": [
+      {
+        "_name_": "service",
+        "_required_": true,
+        "type": "string"
+      }
+    ],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "boolean"
+      }
+    ],
+    "roles": [
+      "READONLY_ADMIN",
+      "SERVICE_READ",
+      "SHARING_ADMIN"
+    ]
+  },
+  "service.stop": {
+    "accepts": [
+      {
+        "_name_": "service",
+        "_required_": true,
+        "type": "string"
+      },
+      {
+        "_name_": "options",
+        "_required_": false,
+        "type": "object",
+        "properties": {
+          "ha_propagate": {
+            "_name_": "ha_propagate",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "silent": {
+            "_name_": "silent",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "timeout": {
+            "_name_": "timeout",
+            "_required_": false,
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "additionalProperties": false
+      }
+    ],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "boolean"
+      }
+    ],
+    "roles": [
+      "SERVICE_WRITE",
+      "SHARING_ADMIN",
+      "SHARING_FTP_WRITE",
+      "SHARING_ISCSI_WRITE",
+      "SHARING_NFS_WRITE",
+      "SHARING_SMB_WRITE",
+      "SHARING_WRITE"
+    ]
+  },
+  "service.update": {
+    "accepts": [
+      {
+        "_name_": "id_or_name",
+        "_required_": true,
+        "anyOf": [
+          {
+            "type": "integer"
+          },
+          {
+            "type": "string"
+          }
+        ]
+      },
+      {
+        "_name_": "service_update",
+        "_required_": true,
+        "type": "object",
+        "properties": {
+          "enable": {
+            "_name_": "enable",
+            "_required_": true,
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "enable"
+        ],
+        "additionalProperties": false
+      }
+    ],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "integer"
+      }
+    ],
+    "roles": [
+      "SERVICE_WRITE",
+      "SHARING_ADMIN",
+      "SHARING_FTP_WRITE",
+      "SHARING_ISCSI_WRITE",
+      "SHARING_NFS_WRITE",
+      "SHARING_NVME_TARGET_WRITE",
+      "SHARING_SMB_WRITE",
+      "SHARING_WRITE"
+    ]
+  }
+}

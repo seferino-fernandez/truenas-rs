@@ -1,0 +1,143 @@
+id: cli-terminal-through-ui
+language: Rust
+severity: error
+message: Access the terminal through the command's Ui.
+files:
+  - crates/truenas-cli/src/**/*.rs
+ignores:
+  - crates/truenas-cli/src/ui.rs
+utils:
+  terminal-item:
+    regex: '^(r#)?(stdin|stdout|stderr|IsTerminal)$'
+  # A leading :: produces a scoped identifier with no path field.
+  no-path:
+    not:
+      has:
+        field: path
+        regex: '.'
+  io-path:
+    any:
+      - kind: identifier
+        regex: '^(r#)?io$'
+      - kind: scoped_identifier
+        has:
+          field: name
+          regex: '^(r#)?io$'
+        any:
+          - matches: no-path
+          - has:
+              field: path
+              any:
+                - kind: identifier
+                  regex: '^(r#)?std$'
+                - kind: scoped_identifier
+                  matches: no-path
+                  has:
+                    field: name
+                    regex: '^(r#)?std$'
+  terminal-method:
+    regex: '^(r#)?is_terminal$'
+  terminal-trait:
+    any:
+      - regex: '^(r#)?IsTerminal$'
+      - kind: scoped_type_identifier
+        all:
+          - has:
+              field: path
+              matches: io-path
+          - has:
+              field: name
+              regex: '^(r#)?IsTerminal$'
+  print-macro:
+    regex: '^(r#)?e?print(ln)?$'
+  terminal-callee:
+    any:
+      - kind: field_expression
+        has:
+          field: field
+          matches: terminal-method
+      - kind: scoped_identifier
+        all:
+          - has:
+              field: name
+              matches: terminal-method
+          - has:
+              field: path
+              any:
+                - matches: terminal-trait
+                - kind: bracketed_type
+                  has:
+                    kind: qualified_type
+                    has:
+                      field: alias
+                      matches: terminal-trait
+rule:
+  any:
+    - kind: scoped_identifier
+      all:
+        - has:
+            field: path
+            matches: io-path
+        - has:
+            field: name
+            matches: terminal-item
+    - kind: use_wildcard
+      has:
+        matches: io-path
+    - kind: scoped_use_list
+      all:
+        - has:
+            field: path
+            matches: io-path
+        - has:
+            field: list
+            kind: use_list
+            has:
+              # Bare brace groups preserve the import path. A scoped group
+              # introduces a different path, so stop at that node.
+              stopBy:
+                not:
+                  kind: use_list
+              any:
+                - kind: identifier
+                  matches: terminal-item
+                - kind: use_as_clause
+                  has:
+                    field: path
+                    matches: terminal-item
+                - kind: use_wildcard
+                  regex: '^\*$'
+    - kind: call_expression
+      has:
+        field: function
+        any:
+          - matches: terminal-callee
+          - kind: generic_function
+            has:
+              field: function
+              matches: terminal-callee
+    - kind: macro_invocation
+      has:
+        field: macro
+        any:
+          - matches: print-macro
+          - kind: scoped_identifier
+            has:
+              field: name
+              matches: print-macro
+    # Macro arguments and bodies are token trees. Between tokens, accept Rust
+    # whitespace, line comments, and block comments.
+    - kind: token_tree
+      regex: |-
+        (?x)
+        \bio (?: \s | //[^\n]* | (?s:/\*.*?\*/) )* ::
+        (?: \s | //[^\n]* | (?s:/\*.*?\*/) )*
+        (?:
+          (?:r\#)? (?:stdin|stdout|stderr|IsTerminal)\b
+          | \*
+          | \{ [^}]* (?: \b(?:stdin|stdout|stderr|IsTerminal)\b | \* )
+        )
+        |
+        \bis_terminal (?: \s | //[^\n]* | (?s:/\*.*?\*/) )* (?: \( | :: )
+        |
+        \be?print(?:ln)? (?: \s | //[^\n]* | (?s:/\*.*?\*/) )* !

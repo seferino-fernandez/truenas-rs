@@ -1,0 +1,369 @@
+{
+  "snmp.config": {
+    "accepts": [],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "object",
+        "properties": {
+          "community": {
+            "_name_": "community",
+            "_required_": false,
+            "type": "string"
+          },
+          "contact": {
+            "_name_": "contact",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "string"
+              }
+            ]
+          },
+          "id": {
+            "_name_": "id",
+            "_required_": true,
+            "type": "integer"
+          },
+          "location": {
+            "_name_": "location",
+            "_required_": true,
+            "type": "string"
+          },
+          "loglevel": {
+            "_name_": "loglevel",
+            "_required_": true,
+            "type": "integer"
+          },
+          "options": {
+            "_name_": "options",
+            "_required_": true,
+            "type": "string"
+          },
+          "traps": {
+            "_name_": "traps",
+            "_required_": true,
+            "type": "boolean"
+          },
+          "v3": {
+            "_name_": "v3",
+            "_required_": true,
+            "type": "boolean"
+          },
+          "v3_authtype": {
+            "_name_": "v3_authtype",
+            "_required_": true,
+            "type": "string",
+            "enum": [
+              "",
+              "MD5",
+              "SHA"
+            ]
+          },
+          "v3_password": {
+            "_name_": "v3_password",
+            "_required_": true,
+            "type": "string"
+          },
+          "v3_privpassphrase": {
+            "_name_": "v3_privpassphrase",
+            "_required_": false,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "v3_privproto": {
+            "_name_": "v3_privproto",
+            "_required_": true,
+            "anyOf": [
+              {
+                "enum": [
+                  null,
+                  "AES",
+                  "DES"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "v3_username": {
+            "_name_": "v3_username",
+            "_required_": true,
+            "type": "string"
+          },
+          "zilstat": {
+            "_name_": "zilstat",
+            "_required_": true,
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "contact",
+          "id",
+          "location",
+          "loglevel",
+          "options",
+          "traps",
+          "v3",
+          "v3_authtype",
+          "v3_password",
+          "v3_privproto",
+          "v3_username",
+          "zilstat"
+        ],
+        "additionalProperties": false
+      }
+    ],
+    "roles": [
+      "READONLY_ADMIN",
+      "SHARING_ADMIN",
+      "SYSTEM_GENERAL_READ",
+      "SYSTEM_GENERAL_WRITE"
+    ]
+  },
+  "snmp.update": {
+    "accepts": [
+      {
+        "_name_": "snmp_update",
+        "_required_": true,
+        "type": "object",
+        "properties": {
+          "community": {
+            "_name_": "community",
+            "_required_": false,
+            "type": "string"
+          },
+          "contact": {
+            "_name_": "contact",
+            "_required_": false,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "string"
+              }
+            ]
+          },
+          "location": {
+            "_name_": "location",
+            "_required_": false,
+            "type": "string"
+          },
+          "loglevel": {
+            "_name_": "loglevel",
+            "_required_": false,
+            "type": "integer"
+          },
+          "options": {
+            "_name_": "options",
+            "_required_": false,
+            "type": "string"
+          },
+          "traps": {
+            "_name_": "traps",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "v3": {
+            "_name_": "v3",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "v3_authtype": {
+            "_name_": "v3_authtype",
+            "_required_": false,
+            "type": "string",
+            "enum": [
+              "",
+              "MD5",
+              "SHA"
+            ]
+          },
+          "v3_password": {
+            "_name_": "v3_password",
+            "_required_": false,
+            "type": "string"
+          },
+          "v3_privpassphrase": {
+            "_name_": "v3_privpassphrase",
+            "_required_": false,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "v3_privproto": {
+            "_name_": "v3_privproto",
+            "_required_": false,
+            "anyOf": [
+              {
+                "enum": [
+                  null,
+                  "AES",
+                  "DES"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "v3_username": {
+            "_name_": "v3_username",
+            "_required_": false,
+            "type": "string"
+          },
+          "zilstat": {
+            "_name_": "zilstat",
+            "_required_": false,
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false
+      }
+    ],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "object",
+        "properties": {
+          "community": {
+            "_name_": "community",
+            "_required_": false,
+            "type": "string"
+          },
+          "contact": {
+            "_name_": "contact",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "string"
+              }
+            ]
+          },
+          "id": {
+            "_name_": "id",
+            "_required_": true,
+            "type": "integer"
+          },
+          "location": {
+            "_name_": "location",
+            "_required_": true,
+            "type": "string"
+          },
+          "loglevel": {
+            "_name_": "loglevel",
+            "_required_": true,
+            "type": "integer"
+          },
+          "options": {
+            "_name_": "options",
+            "_required_": true,
+            "type": "string"
+          },
+          "traps": {
+            "_name_": "traps",
+            "_required_": true,
+            "type": "boolean"
+          },
+          "v3": {
+            "_name_": "v3",
+            "_required_": true,
+            "type": "boolean"
+          },
+          "v3_authtype": {
+            "_name_": "v3_authtype",
+            "_required_": true,
+            "type": "string",
+            "enum": [
+              "",
+              "MD5",
+              "SHA"
+            ]
+          },
+          "v3_password": {
+            "_name_": "v3_password",
+            "_required_": true,
+            "type": "string"
+          },
+          "v3_privpassphrase": {
+            "_name_": "v3_privpassphrase",
+            "_required_": false,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "v3_privproto": {
+            "_name_": "v3_privproto",
+            "_required_": true,
+            "anyOf": [
+              {
+                "enum": [
+                  null,
+                  "AES",
+                  "DES"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "v3_username": {
+            "_name_": "v3_username",
+            "_required_": true,
+            "type": "string"
+          },
+          "zilstat": {
+            "_name_": "zilstat",
+            "_required_": true,
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "contact",
+          "id",
+          "location",
+          "loglevel",
+          "options",
+          "traps",
+          "v3",
+          "v3_authtype",
+          "v3_password",
+          "v3_privproto",
+          "v3_username",
+          "zilstat"
+        ],
+        "additionalProperties": false
+      }
+    ],
+    "roles": [
+      "SYSTEM_GENERAL_WRITE"
+    ]
+  }
+}

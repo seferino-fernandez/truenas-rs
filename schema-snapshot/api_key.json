@@ -1,0 +1,1016 @@
+{
+  "api_key.create": {
+    "accepts": [
+      {
+        "_name_": "api_key_create",
+        "_required_": true,
+        "type": "object",
+        "properties": {
+          "expires_at": {
+            "_name_": "expires_at",
+            "_required_": false,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "name": {
+            "_name_": "name",
+            "_required_": true,
+            "type": "string"
+          },
+          "username": {
+            "_name_": "username",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "string"
+              }
+            ]
+          }
+        },
+        "required": [
+          "name",
+          "username"
+        ],
+        "additionalProperties": false
+      }
+    ],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "object",
+        "properties": {
+          "created_at": {
+            "_name_": "created_at",
+            "_required_": true,
+            "type": "string"
+          },
+          "expires_at": {
+            "_name_": "expires_at",
+            "_required_": false,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "id": {
+            "_name_": "id",
+            "_required_": true,
+            "type": "integer"
+          },
+          "key": {
+            "_name_": "key",
+            "_required_": true,
+            "type": "string"
+          },
+          "keyhash": {
+            "_name_": "keyhash",
+            "_required_": true,
+            "type": "string"
+          },
+          "local": {
+            "_name_": "local",
+            "_required_": true,
+            "type": "boolean"
+          },
+          "name": {
+            "_name_": "name",
+            "_required_": true,
+            "type": "string"
+          },
+          "revoked": {
+            "_name_": "revoked",
+            "_required_": true,
+            "type": "boolean"
+          },
+          "revoked_reason": {
+            "_name_": "revoked_reason",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "user_identifier": {
+            "_name_": "user_identifier",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "string"
+              }
+            ]
+          },
+          "username": {
+            "_name_": "username",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "created_at",
+          "id",
+          "key",
+          "keyhash",
+          "local",
+          "name",
+          "revoked",
+          "revoked_reason",
+          "user_identifier",
+          "username"
+        ],
+        "additionalProperties": false
+      }
+    ],
+    "roles": [
+      "API_KEY_WRITE",
+      "READONLY_ADMIN",
+      "SHARING_ADMIN"
+    ]
+  },
+  "api_key.delete": {
+    "accepts": [
+      {
+        "_name_": "id",
+        "_required_": true,
+        "type": "integer"
+      }
+    ],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "boolean",
+        "enum": [
+          true
+        ],
+        "const": true
+      }
+    ],
+    "roles": [
+      "API_KEY_WRITE",
+      "READONLY_ADMIN",
+      "SHARING_ADMIN"
+    ]
+  },
+  "api_key.get_instance": {
+    "accepts": [
+      {
+        "_name_": "id",
+        "_required_": true,
+        "type": "integer"
+      },
+      {
+        "_name_": "options",
+        "_required_": false,
+        "type": "object",
+        "properties": {
+          "count": {
+            "_name_": "count",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "extra": {
+            "_name_": "extra",
+            "_required_": false,
+            "type": "object"
+          },
+          "force_sql_filters": {
+            "_name_": "force_sql_filters",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "get": {
+            "_name_": "get",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "limit": {
+            "_name_": "limit",
+            "_required_": false,
+            "type": "integer"
+          },
+          "offset": {
+            "_name_": "offset",
+            "_required_": false,
+            "type": "integer"
+          },
+          "order_by": {
+            "_name_": "order_by",
+            "_required_": false,
+            "type": "array",
+            "items": [
+              {
+                "type": "string"
+              }
+            ]
+          },
+          "select": {
+            "_name_": "select",
+            "_required_": false,
+            "type": "array",
+            "items": [
+              {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "array",
+                    "items": [
+                      {}
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "additionalProperties": false
+      }
+    ],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "object",
+        "properties": {
+          "created_at": {
+            "_name_": "created_at",
+            "_required_": true,
+            "type": "string"
+          },
+          "expires_at": {
+            "_name_": "expires_at",
+            "_required_": false,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "id": {
+            "_name_": "id",
+            "_required_": true,
+            "type": "integer"
+          },
+          "keyhash": {
+            "_name_": "keyhash",
+            "_required_": true,
+            "type": "string"
+          },
+          "local": {
+            "_name_": "local",
+            "_required_": true,
+            "type": "boolean"
+          },
+          "name": {
+            "_name_": "name",
+            "_required_": true,
+            "type": "string"
+          },
+          "revoked": {
+            "_name_": "revoked",
+            "_required_": true,
+            "type": "boolean"
+          },
+          "revoked_reason": {
+            "_name_": "revoked_reason",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "user_identifier": {
+            "_name_": "user_identifier",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "string"
+              }
+            ]
+          },
+          "username": {
+            "_name_": "username",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "created_at",
+          "id",
+          "keyhash",
+          "local",
+          "name",
+          "revoked",
+          "revoked_reason",
+          "user_identifier",
+          "username"
+        ],
+        "additionalProperties": false
+      }
+    ],
+    "roles": [
+      "API_KEY_READ",
+      "API_KEY_WRITE",
+      "READONLY_ADMIN",
+      "SHARING_ADMIN"
+    ]
+  },
+  "api_key.my_keys": {
+    "accepts": [],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "array",
+        "items": [
+          {
+            "type": "object",
+            "properties": {
+              "created_at": {
+                "_name_": "created_at",
+                "_required_": true,
+                "type": "string"
+              },
+              "expires_at": {
+                "_name_": "expires_at",
+                "_required_": false,
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "id": {
+                "_name_": "id",
+                "_required_": true,
+                "type": "integer"
+              },
+              "keyhash": {
+                "_name_": "keyhash",
+                "_required_": true,
+                "type": "string"
+              },
+              "local": {
+                "_name_": "local",
+                "_required_": true,
+                "type": "boolean"
+              },
+              "name": {
+                "_name_": "name",
+                "_required_": true,
+                "type": "string"
+              },
+              "revoked": {
+                "_name_": "revoked",
+                "_required_": true,
+                "type": "boolean"
+              },
+              "revoked_reason": {
+                "_name_": "revoked_reason",
+                "_required_": true,
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "user_identifier": {
+                "_name_": "user_identifier",
+                "_required_": true,
+                "anyOf": [
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "type": "string"
+                  }
+                ]
+              },
+              "username": {
+                "_name_": "username",
+                "_required_": true,
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            },
+            "required": [
+              "created_at",
+              "id",
+              "keyhash",
+              "local",
+              "name",
+              "revoked",
+              "revoked_reason",
+              "user_identifier",
+              "username"
+            ],
+            "additionalProperties": false
+          }
+        ]
+      }
+    ],
+    "roles": [
+      "API_KEY_READ",
+      "API_KEY_WRITE",
+      "READONLY_ADMIN",
+      "SHARING_ADMIN"
+    ]
+  },
+  "api_key.query": {
+    "accepts": [
+      {
+        "_name_": "filters",
+        "_required_": false,
+        "type": "array",
+        "items": [
+          {}
+        ]
+      },
+      {
+        "_name_": "options",
+        "_required_": false,
+        "type": "object",
+        "properties": {
+          "count": {
+            "_name_": "count",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "extra": {
+            "_name_": "extra",
+            "_required_": false,
+            "type": "object"
+          },
+          "force_sql_filters": {
+            "_name_": "force_sql_filters",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "get": {
+            "_name_": "get",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "limit": {
+            "_name_": "limit",
+            "_required_": false,
+            "type": "integer"
+          },
+          "offset": {
+            "_name_": "offset",
+            "_required_": false,
+            "type": "integer"
+          },
+          "order_by": {
+            "_name_": "order_by",
+            "_required_": false,
+            "type": "array",
+            "items": [
+              {
+                "type": "string"
+              }
+            ]
+          },
+          "select": {
+            "_name_": "select",
+            "_required_": false,
+            "type": "array",
+            "items": [
+              {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "array",
+                    "items": [
+                      {}
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "additionalProperties": false
+      }
+    ],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "anyOf": [
+          {
+            "type": "array",
+            "items": [
+              {
+                "type": "object",
+                "properties": {
+                  "created_at": {
+                    "_name_": "created_at",
+                    "_required_": false,
+                    "type": "string"
+                  },
+                  "expires_at": {
+                    "_name_": "expires_at",
+                    "_required_": false,
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "id": {
+                    "_name_": "id",
+                    "_required_": false,
+                    "type": "integer"
+                  },
+                  "keyhash": {
+                    "_name_": "keyhash",
+                    "_required_": false,
+                    "type": "string"
+                  },
+                  "local": {
+                    "_name_": "local",
+                    "_required_": false,
+                    "type": "boolean"
+                  },
+                  "name": {
+                    "_name_": "name",
+                    "_required_": false,
+                    "type": "string"
+                  },
+                  "revoked": {
+                    "_name_": "revoked",
+                    "_required_": false,
+                    "type": "boolean"
+                  },
+                  "revoked_reason": {
+                    "_name_": "revoked_reason",
+                    "_required_": false,
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "user_identifier": {
+                    "_name_": "user_identifier",
+                    "_required_": false,
+                    "anyOf": [
+                      {
+                        "type": "integer"
+                      },
+                      {
+                        "type": "string"
+                      }
+                    ]
+                  },
+                  "username": {
+                    "_name_": "username",
+                    "_required_": false,
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "additionalProperties": false
+              }
+            ]
+          },
+          {
+            "type": "object",
+            "properties": {
+              "created_at": {
+                "_name_": "created_at",
+                "_required_": false,
+                "type": "string"
+              },
+              "expires_at": {
+                "_name_": "expires_at",
+                "_required_": false,
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "id": {
+                "_name_": "id",
+                "_required_": false,
+                "type": "integer"
+              },
+              "keyhash": {
+                "_name_": "keyhash",
+                "_required_": false,
+                "type": "string"
+              },
+              "local": {
+                "_name_": "local",
+                "_required_": false,
+                "type": "boolean"
+              },
+              "name": {
+                "_name_": "name",
+                "_required_": false,
+                "type": "string"
+              },
+              "revoked": {
+                "_name_": "revoked",
+                "_required_": false,
+                "type": "boolean"
+              },
+              "revoked_reason": {
+                "_name_": "revoked_reason",
+                "_required_": false,
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "user_identifier": {
+                "_name_": "user_identifier",
+                "_required_": false,
+                "anyOf": [
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "type": "string"
+                  }
+                ]
+              },
+              "username": {
+                "_name_": "username",
+                "_required_": false,
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            },
+            "additionalProperties": false
+          },
+          {
+            "type": "integer"
+          }
+        ]
+      }
+    ],
+    "roles": [
+      "API_KEY_READ",
+      "API_KEY_WRITE",
+      "READONLY_ADMIN",
+      "SHARING_ADMIN"
+    ]
+  },
+  "api_key.update": {
+    "accepts": [
+      {
+        "_name_": "id",
+        "_required_": true,
+        "type": "integer"
+      },
+      {
+        "_name_": "api_key_update",
+        "_required_": true,
+        "type": "object",
+        "properties": {
+          "expires_at": {
+            "_name_": "expires_at",
+            "_required_": false,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "name": {
+            "_name_": "name",
+            "_required_": false,
+            "type": "string"
+          },
+          "reset": {
+            "_name_": "reset",
+            "_required_": false,
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false
+      }
+    ],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "anyOf": [
+          {
+            "type": "object",
+            "properties": {
+              "created_at": {
+                "_name_": "created_at",
+                "_required_": true,
+                "type": "string"
+              },
+              "expires_at": {
+                "_name_": "expires_at",
+                "_required_": false,
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "id": {
+                "_name_": "id",
+                "_required_": true,
+                "type": "integer"
+              },
+              "key": {
+                "_name_": "key",
+                "_required_": true,
+                "type": "string"
+              },
+              "keyhash": {
+                "_name_": "keyhash",
+                "_required_": true,
+                "type": "string"
+              },
+              "local": {
+                "_name_": "local",
+                "_required_": true,
+                "type": "boolean"
+              },
+              "name": {
+                "_name_": "name",
+                "_required_": true,
+                "type": "string"
+              },
+              "revoked": {
+                "_name_": "revoked",
+                "_required_": true,
+                "type": "boolean"
+              },
+              "revoked_reason": {
+                "_name_": "revoked_reason",
+                "_required_": true,
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "user_identifier": {
+                "_name_": "user_identifier",
+                "_required_": true,
+                "anyOf": [
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "type": "string"
+                  }
+                ]
+              },
+              "username": {
+                "_name_": "username",
+                "_required_": true,
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            },
+            "required": [
+              "created_at",
+              "id",
+              "key",
+              "keyhash",
+              "local",
+              "name",
+              "revoked",
+              "revoked_reason",
+              "user_identifier",
+              "username"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "created_at": {
+                "_name_": "created_at",
+                "_required_": true,
+                "type": "string"
+              },
+              "expires_at": {
+                "_name_": "expires_at",
+                "_required_": false,
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "id": {
+                "_name_": "id",
+                "_required_": true,
+                "type": "integer"
+              },
+              "keyhash": {
+                "_name_": "keyhash",
+                "_required_": true,
+                "type": "string"
+              },
+              "local": {
+                "_name_": "local",
+                "_required_": true,
+                "type": "boolean"
+              },
+              "name": {
+                "_name_": "name",
+                "_required_": true,
+                "type": "string"
+              },
+              "revoked": {
+                "_name_": "revoked",
+                "_required_": true,
+                "type": "boolean"
+              },
+              "revoked_reason": {
+                "_name_": "revoked_reason",
+                "_required_": true,
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "user_identifier": {
+                "_name_": "user_identifier",
+                "_required_": true,
+                "anyOf": [
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "type": "string"
+                  }
+                ]
+              },
+              "username": {
+                "_name_": "username",
+                "_required_": true,
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            },
+            "required": [
+              "created_at",
+              "id",
+              "keyhash",
+              "local",
+              "name",
+              "revoked",
+              "revoked_reason",
+              "user_identifier",
+              "username"
+            ],
+            "additionalProperties": false
+          }
+        ]
+      }
+    ],
+    "roles": [
+      "API_KEY_WRITE",
+      "READONLY_ADMIN",
+      "SHARING_ADMIN"
+    ]
+  }
+}

@@ -1,0 +1,2629 @@
+{
+  "user.create": {
+    "accepts": [
+      {
+        "_name_": "user_create",
+        "_required_": true,
+        "type": "object",
+        "properties": {
+          "email": {
+            "_name_": "email",
+            "_required_": false,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "full_name": {
+            "_name_": "full_name",
+            "_required_": true,
+            "type": "string"
+          },
+          "group": {
+            "_name_": "group",
+            "_required_": false,
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "group_create": {
+            "_name_": "group_create",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "groups": {
+            "_name_": "groups",
+            "_required_": false,
+            "type": "array",
+            "items": [
+              {
+                "type": "integer"
+              }
+            ]
+          },
+          "home": {
+            "_name_": "home",
+            "_required_": false,
+            "type": "string"
+          },
+          "home_create": {
+            "_name_": "home_create",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "home_mode": {
+            "_name_": "home_mode",
+            "_required_": false,
+            "type": "string"
+          },
+          "locked": {
+            "_name_": "locked",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "password": {
+            "_name_": "password",
+            "_required_": false,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "password_disabled": {
+            "_name_": "password_disabled",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "random_password": {
+            "_name_": "random_password",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "shell": {
+            "_name_": "shell",
+            "_required_": false,
+            "type": "string"
+          },
+          "smb": {
+            "_name_": "smb",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "ssh_password_enabled": {
+            "_name_": "ssh_password_enabled",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "sshpubkey": {
+            "_name_": "sshpubkey",
+            "_required_": false,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "sudo_commands": {
+            "_name_": "sudo_commands",
+            "_required_": false,
+            "type": "array",
+            "items": [
+              {
+                "type": "string"
+              }
+            ]
+          },
+          "sudo_commands_nopasswd": {
+            "_name_": "sudo_commands_nopasswd",
+            "_required_": false,
+            "type": "array",
+            "items": [
+              {
+                "type": "string"
+              }
+            ]
+          },
+          "uid": {
+            "_name_": "uid",
+            "_required_": false,
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "username": {
+            "_name_": "username",
+            "_required_": true,
+            "type": "string"
+          },
+          "userns_idmap": {
+            "_name_": "userns_idmap",
+            "_required_": false,
+            "anyOf": [
+              {
+                "enum": [
+                  "DIRECT",
+                  null
+                ]
+              },
+              {
+                "type": "integer"
+              }
+            ]
+          }
+        },
+        "required": [
+          "full_name",
+          "username"
+        ],
+        "additionalProperties": false
+      }
+    ],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "object",
+        "properties": {
+          "api_keys": {
+            "_name_": "api_keys",
+            "_required_": true,
+            "type": "array",
+            "items": [
+              {
+                "type": "integer"
+              }
+            ]
+          },
+          "builtin": {
+            "_name_": "builtin",
+            "_required_": true,
+            "type": "boolean"
+          },
+          "email": {
+            "_name_": "email",
+            "_required_": false,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "full_name": {
+            "_name_": "full_name",
+            "_required_": true,
+            "type": "string"
+          },
+          "group": {
+            "_name_": "group",
+            "_required_": true,
+            "type": "object"
+          },
+          "groups": {
+            "_name_": "groups",
+            "_required_": false,
+            "type": "array",
+            "items": [
+              {
+                "type": "integer"
+              }
+            ]
+          },
+          "home": {
+            "_name_": "home",
+            "_required_": false,
+            "type": "string"
+          },
+          "id": {
+            "_name_": "id",
+            "_required_": true,
+            "type": "integer"
+          },
+          "immutable": {
+            "_name_": "immutable",
+            "_required_": true,
+            "type": "boolean"
+          },
+          "last_password_change": {
+            "_name_": "last_password_change",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "local": {
+            "_name_": "local",
+            "_required_": true,
+            "type": "boolean"
+          },
+          "locked": {
+            "_name_": "locked",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "password": {
+            "_name_": "password",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "password_age": {
+            "_name_": "password_age",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "password_change_required": {
+            "_name_": "password_change_required",
+            "_required_": true,
+            "type": "boolean"
+          },
+          "password_disabled": {
+            "_name_": "password_disabled",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "password_history": {
+            "_name_": "password_history",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "array",
+                "items": [
+                  {}
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "roles": {
+            "_name_": "roles",
+            "_required_": true,
+            "type": "array",
+            "items": [
+              {
+                "type": "string"
+              }
+            ]
+          },
+          "shell": {
+            "_name_": "shell",
+            "_required_": false,
+            "type": "string"
+          },
+          "sid": {
+            "_name_": "sid",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "smb": {
+            "_name_": "smb",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "smbhash": {
+            "_name_": "smbhash",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "ssh_password_enabled": {
+            "_name_": "ssh_password_enabled",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "sshpubkey": {
+            "_name_": "sshpubkey",
+            "_required_": false,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "sudo_commands": {
+            "_name_": "sudo_commands",
+            "_required_": false,
+            "type": "array",
+            "items": [
+              {
+                "type": "string"
+              }
+            ]
+          },
+          "sudo_commands_nopasswd": {
+            "_name_": "sudo_commands_nopasswd",
+            "_required_": false,
+            "type": "array",
+            "items": [
+              {
+                "type": "string"
+              }
+            ]
+          },
+          "twofactor_auth_configured": {
+            "_name_": "twofactor_auth_configured",
+            "_required_": true,
+            "type": "boolean"
+          },
+          "uid": {
+            "_name_": "uid",
+            "_required_": true,
+            "type": "integer"
+          },
+          "unixhash": {
+            "_name_": "unixhash",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "username": {
+            "_name_": "username",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "string"
+              }
+            ]
+          },
+          "userns_idmap": {
+            "_name_": "userns_idmap",
+            "_required_": false,
+            "anyOf": [
+              {
+                "enum": [
+                  "DIRECT",
+                  null
+                ]
+              },
+              {
+                "type": "integer"
+              }
+            ]
+          }
+        },
+        "required": [
+          "api_keys",
+          "builtin",
+          "full_name",
+          "group",
+          "id",
+          "immutable",
+          "last_password_change",
+          "local",
+          "password",
+          "password_age",
+          "password_change_required",
+          "password_history",
+          "roles",
+          "sid",
+          "smbhash",
+          "twofactor_auth_configured",
+          "uid",
+          "unixhash",
+          "username"
+        ],
+        "additionalProperties": false
+      }
+    ],
+    "roles": [
+      "ACCOUNT_WRITE"
+    ]
+  },
+  "user.delete": {
+    "accepts": [
+      {
+        "_name_": "id",
+        "_required_": true,
+        "type": "integer"
+      },
+      {
+        "_name_": "options",
+        "_required_": false,
+        "type": "object",
+        "properties": {
+          "delete_group": {
+            "_name_": "delete_group",
+            "_required_": false,
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false
+      }
+    ],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "integer"
+      }
+    ],
+    "roles": [
+      "ACCOUNT_WRITE"
+    ]
+  },
+  "user.get_instance": {
+    "accepts": [
+      {
+        "_name_": "id",
+        "_required_": true,
+        "type": "integer"
+      },
+      {
+        "_name_": "options",
+        "_required_": false,
+        "type": "object",
+        "properties": {
+          "count": {
+            "_name_": "count",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "extra": {
+            "_name_": "extra",
+            "_required_": false,
+            "type": "object"
+          },
+          "force_sql_filters": {
+            "_name_": "force_sql_filters",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "get": {
+            "_name_": "get",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "limit": {
+            "_name_": "limit",
+            "_required_": false,
+            "type": "integer"
+          },
+          "offset": {
+            "_name_": "offset",
+            "_required_": false,
+            "type": "integer"
+          },
+          "order_by": {
+            "_name_": "order_by",
+            "_required_": false,
+            "type": "array",
+            "items": [
+              {
+                "type": "string"
+              }
+            ]
+          },
+          "select": {
+            "_name_": "select",
+            "_required_": false,
+            "type": "array",
+            "items": [
+              {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "array",
+                    "items": [
+                      {}
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "additionalProperties": false
+      }
+    ],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "object",
+        "properties": {
+          "api_keys": {
+            "_name_": "api_keys",
+            "_required_": true,
+            "type": "array",
+            "items": [
+              {
+                "type": "integer"
+              }
+            ]
+          },
+          "builtin": {
+            "_name_": "builtin",
+            "_required_": true,
+            "type": "boolean"
+          },
+          "email": {
+            "_name_": "email",
+            "_required_": false,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "full_name": {
+            "_name_": "full_name",
+            "_required_": true,
+            "type": "string"
+          },
+          "group": {
+            "_name_": "group",
+            "_required_": true,
+            "type": "object"
+          },
+          "groups": {
+            "_name_": "groups",
+            "_required_": false,
+            "type": "array",
+            "items": [
+              {
+                "type": "integer"
+              }
+            ]
+          },
+          "home": {
+            "_name_": "home",
+            "_required_": false,
+            "type": "string"
+          },
+          "id": {
+            "_name_": "id",
+            "_required_": true,
+            "type": "integer"
+          },
+          "immutable": {
+            "_name_": "immutable",
+            "_required_": true,
+            "type": "boolean"
+          },
+          "last_password_change": {
+            "_name_": "last_password_change",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "local": {
+            "_name_": "local",
+            "_required_": true,
+            "type": "boolean"
+          },
+          "locked": {
+            "_name_": "locked",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "password_age": {
+            "_name_": "password_age",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "password_change_required": {
+            "_name_": "password_change_required",
+            "_required_": true,
+            "type": "boolean"
+          },
+          "password_disabled": {
+            "_name_": "password_disabled",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "password_history": {
+            "_name_": "password_history",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "array",
+                "items": [
+                  {}
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "roles": {
+            "_name_": "roles",
+            "_required_": true,
+            "type": "array",
+            "items": [
+              {
+                "type": "string"
+              }
+            ]
+          },
+          "shell": {
+            "_name_": "shell",
+            "_required_": false,
+            "type": "string"
+          },
+          "sid": {
+            "_name_": "sid",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "smb": {
+            "_name_": "smb",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "smbhash": {
+            "_name_": "smbhash",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "ssh_password_enabled": {
+            "_name_": "ssh_password_enabled",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "sshpubkey": {
+            "_name_": "sshpubkey",
+            "_required_": false,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "sudo_commands": {
+            "_name_": "sudo_commands",
+            "_required_": false,
+            "type": "array",
+            "items": [
+              {
+                "type": "string"
+              }
+            ]
+          },
+          "sudo_commands_nopasswd": {
+            "_name_": "sudo_commands_nopasswd",
+            "_required_": false,
+            "type": "array",
+            "items": [
+              {
+                "type": "string"
+              }
+            ]
+          },
+          "twofactor_auth_configured": {
+            "_name_": "twofactor_auth_configured",
+            "_required_": true,
+            "type": "boolean"
+          },
+          "uid": {
+            "_name_": "uid",
+            "_required_": true,
+            "type": "integer"
+          },
+          "unixhash": {
+            "_name_": "unixhash",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "username": {
+            "_name_": "username",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "string"
+              }
+            ]
+          },
+          "userns_idmap": {
+            "_name_": "userns_idmap",
+            "_required_": false,
+            "anyOf": [
+              {
+                "enum": [
+                  "DIRECT",
+                  null
+                ]
+              },
+              {
+                "type": "integer"
+              }
+            ]
+          }
+        },
+        "required": [
+          "api_keys",
+          "builtin",
+          "full_name",
+          "group",
+          "id",
+          "immutable",
+          "last_password_change",
+          "local",
+          "password_age",
+          "password_change_required",
+          "password_history",
+          "roles",
+          "sid",
+          "smbhash",
+          "twofactor_auth_configured",
+          "uid",
+          "unixhash",
+          "username"
+        ],
+        "additionalProperties": false
+      }
+    ],
+    "roles": [
+      "ACCOUNT_READ",
+      "ACCOUNT_WRITE",
+      "READONLY_ADMIN",
+      "SHARING_ADMIN"
+    ]
+  },
+  "user.get_next_uid": {
+    "accepts": [],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "integer"
+      }
+    ],
+    "roles": [
+      "ACCOUNT_READ",
+      "ACCOUNT_WRITE",
+      "READONLY_ADMIN",
+      "SHARING_ADMIN"
+    ]
+  },
+  "user.get_user_obj": {
+    "accepts": [
+      {
+        "_name_": "get_user_obj",
+        "_required_": true,
+        "type": "object",
+        "properties": {
+          "get_groups": {
+            "_name_": "get_groups",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "sid_info": {
+            "_name_": "sid_info",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "uid": {
+            "_name_": "uid",
+            "_required_": false,
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "username": {
+            "_name_": "username",
+            "_required_": false,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "additionalProperties": false
+      }
+    ],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "object",
+        "properties": {
+          "grouplist": {
+            "_name_": "grouplist",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "array",
+                "items": [
+                  {
+                    "type": "integer"
+                  }
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "local": {
+            "_name_": "local",
+            "_required_": true,
+            "type": "boolean"
+          },
+          "pw_dir": {
+            "_name_": "pw_dir",
+            "_required_": true,
+            "type": "string"
+          },
+          "pw_gecos": {
+            "_name_": "pw_gecos",
+            "_required_": true,
+            "type": "string"
+          },
+          "pw_gid": {
+            "_name_": "pw_gid",
+            "_required_": true,
+            "type": "integer"
+          },
+          "pw_name": {
+            "_name_": "pw_name",
+            "_required_": true,
+            "type": "string"
+          },
+          "pw_shell": {
+            "_name_": "pw_shell",
+            "_required_": true,
+            "type": "string"
+          },
+          "pw_uid": {
+            "_name_": "pw_uid",
+            "_required_": true,
+            "type": "integer"
+          },
+          "sid": {
+            "_name_": "sid",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "source": {
+            "_name_": "source",
+            "_required_": true,
+            "type": "string",
+            "enum": [
+              "LOCAL",
+              "ACTIVEDIRECTORY",
+              "LDAP"
+            ]
+          }
+        },
+        "required": [
+          "grouplist",
+          "local",
+          "pw_dir",
+          "pw_gecos",
+          "pw_gid",
+          "pw_name",
+          "pw_shell",
+          "pw_uid",
+          "sid",
+          "source"
+        ],
+        "additionalProperties": false
+      }
+    ],
+    "roles": [
+      "ACCOUNT_READ",
+      "ACCOUNT_WRITE",
+      "READONLY_ADMIN",
+      "SHARING_ADMIN"
+    ]
+  },
+  "user.has_local_administrator_set_up": {
+    "accepts": [],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "boolean"
+      }
+    ],
+    "roles": []
+  },
+  "user.query": {
+    "accepts": [
+      {
+        "_name_": "filters",
+        "_required_": false,
+        "type": "array",
+        "items": [
+          {}
+        ]
+      },
+      {
+        "_name_": "options",
+        "_required_": false,
+        "type": "object",
+        "properties": {
+          "count": {
+            "_name_": "count",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "extra": {
+            "_name_": "extra",
+            "_required_": false,
+            "type": "object"
+          },
+          "force_sql_filters": {
+            "_name_": "force_sql_filters",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "get": {
+            "_name_": "get",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "limit": {
+            "_name_": "limit",
+            "_required_": false,
+            "type": "integer"
+          },
+          "offset": {
+            "_name_": "offset",
+            "_required_": false,
+            "type": "integer"
+          },
+          "order_by": {
+            "_name_": "order_by",
+            "_required_": false,
+            "type": "array",
+            "items": [
+              {
+                "type": "string"
+              }
+            ]
+          },
+          "select": {
+            "_name_": "select",
+            "_required_": false,
+            "type": "array",
+            "items": [
+              {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "array",
+                    "items": [
+                      {}
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "additionalProperties": false
+      }
+    ],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "anyOf": [
+          {
+            "type": "array",
+            "items": [
+              {
+                "type": "object",
+                "properties": {
+                  "api_keys": {
+                    "_name_": "api_keys",
+                    "_required_": false,
+                    "type": "array",
+                    "items": [
+                      {
+                        "type": "integer"
+                      }
+                    ]
+                  },
+                  "builtin": {
+                    "_name_": "builtin",
+                    "_required_": false,
+                    "type": "boolean"
+                  },
+                  "email": {
+                    "_name_": "email",
+                    "_required_": false,
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "full_name": {
+                    "_name_": "full_name",
+                    "_required_": false,
+                    "type": "string"
+                  },
+                  "group": {
+                    "_name_": "group",
+                    "_required_": false,
+                    "type": "object"
+                  },
+                  "groups": {
+                    "_name_": "groups",
+                    "_required_": false,
+                    "type": "array",
+                    "items": [
+                      {
+                        "type": "integer"
+                      }
+                    ]
+                  },
+                  "home": {
+                    "_name_": "home",
+                    "_required_": false,
+                    "type": "string"
+                  },
+                  "id": {
+                    "_name_": "id",
+                    "_required_": false,
+                    "type": "integer"
+                  },
+                  "immutable": {
+                    "_name_": "immutable",
+                    "_required_": false,
+                    "type": "boolean"
+                  },
+                  "last_password_change": {
+                    "_name_": "last_password_change",
+                    "_required_": false,
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "local": {
+                    "_name_": "local",
+                    "_required_": false,
+                    "type": "boolean"
+                  },
+                  "locked": {
+                    "_name_": "locked",
+                    "_required_": false,
+                    "type": "boolean"
+                  },
+                  "password_age": {
+                    "_name_": "password_age",
+                    "_required_": false,
+                    "anyOf": [
+                      {
+                        "type": "integer"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "password_change_required": {
+                    "_name_": "password_change_required",
+                    "_required_": false,
+                    "type": "boolean"
+                  },
+                  "password_disabled": {
+                    "_name_": "password_disabled",
+                    "_required_": false,
+                    "type": "boolean"
+                  },
+                  "password_history": {
+                    "_name_": "password_history",
+                    "_required_": false,
+                    "anyOf": [
+                      {
+                        "type": "array",
+                        "items": [
+                          {}
+                        ]
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "roles": {
+                    "_name_": "roles",
+                    "_required_": false,
+                    "type": "array",
+                    "items": [
+                      {
+                        "type": "string"
+                      }
+                    ]
+                  },
+                  "shell": {
+                    "_name_": "shell",
+                    "_required_": false,
+                    "type": "string"
+                  },
+                  "sid": {
+                    "_name_": "sid",
+                    "_required_": false,
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "smb": {
+                    "_name_": "smb",
+                    "_required_": false,
+                    "type": "boolean"
+                  },
+                  "smbhash": {
+                    "_name_": "smbhash",
+                    "_required_": false,
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "ssh_password_enabled": {
+                    "_name_": "ssh_password_enabled",
+                    "_required_": false,
+                    "type": "boolean"
+                  },
+                  "sshpubkey": {
+                    "_name_": "sshpubkey",
+                    "_required_": false,
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "sudo_commands": {
+                    "_name_": "sudo_commands",
+                    "_required_": false,
+                    "type": "array",
+                    "items": [
+                      {
+                        "type": "string"
+                      }
+                    ]
+                  },
+                  "sudo_commands_nopasswd": {
+                    "_name_": "sudo_commands_nopasswd",
+                    "_required_": false,
+                    "type": "array",
+                    "items": [
+                      {
+                        "type": "string"
+                      }
+                    ]
+                  },
+                  "twofactor_auth_configured": {
+                    "_name_": "twofactor_auth_configured",
+                    "_required_": false,
+                    "type": "boolean"
+                  },
+                  "uid": {
+                    "_name_": "uid",
+                    "_required_": false,
+                    "type": "integer"
+                  },
+                  "unixhash": {
+                    "_name_": "unixhash",
+                    "_required_": false,
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "username": {
+                    "_name_": "username",
+                    "_required_": false,
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "string"
+                      }
+                    ]
+                  },
+                  "userns_idmap": {
+                    "_name_": "userns_idmap",
+                    "_required_": false,
+                    "anyOf": [
+                      {
+                        "enum": [
+                          "DIRECT",
+                          null
+                        ]
+                      },
+                      {
+                        "type": "integer"
+                      }
+                    ]
+                  }
+                },
+                "additionalProperties": false
+              }
+            ]
+          },
+          {
+            "type": "object",
+            "properties": {
+              "api_keys": {
+                "_name_": "api_keys",
+                "_required_": false,
+                "type": "array",
+                "items": [
+                  {
+                    "type": "integer"
+                  }
+                ]
+              },
+              "builtin": {
+                "_name_": "builtin",
+                "_required_": false,
+                "type": "boolean"
+              },
+              "email": {
+                "_name_": "email",
+                "_required_": false,
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "full_name": {
+                "_name_": "full_name",
+                "_required_": false,
+                "type": "string"
+              },
+              "group": {
+                "_name_": "group",
+                "_required_": false,
+                "type": "object"
+              },
+              "groups": {
+                "_name_": "groups",
+                "_required_": false,
+                "type": "array",
+                "items": [
+                  {
+                    "type": "integer"
+                  }
+                ]
+              },
+              "home": {
+                "_name_": "home",
+                "_required_": false,
+                "type": "string"
+              },
+              "id": {
+                "_name_": "id",
+                "_required_": false,
+                "type": "integer"
+              },
+              "immutable": {
+                "_name_": "immutable",
+                "_required_": false,
+                "type": "boolean"
+              },
+              "last_password_change": {
+                "_name_": "last_password_change",
+                "_required_": false,
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "local": {
+                "_name_": "local",
+                "_required_": false,
+                "type": "boolean"
+              },
+              "locked": {
+                "_name_": "locked",
+                "_required_": false,
+                "type": "boolean"
+              },
+              "password_age": {
+                "_name_": "password_age",
+                "_required_": false,
+                "anyOf": [
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "password_change_required": {
+                "_name_": "password_change_required",
+                "_required_": false,
+                "type": "boolean"
+              },
+              "password_disabled": {
+                "_name_": "password_disabled",
+                "_required_": false,
+                "type": "boolean"
+              },
+              "password_history": {
+                "_name_": "password_history",
+                "_required_": false,
+                "anyOf": [
+                  {
+                    "type": "array",
+                    "items": [
+                      {}
+                    ]
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "roles": {
+                "_name_": "roles",
+                "_required_": false,
+                "type": "array",
+                "items": [
+                  {
+                    "type": "string"
+                  }
+                ]
+              },
+              "shell": {
+                "_name_": "shell",
+                "_required_": false,
+                "type": "string"
+              },
+              "sid": {
+                "_name_": "sid",
+                "_required_": false,
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "smb": {
+                "_name_": "smb",
+                "_required_": false,
+                "type": "boolean"
+              },
+              "smbhash": {
+                "_name_": "smbhash",
+                "_required_": false,
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "ssh_password_enabled": {
+                "_name_": "ssh_password_enabled",
+                "_required_": false,
+                "type": "boolean"
+              },
+              "sshpubkey": {
+                "_name_": "sshpubkey",
+                "_required_": false,
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "sudo_commands": {
+                "_name_": "sudo_commands",
+                "_required_": false,
+                "type": "array",
+                "items": [
+                  {
+                    "type": "string"
+                  }
+                ]
+              },
+              "sudo_commands_nopasswd": {
+                "_name_": "sudo_commands_nopasswd",
+                "_required_": false,
+                "type": "array",
+                "items": [
+                  {
+                    "type": "string"
+                  }
+                ]
+              },
+              "twofactor_auth_configured": {
+                "_name_": "twofactor_auth_configured",
+                "_required_": false,
+                "type": "boolean"
+              },
+              "uid": {
+                "_name_": "uid",
+                "_required_": false,
+                "type": "integer"
+              },
+              "unixhash": {
+                "_name_": "unixhash",
+                "_required_": false,
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "username": {
+                "_name_": "username",
+                "_required_": false,
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "string"
+                  }
+                ]
+              },
+              "userns_idmap": {
+                "_name_": "userns_idmap",
+                "_required_": false,
+                "anyOf": [
+                  {
+                    "enum": [
+                      "DIRECT",
+                      null
+                    ]
+                  },
+                  {
+                    "type": "integer"
+                  }
+                ]
+              }
+            },
+            "additionalProperties": false
+          },
+          {
+            "type": "integer"
+          }
+        ]
+      }
+    ],
+    "roles": [
+      "ACCOUNT_READ",
+      "ACCOUNT_WRITE",
+      "READONLY_ADMIN",
+      "SHARING_ADMIN"
+    ]
+  },
+  "user.renew_2fa_secret": {
+    "accepts": [
+      {
+        "_name_": "username",
+        "_required_": true,
+        "type": "string"
+      },
+      {
+        "_name_": "twofactor_options",
+        "_required_": true,
+        "type": "object",
+        "properties": {
+          "interval": {
+            "_name_": "interval",
+            "_required_": false,
+            "type": "integer"
+          },
+          "otp_digits": {
+            "_name_": "otp_digits",
+            "_required_": false,
+            "type": "integer"
+          }
+        },
+        "additionalProperties": false
+      }
+    ],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "object",
+        "properties": {
+          "api_keys": {
+            "_name_": "api_keys",
+            "_required_": true,
+            "type": "array",
+            "items": [
+              {
+                "type": "integer"
+              }
+            ]
+          },
+          "builtin": {
+            "_name_": "builtin",
+            "_required_": true,
+            "type": "boolean"
+          },
+          "email": {
+            "_name_": "email",
+            "_required_": false,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "full_name": {
+            "_name_": "full_name",
+            "_required_": true,
+            "type": "string"
+          },
+          "group": {
+            "_name_": "group",
+            "_required_": true,
+            "type": "object"
+          },
+          "groups": {
+            "_name_": "groups",
+            "_required_": false,
+            "type": "array",
+            "items": [
+              {
+                "type": "integer"
+              }
+            ]
+          },
+          "home": {
+            "_name_": "home",
+            "_required_": false,
+            "type": "string"
+          },
+          "id": {
+            "_name_": "id",
+            "_required_": true,
+            "type": "integer"
+          },
+          "immutable": {
+            "_name_": "immutable",
+            "_required_": true,
+            "type": "boolean"
+          },
+          "last_password_change": {
+            "_name_": "last_password_change",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "local": {
+            "_name_": "local",
+            "_required_": true,
+            "type": "boolean"
+          },
+          "locked": {
+            "_name_": "locked",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "password_age": {
+            "_name_": "password_age",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "password_change_required": {
+            "_name_": "password_change_required",
+            "_required_": true,
+            "type": "boolean"
+          },
+          "password_disabled": {
+            "_name_": "password_disabled",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "password_history": {
+            "_name_": "password_history",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "array",
+                "items": [
+                  {}
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "roles": {
+            "_name_": "roles",
+            "_required_": true,
+            "type": "array",
+            "items": [
+              {
+                "type": "string"
+              }
+            ]
+          },
+          "shell": {
+            "_name_": "shell",
+            "_required_": false,
+            "type": "string"
+          },
+          "sid": {
+            "_name_": "sid",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "smb": {
+            "_name_": "smb",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "smbhash": {
+            "_name_": "smbhash",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "ssh_password_enabled": {
+            "_name_": "ssh_password_enabled",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "sshpubkey": {
+            "_name_": "sshpubkey",
+            "_required_": false,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "sudo_commands": {
+            "_name_": "sudo_commands",
+            "_required_": false,
+            "type": "array",
+            "items": [
+              {
+                "type": "string"
+              }
+            ]
+          },
+          "sudo_commands_nopasswd": {
+            "_name_": "sudo_commands_nopasswd",
+            "_required_": false,
+            "type": "array",
+            "items": [
+              {
+                "type": "string"
+              }
+            ]
+          },
+          "twofactor_auth_configured": {
+            "_name_": "twofactor_auth_configured",
+            "_required_": true,
+            "type": "boolean"
+          },
+          "twofactor_config": {
+            "_name_": "twofactor_config",
+            "_required_": true,
+            "type": "object",
+            "properties": {
+              "interval": {
+                "_name_": "interval",
+                "_required_": true,
+                "type": "integer"
+              },
+              "otp_digits": {
+                "_name_": "otp_digits",
+                "_required_": true,
+                "type": "integer"
+              },
+              "provisioning_uri": {
+                "_name_": "provisioning_uri",
+                "_required_": true,
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "secret_configured": {
+                "_name_": "secret_configured",
+                "_required_": true,
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "interval",
+              "otp_digits",
+              "provisioning_uri",
+              "secret_configured"
+            ],
+            "additionalProperties": false
+          },
+          "uid": {
+            "_name_": "uid",
+            "_required_": true,
+            "type": "integer"
+          },
+          "unixhash": {
+            "_name_": "unixhash",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "username": {
+            "_name_": "username",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "string"
+              }
+            ]
+          },
+          "userns_idmap": {
+            "_name_": "userns_idmap",
+            "_required_": false,
+            "anyOf": [
+              {
+                "enum": [
+                  "DIRECT",
+                  null
+                ]
+              },
+              {
+                "type": "integer"
+              }
+            ]
+          }
+        },
+        "required": [
+          "api_keys",
+          "builtin",
+          "full_name",
+          "group",
+          "id",
+          "immutable",
+          "last_password_change",
+          "local",
+          "password_age",
+          "password_change_required",
+          "password_history",
+          "roles",
+          "sid",
+          "smbhash",
+          "twofactor_auth_configured",
+          "twofactor_config",
+          "uid",
+          "unixhash",
+          "username"
+        ],
+        "additionalProperties": false
+      }
+    ],
+    "roles": []
+  },
+  "user.set_password": {
+    "accepts": [
+      {
+        "_name_": "set_password_data",
+        "_required_": true,
+        "type": "object",
+        "properties": {
+          "new_password": {
+            "_name_": "new_password",
+            "_required_": true,
+            "type": "string"
+          },
+          "old_password": {
+            "_name_": "old_password",
+            "_required_": false,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "username": {
+            "_name_": "username",
+            "_required_": true,
+            "type": "string"
+          }
+        },
+        "required": [
+          "new_password",
+          "username"
+        ],
+        "additionalProperties": false
+      }
+    ],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "null"
+      }
+    ],
+    "roles": []
+  },
+  "user.setup_local_administrator": {
+    "accepts": [
+      {
+        "_name_": "username",
+        "_required_": true,
+        "type": "string",
+        "enum": [
+          "root",
+          "truenas_admin"
+        ]
+      },
+      {
+        "_name_": "password",
+        "_required_": true,
+        "type": "string"
+      },
+      {
+        "_name_": "options",
+        "_required_": false,
+        "type": "object",
+        "properties": {
+          "ec2": {
+            "_name_": "ec2",
+            "_required_": false,
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "instance_id": {
+                    "_name_": "instance_id",
+                    "_required_": true,
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "instance_id"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "additionalProperties": false
+      }
+    ],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "null"
+      }
+    ],
+    "roles": []
+  },
+  "user.shell_choices": {
+    "accepts": [
+      {
+        "_name_": "group_ids",
+        "_required_": false,
+        "type": "array",
+        "items": [
+          {
+            "type": "integer"
+          }
+        ]
+      }
+    ],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "object"
+      }
+    ],
+    "roles": [
+      "ACCOUNT_READ",
+      "ACCOUNT_WRITE",
+      "READONLY_ADMIN",
+      "SHARING_ADMIN"
+    ]
+  },
+  "user.unset_2fa_secret": {
+    "accepts": [
+      {
+        "_name_": "username",
+        "_required_": true,
+        "type": "string"
+      }
+    ],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "null"
+      }
+    ],
+    "roles": [
+      "ACCOUNT_WRITE"
+    ]
+  },
+  "user.update": {
+    "accepts": [
+      {
+        "_name_": "id",
+        "_required_": true,
+        "type": "integer"
+      },
+      {
+        "_name_": "user_update",
+        "_required_": true,
+        "type": "object",
+        "properties": {
+          "email": {
+            "_name_": "email",
+            "_required_": false,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "full_name": {
+            "_name_": "full_name",
+            "_required_": false,
+            "type": "string"
+          },
+          "group": {
+            "_name_": "group",
+            "_required_": false,
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "groups": {
+            "_name_": "groups",
+            "_required_": false,
+            "type": "array",
+            "items": [
+              {
+                "type": "integer"
+              }
+            ]
+          },
+          "home": {
+            "_name_": "home",
+            "_required_": false,
+            "type": "string"
+          },
+          "home_create": {
+            "_name_": "home_create",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "home_mode": {
+            "_name_": "home_mode",
+            "_required_": false,
+            "type": "string"
+          },
+          "locked": {
+            "_name_": "locked",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "password": {
+            "_name_": "password",
+            "_required_": false,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "password_disabled": {
+            "_name_": "password_disabled",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "random_password": {
+            "_name_": "random_password",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "shell": {
+            "_name_": "shell",
+            "_required_": false,
+            "type": "string"
+          },
+          "smb": {
+            "_name_": "smb",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "ssh_password_enabled": {
+            "_name_": "ssh_password_enabled",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "sshpubkey": {
+            "_name_": "sshpubkey",
+            "_required_": false,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "sudo_commands": {
+            "_name_": "sudo_commands",
+            "_required_": false,
+            "type": "array",
+            "items": [
+              {
+                "type": "string"
+              }
+            ]
+          },
+          "sudo_commands_nopasswd": {
+            "_name_": "sudo_commands_nopasswd",
+            "_required_": false,
+            "type": "array",
+            "items": [
+              {
+                "type": "string"
+              }
+            ]
+          },
+          "username": {
+            "_name_": "username",
+            "_required_": false,
+            "type": "string"
+          },
+          "userns_idmap": {
+            "_name_": "userns_idmap",
+            "_required_": false,
+            "anyOf": [
+              {
+                "enum": [
+                  "DIRECT",
+                  null
+                ]
+              },
+              {
+                "type": "integer"
+              }
+            ]
+          }
+        },
+        "additionalProperties": false
+      }
+    ],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "object",
+        "properties": {
+          "api_keys": {
+            "_name_": "api_keys",
+            "_required_": true,
+            "type": "array",
+            "items": [
+              {
+                "type": "integer"
+              }
+            ]
+          },
+          "builtin": {
+            "_name_": "builtin",
+            "_required_": true,
+            "type": "boolean"
+          },
+          "email": {
+            "_name_": "email",
+            "_required_": false,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "full_name": {
+            "_name_": "full_name",
+            "_required_": true,
+            "type": "string"
+          },
+          "group": {
+            "_name_": "group",
+            "_required_": true,
+            "type": "object"
+          },
+          "groups": {
+            "_name_": "groups",
+            "_required_": false,
+            "type": "array",
+            "items": [
+              {
+                "type": "integer"
+              }
+            ]
+          },
+          "home": {
+            "_name_": "home",
+            "_required_": false,
+            "type": "string"
+          },
+          "id": {
+            "_name_": "id",
+            "_required_": true,
+            "type": "integer"
+          },
+          "immutable": {
+            "_name_": "immutable",
+            "_required_": true,
+            "type": "boolean"
+          },
+          "last_password_change": {
+            "_name_": "last_password_change",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "local": {
+            "_name_": "local",
+            "_required_": true,
+            "type": "boolean"
+          },
+          "locked": {
+            "_name_": "locked",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "password": {
+            "_name_": "password",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "password_age": {
+            "_name_": "password_age",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "password_change_required": {
+            "_name_": "password_change_required",
+            "_required_": true,
+            "type": "boolean"
+          },
+          "password_disabled": {
+            "_name_": "password_disabled",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "password_history": {
+            "_name_": "password_history",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "array",
+                "items": [
+                  {}
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "roles": {
+            "_name_": "roles",
+            "_required_": true,
+            "type": "array",
+            "items": [
+              {
+                "type": "string"
+              }
+            ]
+          },
+          "shell": {
+            "_name_": "shell",
+            "_required_": false,
+            "type": "string"
+          },
+          "sid": {
+            "_name_": "sid",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "smb": {
+            "_name_": "smb",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "smbhash": {
+            "_name_": "smbhash",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "ssh_password_enabled": {
+            "_name_": "ssh_password_enabled",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "sshpubkey": {
+            "_name_": "sshpubkey",
+            "_required_": false,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "sudo_commands": {
+            "_name_": "sudo_commands",
+            "_required_": false,
+            "type": "array",
+            "items": [
+              {
+                "type": "string"
+              }
+            ]
+          },
+          "sudo_commands_nopasswd": {
+            "_name_": "sudo_commands_nopasswd",
+            "_required_": false,
+            "type": "array",
+            "items": [
+              {
+                "type": "string"
+              }
+            ]
+          },
+          "twofactor_auth_configured": {
+            "_name_": "twofactor_auth_configured",
+            "_required_": true,
+            "type": "boolean"
+          },
+          "uid": {
+            "_name_": "uid",
+            "_required_": true,
+            "type": "integer"
+          },
+          "unixhash": {
+            "_name_": "unixhash",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "username": {
+            "_name_": "username",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "string"
+              }
+            ]
+          },
+          "userns_idmap": {
+            "_name_": "userns_idmap",
+            "_required_": false,
+            "anyOf": [
+              {
+                "enum": [
+                  "DIRECT",
+                  null
+                ]
+              },
+              {
+                "type": "integer"
+              }
+            ]
+          }
+        },
+        "required": [
+          "api_keys",
+          "builtin",
+          "full_name",
+          "group",
+          "id",
+          "immutable",
+          "last_password_change",
+          "local",
+          "password",
+          "password_age",
+          "password_change_required",
+          "password_history",
+          "roles",
+          "sid",
+          "smbhash",
+          "twofactor_auth_configured",
+          "uid",
+          "unixhash",
+          "username"
+        ],
+        "additionalProperties": false
+      }
+    ],
+    "roles": [
+      "ACCOUNT_WRITE"
+    ]
+  }
+}

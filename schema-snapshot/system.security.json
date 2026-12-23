@@ -1,0 +1,309 @@
+{
+  "system.security.config": {
+    "accepts": [],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "object",
+        "properties": {
+          "enable_fips": {
+            "_name_": "enable_fips",
+            "_required_": true,
+            "type": "boolean"
+          },
+          "enable_gpos_stig": {
+            "_name_": "enable_gpos_stig",
+            "_required_": true,
+            "type": "boolean"
+          },
+          "id": {
+            "_name_": "id",
+            "_required_": true,
+            "type": "integer"
+          },
+          "max_password_age": {
+            "_name_": "max_password_age",
+            "_required_": false,
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "min_password_age": {
+            "_name_": "min_password_age",
+            "_required_": false,
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "min_password_length": {
+            "_name_": "min_password_length",
+            "_required_": false,
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "password_complexity_ruleset": {
+            "_name_": "password_complexity_ruleset",
+            "_required_": false,
+            "anyOf": [
+              {
+                "type": "array",
+                "items": [
+                  {
+                    "type": "string",
+                    "enum": [
+                      "UPPER",
+                      "LOWER",
+                      "NUMBER",
+                      "SPECIAL"
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "password_history_length": {
+            "_name_": "password_history_length",
+            "_required_": false,
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "enable_fips",
+          "enable_gpos_stig",
+          "id"
+        ],
+        "additionalProperties": false
+      }
+    ],
+    "roles": [
+      "READONLY_ADMIN",
+      "SHARING_ADMIN",
+      "SYSTEM_SECURITY_READ",
+      "SYSTEM_SECURITY_WRITE"
+    ]
+  },
+  "system.security.update": {
+    "accepts": [
+      {
+        "_name_": "system_security_update",
+        "_required_": true,
+        "type": "object",
+        "properties": {
+          "enable_fips": {
+            "_name_": "enable_fips",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "enable_gpos_stig": {
+            "_name_": "enable_gpos_stig",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "max_password_age": {
+            "_name_": "max_password_age",
+            "_required_": false,
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "min_password_age": {
+            "_name_": "min_password_age",
+            "_required_": false,
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "min_password_length": {
+            "_name_": "min_password_length",
+            "_required_": false,
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "password_complexity_ruleset": {
+            "_name_": "password_complexity_ruleset",
+            "_required_": false,
+            "anyOf": [
+              {
+                "type": "array",
+                "items": [
+                  {
+                    "type": "string",
+                    "enum": [
+                      "UPPER",
+                      "LOWER",
+                      "NUMBER",
+                      "SPECIAL"
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "password_history_length": {
+            "_name_": "password_history_length",
+            "_required_": false,
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "additionalProperties": false
+      }
+    ],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "object",
+        "properties": {
+          "enable_fips": {
+            "_name_": "enable_fips",
+            "_required_": true,
+            "type": "boolean"
+          },
+          "enable_gpos_stig": {
+            "_name_": "enable_gpos_stig",
+            "_required_": true,
+            "type": "boolean"
+          },
+          "id": {
+            "_name_": "id",
+            "_required_": true,
+            "type": "integer"
+          },
+          "max_password_age": {
+            "_name_": "max_password_age",
+            "_required_": false,
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "min_password_age": {
+            "_name_": "min_password_age",
+            "_required_": false,
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "min_password_length": {
+            "_name_": "min_password_length",
+            "_required_": false,
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "password_complexity_ruleset": {
+            "_name_": "password_complexity_ruleset",
+            "_required_": false,
+            "anyOf": [
+              {
+                "type": "array",
+                "items": [
+                  {
+                    "type": "string",
+                    "enum": [
+                      "UPPER",
+                      "LOWER",
+                      "NUMBER",
+                      "SPECIAL"
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "password_history_length": {
+            "_name_": "password_history_length",
+            "_required_": false,
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "enable_fips",
+          "enable_gpos_stig",
+          "id"
+        ],
+        "additionalProperties": false
+      }
+    ],
+    "roles": [
+      "SYSTEM_SECURITY_WRITE"
+    ]
+  }
+}

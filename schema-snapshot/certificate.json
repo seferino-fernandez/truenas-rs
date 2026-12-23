@@ -1,0 +1,3071 @@
+{
+  "certificate.acme_server_choices": {
+    "accepts": [],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "object",
+        "additionalProperties": {
+          "type": "string"
+        }
+      }
+    ],
+    "roles": [
+      "CERTIFICATE_READ",
+      "CERTIFICATE_WRITE",
+      "READONLY_ADMIN",
+      "SHARING_ADMIN"
+    ]
+  },
+  "certificate.country_choices": {
+    "accepts": [],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "object",
+        "additionalProperties": {
+          "type": "string"
+        }
+      }
+    ],
+    "roles": [
+      "CERTIFICATE_READ",
+      "CERTIFICATE_WRITE",
+      "READONLY_ADMIN",
+      "SHARING_ADMIN"
+    ]
+  },
+  "certificate.create": {
+    "accepts": [
+      {
+        "_name_": "certificate_create",
+        "_required_": true,
+        "type": "object",
+        "properties": {
+          "CSR": {
+            "_name_": "CSR",
+            "_required_": false,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "acme_directory_uri": {
+            "_name_": "acme_directory_uri",
+            "_required_": false,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "add_to_trusted_store": {
+            "_name_": "add_to_trusted_store",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "cert_extensions": {
+            "_name_": "cert_extensions",
+            "_required_": false,
+            "type": "object",
+            "properties": {
+              "BasicConstraints": {
+                "_name_": "BasicConstraints",
+                "_required_": false,
+                "type": "object",
+                "properties": {
+                  "ca": {
+                    "_name_": "ca",
+                    "_required_": false,
+                    "type": "boolean"
+                  },
+                  "enabled": {
+                    "_name_": "enabled",
+                    "_required_": false,
+                    "type": "boolean"
+                  },
+                  "extension_critical": {
+                    "_name_": "extension_critical",
+                    "_required_": false,
+                    "type": "boolean"
+                  },
+                  "path_length": {
+                    "_name_": "path_length",
+                    "_required_": false,
+                    "anyOf": [
+                      {
+                        "type": "integer"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "additionalProperties": false
+              },
+              "ExtendedKeyUsage": {
+                "_name_": "ExtendedKeyUsage",
+                "_required_": false,
+                "type": "object",
+                "properties": {
+                  "enabled": {
+                    "_name_": "enabled",
+                    "_required_": false,
+                    "type": "boolean"
+                  },
+                  "extension_critical": {
+                    "_name_": "extension_critical",
+                    "_required_": false,
+                    "type": "boolean"
+                  },
+                  "usages": {
+                    "_name_": "usages",
+                    "_required_": false,
+                    "type": "array",
+                    "items": [
+                      {
+                        "type": "string",
+                        "enum": [
+                          "ANY_EXTENDED_KEY_USAGE",
+                          "CERTIFICATE_TRANSPARENCY",
+                          "CLIENT_AUTH",
+                          "CODE_SIGNING",
+                          "EMAIL_PROTECTION",
+                          "IPSEC_IKE",
+                          "KERBEROS_PKINIT_KDC",
+                          "OCSP_SIGNING",
+                          "SERVER_AUTH",
+                          "SMARTCARD_LOGON",
+                          "TIME_STAMPING"
+                        ]
+                      }
+                    ]
+                  }
+                },
+                "additionalProperties": false
+              },
+              "KeyUsage": {
+                "_name_": "KeyUsage",
+                "_required_": false,
+                "type": "object",
+                "properties": {
+                  "content_commitment": {
+                    "_name_": "content_commitment",
+                    "_required_": false,
+                    "type": "boolean"
+                  },
+                  "crl_sign": {
+                    "_name_": "crl_sign",
+                    "_required_": false,
+                    "type": "boolean"
+                  },
+                  "data_encipherment": {
+                    "_name_": "data_encipherment",
+                    "_required_": false,
+                    "type": "boolean"
+                  },
+                  "decipher_only": {
+                    "_name_": "decipher_only",
+                    "_required_": false,
+                    "type": "boolean"
+                  },
+                  "digital_signature": {
+                    "_name_": "digital_signature",
+                    "_required_": false,
+                    "type": "boolean"
+                  },
+                  "enabled": {
+                    "_name_": "enabled",
+                    "_required_": false,
+                    "type": "boolean"
+                  },
+                  "encipher_only": {
+                    "_name_": "encipher_only",
+                    "_required_": false,
+                    "type": "boolean"
+                  },
+                  "extension_critical": {
+                    "_name_": "extension_critical",
+                    "_required_": false,
+                    "type": "boolean"
+                  },
+                  "key_agreement": {
+                    "_name_": "key_agreement",
+                    "_required_": false,
+                    "type": "boolean"
+                  },
+                  "key_cert_sign": {
+                    "_name_": "key_cert_sign",
+                    "_required_": false,
+                    "type": "boolean"
+                  },
+                  "key_encipherment": {
+                    "_name_": "key_encipherment",
+                    "_required_": false,
+                    "type": "boolean"
+                  }
+                },
+                "additionalProperties": false
+              }
+            },
+            "additionalProperties": false
+          },
+          "certificate": {
+            "_name_": "certificate",
+            "_required_": false,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "city": {
+            "_name_": "city",
+            "_required_": false,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "common": {
+            "_name_": "common",
+            "_required_": false,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "country": {
+            "_name_": "country",
+            "_required_": false,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "create_type": {
+            "_name_": "create_type",
+            "_required_": true,
+            "type": "string",
+            "enum": [
+              "CERTIFICATE_CREATE_IMPORTED",
+              "CERTIFICATE_CREATE_CSR",
+              "CERTIFICATE_CREATE_IMPORTED_CSR",
+              "CERTIFICATE_CREATE_ACME"
+            ]
+          },
+          "csr_id": {
+            "_name_": "csr_id",
+            "_required_": false,
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "digest_algorithm": {
+            "_name_": "digest_algorithm",
+            "_required_": false,
+            "type": "string",
+            "enum": [
+              "SHA224",
+              "SHA256",
+              "SHA384",
+              "SHA512"
+            ]
+          },
+          "dns_mapping": {
+            "_name_": "dns_mapping",
+            "_required_": false,
+            "type": "object",
+            "additionalProperties": {
+              "type": "integer"
+            }
+          },
+          "ec_curve": {
+            "_name_": "ec_curve",
+            "_required_": false,
+            "type": "string",
+            "enum": [
+              "SECP256R1",
+              "SECP384R1",
+              "SECP521R1",
+              "ed25519"
+            ]
+          },
+          "email": {
+            "_name_": "email",
+            "_required_": false,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "key_length": {
+            "_name_": "key_length",
+            "_required_": false,
+            "anyOf": [
+              {
+                "type": "integer",
+                "enum": [
+                  2048,
+                  4096
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "key_type": {
+            "_name_": "key_type",
+            "_required_": false,
+            "type": "string",
+            "enum": [
+              "RSA",
+              "EC"
+            ]
+          },
+          "name": {
+            "_name_": "name",
+            "_required_": true,
+            "type": "string"
+          },
+          "organization": {
+            "_name_": "organization",
+            "_required_": false,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "organizational_unit": {
+            "_name_": "organizational_unit",
+            "_required_": false,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "passphrase": {
+            "_name_": "passphrase",
+            "_required_": false,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "privatekey": {
+            "_name_": "privatekey",
+            "_required_": false,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "renew_days": {
+            "_name_": "renew_days",
+            "_required_": false,
+            "type": "integer"
+          },
+          "san": {
+            "_name_": "san",
+            "_required_": false,
+            "type": "array",
+            "items": [
+              {
+                "type": "string"
+              }
+            ]
+          },
+          "state": {
+            "_name_": "state",
+            "_required_": false,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "tos": {
+            "_name_": "tos",
+            "_required_": false,
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "create_type",
+          "name"
+        ],
+        "additionalProperties": false
+      }
+    ],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "object",
+        "properties": {
+          "CSR": {
+            "_name_": "CSR",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "DN": {
+            "_name_": "DN",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "acme": {
+            "_name_": "acme",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "acme_uri": {
+            "_name_": "acme_uri",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "add_to_trusted_store": {
+            "_name_": "add_to_trusted_store",
+            "_required_": true,
+            "type": "boolean"
+          },
+          "cert_type": {
+            "_name_": "cert_type",
+            "_required_": true,
+            "type": "string"
+          },
+          "cert_type_CA": {
+            "_name_": "cert_type_CA",
+            "_required_": true,
+            "type": "boolean"
+          },
+          "cert_type_CSR": {
+            "_name_": "cert_type_CSR",
+            "_required_": true,
+            "type": "boolean"
+          },
+          "cert_type_existing": {
+            "_name_": "cert_type_existing",
+            "_required_": true,
+            "type": "boolean"
+          },
+          "certificate": {
+            "_name_": "certificate",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "certificate_path": {
+            "_name_": "certificate_path",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "chain": {
+            "_name_": "chain",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "chain_list": {
+            "_name_": "chain_list",
+            "_required_": true,
+            "type": "array",
+            "items": [
+              {
+                "type": "string"
+              }
+            ]
+          },
+          "city": {
+            "_name_": "city",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "common": {
+            "_name_": "common",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "country": {
+            "_name_": "country",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "csr_path": {
+            "_name_": "csr_path",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "digest_algorithm": {
+            "_name_": "digest_algorithm",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "domains_authenticators": {
+            "_name_": "domains_authenticators",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "email": {
+            "_name_": "email",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "expired": {
+            "_name_": "expired",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "extensions": {
+            "_name_": "extensions",
+            "_required_": true,
+            "type": "object"
+          },
+          "fingerprint": {
+            "_name_": "fingerprint",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "from": {
+            "_name_": "from",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "id": {
+            "_name_": "id",
+            "_required_": true,
+            "type": "integer"
+          },
+          "key_length": {
+            "_name_": "key_length",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "key_type": {
+            "_name_": "key_type",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "lifetime": {
+            "_name_": "lifetime",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "name": {
+            "_name_": "name",
+            "_required_": true,
+            "type": "string"
+          },
+          "organization": {
+            "_name_": "organization",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "organizational_unit": {
+            "_name_": "organizational_unit",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "parsed": {
+            "_name_": "parsed",
+            "_required_": true,
+            "type": "boolean"
+          },
+          "privatekey": {
+            "_name_": "privatekey",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "privatekey_path": {
+            "_name_": "privatekey_path",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "renew_days": {
+            "_name_": "renew_days",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "root_path": {
+            "_name_": "root_path",
+            "_required_": true,
+            "type": "string"
+          },
+          "san": {
+            "_name_": "san",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "array",
+                "items": [
+                  {
+                    "type": "string"
+                  }
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "serial": {
+            "_name_": "serial",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "state": {
+            "_name_": "state",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "subject_name_hash": {
+            "_name_": "subject_name_hash",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "type": {
+            "_name_": "type",
+            "_required_": true,
+            "type": "integer"
+          },
+          "until": {
+            "_name_": "until",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "CSR",
+          "DN",
+          "acme",
+          "acme_uri",
+          "add_to_trusted_store",
+          "cert_type",
+          "cert_type_CA",
+          "cert_type_CSR",
+          "cert_type_existing",
+          "certificate",
+          "certificate_path",
+          "chain",
+          "chain_list",
+          "city",
+          "common",
+          "country",
+          "csr_path",
+          "digest_algorithm",
+          "domains_authenticators",
+          "email",
+          "expired",
+          "extensions",
+          "fingerprint",
+          "from",
+          "id",
+          "key_length",
+          "key_type",
+          "lifetime",
+          "name",
+          "organization",
+          "organizational_unit",
+          "parsed",
+          "privatekey",
+          "privatekey_path",
+          "renew_days",
+          "root_path",
+          "san",
+          "serial",
+          "state",
+          "subject_name_hash",
+          "type",
+          "until"
+        ],
+        "additionalProperties": false
+      }
+    ],
+    "roles": [
+      "CERTIFICATE_WRITE"
+    ]
+  },
+  "certificate.delete": {
+    "accepts": [
+      {
+        "_name_": "id",
+        "_required_": true,
+        "type": "integer"
+      },
+      {
+        "_name_": "force",
+        "_required_": false,
+        "type": "boolean"
+      }
+    ],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "boolean"
+      }
+    ],
+    "roles": [
+      "CERTIFICATE_WRITE"
+    ]
+  },
+  "certificate.ec_curve_choices": {
+    "accepts": [],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "object",
+        "additionalProperties": {
+          "type": "string"
+        }
+      }
+    ],
+    "roles": [
+      "CERTIFICATE_READ",
+      "CERTIFICATE_WRITE",
+      "READONLY_ADMIN",
+      "SHARING_ADMIN"
+    ]
+  },
+  "certificate.extended_key_usage_choices": {
+    "accepts": [],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "object",
+        "additionalProperties": {
+          "type": "string"
+        }
+      }
+    ],
+    "roles": [
+      "CERTIFICATE_READ",
+      "CERTIFICATE_WRITE",
+      "READONLY_ADMIN",
+      "SHARING_ADMIN"
+    ]
+  },
+  "certificate.get_instance": {
+    "accepts": [
+      {
+        "_name_": "id",
+        "_required_": true,
+        "type": "integer"
+      },
+      {
+        "_name_": "options",
+        "_required_": false,
+        "type": "object",
+        "properties": {
+          "count": {
+            "_name_": "count",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "extra": {
+            "_name_": "extra",
+            "_required_": false,
+            "type": "object"
+          },
+          "force_sql_filters": {
+            "_name_": "force_sql_filters",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "get": {
+            "_name_": "get",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "limit": {
+            "_name_": "limit",
+            "_required_": false,
+            "type": "integer"
+          },
+          "offset": {
+            "_name_": "offset",
+            "_required_": false,
+            "type": "integer"
+          },
+          "order_by": {
+            "_name_": "order_by",
+            "_required_": false,
+            "type": "array",
+            "items": [
+              {
+                "type": "string"
+              }
+            ]
+          },
+          "select": {
+            "_name_": "select",
+            "_required_": false,
+            "type": "array",
+            "items": [
+              {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "array",
+                    "items": [
+                      {}
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "additionalProperties": false
+      }
+    ],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "object",
+        "properties": {
+          "CSR": {
+            "_name_": "CSR",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "DN": {
+            "_name_": "DN",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "acme": {
+            "_name_": "acme",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "acme_uri": {
+            "_name_": "acme_uri",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "add_to_trusted_store": {
+            "_name_": "add_to_trusted_store",
+            "_required_": true,
+            "type": "boolean"
+          },
+          "cert_type": {
+            "_name_": "cert_type",
+            "_required_": true,
+            "type": "string"
+          },
+          "cert_type_CA": {
+            "_name_": "cert_type_CA",
+            "_required_": true,
+            "type": "boolean"
+          },
+          "cert_type_CSR": {
+            "_name_": "cert_type_CSR",
+            "_required_": true,
+            "type": "boolean"
+          },
+          "cert_type_existing": {
+            "_name_": "cert_type_existing",
+            "_required_": true,
+            "type": "boolean"
+          },
+          "certificate": {
+            "_name_": "certificate",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "certificate_path": {
+            "_name_": "certificate_path",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "chain": {
+            "_name_": "chain",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "chain_list": {
+            "_name_": "chain_list",
+            "_required_": true,
+            "type": "array",
+            "items": [
+              {
+                "type": "string"
+              }
+            ]
+          },
+          "city": {
+            "_name_": "city",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "common": {
+            "_name_": "common",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "country": {
+            "_name_": "country",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "csr_path": {
+            "_name_": "csr_path",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "digest_algorithm": {
+            "_name_": "digest_algorithm",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "domains_authenticators": {
+            "_name_": "domains_authenticators",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "email": {
+            "_name_": "email",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "expired": {
+            "_name_": "expired",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "extensions": {
+            "_name_": "extensions",
+            "_required_": true,
+            "type": "object"
+          },
+          "fingerprint": {
+            "_name_": "fingerprint",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "from": {
+            "_name_": "from",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "id": {
+            "_name_": "id",
+            "_required_": true,
+            "type": "integer"
+          },
+          "key_length": {
+            "_name_": "key_length",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "key_type": {
+            "_name_": "key_type",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "lifetime": {
+            "_name_": "lifetime",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "name": {
+            "_name_": "name",
+            "_required_": true,
+            "type": "string"
+          },
+          "organization": {
+            "_name_": "organization",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "organizational_unit": {
+            "_name_": "organizational_unit",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "parsed": {
+            "_name_": "parsed",
+            "_required_": true,
+            "type": "boolean"
+          },
+          "privatekey": {
+            "_name_": "privatekey",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "privatekey_path": {
+            "_name_": "privatekey_path",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "renew_days": {
+            "_name_": "renew_days",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "root_path": {
+            "_name_": "root_path",
+            "_required_": true,
+            "type": "string"
+          },
+          "san": {
+            "_name_": "san",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "array",
+                "items": [
+                  {
+                    "type": "string"
+                  }
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "serial": {
+            "_name_": "serial",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "state": {
+            "_name_": "state",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "subject_name_hash": {
+            "_name_": "subject_name_hash",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "type": {
+            "_name_": "type",
+            "_required_": true,
+            "type": "integer"
+          },
+          "until": {
+            "_name_": "until",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "CSR",
+          "DN",
+          "acme",
+          "acme_uri",
+          "add_to_trusted_store",
+          "cert_type",
+          "cert_type_CA",
+          "cert_type_CSR",
+          "cert_type_existing",
+          "certificate",
+          "certificate_path",
+          "chain",
+          "chain_list",
+          "city",
+          "common",
+          "country",
+          "csr_path",
+          "digest_algorithm",
+          "domains_authenticators",
+          "email",
+          "expired",
+          "extensions",
+          "fingerprint",
+          "from",
+          "id",
+          "key_length",
+          "key_type",
+          "lifetime",
+          "name",
+          "organization",
+          "organizational_unit",
+          "parsed",
+          "privatekey",
+          "privatekey_path",
+          "renew_days",
+          "root_path",
+          "san",
+          "serial",
+          "state",
+          "subject_name_hash",
+          "type",
+          "until"
+        ],
+        "additionalProperties": false
+      }
+    ],
+    "roles": [
+      "CERTIFICATE_READ",
+      "CERTIFICATE_WRITE",
+      "READONLY_ADMIN",
+      "SHARING_ADMIN"
+    ]
+  },
+  "certificate.query": {
+    "accepts": [
+      {
+        "_name_": "filters",
+        "_required_": false,
+        "type": "array",
+        "items": [
+          {}
+        ]
+      },
+      {
+        "_name_": "options",
+        "_required_": false,
+        "type": "object",
+        "properties": {
+          "count": {
+            "_name_": "count",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "extra": {
+            "_name_": "extra",
+            "_required_": false,
+            "type": "object"
+          },
+          "force_sql_filters": {
+            "_name_": "force_sql_filters",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "get": {
+            "_name_": "get",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "limit": {
+            "_name_": "limit",
+            "_required_": false,
+            "type": "integer"
+          },
+          "offset": {
+            "_name_": "offset",
+            "_required_": false,
+            "type": "integer"
+          },
+          "order_by": {
+            "_name_": "order_by",
+            "_required_": false,
+            "type": "array",
+            "items": [
+              {
+                "type": "string"
+              }
+            ]
+          },
+          "select": {
+            "_name_": "select",
+            "_required_": false,
+            "type": "array",
+            "items": [
+              {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "array",
+                    "items": [
+                      {}
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "additionalProperties": false
+      }
+    ],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "anyOf": [
+          {
+            "type": "array",
+            "items": [
+              {
+                "type": "object",
+                "properties": {
+                  "CSR": {
+                    "_name_": "CSR",
+                    "_required_": false,
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "DN": {
+                    "_name_": "DN",
+                    "_required_": false,
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "acme": {
+                    "_name_": "acme",
+                    "_required_": false,
+                    "anyOf": [
+                      {
+                        "type": "object"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "acme_uri": {
+                    "_name_": "acme_uri",
+                    "_required_": false,
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "add_to_trusted_store": {
+                    "_name_": "add_to_trusted_store",
+                    "_required_": false,
+                    "type": "boolean"
+                  },
+                  "cert_type": {
+                    "_name_": "cert_type",
+                    "_required_": false,
+                    "type": "string"
+                  },
+                  "cert_type_CA": {
+                    "_name_": "cert_type_CA",
+                    "_required_": false,
+                    "type": "boolean"
+                  },
+                  "cert_type_CSR": {
+                    "_name_": "cert_type_CSR",
+                    "_required_": false,
+                    "type": "boolean"
+                  },
+                  "cert_type_existing": {
+                    "_name_": "cert_type_existing",
+                    "_required_": false,
+                    "type": "boolean"
+                  },
+                  "certificate": {
+                    "_name_": "certificate",
+                    "_required_": false,
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "certificate_path": {
+                    "_name_": "certificate_path",
+                    "_required_": false,
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "chain": {
+                    "_name_": "chain",
+                    "_required_": false,
+                    "anyOf": [
+                      {
+                        "type": "boolean"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "chain_list": {
+                    "_name_": "chain_list",
+                    "_required_": false,
+                    "type": "array",
+                    "items": [
+                      {
+                        "type": "string"
+                      }
+                    ]
+                  },
+                  "city": {
+                    "_name_": "city",
+                    "_required_": false,
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "common": {
+                    "_name_": "common",
+                    "_required_": false,
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "country": {
+                    "_name_": "country",
+                    "_required_": false,
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "csr_path": {
+                    "_name_": "csr_path",
+                    "_required_": false,
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "digest_algorithm": {
+                    "_name_": "digest_algorithm",
+                    "_required_": false,
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "domains_authenticators": {
+                    "_name_": "domains_authenticators",
+                    "_required_": false,
+                    "anyOf": [
+                      {
+                        "type": "object"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "email": {
+                    "_name_": "email",
+                    "_required_": false,
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "expired": {
+                    "_name_": "expired",
+                    "_required_": false,
+                    "anyOf": [
+                      {
+                        "type": "boolean"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "extensions": {
+                    "_name_": "extensions",
+                    "_required_": false,
+                    "type": "object"
+                  },
+                  "fingerprint": {
+                    "_name_": "fingerprint",
+                    "_required_": false,
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "from": {
+                    "_name_": "from",
+                    "_required_": false,
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "id": {
+                    "_name_": "id",
+                    "_required_": false,
+                    "type": "integer"
+                  },
+                  "key_length": {
+                    "_name_": "key_length",
+                    "_required_": false,
+                    "anyOf": [
+                      {
+                        "type": "integer"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "key_type": {
+                    "_name_": "key_type",
+                    "_required_": false,
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "lifetime": {
+                    "_name_": "lifetime",
+                    "_required_": false,
+                    "anyOf": [
+                      {
+                        "type": "integer"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "name": {
+                    "_name_": "name",
+                    "_required_": false,
+                    "type": "string"
+                  },
+                  "organization": {
+                    "_name_": "organization",
+                    "_required_": false,
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "organizational_unit": {
+                    "_name_": "organizational_unit",
+                    "_required_": false,
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "parsed": {
+                    "_name_": "parsed",
+                    "_required_": false,
+                    "type": "boolean"
+                  },
+                  "privatekey": {
+                    "_name_": "privatekey",
+                    "_required_": false,
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "privatekey_path": {
+                    "_name_": "privatekey_path",
+                    "_required_": false,
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "renew_days": {
+                    "_name_": "renew_days",
+                    "_required_": false,
+                    "anyOf": [
+                      {
+                        "type": "integer"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "root_path": {
+                    "_name_": "root_path",
+                    "_required_": false,
+                    "type": "string"
+                  },
+                  "san": {
+                    "_name_": "san",
+                    "_required_": false,
+                    "anyOf": [
+                      {
+                        "type": "array",
+                        "items": [
+                          {
+                            "type": "string"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "serial": {
+                    "_name_": "serial",
+                    "_required_": false,
+                    "anyOf": [
+                      {
+                        "type": "integer"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "state": {
+                    "_name_": "state",
+                    "_required_": false,
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "subject_name_hash": {
+                    "_name_": "subject_name_hash",
+                    "_required_": false,
+                    "anyOf": [
+                      {
+                        "type": "integer"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "type": {
+                    "_name_": "type",
+                    "_required_": false,
+                    "type": "integer"
+                  },
+                  "until": {
+                    "_name_": "until",
+                    "_required_": false,
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "additionalProperties": false
+              }
+            ]
+          },
+          {
+            "type": "object",
+            "properties": {
+              "CSR": {
+                "_name_": "CSR",
+                "_required_": false,
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "DN": {
+                "_name_": "DN",
+                "_required_": false,
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "acme": {
+                "_name_": "acme",
+                "_required_": false,
+                "anyOf": [
+                  {
+                    "type": "object"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "acme_uri": {
+                "_name_": "acme_uri",
+                "_required_": false,
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "add_to_trusted_store": {
+                "_name_": "add_to_trusted_store",
+                "_required_": false,
+                "type": "boolean"
+              },
+              "cert_type": {
+                "_name_": "cert_type",
+                "_required_": false,
+                "type": "string"
+              },
+              "cert_type_CA": {
+                "_name_": "cert_type_CA",
+                "_required_": false,
+                "type": "boolean"
+              },
+              "cert_type_CSR": {
+                "_name_": "cert_type_CSR",
+                "_required_": false,
+                "type": "boolean"
+              },
+              "cert_type_existing": {
+                "_name_": "cert_type_existing",
+                "_required_": false,
+                "type": "boolean"
+              },
+              "certificate": {
+                "_name_": "certificate",
+                "_required_": false,
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "certificate_path": {
+                "_name_": "certificate_path",
+                "_required_": false,
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "chain": {
+                "_name_": "chain",
+                "_required_": false,
+                "anyOf": [
+                  {
+                    "type": "boolean"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "chain_list": {
+                "_name_": "chain_list",
+                "_required_": false,
+                "type": "array",
+                "items": [
+                  {
+                    "type": "string"
+                  }
+                ]
+              },
+              "city": {
+                "_name_": "city",
+                "_required_": false,
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "common": {
+                "_name_": "common",
+                "_required_": false,
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "country": {
+                "_name_": "country",
+                "_required_": false,
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "csr_path": {
+                "_name_": "csr_path",
+                "_required_": false,
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "digest_algorithm": {
+                "_name_": "digest_algorithm",
+                "_required_": false,
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "domains_authenticators": {
+                "_name_": "domains_authenticators",
+                "_required_": false,
+                "anyOf": [
+                  {
+                    "type": "object"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "email": {
+                "_name_": "email",
+                "_required_": false,
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "expired": {
+                "_name_": "expired",
+                "_required_": false,
+                "anyOf": [
+                  {
+                    "type": "boolean"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "extensions": {
+                "_name_": "extensions",
+                "_required_": false,
+                "type": "object"
+              },
+              "fingerprint": {
+                "_name_": "fingerprint",
+                "_required_": false,
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "from": {
+                "_name_": "from",
+                "_required_": false,
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "id": {
+                "_name_": "id",
+                "_required_": false,
+                "type": "integer"
+              },
+              "key_length": {
+                "_name_": "key_length",
+                "_required_": false,
+                "anyOf": [
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "key_type": {
+                "_name_": "key_type",
+                "_required_": false,
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "lifetime": {
+                "_name_": "lifetime",
+                "_required_": false,
+                "anyOf": [
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "name": {
+                "_name_": "name",
+                "_required_": false,
+                "type": "string"
+              },
+              "organization": {
+                "_name_": "organization",
+                "_required_": false,
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "organizational_unit": {
+                "_name_": "organizational_unit",
+                "_required_": false,
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "parsed": {
+                "_name_": "parsed",
+                "_required_": false,
+                "type": "boolean"
+              },
+              "privatekey": {
+                "_name_": "privatekey",
+                "_required_": false,
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "privatekey_path": {
+                "_name_": "privatekey_path",
+                "_required_": false,
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "renew_days": {
+                "_name_": "renew_days",
+                "_required_": false,
+                "anyOf": [
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "root_path": {
+                "_name_": "root_path",
+                "_required_": false,
+                "type": "string"
+              },
+              "san": {
+                "_name_": "san",
+                "_required_": false,
+                "anyOf": [
+                  {
+                    "type": "array",
+                    "items": [
+                      {
+                        "type": "string"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "serial": {
+                "_name_": "serial",
+                "_required_": false,
+                "anyOf": [
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "state": {
+                "_name_": "state",
+                "_required_": false,
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "subject_name_hash": {
+                "_name_": "subject_name_hash",
+                "_required_": false,
+                "anyOf": [
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "type": {
+                "_name_": "type",
+                "_required_": false,
+                "type": "integer"
+              },
+              "until": {
+                "_name_": "until",
+                "_required_": false,
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            },
+            "additionalProperties": false
+          },
+          {
+            "type": "integer"
+          }
+        ]
+      }
+    ],
+    "roles": [
+      "CERTIFICATE_READ",
+      "CERTIFICATE_WRITE",
+      "READONLY_ADMIN",
+      "SHARING_ADMIN"
+    ]
+  },
+  "certificate.update": {
+    "accepts": [
+      {
+        "_name_": "id",
+        "_required_": true,
+        "type": "integer"
+      },
+      {
+        "_name_": "certificate_update",
+        "_required_": false,
+        "type": "object",
+        "properties": {
+          "add_to_trusted_store": {
+            "_name_": "add_to_trusted_store",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "name": {
+            "_name_": "name",
+            "_required_": false,
+            "type": "string"
+          },
+          "renew_days": {
+            "_name_": "renew_days",
+            "_required_": false,
+            "type": "integer"
+          }
+        },
+        "additionalProperties": false
+      }
+    ],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "object",
+        "properties": {
+          "CSR": {
+            "_name_": "CSR",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "DN": {
+            "_name_": "DN",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "acme": {
+            "_name_": "acme",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "acme_uri": {
+            "_name_": "acme_uri",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "add_to_trusted_store": {
+            "_name_": "add_to_trusted_store",
+            "_required_": true,
+            "type": "boolean"
+          },
+          "cert_type": {
+            "_name_": "cert_type",
+            "_required_": true,
+            "type": "string"
+          },
+          "cert_type_CA": {
+            "_name_": "cert_type_CA",
+            "_required_": true,
+            "type": "boolean"
+          },
+          "cert_type_CSR": {
+            "_name_": "cert_type_CSR",
+            "_required_": true,
+            "type": "boolean"
+          },
+          "cert_type_existing": {
+            "_name_": "cert_type_existing",
+            "_required_": true,
+            "type": "boolean"
+          },
+          "certificate": {
+            "_name_": "certificate",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "certificate_path": {
+            "_name_": "certificate_path",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "chain": {
+            "_name_": "chain",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "chain_list": {
+            "_name_": "chain_list",
+            "_required_": true,
+            "type": "array",
+            "items": [
+              {
+                "type": "string"
+              }
+            ]
+          },
+          "city": {
+            "_name_": "city",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "common": {
+            "_name_": "common",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "country": {
+            "_name_": "country",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "csr_path": {
+            "_name_": "csr_path",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "digest_algorithm": {
+            "_name_": "digest_algorithm",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "domains_authenticators": {
+            "_name_": "domains_authenticators",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "email": {
+            "_name_": "email",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "expired": {
+            "_name_": "expired",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "extensions": {
+            "_name_": "extensions",
+            "_required_": true,
+            "type": "object"
+          },
+          "fingerprint": {
+            "_name_": "fingerprint",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "from": {
+            "_name_": "from",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "id": {
+            "_name_": "id",
+            "_required_": true,
+            "type": "integer"
+          },
+          "key_length": {
+            "_name_": "key_length",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "key_type": {
+            "_name_": "key_type",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "lifetime": {
+            "_name_": "lifetime",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "name": {
+            "_name_": "name",
+            "_required_": true,
+            "type": "string"
+          },
+          "organization": {
+            "_name_": "organization",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "organizational_unit": {
+            "_name_": "organizational_unit",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "parsed": {
+            "_name_": "parsed",
+            "_required_": true,
+            "type": "boolean"
+          },
+          "privatekey": {
+            "_name_": "privatekey",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "privatekey_path": {
+            "_name_": "privatekey_path",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "renew_days": {
+            "_name_": "renew_days",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "root_path": {
+            "_name_": "root_path",
+            "_required_": true,
+            "type": "string"
+          },
+          "san": {
+            "_name_": "san",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "array",
+                "items": [
+                  {
+                    "type": "string"
+                  }
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "serial": {
+            "_name_": "serial",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "state": {
+            "_name_": "state",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "subject_name_hash": {
+            "_name_": "subject_name_hash",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "type": {
+            "_name_": "type",
+            "_required_": true,
+            "type": "integer"
+          },
+          "until": {
+            "_name_": "until",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "CSR",
+          "DN",
+          "acme",
+          "acme_uri",
+          "add_to_trusted_store",
+          "cert_type",
+          "cert_type_CA",
+          "cert_type_CSR",
+          "cert_type_existing",
+          "certificate",
+          "certificate_path",
+          "chain",
+          "chain_list",
+          "city",
+          "common",
+          "country",
+          "csr_path",
+          "digest_algorithm",
+          "domains_authenticators",
+          "email",
+          "expired",
+          "extensions",
+          "fingerprint",
+          "from",
+          "id",
+          "key_length",
+          "key_type",
+          "lifetime",
+          "name",
+          "organization",
+          "organizational_unit",
+          "parsed",
+          "privatekey",
+          "privatekey_path",
+          "renew_days",
+          "root_path",
+          "san",
+          "serial",
+          "state",
+          "subject_name_hash",
+          "type",
+          "until"
+        ],
+        "additionalProperties": false
+      }
+    ],
+    "roles": [
+      "CERTIFICATE_WRITE"
+    ]
+  }
+}

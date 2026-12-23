@@ -1,0 +1,39 @@
+---
+source: crates/truenas-mcp/src/tools/server/tests.rs
+expression: "serde_json::to_string_pretty(tool).unwrap()"
+---
+{
+  "name": "truenas_follow_job",
+  "title": "Follow a job",
+  "description": "Wait for a job to finish or return its latest progress after wait_secs. Cancelling the wait leaves the job running.",
+  "inputSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "additionalProperties": false,
+    "properties": {
+      "id": {
+        "format": "uint64",
+        "minimum": 0,
+        "type": "integer"
+      },
+      "wait_secs": {
+        "default": 20,
+        "format": "uint32",
+        "maximum": 300,
+        "minimum": 0,
+        "type": "integer"
+      }
+    },
+    "required": [
+      "id"
+    ],
+    "title": "Arguments",
+    "type": "object"
+  },
+  "annotations": {
+    "title": "Follow a job",
+    "readOnlyHint": true,
+    "destructiveHint": false,
+    "idempotentHint": false,
+    "openWorldHint": false
+  }
+}

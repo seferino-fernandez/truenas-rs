@@ -1,0 +1,1118 @@
+[
+  {
+    "aclmode": {
+      "parsed": "discard",
+      "rawvalue": "discard",
+      "source": "LOCAL",
+      "source_info": null,
+      "value": "DISCARD"
+    },
+    "acltype": {
+      "parsed": "posix",
+      "rawvalue": "posix",
+      "source": "LOCAL",
+      "source_info": null,
+      "value": "POSIX"
+    },
+    "atime": {
+      "parsed": false,
+      "rawvalue": "off",
+      "source": "LOCAL",
+      "source_info": null,
+      "value": "OFF"
+    },
+    "available": {
+      "parsed": 7765512192,
+      "rawvalue": "7765512192",
+      "source": "NONE",
+      "source_info": null,
+      "value": "7.23 GiB"
+    },
+    "casesensitivity": {
+      "parsed": "sensitive",
+      "rawvalue": "sensitive",
+      "source": "NONE",
+      "source_info": null,
+      "value": "SENSITIVE"
+    },
+    "checksum": {
+      "parsed": true,
+      "rawvalue": "on",
+      "source": "DEFAULT",
+      "source_info": null,
+      "value": "ON"
+    },
+    "children": [
+      {
+        "aclmode": {
+          "parsed": "discard",
+          "rawvalue": "discard",
+          "source": "INHERITED",
+          "source_info": "tank",
+          "value": "DISCARD"
+        },
+        "acltype": {
+          "parsed": "posix",
+          "rawvalue": "posix",
+          "source": "INHERITED",
+          "source_info": "tank",
+          "value": "POSIX"
+        },
+        "atime": {
+          "parsed": false,
+          "rawvalue": "off",
+          "source": "INHERITED",
+          "source_info": "tank",
+          "value": "OFF"
+        },
+        "available": {
+          "parsed": 1073643520,
+          "rawvalue": "1073643520",
+          "source": "NONE",
+          "source_info": null,
+          "value": "1023.91 MiB"
+        },
+        "casesensitivity": {
+          "parsed": "sensitive",
+          "rawvalue": "sensitive",
+          "source": "NONE",
+          "source_info": null,
+          "value": "SENSITIVE"
+        },
+        "checksum": {
+          "parsed": true,
+          "rawvalue": "on",
+          "source": "DEFAULT",
+          "source_info": null,
+          "value": "ON"
+        },
+        "children": [],
+        "compression": {
+          "parsed": "zstd",
+          "rawvalue": "zstd",
+          "source": "LOCAL",
+          "source_info": null,
+          "value": "ZSTD"
+        },
+        "compressratio": {
+          "parsed": "1.00",
+          "rawvalue": "1.00",
+          "source": "NONE",
+          "source_info": null,
+          "value": "1.00x"
+        },
+        "copies": {
+          "parsed": 1,
+          "rawvalue": "1",
+          "source": "DEFAULT",
+          "source_info": null,
+          "value": "1"
+        },
+        "creation": {
+          "parsed": {
+            "$date": 1795905214000
+          },
+          "rawvalue": "1795905214",
+          "source": "NONE",
+          "source_info": null,
+          "value": "Sat Nov 28 14:33 2026"
+        },
+        "deduplication": {
+          "parsed": "off",
+          "rawvalue": "off",
+          "source": "DEFAULT",
+          "source_info": null,
+          "value": "OFF"
+        },
+        "encrypted": false,
+        "encryption_algorithm": {
+          "parsed": "off",
+          "rawvalue": "off",
+          "source": "DEFAULT",
+          "source_info": null,
+          "value": null
+        },
+        "encryption_root": null,
+        "exec": {
+          "parsed": true,
+          "rawvalue": "on",
+          "source": "DEFAULT",
+          "source_info": null,
+          "value": "ON"
+        },
+        "id": "tank/rs-test-listed",
+        "key_format": {
+          "parsed": "none",
+          "rawvalue": "none",
+          "source": "DEFAULT",
+          "source_info": null,
+          "value": null
+        },
+        "key_loaded": false,
+        "locked": false,
+        "mountpoint": "/mnt/tank/rs-test-listed",
+        "name": "tank/rs-test-listed",
+        "origin": {
+          "parsed": "",
+          "rawvalue": "",
+          "source": "NONE",
+          "source_info": null,
+          "value": ""
+        },
+        "pbkdf2iters": {
+          "parsed": "0",
+          "rawvalue": "0",
+          "source": "DEFAULT",
+          "source_info": null,
+          "value": "0"
+        },
+        "pool": "tank",
+        "quota": {
+          "parsed": 1073741824,
+          "rawvalue": "1073741824",
+          "source": "LOCAL",
+          "source_info": null,
+          "value": "1 GiB"
+        },
+        "readonly": {
+          "parsed": true,
+          "rawvalue": "on",
+          "source": "LOCAL",
+          "source_info": null,
+          "value": "ON"
+        },
+        "recordsize": {
+          "parsed": 131072,
+          "rawvalue": "131072",
+          "source": "DEFAULT",
+          "source_info": null,
+          "value": "128K"
+        },
+        "refquota": {
+          "parsed": null,
+          "rawvalue": "0",
+          "source": "DEFAULT",
+          "source_info": null,
+          "value": null
+        },
+        "refreservation": {
+          "parsed": 33554432,
+          "rawvalue": "33554432",
+          "source": "LOCAL",
+          "source_info": null,
+          "value": "32 MiB"
+        },
+        "reservation": {
+          "parsed": null,
+          "rawvalue": "0",
+          "source": "DEFAULT",
+          "source_info": null,
+          "value": null
+        },
+        "snapdev": {
+          "parsed": "hidden",
+          "rawvalue": "hidden",
+          "source": "DEFAULT",
+          "source_info": null,
+          "value": "HIDDEN"
+        },
+        "snapdir": {
+          "parsed": "hidden",
+          "rawvalue": "hidden",
+          "source": "DEFAULT",
+          "source_info": null,
+          "value": "HIDDEN"
+        },
+        "special_small_block_size": {
+          "parsed": 0,
+          "rawvalue": "0",
+          "source": "DEFAULT",
+          "source_info": null,
+          "value": "0"
+        },
+        "sync": {
+          "parsed": "standard",
+          "rawvalue": "standard",
+          "source": "DEFAULT",
+          "source_info": null,
+          "value": "STANDARD"
+        },
+        "type": "FILESYSTEM",
+        "used": {
+          "parsed": 33554432,
+          "rawvalue": "33554432",
+          "source": "NONE",
+          "source_info": null,
+          "value": "32 MiB"
+        },
+        "usedbychildren": {
+          "parsed": 0,
+          "rawvalue": "0",
+          "source": "NONE",
+          "source_info": null,
+          "value": "0 bytes"
+        },
+        "usedbydataset": {
+          "parsed": 98304,
+          "rawvalue": "98304",
+          "source": "NONE",
+          "source_info": null,
+          "value": "96 KiB"
+        },
+        "usedbyrefreservation": {
+          "parsed": 33456128,
+          "rawvalue": "33456128",
+          "source": "NONE",
+          "source_info": null,
+          "value": "31.91 MiB"
+        },
+        "usedbysnapshots": {
+          "parsed": 0,
+          "rawvalue": "0",
+          "source": "NONE",
+          "source_info": null,
+          "value": "0 bytes"
+        },
+        "user_properties": {
+          "comments": {
+            "parsed": "inventory-check",
+            "rawvalue": "inventory-check",
+            "source": "LOCAL",
+            "source_info": null,
+            "value": "inventory-check"
+          }
+        },
+        "xattr": {
+          "parsed": null,
+          "rawvalue": "sa",
+          "source": "LOCAL",
+          "source_info": null,
+          "value": "SA"
+        }
+      },
+      {
+        "available": {
+          "parsed": 7765512192,
+          "rawvalue": "7765512192",
+          "source": "NONE",
+          "source_info": null,
+          "value": "7.23 GiB"
+        },
+        "checksum": {
+          "parsed": true,
+          "rawvalue": "on",
+          "source": "DEFAULT",
+          "source_info": null,
+          "value": "ON"
+        },
+        "children": [],
+        "compression": {
+          "parsed": "lz4",
+          "rawvalue": "lz4",
+          "source": "INHERITED",
+          "source_info": "tank",
+          "value": "LZ4"
+        },
+        "compressratio": {
+          "parsed": "1.00",
+          "rawvalue": "1.00",
+          "source": "NONE",
+          "source_info": null,
+          "value": "1.00x"
+        },
+        "copies": {
+          "parsed": 1,
+          "rawvalue": "1",
+          "source": "DEFAULT",
+          "source_info": null,
+          "value": "1"
+        },
+        "creation": {
+          "parsed": {
+            "$date": 1795905214000
+          },
+          "rawvalue": "1795905214",
+          "source": "NONE",
+          "source_info": null,
+          "value": "Sat Nov 28 14:33 2026"
+        },
+        "deduplication": {
+          "parsed": "off",
+          "rawvalue": "off",
+          "source": "DEFAULT",
+          "source_info": null,
+          "value": "OFF"
+        },
+        "encrypted": false,
+        "encryption_algorithm": {
+          "parsed": "off",
+          "rawvalue": "off",
+          "source": "DEFAULT",
+          "source_info": null,
+          "value": null
+        },
+        "encryption_root": null,
+        "id": "tank/rs-test-volume",
+        "key_format": {
+          "parsed": "none",
+          "rawvalue": "none",
+          "source": "DEFAULT",
+          "source_info": null,
+          "value": null
+        },
+        "key_loaded": false,
+        "locked": false,
+        "mountpoint": null,
+        "name": "tank/rs-test-volume",
+        "origin": {
+          "parsed": "",
+          "rawvalue": "",
+          "source": "NONE",
+          "source_info": null,
+          "value": ""
+        },
+        "pbkdf2iters": {
+          "parsed": "0",
+          "rawvalue": "0",
+          "source": "DEFAULT",
+          "source_info": null,
+          "value": "0"
+        },
+        "pool": "tank",
+        "readonly": {
+          "parsed": false,
+          "rawvalue": "off",
+          "source": "DEFAULT",
+          "source_info": null,
+          "value": "OFF"
+        },
+        "refreservation": {
+          "parsed": null,
+          "rawvalue": "0",
+          "source": "LOCAL",
+          "source_info": null,
+          "value": null
+        },
+        "reservation": {
+          "parsed": null,
+          "rawvalue": "0",
+          "source": "DEFAULT",
+          "source_info": null,
+          "value": null
+        },
+        "snapdev": {
+          "parsed": "hidden",
+          "rawvalue": "hidden",
+          "source": "DEFAULT",
+          "source_info": null,
+          "value": "HIDDEN"
+        },
+        "special_small_block_size": {
+          "parsed": 0,
+          "rawvalue": "0",
+          "source": "DEFAULT",
+          "source_info": null,
+          "value": "0"
+        },
+        "sync": {
+          "parsed": "standard",
+          "rawvalue": "standard",
+          "source": "DEFAULT",
+          "source_info": null,
+          "value": "STANDARD"
+        },
+        "type": "VOLUME",
+        "used": {
+          "parsed": 57344,
+          "rawvalue": "57344",
+          "source": "NONE",
+          "source_info": null,
+          "value": "56 KiB"
+        },
+        "usedbychildren": {
+          "parsed": 0,
+          "rawvalue": "0",
+          "source": "NONE",
+          "source_info": null,
+          "value": "0 bytes"
+        },
+        "usedbydataset": {
+          "parsed": 57344,
+          "rawvalue": "57344",
+          "source": "NONE",
+          "source_info": null,
+          "value": "56 KiB"
+        },
+        "usedbyrefreservation": {
+          "parsed": 0,
+          "rawvalue": "0",
+          "source": "NONE",
+          "source_info": null,
+          "value": "0 bytes"
+        },
+        "usedbysnapshots": {
+          "parsed": 0,
+          "rawvalue": "0",
+          "source": "NONE",
+          "source_info": null,
+          "value": "0 bytes"
+        },
+        "user_properties": {
+          "comments": {
+            "parsed": "INHERIT",
+            "rawvalue": "INHERIT",
+            "source": "LOCAL",
+            "source_info": null,
+            "value": "INHERIT"
+          }
+        },
+        "volblocksize": {
+          "parsed": 16384,
+          "rawvalue": "16384",
+          "source": "DEFAULT",
+          "source_info": null,
+          "value": "16K"
+        },
+        "volsize": {
+          "parsed": 16777216,
+          "rawvalue": "16777216",
+          "source": "LOCAL",
+          "source_info": null,
+          "value": "16 MiB"
+        }
+      }
+    ],
+    "compression": {
+      "parsed": "lz4",
+      "rawvalue": "lz4",
+      "source": "LOCAL",
+      "source_info": null,
+      "value": "LZ4"
+    },
+    "compressratio": {
+      "parsed": "1.69",
+      "rawvalue": "1.69",
+      "source": "NONE",
+      "source_info": null,
+      "value": "1.69x"
+    },
+    "copies": {
+      "parsed": 1,
+      "rawvalue": "1",
+      "source": "DEFAULT",
+      "source_info": null,
+      "value": "1"
+    },
+    "creation": {
+      "parsed": {
+        "$date": 1795134406000
+      },
+      "rawvalue": "1795134406",
+      "source": "NONE",
+      "source_info": null,
+      "value": "Thu Nov 19 16:26 2026"
+    },
+    "deduplication": {
+      "parsed": "off",
+      "rawvalue": "off",
+      "source": "DEFAULT",
+      "source_info": null,
+      "value": "OFF"
+    },
+    "encrypted": false,
+    "encryption_algorithm": {
+      "parsed": "off",
+      "rawvalue": "off",
+      "source": "DEFAULT",
+      "source_info": null,
+      "value": null
+    },
+    "encryption_root": null,
+    "exec": {
+      "parsed": true,
+      "rawvalue": "on",
+      "source": "DEFAULT",
+      "source_info": null,
+      "value": "ON"
+    },
+    "id": "tank",
+    "key_format": {
+      "parsed": "none",
+      "rawvalue": "none",
+      "source": "DEFAULT",
+      "source_info": null,
+      "value": null
+    },
+    "key_loaded": false,
+    "locked": false,
+    "mountpoint": "/mnt/tank",
+    "name": "tank",
+    "origin": {
+      "parsed": "",
+      "rawvalue": "",
+      "source": "NONE",
+      "source_info": null,
+      "value": ""
+    },
+    "pbkdf2iters": {
+      "parsed": "0",
+      "rawvalue": "0",
+      "source": "DEFAULT",
+      "source_info": null,
+      "value": "0"
+    },
+    "pool": "tank",
+    "quota": {
+      "parsed": null,
+      "rawvalue": "0",
+      "source": "DEFAULT",
+      "source_info": null,
+      "value": null
+    },
+    "readonly": {
+      "parsed": false,
+      "rawvalue": "off",
+      "source": "DEFAULT",
+      "source_info": null,
+      "value": "OFF"
+    },
+    "recordsize": {
+      "parsed": 131072,
+      "rawvalue": "131072",
+      "source": "DEFAULT",
+      "source_info": null,
+      "value": "128K"
+    },
+    "refquota": {
+      "parsed": null,
+      "rawvalue": "0",
+      "source": "DEFAULT",
+      "source_info": null,
+      "value": null
+    },
+    "refreservation": {
+      "parsed": null,
+      "rawvalue": "0",
+      "source": "DEFAULT",
+      "source_info": null,
+      "value": null
+    },
+    "reservation": {
+      "parsed": null,
+      "rawvalue": "0",
+      "source": "DEFAULT",
+      "source_info": null,
+      "value": null
+    },
+    "snapdev": {
+      "parsed": "hidden",
+      "rawvalue": "hidden",
+      "source": "DEFAULT",
+      "source_info": null,
+      "value": "HIDDEN"
+    },
+    "snapdir": {
+      "parsed": "hidden",
+      "rawvalue": "hidden",
+      "source": "DEFAULT",
+      "source_info": null,
+      "value": "HIDDEN"
+    },
+    "special_small_block_size": {
+      "parsed": 0,
+      "rawvalue": "0",
+      "source": "DEFAULT",
+      "source_info": null,
+      "value": "0"
+    },
+    "sync": {
+      "parsed": "standard",
+      "rawvalue": "standard",
+      "source": "DEFAULT",
+      "source_info": null,
+      "value": "STANDARD"
+    },
+    "type": "FILESYSTEM",
+    "used": {
+      "parsed": 35893248,
+      "rawvalue": "35893248",
+      "source": "NONE",
+      "source_info": null,
+      "value": "34.23 MiB"
+    },
+    "usedbychildren": {
+      "parsed": 35794944,
+      "rawvalue": "35794944",
+      "source": "NONE",
+      "source_info": null,
+      "value": "34.14 MiB"
+    },
+    "usedbydataset": {
+      "parsed": 98304,
+      "rawvalue": "98304",
+      "source": "NONE",
+      "source_info": null,
+      "value": "96 KiB"
+    },
+    "usedbyrefreservation": {
+      "parsed": 0,
+      "rawvalue": "0",
+      "source": "NONE",
+      "source_info": null,
+      "value": "0 bytes"
+    },
+    "usedbysnapshots": {
+      "parsed": 0,
+      "rawvalue": "0",
+      "source": "NONE",
+      "source_info": null,
+      "value": "0 bytes"
+    },
+    "user_properties": {},
+    "xattr": {
+      "parsed": null,
+      "rawvalue": "sa",
+      "source": "LOCAL",
+      "source_info": null,
+      "value": "SA"
+    }
+  },
+  {
+    "aclmode": {
+      "parsed": "discard",
+      "rawvalue": "discard",
+      "source": "INHERITED",
+      "source_info": "tank",
+      "value": "DISCARD"
+    },
+    "acltype": {
+      "parsed": "posix",
+      "rawvalue": "posix",
+      "source": "INHERITED",
+      "source_info": "tank",
+      "value": "POSIX"
+    },
+    "atime": {
+      "parsed": false,
+      "rawvalue": "off",
+      "source": "INHERITED",
+      "source_info": "tank",
+      "value": "OFF"
+    },
+    "available": {
+      "parsed": 1073643520,
+      "rawvalue": "1073643520",
+      "source": "NONE",
+      "source_info": null,
+      "value": "1023.91 MiB"
+    },
+    "casesensitivity": {
+      "parsed": "sensitive",
+      "rawvalue": "sensitive",
+      "source": "NONE",
+      "source_info": null,
+      "value": "SENSITIVE"
+    },
+    "checksum": {
+      "parsed": true,
+      "rawvalue": "on",
+      "source": "DEFAULT",
+      "source_info": null,
+      "value": "ON"
+    },
+    "children": [],
+    "compression": {
+      "parsed": "zstd",
+      "rawvalue": "zstd",
+      "source": "LOCAL",
+      "source_info": null,
+      "value": "ZSTD"
+    },
+    "compressratio": {
+      "parsed": "1.00",
+      "rawvalue": "1.00",
+      "source": "NONE",
+      "source_info": null,
+      "value": "1.00x"
+    },
+    "copies": {
+      "parsed": 1,
+      "rawvalue": "1",
+      "source": "DEFAULT",
+      "source_info": null,
+      "value": "1"
+    },
+    "creation": {
+      "parsed": {
+        "$date": 1795905214000
+      },
+      "rawvalue": "1795905214",
+      "source": "NONE",
+      "source_info": null,
+      "value": "Sat Nov 28 14:33 2026"
+    },
+    "deduplication": {
+      "parsed": "off",
+      "rawvalue": "off",
+      "source": "DEFAULT",
+      "source_info": null,
+      "value": "OFF"
+    },
+    "encrypted": false,
+    "encryption_algorithm": {
+      "parsed": "off",
+      "rawvalue": "off",
+      "source": "DEFAULT",
+      "source_info": null,
+      "value": null
+    },
+    "encryption_root": null,
+    "exec": {
+      "parsed": true,
+      "rawvalue": "on",
+      "source": "DEFAULT",
+      "source_info": null,
+      "value": "ON"
+    },
+    "id": "tank/rs-test-listed",
+    "key_format": {
+      "parsed": "none",
+      "rawvalue": "none",
+      "source": "DEFAULT",
+      "source_info": null,
+      "value": null
+    },
+    "key_loaded": false,
+    "locked": false,
+    "mountpoint": "/mnt/tank/rs-test-listed",
+    "name": "tank/rs-test-listed",
+    "origin": {
+      "parsed": "",
+      "rawvalue": "",
+      "source": "NONE",
+      "source_info": null,
+      "value": ""
+    },
+    "pbkdf2iters": {
+      "parsed": "0",
+      "rawvalue": "0",
+      "source": "DEFAULT",
+      "source_info": null,
+      "value": "0"
+    },
+    "pool": "tank",
+    "quota": {
+      "parsed": 1073741824,
+      "rawvalue": "1073741824",
+      "source": "LOCAL",
+      "source_info": null,
+      "value": "1 GiB"
+    },
+    "readonly": {
+      "parsed": true,
+      "rawvalue": "on",
+      "source": "LOCAL",
+      "source_info": null,
+      "value": "ON"
+    },
+    "recordsize": {
+      "parsed": 131072,
+      "rawvalue": "131072",
+      "source": "DEFAULT",
+      "source_info": null,
+      "value": "128K"
+    },
+    "refquota": {
+      "parsed": null,
+      "rawvalue": "0",
+      "source": "DEFAULT",
+      "source_info": null,
+      "value": null
+    },
+    "refreservation": {
+      "parsed": 33554432,
+      "rawvalue": "33554432",
+      "source": "LOCAL",
+      "source_info": null,
+      "value": "32 MiB"
+    },
+    "reservation": {
+      "parsed": null,
+      "rawvalue": "0",
+      "source": "DEFAULT",
+      "source_info": null,
+      "value": null
+    },
+    "snapdev": {
+      "parsed": "hidden",
+      "rawvalue": "hidden",
+      "source": "DEFAULT",
+      "source_info": null,
+      "value": "HIDDEN"
+    },
+    "snapdir": {
+      "parsed": "hidden",
+      "rawvalue": "hidden",
+      "source": "DEFAULT",
+      "source_info": null,
+      "value": "HIDDEN"
+    },
+    "special_small_block_size": {
+      "parsed": 0,
+      "rawvalue": "0",
+      "source": "DEFAULT",
+      "source_info": null,
+      "value": "0"
+    },
+    "sync": {
+      "parsed": "standard",
+      "rawvalue": "standard",
+      "source": "DEFAULT",
+      "source_info": null,
+      "value": "STANDARD"
+    },
+    "type": "FILESYSTEM",
+    "used": {
+      "parsed": 33554432,
+      "rawvalue": "33554432",
+      "source": "NONE",
+      "source_info": null,
+      "value": "32 MiB"
+    },
+    "usedbychildren": {
+      "parsed": 0,
+      "rawvalue": "0",
+      "source": "NONE",
+      "source_info": null,
+      "value": "0 bytes"
+    },
+    "usedbydataset": {
+      "parsed": 98304,
+      "rawvalue": "98304",
+      "source": "NONE",
+      "source_info": null,
+      "value": "96 KiB"
+    },
+    "usedbyrefreservation": {
+      "parsed": 33456128,
+      "rawvalue": "33456128",
+      "source": "NONE",
+      "source_info": null,
+      "value": "31.91 MiB"
+    },
+    "usedbysnapshots": {
+      "parsed": 0,
+      "rawvalue": "0",
+      "source": "NONE",
+      "source_info": null,
+      "value": "0 bytes"
+    },
+    "user_properties": {
+      "comments": {
+        "parsed": "inventory-check",
+        "rawvalue": "inventory-check",
+        "source": "LOCAL",
+        "source_info": null,
+        "value": "inventory-check"
+      }
+    },
+    "xattr": {
+      "parsed": null,
+      "rawvalue": "sa",
+      "source": "LOCAL",
+      "source_info": null,
+      "value": "SA"
+    }
+  },
+  {
+    "available": {
+      "parsed": 7765512192,
+      "rawvalue": "7765512192",
+      "source": "NONE",
+      "source_info": null,
+      "value": "7.23 GiB"
+    },
+    "checksum": {
+      "parsed": true,
+      "rawvalue": "on",
+      "source": "DEFAULT",
+      "source_info": null,
+      "value": "ON"
+    },
+    "children": [],
+    "compression": {
+      "parsed": "lz4",
+      "rawvalue": "lz4",
+      "source": "INHERITED",
+      "source_info": "tank",
+      "value": "LZ4"
+    },
+    "compressratio": {
+      "parsed": "1.00",
+      "rawvalue": "1.00",
+      "source": "NONE",
+      "source_info": null,
+      "value": "1.00x"
+    },
+    "copies": {
+      "parsed": 1,
+      "rawvalue": "1",
+      "source": "DEFAULT",
+      "source_info": null,
+      "value": "1"
+    },
+    "creation": {
+      "parsed": {
+        "$date": 1795905214000
+      },
+      "rawvalue": "1795905214",
+      "source": "NONE",
+      "source_info": null,
+      "value": "Sat Nov 28 14:33 2026"
+    },
+    "deduplication": {
+      "parsed": "off",
+      "rawvalue": "off",
+      "source": "DEFAULT",
+      "source_info": null,
+      "value": "OFF"
+    },
+    "encrypted": false,
+    "encryption_algorithm": {
+      "parsed": "off",
+      "rawvalue": "off",
+      "source": "DEFAULT",
+      "source_info": null,
+      "value": null
+    },
+    "encryption_root": null,
+    "id": "tank/rs-test-volume",
+    "key_format": {
+      "parsed": "none",
+      "rawvalue": "none",
+      "source": "DEFAULT",
+      "source_info": null,
+      "value": null
+    },
+    "key_loaded": false,
+    "locked": false,
+    "mountpoint": null,
+    "name": "tank/rs-test-volume",
+    "origin": {
+      "parsed": "",
+      "rawvalue": "",
+      "source": "NONE",
+      "source_info": null,
+      "value": ""
+    },
+    "pbkdf2iters": {
+      "parsed": "0",
+      "rawvalue": "0",
+      "source": "DEFAULT",
+      "source_info": null,
+      "value": "0"
+    },
+    "pool": "tank",
+    "readonly": {
+      "parsed": false,
+      "rawvalue": "off",
+      "source": "DEFAULT",
+      "source_info": null,
+      "value": "OFF"
+    },
+    "refreservation": {
+      "parsed": null,
+      "rawvalue": "0",
+      "source": "LOCAL",
+      "source_info": null,
+      "value": null
+    },
+    "reservation": {
+      "parsed": null,
+      "rawvalue": "0",
+      "source": "DEFAULT",
+      "source_info": null,
+      "value": null
+    },
+    "snapdev": {
+      "parsed": "hidden",
+      "rawvalue": "hidden",
+      "source": "DEFAULT",
+      "source_info": null,
+      "value": "HIDDEN"
+    },
+    "special_small_block_size": {
+      "parsed": 0,
+      "rawvalue": "0",
+      "source": "DEFAULT",
+      "source_info": null,
+      "value": "0"
+    },
+    "sync": {
+      "parsed": "standard",
+      "rawvalue": "standard",
+      "source": "DEFAULT",
+      "source_info": null,
+      "value": "STANDARD"
+    },
+    "type": "VOLUME",
+    "used": {
+      "parsed": 57344,
+      "rawvalue": "57344",
+      "source": "NONE",
+      "source_info": null,
+      "value": "56 KiB"
+    },
+    "usedbychildren": {
+      "parsed": 0,
+      "rawvalue": "0",
+      "source": "NONE",
+      "source_info": null,
+      "value": "0 bytes"
+    },
+    "usedbydataset": {
+      "parsed": 57344,
+      "rawvalue": "57344",
+      "source": "NONE",
+      "source_info": null,
+      "value": "56 KiB"
+    },
+    "usedbyrefreservation": {
+      "parsed": 0,
+      "rawvalue": "0",
+      "source": "NONE",
+      "source_info": null,
+      "value": "0 bytes"
+    },
+    "usedbysnapshots": {
+      "parsed": 0,
+      "rawvalue": "0",
+      "source": "NONE",
+      "source_info": null,
+      "value": "0 bytes"
+    },
+    "user_properties": {
+      "comments": {
+        "parsed": "INHERIT",
+        "rawvalue": "INHERIT",
+        "source": "LOCAL",
+        "source_info": null,
+        "value": "INHERIT"
+      }
+    },
+    "volblocksize": {
+      "parsed": 16384,
+      "rawvalue": "16384",
+      "source": "DEFAULT",
+      "source_info": null,
+      "value": "16K"
+    },
+    "volsize": {
+      "parsed": 16777216,
+      "rawvalue": "16777216",
+      "source": "LOCAL",
+      "source_info": null,
+      "value": "16 MiB"
+    }
+  }
+]

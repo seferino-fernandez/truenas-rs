@@ -1,0 +1,137 @@
+{
+  "pool.resilver.config": {
+    "accepts": [],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "object",
+        "properties": {
+          "begin": {
+            "_name_": "begin",
+            "_required_": false,
+            "type": "string"
+          },
+          "enabled": {
+            "_name_": "enabled",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "end": {
+            "_name_": "end",
+            "_required_": false,
+            "type": "string"
+          },
+          "id": {
+            "_name_": "id",
+            "_required_": true,
+            "type": "integer"
+          },
+          "weekday": {
+            "_name_": "weekday",
+            "_required_": false,
+            "type": "array",
+            "items": [
+              {
+                "type": "integer"
+              }
+            ]
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "additionalProperties": false
+      }
+    ],
+    "roles": [
+      "POOL_READ",
+      "POOL_WRITE",
+      "READONLY_ADMIN",
+      "SHARING_ADMIN"
+    ]
+  },
+  "pool.resilver.update": {
+    "accepts": [
+      {
+        "_name_": "data",
+        "_required_": true,
+        "type": "object",
+        "properties": {
+          "begin": {
+            "_name_": "begin",
+            "_required_": false,
+            "type": "string"
+          },
+          "enabled": {
+            "_name_": "enabled",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "end": {
+            "_name_": "end",
+            "_required_": false,
+            "type": "string"
+          },
+          "weekday": {
+            "_name_": "weekday",
+            "_required_": false,
+            "type": "array",
+            "items": [
+              {
+                "type": "integer"
+              }
+            ]
+          }
+        },
+        "additionalProperties": false
+      }
+    ],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "object",
+        "properties": {
+          "begin": {
+            "_name_": "begin",
+            "_required_": false,
+            "type": "string"
+          },
+          "enabled": {
+            "_name_": "enabled",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "end": {
+            "_name_": "end",
+            "_required_": false,
+            "type": "string"
+          },
+          "id": {
+            "_name_": "id",
+            "_required_": true,
+            "type": "integer"
+          },
+          "weekday": {
+            "_name_": "weekday",
+            "_required_": false,
+            "type": "array",
+            "items": [
+              {
+                "type": "integer"
+              }
+            ]
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "additionalProperties": false
+      }
+    ],
+    "roles": [
+      "POOL_WRITE"
+    ]
+  }
+}

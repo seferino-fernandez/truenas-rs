@@ -1,0 +1,3221 @@
+{
+  "pool.attach": {
+    "accepts": [
+      {
+        "_name_": "oid",
+        "_required_": true,
+        "type": "integer"
+      },
+      {
+        "_name_": "options",
+        "_required_": true,
+        "type": "object",
+        "properties": {
+          "allow_duplicate_serials": {
+            "_name_": "allow_duplicate_serials",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "new_disk": {
+            "_name_": "new_disk",
+            "_required_": true,
+            "type": "string"
+          },
+          "target_vdev": {
+            "_name_": "target_vdev",
+            "_required_": true,
+            "type": "string"
+          }
+        },
+        "required": [
+          "new_disk",
+          "target_vdev"
+        ],
+        "additionalProperties": false
+      }
+    ],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "null"
+      }
+    ],
+    "roles": [
+      "POOL_WRITE"
+    ]
+  },
+  "pool.attachments": {
+    "accepts": [
+      {
+        "_name_": "id",
+        "_required_": true,
+        "type": "integer"
+      }
+    ],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "array",
+        "items": [
+          {
+            "type": "object",
+            "properties": {
+              "attachments": {
+                "_name_": "attachments",
+                "_required_": true,
+                "type": "array",
+                "items": [
+                  {
+                    "type": "string"
+                  }
+                ]
+              },
+              "service": {
+                "_name_": "service",
+                "_required_": true,
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "type": {
+                "_name_": "type",
+                "_required_": true,
+                "type": "string"
+              }
+            },
+            "required": [
+              "attachments",
+              "service",
+              "type"
+            ],
+            "additionalProperties": false
+          }
+        ]
+      }
+    ],
+    "roles": [
+      "POOL_READ",
+      "POOL_WRITE",
+      "READONLY_ADMIN",
+      "SHARING_ADMIN"
+    ]
+  },
+  "pool.create": {
+    "accepts": [
+      {
+        "_name_": "data",
+        "_required_": true,
+        "type": "object",
+        "properties": {
+          "allow_duplicate_serials": {
+            "_name_": "allow_duplicate_serials",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "checksum": {
+            "_name_": "checksum",
+            "_required_": false,
+            "enum": [
+              "ON",
+              "OFF",
+              "FLETCHER2",
+              "FLETCHER4",
+              "SHA256",
+              "SHA512",
+              "SKEIN",
+              "EDONR",
+              "BLAKE3",
+              null
+            ]
+          },
+          "dedup_table_quota": {
+            "_name_": "dedup_table_quota",
+            "_required_": false,
+            "enum": [
+              "AUTO",
+              "CUSTOM",
+              null
+            ]
+          },
+          "dedup_table_quota_value": {
+            "_name_": "dedup_table_quota_value",
+            "_required_": false,
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "deduplication": {
+            "_name_": "deduplication",
+            "_required_": false,
+            "enum": [
+              "ON",
+              "VERIFY",
+              "OFF",
+              null
+            ]
+          },
+          "encryption": {
+            "_name_": "encryption",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "encryption_options": {
+            "_name_": "encryption_options",
+            "_required_": false,
+            "type": "object",
+            "properties": {
+              "algorithm": {
+                "_name_": "algorithm",
+                "_required_": false,
+                "type": "string",
+                "enum": [
+                  "AES-128-CCM",
+                  "AES-192-CCM",
+                  "AES-256-CCM",
+                  "AES-128-GCM",
+                  "AES-192-GCM",
+                  "AES-256-GCM"
+                ]
+              },
+              "generate_key": {
+                "_name_": "generate_key",
+                "_required_": false,
+                "type": "boolean"
+              },
+              "key": {
+                "_name_": "key",
+                "_required_": false,
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "passphrase": {
+                "_name_": "passphrase",
+                "_required_": false,
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "pbkdf2iters": {
+                "_name_": "pbkdf2iters",
+                "_required_": false,
+                "type": "integer"
+              }
+            },
+            "additionalProperties": false
+          },
+          "name": {
+            "_name_": "name",
+            "_required_": true,
+            "type": "string"
+          },
+          "topology": {
+            "_name_": "topology",
+            "_required_": true,
+            "type": "object",
+            "properties": {
+              "cache": {
+                "_name_": "cache",
+                "_required_": false,
+                "type": "array",
+                "items": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "disks": {
+                        "_name_": "disks",
+                        "_required_": true,
+                        "type": "array",
+                        "items": [
+                          {
+                            "type": "string"
+                          }
+                        ]
+                      },
+                      "type": {
+                        "_name_": "type",
+                        "_required_": true,
+                        "type": "string",
+                        "enum": [
+                          "STRIPE"
+                        ],
+                        "const": "STRIPE"
+                      }
+                    },
+                    "required": [
+                      "disks",
+                      "type"
+                    ],
+                    "additionalProperties": false
+                  }
+                ]
+              },
+              "data": {
+                "_name_": "data",
+                "_required_": true,
+                "type": "array",
+                "items": [
+                  {
+                    "oneOf": [
+                      {
+                        "type": "object",
+                        "properties": {
+                          "disks": {
+                            "_name_": "disks",
+                            "_required_": true,
+                            "type": "array",
+                            "items": [
+                              {
+                                "type": "string"
+                              }
+                            ]
+                          },
+                          "draid_data_disks": {
+                            "_name_": "draid_data_disks",
+                            "_required_": false,
+                            "anyOf": [
+                              {
+                                "type": "integer"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "draid_spare_disks": {
+                            "_name_": "draid_spare_disks",
+                            "_required_": false,
+                            "type": "integer"
+                          },
+                          "type": {
+                            "_name_": "type",
+                            "_required_": true,
+                            "type": "string",
+                            "enum": [
+                              "DRAID1",
+                              "DRAID2",
+                              "DRAID3"
+                            ]
+                          }
+                        },
+                        "required": [
+                          "disks",
+                          "type"
+                        ],
+                        "additionalProperties": false
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "disks": {
+                            "_name_": "disks",
+                            "_required_": true,
+                            "type": "array",
+                            "items": [
+                              {
+                                "type": "string"
+                              }
+                            ]
+                          },
+                          "type": {
+                            "_name_": "type",
+                            "_required_": true,
+                            "type": "string",
+                            "enum": [
+                              "RAIDZ1",
+                              "RAIDZ2",
+                              "RAIDZ3",
+                              "MIRROR",
+                              "STRIPE"
+                            ]
+                          }
+                        },
+                        "required": [
+                          "disks",
+                          "type"
+                        ],
+                        "additionalProperties": false
+                      }
+                    ]
+                  }
+                ]
+              },
+              "dedup": {
+                "_name_": "dedup",
+                "_required_": false,
+                "type": "array",
+                "items": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "disks": {
+                        "_name_": "disks",
+                        "_required_": true,
+                        "type": "array",
+                        "items": [
+                          {
+                            "type": "string"
+                          }
+                        ]
+                      },
+                      "type": {
+                        "_name_": "type",
+                        "_required_": true,
+                        "type": "string",
+                        "enum": [
+                          "MIRROR",
+                          "STRIPE"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "disks",
+                      "type"
+                    ],
+                    "additionalProperties": false
+                  }
+                ]
+              },
+              "log": {
+                "_name_": "log",
+                "_required_": false,
+                "type": "array",
+                "items": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "disks": {
+                        "_name_": "disks",
+                        "_required_": true,
+                        "type": "array",
+                        "items": [
+                          {
+                            "type": "string"
+                          }
+                        ]
+                      },
+                      "type": {
+                        "_name_": "type",
+                        "_required_": true,
+                        "type": "string",
+                        "enum": [
+                          "MIRROR",
+                          "STRIPE"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "disks",
+                      "type"
+                    ],
+                    "additionalProperties": false
+                  }
+                ]
+              },
+              "spares": {
+                "_name_": "spares",
+                "_required_": false,
+                "type": "array",
+                "items": [
+                  {
+                    "type": "string"
+                  }
+                ]
+              },
+              "special": {
+                "_name_": "special",
+                "_required_": false,
+                "type": "array",
+                "items": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "disks": {
+                        "_name_": "disks",
+                        "_required_": true,
+                        "type": "array",
+                        "items": [
+                          {
+                            "type": "string"
+                          }
+                        ]
+                      },
+                      "type": {
+                        "_name_": "type",
+                        "_required_": true,
+                        "type": "string",
+                        "enum": [
+                          "MIRROR",
+                          "STRIPE"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "disks",
+                      "type"
+                    ],
+                    "additionalProperties": false
+                  }
+                ]
+              }
+            },
+            "required": [
+              "data"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "name",
+          "topology"
+        ],
+        "additionalProperties": false
+      }
+    ],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "object",
+        "properties": {
+          "allocated": {
+            "_name_": "allocated",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "allocated_str": {
+            "_name_": "allocated_str",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "autotrim": {
+            "_name_": "autotrim",
+            "_required_": true,
+            "type": "object"
+          },
+          "dedup_table_quota": {
+            "_name_": "dedup_table_quota",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "dedup_table_size": {
+            "_name_": "dedup_table_size",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "expand": {
+            "_name_": "expand",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "fragmentation": {
+            "_name_": "fragmentation",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "free": {
+            "_name_": "free",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "free_str": {
+            "_name_": "free_str",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "freeing": {
+            "_name_": "freeing",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "freeing_str": {
+            "_name_": "freeing_str",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "guid": {
+            "_name_": "guid",
+            "_required_": true,
+            "type": "string"
+          },
+          "healthy": {
+            "_name_": "healthy",
+            "_required_": true,
+            "type": "boolean"
+          },
+          "id": {
+            "_name_": "id",
+            "_required_": true,
+            "type": "integer"
+          },
+          "is_upgraded": {
+            "_name_": "is_upgraded",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "name": {
+            "_name_": "name",
+            "_required_": true,
+            "type": "string"
+          },
+          "path": {
+            "_name_": "path",
+            "_required_": true,
+            "type": "string"
+          },
+          "scan": {
+            "_name_": "scan",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "size": {
+            "_name_": "size",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "size_str": {
+            "_name_": "size_str",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "status": {
+            "_name_": "status",
+            "_required_": true,
+            "type": "string"
+          },
+          "status_code": {
+            "_name_": "status_code",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "status_detail": {
+            "_name_": "status_detail",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "topology": {
+            "_name_": "topology",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "cache": {
+                    "_name_": "cache",
+                    "_required_": true,
+                    "type": "array",
+                    "items": [
+                      {}
+                    ]
+                  },
+                  "data": {
+                    "_name_": "data",
+                    "_required_": true,
+                    "type": "array",
+                    "items": [
+                      {}
+                    ]
+                  },
+                  "dedup": {
+                    "_name_": "dedup",
+                    "_required_": true,
+                    "type": "array",
+                    "items": [
+                      {}
+                    ]
+                  },
+                  "log": {
+                    "_name_": "log",
+                    "_required_": true,
+                    "type": "array",
+                    "items": [
+                      {}
+                    ]
+                  },
+                  "spare": {
+                    "_name_": "spare",
+                    "_required_": true,
+                    "type": "array",
+                    "items": [
+                      {}
+                    ]
+                  },
+                  "special": {
+                    "_name_": "special",
+                    "_required_": true,
+                    "type": "array",
+                    "items": [
+                      {}
+                    ]
+                  }
+                },
+                "required": [
+                  "cache",
+                  "data",
+                  "dedup",
+                  "log",
+                  "spare",
+                  "special"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "warning": {
+            "_name_": "warning",
+            "_required_": true,
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "allocated",
+          "allocated_str",
+          "autotrim",
+          "dedup_table_quota",
+          "dedup_table_size",
+          "expand",
+          "fragmentation",
+          "free",
+          "free_str",
+          "freeing",
+          "freeing_str",
+          "guid",
+          "healthy",
+          "id",
+          "name",
+          "path",
+          "scan",
+          "size",
+          "size_str",
+          "status",
+          "status_code",
+          "status_detail",
+          "topology",
+          "warning"
+        ],
+        "additionalProperties": false
+      }
+    ],
+    "roles": [
+      "POOL_WRITE"
+    ]
+  },
+  "pool.ddt_prefetch": {
+    "accepts": [
+      {
+        "_name_": "pool_name",
+        "_required_": true,
+        "type": "string"
+      }
+    ],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "null"
+      }
+    ],
+    "roles": [
+      "POOL_WRITE"
+    ]
+  },
+  "pool.ddt_prune": {
+    "accepts": [
+      {
+        "_name_": "options",
+        "_required_": true,
+        "type": "object",
+        "properties": {
+          "days": {
+            "_name_": "days",
+            "_required_": false,
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "percentage": {
+            "_name_": "percentage",
+            "_required_": false,
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "pool_name": {
+            "_name_": "pool_name",
+            "_required_": true,
+            "type": "string"
+          }
+        },
+        "required": [
+          "pool_name"
+        ],
+        "additionalProperties": false
+      }
+    ],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "null"
+      }
+    ],
+    "roles": [
+      "POOL_WRITE"
+    ]
+  },
+  "pool.detach": {
+    "accepts": [
+      {
+        "_name_": "id",
+        "_required_": true,
+        "type": "integer"
+      },
+      {
+        "_name_": "options",
+        "_required_": true,
+        "type": "object",
+        "properties": {
+          "label": {
+            "_name_": "label",
+            "_required_": true,
+            "type": "string"
+          },
+          "wipe": {
+            "_name_": "wipe",
+            "_required_": false,
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "label"
+        ],
+        "additionalProperties": false
+      }
+    ],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "boolean",
+        "enum": [
+          true
+        ],
+        "const": true
+      }
+    ],
+    "roles": [
+      "POOL_WRITE"
+    ]
+  },
+  "pool.expand": {
+    "accepts": [
+      {
+        "_name_": "id",
+        "_required_": true,
+        "type": "integer"
+      }
+    ],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "null"
+      }
+    ],
+    "roles": [
+      "POOL_WRITE"
+    ]
+  },
+  "pool.export": {
+    "accepts": [
+      {
+        "_name_": "id",
+        "_required_": true,
+        "type": "integer"
+      },
+      {
+        "_name_": "options",
+        "_required_": false,
+        "type": "object",
+        "properties": {
+          "cascade": {
+            "_name_": "cascade",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "destroy": {
+            "_name_": "destroy",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "restart_services": {
+            "_name_": "restart_services",
+            "_required_": false,
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false
+      }
+    ],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "null"
+      }
+    ],
+    "roles": [
+      "POOL_WRITE"
+    ]
+  },
+  "pool.filesystem_choices": {
+    "accepts": [
+      {
+        "_name_": "types",
+        "_required_": false,
+        "type": "array",
+        "items": [
+          {
+            "type": "string",
+            "enum": [
+              "FILESYSTEM",
+              "VOLUME"
+            ]
+          }
+        ]
+      }
+    ],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "array",
+        "items": [
+          {
+            "type": "string"
+          }
+        ]
+      }
+    ],
+    "roles": [
+      "DATASET_READ",
+      "DATASET_WRITE",
+      "POOL_READ",
+      "POOL_WRITE",
+      "READONLY_ADMIN",
+      "SHARING_ADMIN"
+    ]
+  },
+  "pool.get_disks": {
+    "accepts": [
+      {
+        "_name_": "id",
+        "_required_": false,
+        "anyOf": [
+          {
+            "type": "integer"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      }
+    ],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "array",
+        "items": [
+          {
+            "type": "string"
+          }
+        ]
+      }
+    ],
+    "roles": [
+      "POOL_READ",
+      "POOL_WRITE",
+      "READONLY_ADMIN",
+      "SHARING_ADMIN"
+    ]
+  },
+  "pool.get_instance": {
+    "accepts": [
+      {
+        "_name_": "id",
+        "_required_": true,
+        "type": "integer"
+      },
+      {
+        "_name_": "options",
+        "_required_": false,
+        "type": "object",
+        "properties": {
+          "count": {
+            "_name_": "count",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "extra": {
+            "_name_": "extra",
+            "_required_": false,
+            "type": "object"
+          },
+          "force_sql_filters": {
+            "_name_": "force_sql_filters",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "get": {
+            "_name_": "get",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "limit": {
+            "_name_": "limit",
+            "_required_": false,
+            "type": "integer"
+          },
+          "offset": {
+            "_name_": "offset",
+            "_required_": false,
+            "type": "integer"
+          },
+          "order_by": {
+            "_name_": "order_by",
+            "_required_": false,
+            "type": "array",
+            "items": [
+              {
+                "type": "string"
+              }
+            ]
+          },
+          "select": {
+            "_name_": "select",
+            "_required_": false,
+            "type": "array",
+            "items": [
+              {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "array",
+                    "items": [
+                      {}
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "additionalProperties": false
+      }
+    ],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "object",
+        "properties": {
+          "allocated": {
+            "_name_": "allocated",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "allocated_str": {
+            "_name_": "allocated_str",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "autotrim": {
+            "_name_": "autotrim",
+            "_required_": true,
+            "type": "object"
+          },
+          "dedup_table_quota": {
+            "_name_": "dedup_table_quota",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "dedup_table_size": {
+            "_name_": "dedup_table_size",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "expand": {
+            "_name_": "expand",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "fragmentation": {
+            "_name_": "fragmentation",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "free": {
+            "_name_": "free",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "free_str": {
+            "_name_": "free_str",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "freeing": {
+            "_name_": "freeing",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "freeing_str": {
+            "_name_": "freeing_str",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "guid": {
+            "_name_": "guid",
+            "_required_": true,
+            "type": "string"
+          },
+          "healthy": {
+            "_name_": "healthy",
+            "_required_": true,
+            "type": "boolean"
+          },
+          "id": {
+            "_name_": "id",
+            "_required_": true,
+            "type": "integer"
+          },
+          "is_upgraded": {
+            "_name_": "is_upgraded",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "name": {
+            "_name_": "name",
+            "_required_": true,
+            "type": "string"
+          },
+          "path": {
+            "_name_": "path",
+            "_required_": true,
+            "type": "string"
+          },
+          "scan": {
+            "_name_": "scan",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "size": {
+            "_name_": "size",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "size_str": {
+            "_name_": "size_str",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "status": {
+            "_name_": "status",
+            "_required_": true,
+            "type": "string"
+          },
+          "status_code": {
+            "_name_": "status_code",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "status_detail": {
+            "_name_": "status_detail",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "topology": {
+            "_name_": "topology",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "cache": {
+                    "_name_": "cache",
+                    "_required_": true,
+                    "type": "array",
+                    "items": [
+                      {}
+                    ]
+                  },
+                  "data": {
+                    "_name_": "data",
+                    "_required_": true,
+                    "type": "array",
+                    "items": [
+                      {}
+                    ]
+                  },
+                  "dedup": {
+                    "_name_": "dedup",
+                    "_required_": true,
+                    "type": "array",
+                    "items": [
+                      {}
+                    ]
+                  },
+                  "log": {
+                    "_name_": "log",
+                    "_required_": true,
+                    "type": "array",
+                    "items": [
+                      {}
+                    ]
+                  },
+                  "spare": {
+                    "_name_": "spare",
+                    "_required_": true,
+                    "type": "array",
+                    "items": [
+                      {}
+                    ]
+                  },
+                  "special": {
+                    "_name_": "special",
+                    "_required_": true,
+                    "type": "array",
+                    "items": [
+                      {}
+                    ]
+                  }
+                },
+                "required": [
+                  "cache",
+                  "data",
+                  "dedup",
+                  "log",
+                  "spare",
+                  "special"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "warning": {
+            "_name_": "warning",
+            "_required_": true,
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "allocated",
+          "allocated_str",
+          "autotrim",
+          "dedup_table_quota",
+          "dedup_table_size",
+          "expand",
+          "fragmentation",
+          "free",
+          "free_str",
+          "freeing",
+          "freeing_str",
+          "guid",
+          "healthy",
+          "id",
+          "name",
+          "path",
+          "scan",
+          "size",
+          "size_str",
+          "status",
+          "status_code",
+          "status_detail",
+          "topology",
+          "warning"
+        ],
+        "additionalProperties": false
+      }
+    ],
+    "roles": [
+      "POOL_READ",
+      "POOL_WRITE",
+      "READONLY_ADMIN",
+      "SHARING_ADMIN"
+    ]
+  },
+  "pool.import_find": {
+    "accepts": [],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "array",
+        "items": [
+          {
+            "type": "object",
+            "properties": {
+              "guid": {
+                "_name_": "guid",
+                "_required_": true,
+                "type": "string"
+              },
+              "hostname": {
+                "_name_": "hostname",
+                "_required_": true,
+                "type": "string"
+              },
+              "name": {
+                "_name_": "name",
+                "_required_": true,
+                "type": "string"
+              },
+              "status": {
+                "_name_": "status",
+                "_required_": true,
+                "type": "string"
+              }
+            },
+            "required": [
+              "guid",
+              "hostname",
+              "name",
+              "status"
+            ],
+            "additionalProperties": false
+          }
+        ]
+      }
+    ],
+    "roles": [
+      "POOL_READ",
+      "POOL_WRITE",
+      "READONLY_ADMIN",
+      "SHARING_ADMIN"
+    ]
+  },
+  "pool.import_pool": {
+    "accepts": [
+      {
+        "_name_": "pool_import",
+        "_required_": true,
+        "type": "object",
+        "properties": {
+          "guid": {
+            "_name_": "guid",
+            "_required_": true,
+            "type": "string"
+          },
+          "name": {
+            "_name_": "name",
+            "_required_": false,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "guid"
+        ],
+        "additionalProperties": false
+      }
+    ],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "boolean",
+        "enum": [
+          true
+        ],
+        "const": true
+      }
+    ],
+    "roles": [
+      "POOL_WRITE"
+    ]
+  },
+  "pool.is_upgraded": {
+    "accepts": [
+      {
+        "_name_": "id",
+        "_required_": true,
+        "type": "integer"
+      }
+    ],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "boolean"
+      }
+    ],
+    "roles": [
+      "POOL_READ",
+      "POOL_WRITE",
+      "READONLY_ADMIN",
+      "SHARING_ADMIN"
+    ]
+  },
+  "pool.offline": {
+    "accepts": [
+      {
+        "_name_": "id",
+        "_required_": true,
+        "type": "integer"
+      },
+      {
+        "_name_": "options",
+        "_required_": true,
+        "type": "object",
+        "properties": {
+          "label": {
+            "_name_": "label",
+            "_required_": true,
+            "type": "string"
+          }
+        },
+        "required": [
+          "label"
+        ],
+        "additionalProperties": false
+      }
+    ],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "boolean",
+        "enum": [
+          true
+        ],
+        "const": true
+      }
+    ],
+    "roles": [
+      "POOL_WRITE"
+    ]
+  },
+  "pool.online": {
+    "accepts": [
+      {
+        "_name_": "id",
+        "_required_": true,
+        "type": "integer"
+      },
+      {
+        "_name_": "options",
+        "_required_": true,
+        "type": "object",
+        "properties": {
+          "label": {
+            "_name_": "label",
+            "_required_": true,
+            "type": "string"
+          }
+        },
+        "required": [
+          "label"
+        ],
+        "additionalProperties": false
+      }
+    ],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "boolean",
+        "enum": [
+          true
+        ],
+        "const": true
+      }
+    ],
+    "roles": [
+      "POOL_WRITE"
+    ]
+  },
+  "pool.processes": {
+    "accepts": [
+      {
+        "_name_": "id",
+        "_required_": true,
+        "type": "integer"
+      }
+    ],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "array",
+        "items": [
+          {
+            "type": "object",
+            "properties": {
+              "cmdline": {
+                "_name_": "cmdline",
+                "_required_": true,
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "name": {
+                "_name_": "name",
+                "_required_": true,
+                "type": "string"
+              },
+              "pid": {
+                "_name_": "pid",
+                "_required_": true,
+                "type": "integer"
+              },
+              "service": {
+                "_name_": "service",
+                "_required_": true,
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            },
+            "required": [
+              "cmdline",
+              "name",
+              "pid",
+              "service"
+            ],
+            "additionalProperties": false
+          }
+        ]
+      }
+    ],
+    "roles": [
+      "POOL_READ",
+      "POOL_WRITE",
+      "READONLY_ADMIN",
+      "SHARING_ADMIN"
+    ]
+  },
+  "pool.query": {
+    "accepts": [
+      {
+        "_name_": "filters",
+        "_required_": false,
+        "type": "array",
+        "items": [
+          {}
+        ]
+      },
+      {
+        "_name_": "options",
+        "_required_": false,
+        "type": "object",
+        "properties": {
+          "count": {
+            "_name_": "count",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "extra": {
+            "_name_": "extra",
+            "_required_": false,
+            "type": "object"
+          },
+          "force_sql_filters": {
+            "_name_": "force_sql_filters",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "get": {
+            "_name_": "get",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "limit": {
+            "_name_": "limit",
+            "_required_": false,
+            "type": "integer"
+          },
+          "offset": {
+            "_name_": "offset",
+            "_required_": false,
+            "type": "integer"
+          },
+          "order_by": {
+            "_name_": "order_by",
+            "_required_": false,
+            "type": "array",
+            "items": [
+              {
+                "type": "string"
+              }
+            ]
+          },
+          "select": {
+            "_name_": "select",
+            "_required_": false,
+            "type": "array",
+            "items": [
+              {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "array",
+                    "items": [
+                      {}
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "additionalProperties": false
+      }
+    ],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "anyOf": [
+          {
+            "type": "array",
+            "items": [
+              {
+                "type": "object",
+                "properties": {
+                  "allocated": {
+                    "_name_": "allocated",
+                    "_required_": false,
+                    "anyOf": [
+                      {
+                        "type": "integer"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "allocated_str": {
+                    "_name_": "allocated_str",
+                    "_required_": false,
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "autotrim": {
+                    "_name_": "autotrim",
+                    "_required_": false,
+                    "type": "object"
+                  },
+                  "dedup_table_quota": {
+                    "_name_": "dedup_table_quota",
+                    "_required_": false,
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "dedup_table_size": {
+                    "_name_": "dedup_table_size",
+                    "_required_": false,
+                    "anyOf": [
+                      {
+                        "type": "integer"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "expand": {
+                    "_name_": "expand",
+                    "_required_": false,
+                    "anyOf": [
+                      {
+                        "type": "object"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "fragmentation": {
+                    "_name_": "fragmentation",
+                    "_required_": false,
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "free": {
+                    "_name_": "free",
+                    "_required_": false,
+                    "anyOf": [
+                      {
+                        "type": "integer"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "free_str": {
+                    "_name_": "free_str",
+                    "_required_": false,
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "freeing": {
+                    "_name_": "freeing",
+                    "_required_": false,
+                    "anyOf": [
+                      {
+                        "type": "integer"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "freeing_str": {
+                    "_name_": "freeing_str",
+                    "_required_": false,
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "guid": {
+                    "_name_": "guid",
+                    "_required_": false,
+                    "type": "string"
+                  },
+                  "healthy": {
+                    "_name_": "healthy",
+                    "_required_": false,
+                    "type": "boolean"
+                  },
+                  "id": {
+                    "_name_": "id",
+                    "_required_": false,
+                    "type": "integer"
+                  },
+                  "is_upgraded": {
+                    "_name_": "is_upgraded",
+                    "_required_": false,
+                    "type": "boolean"
+                  },
+                  "name": {
+                    "_name_": "name",
+                    "_required_": false,
+                    "type": "string"
+                  },
+                  "path": {
+                    "_name_": "path",
+                    "_required_": false,
+                    "type": "string"
+                  },
+                  "scan": {
+                    "_name_": "scan",
+                    "_required_": false,
+                    "anyOf": [
+                      {
+                        "type": "object"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "size": {
+                    "_name_": "size",
+                    "_required_": false,
+                    "anyOf": [
+                      {
+                        "type": "integer"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "size_str": {
+                    "_name_": "size_str",
+                    "_required_": false,
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "status": {
+                    "_name_": "status",
+                    "_required_": false,
+                    "type": "string"
+                  },
+                  "status_code": {
+                    "_name_": "status_code",
+                    "_required_": false,
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "status_detail": {
+                    "_name_": "status_detail",
+                    "_required_": false,
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "topology": {
+                    "_name_": "topology",
+                    "_required_": false,
+                    "anyOf": [
+                      {
+                        "type": "object",
+                        "properties": {
+                          "cache": {
+                            "_name_": "cache",
+                            "_required_": true,
+                            "type": "array",
+                            "items": [
+                              {}
+                            ]
+                          },
+                          "data": {
+                            "_name_": "data",
+                            "_required_": true,
+                            "type": "array",
+                            "items": [
+                              {}
+                            ]
+                          },
+                          "dedup": {
+                            "_name_": "dedup",
+                            "_required_": true,
+                            "type": "array",
+                            "items": [
+                              {}
+                            ]
+                          },
+                          "log": {
+                            "_name_": "log",
+                            "_required_": true,
+                            "type": "array",
+                            "items": [
+                              {}
+                            ]
+                          },
+                          "spare": {
+                            "_name_": "spare",
+                            "_required_": true,
+                            "type": "array",
+                            "items": [
+                              {}
+                            ]
+                          },
+                          "special": {
+                            "_name_": "special",
+                            "_required_": true,
+                            "type": "array",
+                            "items": [
+                              {}
+                            ]
+                          }
+                        },
+                        "required": [
+                          "cache",
+                          "data",
+                          "dedup",
+                          "log",
+                          "spare",
+                          "special"
+                        ],
+                        "additionalProperties": false
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "warning": {
+                    "_name_": "warning",
+                    "_required_": false,
+                    "type": "boolean"
+                  }
+                },
+                "additionalProperties": false
+              }
+            ]
+          },
+          {
+            "type": "object",
+            "properties": {
+              "allocated": {
+                "_name_": "allocated",
+                "_required_": false,
+                "anyOf": [
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "allocated_str": {
+                "_name_": "allocated_str",
+                "_required_": false,
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "autotrim": {
+                "_name_": "autotrim",
+                "_required_": false,
+                "type": "object"
+              },
+              "dedup_table_quota": {
+                "_name_": "dedup_table_quota",
+                "_required_": false,
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "dedup_table_size": {
+                "_name_": "dedup_table_size",
+                "_required_": false,
+                "anyOf": [
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "expand": {
+                "_name_": "expand",
+                "_required_": false,
+                "anyOf": [
+                  {
+                    "type": "object"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "fragmentation": {
+                "_name_": "fragmentation",
+                "_required_": false,
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "free": {
+                "_name_": "free",
+                "_required_": false,
+                "anyOf": [
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "free_str": {
+                "_name_": "free_str",
+                "_required_": false,
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "freeing": {
+                "_name_": "freeing",
+                "_required_": false,
+                "anyOf": [
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "freeing_str": {
+                "_name_": "freeing_str",
+                "_required_": false,
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "guid": {
+                "_name_": "guid",
+                "_required_": false,
+                "type": "string"
+              },
+              "healthy": {
+                "_name_": "healthy",
+                "_required_": false,
+                "type": "boolean"
+              },
+              "id": {
+                "_name_": "id",
+                "_required_": false,
+                "type": "integer"
+              },
+              "is_upgraded": {
+                "_name_": "is_upgraded",
+                "_required_": false,
+                "type": "boolean"
+              },
+              "name": {
+                "_name_": "name",
+                "_required_": false,
+                "type": "string"
+              },
+              "path": {
+                "_name_": "path",
+                "_required_": false,
+                "type": "string"
+              },
+              "scan": {
+                "_name_": "scan",
+                "_required_": false,
+                "anyOf": [
+                  {
+                    "type": "object"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "size": {
+                "_name_": "size",
+                "_required_": false,
+                "anyOf": [
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "size_str": {
+                "_name_": "size_str",
+                "_required_": false,
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "status": {
+                "_name_": "status",
+                "_required_": false,
+                "type": "string"
+              },
+              "status_code": {
+                "_name_": "status_code",
+                "_required_": false,
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "status_detail": {
+                "_name_": "status_detail",
+                "_required_": false,
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "topology": {
+                "_name_": "topology",
+                "_required_": false,
+                "anyOf": [
+                  {},
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "warning": {
+                "_name_": "warning",
+                "_required_": false,
+                "type": "boolean"
+              }
+            },
+            "additionalProperties": false
+          },
+          {
+            "type": "integer"
+          }
+        ]
+      }
+    ],
+    "roles": [
+      "POOL_READ",
+      "POOL_WRITE",
+      "READONLY_ADMIN",
+      "SHARING_ADMIN"
+    ]
+  },
+  "pool.remove": {
+    "accepts": [
+      {
+        "_name_": "id",
+        "_required_": true,
+        "type": "integer"
+      },
+      {
+        "_name_": "options",
+        "_required_": true,
+        "type": "object",
+        "properties": {
+          "label": {
+            "_name_": "label",
+            "_required_": true,
+            "type": "string"
+          }
+        },
+        "required": [
+          "label"
+        ],
+        "additionalProperties": false
+      }
+    ],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "null"
+      }
+    ],
+    "roles": [
+      "POOL_WRITE"
+    ]
+  },
+  "pool.replace": {
+    "accepts": [
+      {
+        "_name_": "id",
+        "_required_": true,
+        "type": "integer"
+      },
+      {
+        "_name_": "options",
+        "_required_": true,
+        "type": "object",
+        "properties": {
+          "disk": {
+            "_name_": "disk",
+            "_required_": true,
+            "type": "string"
+          },
+          "force": {
+            "_name_": "force",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "label": {
+            "_name_": "label",
+            "_required_": true,
+            "type": "string"
+          },
+          "preserve_description": {
+            "_name_": "preserve_description",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "preserve_settings": {
+            "_name_": "preserve_settings",
+            "_required_": false,
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "disk",
+          "label"
+        ],
+        "additionalProperties": false
+      }
+    ],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "boolean",
+        "enum": [
+          true
+        ],
+        "const": true
+      }
+    ],
+    "roles": [
+      "POOL_WRITE"
+    ]
+  },
+  "pool.scrub": {
+    "accepts": [
+      {
+        "_name_": "id",
+        "_required_": true,
+        "type": "integer"
+      },
+      {
+        "_name_": "action",
+        "_required_": true,
+        "type": "string",
+        "enum": [
+          "START",
+          "STOP",
+          "PAUSE"
+        ]
+      }
+    ],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "null"
+      }
+    ],
+    "roles": [
+      "POOL_WRITE"
+    ]
+  },
+  "pool.update": {
+    "accepts": [
+      {
+        "_name_": "id",
+        "_required_": true,
+        "type": "integer"
+      },
+      {
+        "_name_": "data",
+        "_required_": true,
+        "type": "object",
+        "properties": {
+          "allow_duplicate_serials": {
+            "_name_": "allow_duplicate_serials",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "autotrim": {
+            "_name_": "autotrim",
+            "_required_": false,
+            "type": "string",
+            "enum": [
+              "ON",
+              "OFF"
+            ]
+          },
+          "dedup_table_quota": {
+            "_name_": "dedup_table_quota",
+            "_required_": false,
+            "enum": [
+              "AUTO",
+              "CUSTOM",
+              null
+            ]
+          },
+          "dedup_table_quota_value": {
+            "_name_": "dedup_table_quota_value",
+            "_required_": false,
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "topology": {
+            "_name_": "topology",
+            "_required_": false,
+            "type": "object",
+            "properties": {
+              "cache": {
+                "_name_": "cache",
+                "_required_": false,
+                "type": "array",
+                "items": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "disks": {
+                        "_name_": "disks",
+                        "_required_": true,
+                        "type": "array",
+                        "items": [
+                          {
+                            "type": "string"
+                          }
+                        ]
+                      },
+                      "type": {
+                        "_name_": "type",
+                        "_required_": true,
+                        "type": "string",
+                        "enum": [
+                          "STRIPE"
+                        ],
+                        "const": "STRIPE"
+                      }
+                    },
+                    "required": [
+                      "disks",
+                      "type"
+                    ],
+                    "additionalProperties": false
+                  }
+                ]
+              },
+              "data": {
+                "_name_": "data",
+                "_required_": false,
+                "type": "array",
+                "items": [
+                  {
+                    "oneOf": [
+                      {
+                        "type": "object",
+                        "properties": {
+                          "disks": {
+                            "_name_": "disks",
+                            "_required_": true,
+                            "type": "array",
+                            "items": [
+                              {
+                                "type": "string"
+                              }
+                            ]
+                          },
+                          "draid_data_disks": {
+                            "_name_": "draid_data_disks",
+                            "_required_": false,
+                            "anyOf": [
+                              {
+                                "type": "integer"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "draid_spare_disks": {
+                            "_name_": "draid_spare_disks",
+                            "_required_": false,
+                            "type": "integer"
+                          },
+                          "type": {
+                            "_name_": "type",
+                            "_required_": true,
+                            "type": "string",
+                            "enum": [
+                              "DRAID1",
+                              "DRAID2",
+                              "DRAID3"
+                            ]
+                          }
+                        },
+                        "required": [
+                          "disks",
+                          "type"
+                        ],
+                        "additionalProperties": false
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "disks": {
+                            "_name_": "disks",
+                            "_required_": true,
+                            "type": "array",
+                            "items": [
+                              {
+                                "type": "string"
+                              }
+                            ]
+                          },
+                          "type": {
+                            "_name_": "type",
+                            "_required_": true,
+                            "type": "string",
+                            "enum": [
+                              "RAIDZ1",
+                              "RAIDZ2",
+                              "RAIDZ3",
+                              "MIRROR",
+                              "STRIPE"
+                            ]
+                          }
+                        },
+                        "required": [
+                          "disks",
+                          "type"
+                        ],
+                        "additionalProperties": false
+                      }
+                    ]
+                  }
+                ]
+              },
+              "dedup": {
+                "_name_": "dedup",
+                "_required_": false,
+                "type": "array",
+                "items": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "disks": {
+                        "_name_": "disks",
+                        "_required_": true,
+                        "type": "array",
+                        "items": [
+                          {
+                            "type": "string"
+                          }
+                        ]
+                      },
+                      "type": {
+                        "_name_": "type",
+                        "_required_": true,
+                        "type": "string",
+                        "enum": [
+                          "MIRROR",
+                          "STRIPE"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "disks",
+                      "type"
+                    ],
+                    "additionalProperties": false
+                  }
+                ]
+              },
+              "log": {
+                "_name_": "log",
+                "_required_": false,
+                "type": "array",
+                "items": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "disks": {
+                        "_name_": "disks",
+                        "_required_": true,
+                        "type": "array",
+                        "items": [
+                          {
+                            "type": "string"
+                          }
+                        ]
+                      },
+                      "type": {
+                        "_name_": "type",
+                        "_required_": true,
+                        "type": "string",
+                        "enum": [
+                          "MIRROR",
+                          "STRIPE"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "disks",
+                      "type"
+                    ],
+                    "additionalProperties": false
+                  }
+                ]
+              },
+              "spares": {
+                "_name_": "spares",
+                "_required_": false,
+                "type": "array",
+                "items": [
+                  {
+                    "type": "string"
+                  }
+                ]
+              },
+              "special": {
+                "_name_": "special",
+                "_required_": false,
+                "type": "array",
+                "items": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "disks": {
+                        "_name_": "disks",
+                        "_required_": true,
+                        "type": "array",
+                        "items": [
+                          {
+                            "type": "string"
+                          }
+                        ]
+                      },
+                      "type": {
+                        "_name_": "type",
+                        "_required_": true,
+                        "type": "string",
+                        "enum": [
+                          "MIRROR",
+                          "STRIPE"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "disks",
+                      "type"
+                    ],
+                    "additionalProperties": false
+                  }
+                ]
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "additionalProperties": false
+      }
+    ],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "object",
+        "properties": {
+          "allocated": {
+            "_name_": "allocated",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "allocated_str": {
+            "_name_": "allocated_str",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "autotrim": {
+            "_name_": "autotrim",
+            "_required_": true,
+            "type": "object"
+          },
+          "dedup_table_quota": {
+            "_name_": "dedup_table_quota",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "dedup_table_size": {
+            "_name_": "dedup_table_size",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "expand": {
+            "_name_": "expand",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "fragmentation": {
+            "_name_": "fragmentation",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "free": {
+            "_name_": "free",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "free_str": {
+            "_name_": "free_str",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "freeing": {
+            "_name_": "freeing",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "freeing_str": {
+            "_name_": "freeing_str",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "guid": {
+            "_name_": "guid",
+            "_required_": true,
+            "type": "string"
+          },
+          "healthy": {
+            "_name_": "healthy",
+            "_required_": true,
+            "type": "boolean"
+          },
+          "id": {
+            "_name_": "id",
+            "_required_": true,
+            "type": "integer"
+          },
+          "is_upgraded": {
+            "_name_": "is_upgraded",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "name": {
+            "_name_": "name",
+            "_required_": true,
+            "type": "string"
+          },
+          "path": {
+            "_name_": "path",
+            "_required_": true,
+            "type": "string"
+          },
+          "scan": {
+            "_name_": "scan",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "size": {
+            "_name_": "size",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "size_str": {
+            "_name_": "size_str",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "status": {
+            "_name_": "status",
+            "_required_": true,
+            "type": "string"
+          },
+          "status_code": {
+            "_name_": "status_code",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "status_detail": {
+            "_name_": "status_detail",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "topology": {
+            "_name_": "topology",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "cache": {
+                    "_name_": "cache",
+                    "_required_": true,
+                    "type": "array",
+                    "items": [
+                      {}
+                    ]
+                  },
+                  "data": {
+                    "_name_": "data",
+                    "_required_": true,
+                    "type": "array",
+                    "items": [
+                      {}
+                    ]
+                  },
+                  "dedup": {
+                    "_name_": "dedup",
+                    "_required_": true,
+                    "type": "array",
+                    "items": [
+                      {}
+                    ]
+                  },
+                  "log": {
+                    "_name_": "log",
+                    "_required_": true,
+                    "type": "array",
+                    "items": [
+                      {}
+                    ]
+                  },
+                  "spare": {
+                    "_name_": "spare",
+                    "_required_": true,
+                    "type": "array",
+                    "items": [
+                      {}
+                    ]
+                  },
+                  "special": {
+                    "_name_": "special",
+                    "_required_": true,
+                    "type": "array",
+                    "items": [
+                      {}
+                    ]
+                  }
+                },
+                "required": [
+                  "cache",
+                  "data",
+                  "dedup",
+                  "log",
+                  "spare",
+                  "special"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "warning": {
+            "_name_": "warning",
+            "_required_": true,
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "allocated",
+          "allocated_str",
+          "autotrim",
+          "dedup_table_quota",
+          "dedup_table_size",
+          "expand",
+          "fragmentation",
+          "free",
+          "free_str",
+          "freeing",
+          "freeing_str",
+          "guid",
+          "healthy",
+          "id",
+          "name",
+          "path",
+          "scan",
+          "size",
+          "size_str",
+          "status",
+          "status_code",
+          "status_detail",
+          "topology",
+          "warning"
+        ],
+        "additionalProperties": false
+      }
+    ],
+    "roles": [
+      "POOL_WRITE"
+    ]
+  },
+  "pool.upgrade": {
+    "accepts": [
+      {
+        "_name_": "id",
+        "_required_": true,
+        "type": "integer"
+      }
+    ],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "boolean",
+        "enum": [
+          true
+        ],
+        "const": true
+      }
+    ],
+    "roles": [
+      "POOL_WRITE"
+    ]
+  },
+  "pool.validate_name": {
+    "accepts": [
+      {
+        "_name_": "pool_name",
+        "_required_": true,
+        "type": "string"
+      }
+    ],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "boolean",
+        "enum": [
+          true
+        ],
+        "const": true
+      }
+    ],
+    "roles": [
+      "POOL_READ",
+      "POOL_WRITE",
+      "READONLY_ADMIN",
+      "SHARING_ADMIN"
+    ]
+  }
+}

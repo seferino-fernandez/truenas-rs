@@ -1,0 +1,100 @@
+---
+source: crates/truenas-cli/tests/cli.rs
+expression: "String::from_utf8(output.stdout).unwrap()"
+---
+TrueNAS from the terminal
+
+Usage: truenas [OPTIONS] <COMMAND>
+
+Commands:
+  status       Show system status and host information (shortcut for `system info`)
+  whoami       Show the login identity and connection settings
+  system       Inspect the system
+  dataset      List filesystems and volumes; create filesystems; update and delete datasets
+  nfs-share    Manage NFS shares. A share is unreachable until the NFS service (nfs) runs
+  smb-share    Manage SMB shares. A share is unreachable until the SMB service (cifs) runs
+  snapshot     List, create, delete and roll back dataset snapshots
+  alert        Inspect system alerts
+  app          Inspect installed apps
+  disk         Inspect system disks
+  update       Inspect system updates
+  pool         Inspect storage pools and start, pause or stop scrubs
+  service      List, start, update, stop and restart system services
+  job          List, show, follow and request an abort for jobs
+  call         Call a method by name. Its method class decides confirmation.
+  subscribe    Stream live events as one JSON object per line.
+  completions  Generate a shell completion script (bash, elvish, fish, nushell, powershell, zsh)
+  man          Generate man pages for the CLI and all subcommands into <OUT_DIR>
+  help         Print this message or the help of the given subcommand(s)
+
+Options:
+  -o, --output <OUTPUT>
+          Output format (table, json, or csv)
+
+          Possible values:
+          - table: Aligned table
+          - json:  Pretty-printed JSON
+          - csv:   Comma-separated values
+          
+          [default: table]
+
+      --config <CONFIG>
+          Path to config.toml [env: TRUENAS_CONFIG]. A path named here or by TRUENAS_CONFIG must exist
+
+      --base-url <BASE_URL>
+          Override the upstream base URL
+
+      --username <USERNAME>
+          Override the login username
+
+      --api-version <API_VERSION>
+          Request the current API or an exact version such as v27.0.0
+
+      --connect-timeout <SECONDS>
+          Set the connection timeout in seconds
+
+      --call-timeout <SECONDS>
+          Set the call timeout in seconds
+
+      --api-key <API_KEY>
+          Override the API key. Visible in process listings (e.g. ps); prefer TRUENAS_API_KEY, TRUENAS_API_KEY_FILE, or config.toml.
+
+      --tls-ca-file <TLS_CA_FILE>
+          Trust a certificate authority from this file
+
+      --tls-fingerprint <TLS_FINGERPRINT>
+          Trust a SHA-256 certificate fingerprint
+
+  -v, --verbose...
+          Increase logging verbosity
+
+  -q, --quiet...
+          Decrease logging verbosity
+
+  -h, --help
+          Print help (see a summary with '-h')
+
+  -V, --version
+          Print version
+
+Method classes:
+  read         Changes nothing.
+  write        Makes a reversible change without losing data or cutting off access.
+  destructive  Can lose data or interrupt access. Prompts at a terminal. Use --yes to send without asking.
+
+Documentation: https://github.com/seferino-fernandez/truenas-rs
+Issue tracker: https://github.com/seferino-fernandez/truenas-rs/issues
+
+Output:
+  Records render as aligned tables by default (-o table|json|csv).
+  A raw call prints its result as JSON; subscribe streams NDJSON (one JSON object per line).
+  A dry run prints the preview on stdout. Notes and plain-text errors go to stderr.
+  Color is controlled by NO_COLOR, CLICOLOR, CLICOLOR_FORCE, TERM=dumb, and TTY detection.
+
+Exit codes:
+  0    Done. A closed stdout pipe is also 0.
+  1    Runtime, configuration, or aborted (declined confirmation) error.
+  2    Usage error or non-interactive confirmation refusal (use --yes or --dry-run).
+  3    Check failed.
+  4    Queued or still running (wait timeout passed).
+  130  Interrupted (SIGINT). A job already started carries on.

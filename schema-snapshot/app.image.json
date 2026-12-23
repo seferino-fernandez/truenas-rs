@@ -1,0 +1,702 @@
+{
+  "app.image.delete": {
+    "accepts": [
+      {
+        "_name_": "image_id",
+        "_required_": true,
+        "type": "string"
+      },
+      {
+        "_name_": "options",
+        "_required_": false,
+        "type": "object",
+        "properties": {
+          "force": {
+            "_name_": "force",
+            "_required_": false,
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false
+      }
+    ],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "boolean",
+        "enum": [
+          true
+        ],
+        "const": true
+      }
+    ],
+    "roles": [
+      "APPS_WRITE"
+    ]
+  },
+  "app.image.dockerhub_rate_limit": {
+    "accepts": [],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "object",
+        "properties": {
+          "error": {
+            "_name_": "error",
+            "_required_": false,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "remaining_pull_limit": {
+            "_name_": "remaining_pull_limit",
+            "_required_": false,
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "remaining_time_limit_in_secs": {
+            "_name_": "remaining_time_limit_in_secs",
+            "_required_": false,
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "total_pull_limit": {
+            "_name_": "total_pull_limit",
+            "_required_": false,
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "total_time_limit_in_secs": {
+            "_name_": "total_time_limit_in_secs",
+            "_required_": false,
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "additionalProperties": false
+      }
+    ],
+    "roles": [
+      "APPS_READ",
+      "APPS_WRITE",
+      "READONLY_ADMIN",
+      "SHARING_ADMIN"
+    ]
+  },
+  "app.image.get_instance": {
+    "accepts": [
+      {
+        "_name_": "id",
+        "_required_": true,
+        "type": "string"
+      },
+      {
+        "_name_": "options",
+        "_required_": false,
+        "type": "object",
+        "properties": {
+          "count": {
+            "_name_": "count",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "extra": {
+            "_name_": "extra",
+            "_required_": false,
+            "type": "object"
+          },
+          "force_sql_filters": {
+            "_name_": "force_sql_filters",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "get": {
+            "_name_": "get",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "limit": {
+            "_name_": "limit",
+            "_required_": false,
+            "type": "integer"
+          },
+          "offset": {
+            "_name_": "offset",
+            "_required_": false,
+            "type": "integer"
+          },
+          "order_by": {
+            "_name_": "order_by",
+            "_required_": false,
+            "type": "array",
+            "items": [
+              {
+                "type": "string"
+              }
+            ]
+          },
+          "select": {
+            "_name_": "select",
+            "_required_": false,
+            "type": "array",
+            "items": [
+              {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "array",
+                    "items": [
+                      {}
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "additionalProperties": false
+      }
+    ],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "object",
+        "properties": {
+          "author": {
+            "_name_": "author",
+            "_required_": true,
+            "type": "string"
+          },
+          "comment": {
+            "_name_": "comment",
+            "_required_": true,
+            "type": "string"
+          },
+          "created": {
+            "_name_": "created",
+            "_required_": true,
+            "type": "string"
+          },
+          "dangling": {
+            "_name_": "dangling",
+            "_required_": true,
+            "type": "boolean"
+          },
+          "id": {
+            "_name_": "id",
+            "_required_": true,
+            "type": "string"
+          },
+          "parsed_repo_tags": {
+            "_name_": "parsed_repo_tags",
+            "_required_": false,
+            "anyOf": [
+              {
+                "type": "array",
+                "items": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "complete_tag": {
+                        "_name_": "complete_tag",
+                        "_required_": true,
+                        "type": "string"
+                      },
+                      "image": {
+                        "_name_": "image",
+                        "_required_": true,
+                        "type": "string"
+                      },
+                      "reference": {
+                        "_name_": "reference",
+                        "_required_": true,
+                        "type": "string"
+                      },
+                      "reference_is_digest": {
+                        "_name_": "reference_is_digest",
+                        "_required_": true,
+                        "type": "boolean"
+                      },
+                      "registry": {
+                        "_name_": "registry",
+                        "_required_": true,
+                        "type": "string"
+                      },
+                      "tag": {
+                        "_name_": "tag",
+                        "_required_": true,
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "complete_tag",
+                      "image",
+                      "reference",
+                      "reference_is_digest",
+                      "registry",
+                      "tag"
+                    ],
+                    "additionalProperties": false
+                  }
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "repo_digests": {
+            "_name_": "repo_digests",
+            "_required_": true,
+            "type": "array",
+            "items": [
+              {
+                "type": "string"
+              }
+            ]
+          },
+          "repo_tags": {
+            "_name_": "repo_tags",
+            "_required_": true,
+            "type": "array",
+            "items": [
+              {
+                "type": "string"
+              }
+            ]
+          },
+          "size": {
+            "_name_": "size",
+            "_required_": true,
+            "type": "integer"
+          },
+          "update_available": {
+            "_name_": "update_available",
+            "_required_": true,
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "author",
+          "comment",
+          "created",
+          "dangling",
+          "id",
+          "repo_digests",
+          "repo_tags",
+          "size",
+          "update_available"
+        ],
+        "additionalProperties": false
+      }
+    ],
+    "roles": [
+      "APPS_READ",
+      "APPS_WRITE",
+      "READONLY_ADMIN",
+      "SHARING_ADMIN"
+    ]
+  },
+  "app.image.pull": {
+    "accepts": [
+      {
+        "_name_": "image_pull",
+        "_required_": true,
+        "type": "object",
+        "properties": {
+          "auth_config": {
+            "_name_": "auth_config",
+            "_required_": false,
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "password": {
+                    "_name_": "password",
+                    "_required_": true,
+                    "type": "string"
+                  },
+                  "registry_uri": {
+                    "_name_": "registry_uri",
+                    "_required_": false,
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "username": {
+                    "_name_": "username",
+                    "_required_": true,
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "password",
+                  "username"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "image": {
+            "_name_": "image",
+            "_required_": true,
+            "type": "string"
+          }
+        },
+        "required": [
+          "image"
+        ],
+        "additionalProperties": false
+      }
+    ],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "null"
+      }
+    ],
+    "roles": [
+      "APPS_WRITE"
+    ]
+  },
+  "app.image.query": {
+    "accepts": [
+      {
+        "_name_": "filters",
+        "_required_": false,
+        "type": "array",
+        "items": [
+          {}
+        ]
+      },
+      {
+        "_name_": "options",
+        "_required_": false,
+        "type": "object",
+        "properties": {
+          "count": {
+            "_name_": "count",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "extra": {
+            "_name_": "extra",
+            "_required_": false,
+            "type": "object"
+          },
+          "force_sql_filters": {
+            "_name_": "force_sql_filters",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "get": {
+            "_name_": "get",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "limit": {
+            "_name_": "limit",
+            "_required_": false,
+            "type": "integer"
+          },
+          "offset": {
+            "_name_": "offset",
+            "_required_": false,
+            "type": "integer"
+          },
+          "order_by": {
+            "_name_": "order_by",
+            "_required_": false,
+            "type": "array",
+            "items": [
+              {
+                "type": "string"
+              }
+            ]
+          },
+          "select": {
+            "_name_": "select",
+            "_required_": false,
+            "type": "array",
+            "items": [
+              {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "array",
+                    "items": [
+                      {}
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "additionalProperties": false
+      }
+    ],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "anyOf": [
+          {
+            "type": "array",
+            "items": [
+              {
+                "type": "object",
+                "properties": {
+                  "author": {
+                    "_name_": "author",
+                    "_required_": false,
+                    "type": "string"
+                  },
+                  "comment": {
+                    "_name_": "comment",
+                    "_required_": false,
+                    "type": "string"
+                  },
+                  "created": {
+                    "_name_": "created",
+                    "_required_": false,
+                    "type": "string"
+                  },
+                  "dangling": {
+                    "_name_": "dangling",
+                    "_required_": false,
+                    "type": "boolean"
+                  },
+                  "id": {
+                    "_name_": "id",
+                    "_required_": false,
+                    "type": "string"
+                  },
+                  "parsed_repo_tags": {
+                    "_name_": "parsed_repo_tags",
+                    "_required_": false,
+                    "anyOf": [
+                      {
+                        "type": "array",
+                        "items": [
+                          {
+                            "type": "object",
+                            "properties": {
+                              "complete_tag": {
+                                "_name_": "complete_tag",
+                                "_required_": true,
+                                "type": "string"
+                              },
+                              "image": {
+                                "_name_": "image",
+                                "_required_": true,
+                                "type": "string"
+                              },
+                              "reference": {
+                                "_name_": "reference",
+                                "_required_": true,
+                                "type": "string"
+                              },
+                              "reference_is_digest": {
+                                "_name_": "reference_is_digest",
+                                "_required_": true,
+                                "type": "boolean"
+                              },
+                              "registry": {
+                                "_name_": "registry",
+                                "_required_": true,
+                                "type": "string"
+                              },
+                              "tag": {
+                                "_name_": "tag",
+                                "_required_": true,
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "complete_tag",
+                              "image",
+                              "reference",
+                              "reference_is_digest",
+                              "registry",
+                              "tag"
+                            ],
+                            "additionalProperties": false
+                          }
+                        ]
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "repo_digests": {
+                    "_name_": "repo_digests",
+                    "_required_": false,
+                    "type": "array",
+                    "items": [
+                      {
+                        "type": "string"
+                      }
+                    ]
+                  },
+                  "repo_tags": {
+                    "_name_": "repo_tags",
+                    "_required_": false,
+                    "type": "array",
+                    "items": [
+                      {
+                        "type": "string"
+                      }
+                    ]
+                  },
+                  "size": {
+                    "_name_": "size",
+                    "_required_": false,
+                    "type": "integer"
+                  },
+                  "update_available": {
+                    "_name_": "update_available",
+                    "_required_": false,
+                    "type": "boolean"
+                  }
+                },
+                "additionalProperties": false
+              }
+            ]
+          },
+          {
+            "type": "object",
+            "properties": {
+              "author": {
+                "_name_": "author",
+                "_required_": false,
+                "type": "string"
+              },
+              "comment": {
+                "_name_": "comment",
+                "_required_": false,
+                "type": "string"
+              },
+              "created": {
+                "_name_": "created",
+                "_required_": false,
+                "type": "string"
+              },
+              "dangling": {
+                "_name_": "dangling",
+                "_required_": false,
+                "type": "boolean"
+              },
+              "id": {
+                "_name_": "id",
+                "_required_": false,
+                "type": "string"
+              },
+              "parsed_repo_tags": {
+                "_name_": "parsed_repo_tags",
+                "_required_": false,
+                "anyOf": [
+                  {
+                    "type": "array",
+                    "items": [
+                      {}
+                    ]
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "repo_digests": {
+                "_name_": "repo_digests",
+                "_required_": false,
+                "type": "array",
+                "items": [
+                  {
+                    "type": "string"
+                  }
+                ]
+              },
+              "repo_tags": {
+                "_name_": "repo_tags",
+                "_required_": false,
+                "type": "array",
+                "items": [
+                  {
+                    "type": "string"
+                  }
+                ]
+              },
+              "size": {
+                "_name_": "size",
+                "_required_": false,
+                "type": "integer"
+              },
+              "update_available": {
+                "_name_": "update_available",
+                "_required_": false,
+                "type": "boolean"
+              }
+            },
+            "additionalProperties": false
+          },
+          {
+            "type": "integer"
+          }
+        ]
+      }
+    ],
+    "roles": [
+      "APPS_READ",
+      "APPS_WRITE",
+      "READONLY_ADMIN",
+      "SHARING_ADMIN"
+    ]
+  }
+}

@@ -1,0 +1,914 @@
+{
+  "network.configuration.activity_choices": {
+    "accepts": [],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "array",
+        "items": [
+          {
+            "type": "array",
+            "items": [
+              {
+                "type": "string"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "roles": [
+      "NETWORK_GENERAL_READ",
+      "NETWORK_GENERAL_WRITE",
+      "READONLY_ADMIN",
+      "SHARING_ADMIN"
+    ]
+  },
+  "network.configuration.config": {
+    "accepts": [],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "object",
+        "properties": {
+          "activity": {
+            "_name_": "activity",
+            "_required_": true,
+            "type": "object",
+            "properties": {
+              "activities": {
+                "_name_": "activities",
+                "_required_": false,
+                "type": "array",
+                "items": [
+                  {
+                    "type": "string"
+                  }
+                ]
+              },
+              "type": {
+                "_name_": "type",
+                "_required_": true,
+                "type": "string",
+                "enum": [
+                  "ALLOW",
+                  "DENY"
+                ]
+              }
+            },
+            "required": [
+              "type"
+            ],
+            "additionalProperties": false
+          },
+          "domain": {
+            "_name_": "domain",
+            "_required_": true,
+            "type": "string"
+          },
+          "domains": {
+            "_name_": "domains",
+            "_required_": true,
+            "type": "array",
+            "items": [
+              {
+                "type": "string"
+              }
+            ]
+          },
+          "hostname": {
+            "_name_": "hostname",
+            "_required_": true,
+            "type": "string"
+          },
+          "hostname_b": {
+            "_name_": "hostname_b",
+            "_required_": false,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "hostname_local": {
+            "_name_": "hostname_local",
+            "_required_": true,
+            "type": "string"
+          },
+          "hostname_virtual": {
+            "_name_": "hostname_virtual",
+            "_required_": false,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "hosts": {
+            "_name_": "hosts",
+            "_required_": true,
+            "type": "array",
+            "items": [
+              {
+                "type": "string"
+              }
+            ]
+          },
+          "httpproxy": {
+            "_name_": "httpproxy",
+            "_required_": true,
+            "type": "string"
+          },
+          "id": {
+            "_name_": "id",
+            "_required_": true,
+            "type": "integer"
+          },
+          "ipv4gateway": {
+            "_name_": "ipv4gateway",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  ""
+                ],
+                "const": ""
+              },
+              {
+                "type": "string"
+              }
+            ]
+          },
+          "ipv6gateway": {
+            "_name_": "ipv6gateway",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  ""
+                ],
+                "const": ""
+              },
+              {
+                "type": "string"
+              }
+            ]
+          },
+          "nameserver1": {
+            "_name_": "nameserver1",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  ""
+                ],
+                "const": ""
+              },
+              {
+                "type": "string"
+              }
+            ]
+          },
+          "nameserver2": {
+            "_name_": "nameserver2",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  ""
+                ],
+                "const": ""
+              },
+              {
+                "type": "string"
+              }
+            ]
+          },
+          "nameserver3": {
+            "_name_": "nameserver3",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  ""
+                ],
+                "const": ""
+              },
+              {
+                "type": "string"
+              }
+            ]
+          },
+          "service_announcement": {
+            "_name_": "service_announcement",
+            "_required_": true,
+            "type": "object",
+            "properties": {
+              "mdns": {
+                "_name_": "mdns",
+                "_required_": false,
+                "type": "boolean"
+              },
+              "netbios": {
+                "_name_": "netbios",
+                "_required_": false,
+                "type": "boolean"
+              },
+              "wsd": {
+                "_name_": "wsd",
+                "_required_": false,
+                "type": "boolean"
+              }
+            },
+            "additionalProperties": false
+          },
+          "state": {
+            "_name_": "state",
+            "_required_": true,
+            "type": "object",
+            "properties": {
+              "hosts": {
+                "_name_": "hosts",
+                "_required_": true,
+                "type": "array",
+                "items": [
+                  {
+                    "type": "string"
+                  }
+                ]
+              },
+              "ipv4gateway": {
+                "_name_": "ipv4gateway",
+                "_required_": true,
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "enum": [
+                      ""
+                    ],
+                    "const": ""
+                  },
+                  {
+                    "type": "string"
+                  }
+                ]
+              },
+              "ipv6gateway": {
+                "_name_": "ipv6gateway",
+                "_required_": true,
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "enum": [
+                      ""
+                    ],
+                    "const": ""
+                  },
+                  {
+                    "type": "string"
+                  }
+                ]
+              },
+              "nameserver1": {
+                "_name_": "nameserver1",
+                "_required_": true,
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "enum": [
+                      ""
+                    ],
+                    "const": ""
+                  },
+                  {
+                    "type": "string"
+                  }
+                ]
+              },
+              "nameserver2": {
+                "_name_": "nameserver2",
+                "_required_": true,
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "enum": [
+                      ""
+                    ],
+                    "const": ""
+                  },
+                  {
+                    "type": "string"
+                  }
+                ]
+              },
+              "nameserver3": {
+                "_name_": "nameserver3",
+                "_required_": true,
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "enum": [
+                      ""
+                    ],
+                    "const": ""
+                  },
+                  {
+                    "type": "string"
+                  }
+                ]
+              }
+            },
+            "required": [
+              "hosts",
+              "ipv4gateway",
+              "ipv6gateway",
+              "nameserver1",
+              "nameserver2",
+              "nameserver3"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "activity",
+          "domain",
+          "domains",
+          "hostname",
+          "hostname_local",
+          "hosts",
+          "httpproxy",
+          "id",
+          "ipv4gateway",
+          "ipv6gateway",
+          "nameserver1",
+          "nameserver2",
+          "nameserver3",
+          "service_announcement",
+          "state"
+        ],
+        "additionalProperties": false
+      }
+    ],
+    "roles": [
+      "NETWORK_GENERAL_READ",
+      "NETWORK_GENERAL_WRITE",
+      "READONLY_ADMIN",
+      "SHARING_ADMIN"
+    ]
+  },
+  "network.configuration.update": {
+    "accepts": [
+      {
+        "_name_": "data",
+        "_required_": true,
+        "type": "object",
+        "properties": {
+          "activity": {
+            "_name_": "activity",
+            "_required_": false,
+            "type": "object",
+            "properties": {
+              "activities": {
+                "_name_": "activities",
+                "_required_": false,
+                "type": "array",
+                "items": [
+                  {
+                    "type": "string"
+                  }
+                ]
+              },
+              "type": {
+                "_name_": "type",
+                "_required_": true,
+                "type": "string",
+                "enum": [
+                  "ALLOW",
+                  "DENY"
+                ]
+              }
+            },
+            "required": [
+              "type"
+            ],
+            "additionalProperties": false
+          },
+          "domain": {
+            "_name_": "domain",
+            "_required_": false,
+            "type": "string"
+          },
+          "domains": {
+            "_name_": "domains",
+            "_required_": false,
+            "type": "array",
+            "items": [
+              {
+                "type": "string"
+              }
+            ]
+          },
+          "hostname": {
+            "_name_": "hostname",
+            "_required_": false,
+            "type": "string"
+          },
+          "hostname_b": {
+            "_name_": "hostname_b",
+            "_required_": false,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "hostname_virtual": {
+            "_name_": "hostname_virtual",
+            "_required_": false,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "hosts": {
+            "_name_": "hosts",
+            "_required_": false,
+            "type": "array",
+            "items": [
+              {
+                "type": "string"
+              }
+            ]
+          },
+          "httpproxy": {
+            "_name_": "httpproxy",
+            "_required_": false,
+            "type": "string"
+          },
+          "ipv4gateway": {
+            "_name_": "ipv4gateway",
+            "_required_": false,
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  ""
+                ],
+                "const": ""
+              },
+              {
+                "type": "string"
+              }
+            ]
+          },
+          "ipv6gateway": {
+            "_name_": "ipv6gateway",
+            "_required_": false,
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  ""
+                ],
+                "const": ""
+              },
+              {
+                "type": "string"
+              }
+            ]
+          },
+          "nameserver1": {
+            "_name_": "nameserver1",
+            "_required_": false,
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  ""
+                ],
+                "const": ""
+              },
+              {
+                "type": "string"
+              }
+            ]
+          },
+          "nameserver2": {
+            "_name_": "nameserver2",
+            "_required_": false,
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  ""
+                ],
+                "const": ""
+              },
+              {
+                "type": "string"
+              }
+            ]
+          },
+          "nameserver3": {
+            "_name_": "nameserver3",
+            "_required_": false,
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  ""
+                ],
+                "const": ""
+              },
+              {
+                "type": "string"
+              }
+            ]
+          },
+          "service_announcement": {
+            "_name_": "service_announcement",
+            "_required_": false,
+            "type": "object",
+            "properties": {
+              "mdns": {
+                "_name_": "mdns",
+                "_required_": false,
+                "type": "boolean"
+              },
+              "netbios": {
+                "_name_": "netbios",
+                "_required_": false,
+                "type": "boolean"
+              },
+              "wsd": {
+                "_name_": "wsd",
+                "_required_": false,
+                "type": "boolean"
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "additionalProperties": false
+      }
+    ],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "object",
+        "properties": {
+          "activity": {
+            "_name_": "activity",
+            "_required_": true,
+            "type": "object",
+            "properties": {
+              "activities": {
+                "_name_": "activities",
+                "_required_": false,
+                "type": "array",
+                "items": [
+                  {
+                    "type": "string"
+                  }
+                ]
+              },
+              "type": {
+                "_name_": "type",
+                "_required_": true,
+                "type": "string",
+                "enum": [
+                  "ALLOW",
+                  "DENY"
+                ]
+              }
+            },
+            "required": [
+              "type"
+            ],
+            "additionalProperties": false
+          },
+          "domain": {
+            "_name_": "domain",
+            "_required_": true,
+            "type": "string"
+          },
+          "domains": {
+            "_name_": "domains",
+            "_required_": true,
+            "type": "array",
+            "items": [
+              {
+                "type": "string"
+              }
+            ]
+          },
+          "hostname": {
+            "_name_": "hostname",
+            "_required_": true,
+            "type": "string"
+          },
+          "hostname_b": {
+            "_name_": "hostname_b",
+            "_required_": false,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "hostname_local": {
+            "_name_": "hostname_local",
+            "_required_": true,
+            "type": "string"
+          },
+          "hostname_virtual": {
+            "_name_": "hostname_virtual",
+            "_required_": false,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "hosts": {
+            "_name_": "hosts",
+            "_required_": true,
+            "type": "array",
+            "items": [
+              {
+                "type": "string"
+              }
+            ]
+          },
+          "httpproxy": {
+            "_name_": "httpproxy",
+            "_required_": true,
+            "type": "string"
+          },
+          "id": {
+            "_name_": "id",
+            "_required_": true,
+            "type": "integer"
+          },
+          "ipv4gateway": {
+            "_name_": "ipv4gateway",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  ""
+                ],
+                "const": ""
+              },
+              {
+                "type": "string"
+              }
+            ]
+          },
+          "ipv6gateway": {
+            "_name_": "ipv6gateway",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  ""
+                ],
+                "const": ""
+              },
+              {
+                "type": "string"
+              }
+            ]
+          },
+          "nameserver1": {
+            "_name_": "nameserver1",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  ""
+                ],
+                "const": ""
+              },
+              {
+                "type": "string"
+              }
+            ]
+          },
+          "nameserver2": {
+            "_name_": "nameserver2",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  ""
+                ],
+                "const": ""
+              },
+              {
+                "type": "string"
+              }
+            ]
+          },
+          "nameserver3": {
+            "_name_": "nameserver3",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  ""
+                ],
+                "const": ""
+              },
+              {
+                "type": "string"
+              }
+            ]
+          },
+          "service_announcement": {
+            "_name_": "service_announcement",
+            "_required_": true,
+            "type": "object",
+            "properties": {
+              "mdns": {
+                "_name_": "mdns",
+                "_required_": false,
+                "type": "boolean"
+              },
+              "netbios": {
+                "_name_": "netbios",
+                "_required_": false,
+                "type": "boolean"
+              },
+              "wsd": {
+                "_name_": "wsd",
+                "_required_": false,
+                "type": "boolean"
+              }
+            },
+            "additionalProperties": false
+          },
+          "state": {
+            "_name_": "state",
+            "_required_": true,
+            "type": "object",
+            "properties": {
+              "hosts": {
+                "_name_": "hosts",
+                "_required_": true,
+                "type": "array",
+                "items": [
+                  {
+                    "type": "string"
+                  }
+                ]
+              },
+              "ipv4gateway": {
+                "_name_": "ipv4gateway",
+                "_required_": true,
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "enum": [
+                      ""
+                    ],
+                    "const": ""
+                  },
+                  {
+                    "type": "string"
+                  }
+                ]
+              },
+              "ipv6gateway": {
+                "_name_": "ipv6gateway",
+                "_required_": true,
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "enum": [
+                      ""
+                    ],
+                    "const": ""
+                  },
+                  {
+                    "type": "string"
+                  }
+                ]
+              },
+              "nameserver1": {
+                "_name_": "nameserver1",
+                "_required_": true,
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "enum": [
+                      ""
+                    ],
+                    "const": ""
+                  },
+                  {
+                    "type": "string"
+                  }
+                ]
+              },
+              "nameserver2": {
+                "_name_": "nameserver2",
+                "_required_": true,
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "enum": [
+                      ""
+                    ],
+                    "const": ""
+                  },
+                  {
+                    "type": "string"
+                  }
+                ]
+              },
+              "nameserver3": {
+                "_name_": "nameserver3",
+                "_required_": true,
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "enum": [
+                      ""
+                    ],
+                    "const": ""
+                  },
+                  {
+                    "type": "string"
+                  }
+                ]
+              }
+            },
+            "required": [
+              "hosts",
+              "ipv4gateway",
+              "ipv6gateway",
+              "nameserver1",
+              "nameserver2",
+              "nameserver3"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "activity",
+          "domain",
+          "domains",
+          "hostname",
+          "hostname_local",
+          "hosts",
+          "httpproxy",
+          "id",
+          "ipv4gateway",
+          "ipv6gateway",
+          "nameserver1",
+          "nameserver2",
+          "nameserver3",
+          "service_announcement",
+          "state"
+        ],
+        "additionalProperties": false
+      }
+    ],
+    "roles": [
+      "NETWORK_GENERAL_WRITE"
+    ]
+  }
+}

@@ -1,0 +1,66 @@
+---
+source: crates/truenas-mcp/src/tools/server/tests.rs
+expression: "serde_json::to_string_pretty(tool).unwrap()"
+---
+{
+  "name": "truenas_update_smb_share",
+  "title": "Update an SMB share",
+  "description": "Change access settings or the comment on an SMB share. Check its service with `truenas_list_services`. With confirmation enabled, destructive calls request confirmation with a preview before sending. (destructive)",
+  "inputSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "additionalProperties": false,
+    "anyOf": [
+      {
+        "required": [
+          "enabled"
+        ]
+      },
+      {
+        "required": [
+          "readonly"
+        ]
+      },
+      {
+        "required": [
+          "comment"
+        ]
+      }
+    ],
+    "properties": {
+      "comment": {
+        "description": "Set the share comment.",
+        "type": "string"
+      },
+      "dry_run": {
+        "default": false,
+        "type": "boolean"
+      },
+      "enabled": {
+        "description": "Enable or disable this share.",
+        "type": "boolean"
+      },
+      "id": {
+        "description": "Numeric share id.",
+        "format": "uint64",
+        "minimum": 0,
+        "type": "integer"
+      },
+      "readonly": {
+        "description": "Set read-only access.",
+        "type": "boolean"
+      }
+    },
+    "required": [
+      "id"
+    ],
+    "title": "UpdateSmbShare",
+    "type": "object"
+  },
+  "annotations": {
+    "title": "Update an SMB share",
+    "readOnlyHint": false,
+    "destructiveHint": true,
+    "idempotentHint": false,
+    "openWorldHint": false
+  }
+}

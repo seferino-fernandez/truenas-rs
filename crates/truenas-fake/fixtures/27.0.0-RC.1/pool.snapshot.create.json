@@ -1,0 +1,23 @@
+{
+  "createtxg": "73",
+  "dataset": "tank/rs-test-snapshots",
+  "id": "tank/rs-test-snapshots@early",
+  "name": "tank/rs-test-snapshots@early",
+  "pool": "tank",
+  "properties": {
+    "createtxg": {
+      "parsed": 73,
+      "rawvalue": "73",
+      "source": "NONE",
+      "value": "73"
+    },
+    "creation": {
+      "parsed": 1796067555,
+      "rawvalue": "1796067555",
+      "source": "NONE",
+      "value": "1796067555"
+    }
+  },
+  "snapshot_name": "early",
+  "type": "SNAPSHOT"
+}

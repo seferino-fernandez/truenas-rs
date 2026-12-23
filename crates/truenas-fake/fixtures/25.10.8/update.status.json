@@ -1,0 +1,13 @@
+{
+  "code": "NORMAL",
+  "error": null,
+  "status": {
+    "current_version": {
+      "matches_profile": true,
+      "profile": "GENERAL",
+      "train": "TrueNAS-SCALE-Goldeye"
+    },
+    "new_version": null
+  },
+  "update_download_progress": null
+}

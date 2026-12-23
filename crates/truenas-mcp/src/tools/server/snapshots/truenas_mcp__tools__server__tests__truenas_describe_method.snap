@@ -1,0 +1,30 @@
+---
+source: crates/truenas-mcp/src/tools/server/tests.rs
+expression: "serde_json::to_string_pretty(tool).unwrap()"
+---
+{
+  "name": "truenas_describe_method",
+  "title": "Describe a method",
+  "description": "Read a method's argument schema from the connected system before making a raw call.",
+  "inputSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "additionalProperties": false,
+    "properties": {
+      "method": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "method"
+    ],
+    "title": "Arguments",
+    "type": "object"
+  },
+  "annotations": {
+    "title": "Describe a method",
+    "readOnlyHint": true,
+    "destructiveHint": false,
+    "idempotentHint": false,
+    "openWorldHint": false
+  }
+}

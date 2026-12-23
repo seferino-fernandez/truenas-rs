@@ -1,0 +1,16 @@
+# typos: source spell checker (`typos`). Docs: https://github.com/crate-ci/typos
+
+[files]
+# Field names in the captured schema are part of the TrueNAS API.
+extend-exclude = [
+  "schema-snapshot/",
+  # Generated output checked by its own comparison.
+  "crates/truenas-core/public-api.txt",
+]
+
+[default.extend-words]
+# Deliberate misspelling in the env-parsing doctest (an invalid boolean).
+flase = "flase"
+# TrueNAS query-filter operators.
+rin = "rin"
+rnin = "rnin"

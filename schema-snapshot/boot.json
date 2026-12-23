@@ -1,0 +1,457 @@
+{
+  "boot.attach": {
+    "accepts": [
+      {
+        "_name_": "dev",
+        "_required_": true,
+        "type": "string"
+      },
+      {
+        "_name_": "options",
+        "_required_": false,
+        "type": "object",
+        "properties": {
+          "expand": {
+            "_name_": "expand",
+            "_required_": false,
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false
+      }
+    ],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "null"
+      }
+    ],
+    "roles": [
+      "DISK_WRITE"
+    ]
+  },
+  "boot.detach": {
+    "accepts": [
+      {
+        "_name_": "dev",
+        "_required_": true,
+        "type": "string"
+      }
+    ],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "null"
+      }
+    ],
+    "roles": [
+      "DISK_WRITE"
+    ]
+  },
+  "boot.get_disks": {
+    "accepts": [],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "array",
+        "items": [
+          {
+            "type": "string"
+          }
+        ]
+      }
+    ],
+    "roles": [
+      "DISK_READ",
+      "DISK_WRITE",
+      "READONLY_ADMIN",
+      "SHARING_ADMIN"
+    ]
+  },
+  "boot.get_state": {
+    "accepts": [],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "object",
+        "properties": {
+          "allocated": {
+            "_name_": "allocated",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "allocated_str": {
+            "_name_": "allocated_str",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "autotrim": {
+            "_name_": "autotrim",
+            "_required_": true,
+            "type": "object"
+          },
+          "dedup_table_quota": {
+            "_name_": "dedup_table_quota",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "dedup_table_size": {
+            "_name_": "dedup_table_size",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "expand": {
+            "_name_": "expand",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "fragmentation": {
+            "_name_": "fragmentation",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "free": {
+            "_name_": "free",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "free_str": {
+            "_name_": "free_str",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "freeing": {
+            "_name_": "freeing",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "freeing_str": {
+            "_name_": "freeing_str",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "healthy": {
+            "_name_": "healthy",
+            "_required_": true,
+            "type": "boolean"
+          },
+          "is_upgraded": {
+            "_name_": "is_upgraded",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "name": {
+            "_name_": "name",
+            "_required_": true,
+            "type": "string"
+          },
+          "path": {
+            "_name_": "path",
+            "_required_": true,
+            "type": "string"
+          },
+          "scan": {
+            "_name_": "scan",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "size": {
+            "_name_": "size",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "size_str": {
+            "_name_": "size_str",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "status": {
+            "_name_": "status",
+            "_required_": true,
+            "type": "string"
+          },
+          "status_code": {
+            "_name_": "status_code",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "status_detail": {
+            "_name_": "status_detail",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "topology": {
+            "_name_": "topology",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "cache": {
+                    "_name_": "cache",
+                    "_required_": true,
+                    "type": "array",
+                    "items": [
+                      {}
+                    ]
+                  },
+                  "data": {
+                    "_name_": "data",
+                    "_required_": true,
+                    "type": "array",
+                    "items": [
+                      {}
+                    ]
+                  },
+                  "dedup": {
+                    "_name_": "dedup",
+                    "_required_": true,
+                    "type": "array",
+                    "items": [
+                      {}
+                    ]
+                  },
+                  "log": {
+                    "_name_": "log",
+                    "_required_": true,
+                    "type": "array",
+                    "items": [
+                      {}
+                    ]
+                  },
+                  "spare": {
+                    "_name_": "spare",
+                    "_required_": true,
+                    "type": "array",
+                    "items": [
+                      {}
+                    ]
+                  },
+                  "special": {
+                    "_name_": "special",
+                    "_required_": true,
+                    "type": "array",
+                    "items": [
+                      {}
+                    ]
+                  }
+                },
+                "required": [
+                  "cache",
+                  "data",
+                  "dedup",
+                  "log",
+                  "spare",
+                  "special"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "warning": {
+            "_name_": "warning",
+            "_required_": true,
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "allocated",
+          "allocated_str",
+          "autotrim",
+          "dedup_table_quota",
+          "dedup_table_size",
+          "expand",
+          "fragmentation",
+          "free",
+          "free_str",
+          "freeing",
+          "freeing_str",
+          "healthy",
+          "name",
+          "path",
+          "scan",
+          "size",
+          "size_str",
+          "status",
+          "status_code",
+          "status_detail",
+          "topology",
+          "warning"
+        ],
+        "additionalProperties": false
+      }
+    ],
+    "roles": [
+      "READONLY_ADMIN",
+      "SHARING_ADMIN"
+    ]
+  },
+  "boot.replace": {
+    "accepts": [
+      {
+        "_name_": "label",
+        "_required_": true,
+        "type": "string"
+      },
+      {
+        "_name_": "dev",
+        "_required_": true,
+        "type": "string"
+      }
+    ],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "null"
+      }
+    ],
+    "roles": [
+      "DISK_WRITE"
+    ]
+  },
+  "boot.scrub": {
+    "accepts": [],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "null"
+      }
+    ],
+    "roles": [
+      "BOOT_ENV_WRITE"
+    ]
+  },
+  "boot.set_scrub_interval": {
+    "accepts": [
+      {
+        "_name_": "interval",
+        "_required_": true,
+        "type": "integer"
+      }
+    ],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "integer"
+      }
+    ],
+    "roles": [
+      "BOOT_ENV_WRITE"
+    ]
+  }
+}

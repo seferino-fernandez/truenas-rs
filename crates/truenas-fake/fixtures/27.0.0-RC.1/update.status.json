@@ -1,0 +1,13 @@
+{
+  "code": "NORMAL",
+  "error": null,
+  "status": {
+    "current_version": {
+      "matches_profile": true,
+      "profile": "EARLY_ADOPTER",
+      "train": "TrueNAS-27-RC"
+    },
+    "new_version": null
+  },
+  "update_download_progress": null
+}

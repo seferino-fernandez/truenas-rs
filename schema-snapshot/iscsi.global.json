@@ -1,0 +1,516 @@
+{
+  "iscsi.global.alua_enabled": {
+    "accepts": [],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "boolean"
+      }
+    ],
+    "roles": [
+      "READONLY_ADMIN",
+      "SHARING_ADMIN",
+      "SHARING_ISCSI_GLOBAL_READ",
+      "SHARING_ISCSI_GLOBAL_WRITE",
+      "SHARING_ISCSI_READ",
+      "SHARING_ISCSI_WRITE",
+      "SHARING_READ",
+      "SHARING_WRITE"
+    ]
+  },
+  "iscsi.global.client_count": {
+    "accepts": [],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "integer"
+      }
+    ],
+    "roles": [
+      "READONLY_ADMIN",
+      "SHARING_ADMIN",
+      "SHARING_ISCSI_GLOBAL_READ",
+      "SHARING_ISCSI_GLOBAL_WRITE",
+      "SHARING_ISCSI_READ",
+      "SHARING_ISCSI_WRITE",
+      "SHARING_READ",
+      "SHARING_WRITE"
+    ]
+  },
+  "iscsi.global.config": {
+    "accepts": [],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "object",
+        "properties": {
+          "alua": {
+            "_name_": "alua",
+            "_required_": true,
+            "type": "boolean"
+          },
+          "basename": {
+            "_name_": "basename",
+            "_required_": true,
+            "type": "string"
+          },
+          "id": {
+            "_name_": "id",
+            "_required_": true,
+            "type": "integer"
+          },
+          "iser": {
+            "_name_": "iser",
+            "_required_": true,
+            "type": "boolean"
+          },
+          "isns_servers": {
+            "_name_": "isns_servers",
+            "_required_": true,
+            "type": "array",
+            "items": [
+              {
+                "type": "string"
+              }
+            ]
+          },
+          "listen_port": {
+            "_name_": "listen_port",
+            "_required_": false,
+            "type": "integer"
+          },
+          "pool_avail_threshold": {
+            "_name_": "pool_avail_threshold",
+            "_required_": false,
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "alua",
+          "basename",
+          "id",
+          "iser",
+          "isns_servers"
+        ],
+        "additionalProperties": false
+      }
+    ],
+    "roles": [
+      "READONLY_ADMIN",
+      "SHARING_ADMIN",
+      "SHARING_ISCSI_GLOBAL_READ",
+      "SHARING_ISCSI_GLOBAL_WRITE",
+      "SHARING_ISCSI_READ",
+      "SHARING_ISCSI_WRITE",
+      "SHARING_READ",
+      "SHARING_WRITE"
+    ]
+  },
+  "iscsi.global.iser_enabled": {
+    "accepts": [],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "boolean"
+      }
+    ],
+    "roles": [
+      "READONLY_ADMIN",
+      "SHARING_ADMIN",
+      "SHARING_ISCSI_GLOBAL_READ",
+      "SHARING_ISCSI_GLOBAL_WRITE",
+      "SHARING_ISCSI_READ",
+      "SHARING_ISCSI_WRITE",
+      "SHARING_READ",
+      "SHARING_WRITE"
+    ]
+  },
+  "iscsi.global.sessions": {
+    "accepts": [
+      {
+        "_name_": "query_filters",
+        "_required_": false,
+        "type": "array",
+        "items": [
+          {}
+        ]
+      },
+      {
+        "_name_": "query_options",
+        "_required_": false,
+        "type": "object",
+        "properties": {
+          "count": {
+            "_name_": "count",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "extra": {
+            "_name_": "extra",
+            "_required_": false,
+            "type": "object"
+          },
+          "force_sql_filters": {
+            "_name_": "force_sql_filters",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "get": {
+            "_name_": "get",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "limit": {
+            "_name_": "limit",
+            "_required_": false,
+            "type": "integer"
+          },
+          "offset": {
+            "_name_": "offset",
+            "_required_": false,
+            "type": "integer"
+          },
+          "order_by": {
+            "_name_": "order_by",
+            "_required_": false,
+            "type": "array",
+            "items": [
+              {
+                "type": "string"
+              }
+            ]
+          },
+          "select": {
+            "_name_": "select",
+            "_required_": false,
+            "type": "array",
+            "items": [
+              {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "array",
+                    "items": [
+                      {}
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "additionalProperties": false
+      }
+    ],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "array",
+        "items": [
+          {
+            "type": "object",
+            "properties": {
+              "data_digest": {
+                "_name_": "data_digest",
+                "_required_": true,
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "first_burst_length": {
+                "_name_": "first_burst_length",
+                "_required_": true,
+                "anyOf": [
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "header_digest": {
+                "_name_": "header_digest",
+                "_required_": true,
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "immediate_data": {
+                "_name_": "immediate_data",
+                "_required_": true,
+                "type": "boolean"
+              },
+              "initiator": {
+                "_name_": "initiator",
+                "_required_": true,
+                "type": "string"
+              },
+              "initiator_addr": {
+                "_name_": "initiator_addr",
+                "_required_": true,
+                "type": "string"
+              },
+              "initiator_alias": {
+                "_name_": "initiator_alias",
+                "_required_": true,
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "iser": {
+                "_name_": "iser",
+                "_required_": true,
+                "type": "boolean"
+              },
+              "max_burst_length": {
+                "_name_": "max_burst_length",
+                "_required_": true,
+                "anyOf": [
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "max_data_segment_length": {
+                "_name_": "max_data_segment_length",
+                "_required_": true,
+                "anyOf": [
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "max_receive_data_segment_length": {
+                "_name_": "max_receive_data_segment_length",
+                "_required_": true,
+                "anyOf": [
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "max_xmit_data_segment_length": {
+                "_name_": "max_xmit_data_segment_length",
+                "_required_": true,
+                "anyOf": [
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "offload": {
+                "_name_": "offload",
+                "_required_": true,
+                "type": "boolean"
+              },
+              "target": {
+                "_name_": "target",
+                "_required_": true,
+                "type": "string"
+              },
+              "target_alias": {
+                "_name_": "target_alias",
+                "_required_": true,
+                "type": "string"
+              }
+            },
+            "required": [
+              "data_digest",
+              "first_burst_length",
+              "header_digest",
+              "immediate_data",
+              "initiator",
+              "initiator_addr",
+              "initiator_alias",
+              "iser",
+              "max_burst_length",
+              "max_data_segment_length",
+              "max_receive_data_segment_length",
+              "max_xmit_data_segment_length",
+              "offload",
+              "target",
+              "target_alias"
+            ],
+            "additionalProperties": false
+          }
+        ]
+      }
+    ],
+    "roles": [
+      "READONLY_ADMIN",
+      "SHARING_ADMIN",
+      "SHARING_ISCSI_GLOBAL_READ",
+      "SHARING_ISCSI_GLOBAL_WRITE",
+      "SHARING_ISCSI_READ",
+      "SHARING_ISCSI_WRITE",
+      "SHARING_READ",
+      "SHARING_WRITE"
+    ]
+  },
+  "iscsi.global.update": {
+    "accepts": [
+      {
+        "_name_": "iscsi_update",
+        "_required_": true,
+        "type": "object",
+        "properties": {
+          "alua": {
+            "_name_": "alua",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "basename": {
+            "_name_": "basename",
+            "_required_": false,
+            "type": "string"
+          },
+          "iser": {
+            "_name_": "iser",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "isns_servers": {
+            "_name_": "isns_servers",
+            "_required_": false,
+            "type": "array",
+            "items": [
+              {
+                "type": "string"
+              }
+            ]
+          },
+          "listen_port": {
+            "_name_": "listen_port",
+            "_required_": false,
+            "type": "integer"
+          },
+          "pool_avail_threshold": {
+            "_name_": "pool_avail_threshold",
+            "_required_": false,
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "additionalProperties": false
+      }
+    ],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "object",
+        "properties": {
+          "alua": {
+            "_name_": "alua",
+            "_required_": true,
+            "type": "boolean"
+          },
+          "basename": {
+            "_name_": "basename",
+            "_required_": true,
+            "type": "string"
+          },
+          "id": {
+            "_name_": "id",
+            "_required_": true,
+            "type": "integer"
+          },
+          "iser": {
+            "_name_": "iser",
+            "_required_": true,
+            "type": "boolean"
+          },
+          "isns_servers": {
+            "_name_": "isns_servers",
+            "_required_": true,
+            "type": "array",
+            "items": [
+              {
+                "type": "string"
+              }
+            ]
+          },
+          "listen_port": {
+            "_name_": "listen_port",
+            "_required_": false,
+            "type": "integer"
+          },
+          "pool_avail_threshold": {
+            "_name_": "pool_avail_threshold",
+            "_required_": false,
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "alua",
+          "basename",
+          "id",
+          "iser",
+          "isns_servers"
+        ],
+        "additionalProperties": false
+      }
+    ],
+    "roles": [
+      "SHARING_ADMIN",
+      "SHARING_ISCSI_GLOBAL_WRITE",
+      "SHARING_ISCSI_WRITE",
+      "SHARING_WRITE"
+    ]
+  }
+}

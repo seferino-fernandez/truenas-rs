@@ -1,0 +1,102 @@
+{
+  "replication.config.config": {
+    "accepts": [],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "object",
+        "properties": {
+          "id": {
+            "_name_": "id",
+            "_required_": true,
+            "type": "integer"
+          },
+          "max_parallel_replication_tasks": {
+            "_name_": "max_parallel_replication_tasks",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "max_parallel_replication_tasks"
+        ],
+        "additionalProperties": false
+      }
+    ],
+    "roles": [
+      "READONLY_ADMIN",
+      "REPLICATION_ADMIN",
+      "REPLICATION_TASK_CONFIG_READ",
+      "REPLICATION_TASK_CONFIG_WRITE",
+      "SHARING_ADMIN"
+    ]
+  },
+  "replication.config.update": {
+    "accepts": [
+      {
+        "_name_": "replication_config_update",
+        "_required_": true,
+        "type": "object",
+        "properties": {
+          "max_parallel_replication_tasks": {
+            "_name_": "max_parallel_replication_tasks",
+            "_required_": false,
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "additionalProperties": false
+      }
+    ],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "object",
+        "properties": {
+          "id": {
+            "_name_": "id",
+            "_required_": true,
+            "type": "integer"
+          },
+          "max_parallel_replication_tasks": {
+            "_name_": "max_parallel_replication_tasks",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "max_parallel_replication_tasks"
+        ],
+        "additionalProperties": false
+      }
+    ],
+    "roles": [
+      "REPLICATION_ADMIN",
+      "REPLICATION_TASK_CONFIG_WRITE"
+    ]
+  }
+}

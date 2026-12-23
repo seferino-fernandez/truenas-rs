@@ -1,0 +1,56 @@
+[package]
+name = "truenas-cli"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+homepage.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+description = "Unofficial terminal CLI for the TrueNAS API"
+readme = "README.md"
+keywords = ["cli", "api", "client", "terminal"]
+categories = ["command-line-utilities", "api-bindings"]
+
+[package.metadata.binstall]
+pkg-url = "{ repo }/releases/download/v{ version }/truenas-{ target }.{ archive-format }"
+bin-dir = "{ bin }{ binary-ext }"
+pkg-fmt = "tgz"
+
+[package.metadata.binstall.overrides.x86_64-pc-windows-msvc]
+pkg-fmt = "zip"
+
+[package.metadata.binstall.overrides.aarch64-pc-windows-msvc]
+pkg-fmt = "zip"
+
+[[bin]]
+name = "truenas"
+path = "src/main.rs"
+
+[dependencies]
+truenas-frontend.workspace = true
+truenas-core = { workspace = true }
+tokio.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+clap = { workspace = true }
+clap_complete = { workspace = true }
+clap-verbosity-flag = { workspace = true }
+comfy-table.workspace = true
+anstream.workspace = true
+
+[dev-dependencies]
+anyhow.workspace = true
+truenas-frontend = { workspace = true, features = ["test-env"] }
+truenas-core = { workspace = true, features = ["test-class-override"] }
+assert_cmd.workspace = true
+aws-lc-rs.workspace = true
+predicates.workspace = true
+insta.workspace = true
+tempfile.workspace = true
+truenas-fake = { path = "../truenas-fake" }
+
+[target."cfg(unix)".dev-dependencies]
+rustix-openpty = "0.2.0"
+
+[lints]
+workspace = true

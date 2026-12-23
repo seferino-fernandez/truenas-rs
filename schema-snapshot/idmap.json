@@ -1,0 +1,15 @@
+{
+  "idmap.clear_idmap_cache": {
+    "accepts": [],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "null"
+      }
+    ],
+    "roles": [
+      "DIRECTORY_SERVICE_WRITE"
+    ]
+  }
+}

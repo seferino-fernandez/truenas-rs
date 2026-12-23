@@ -1,0 +1,778 @@
+{
+  "ssh.bindiface_choices": {
+    "accepts": [],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "object",
+        "additionalProperties": {
+          "type": "string"
+        }
+      }
+    ],
+    "roles": [
+      "NETWORK_INTERFACE_READ",
+      "NETWORK_INTERFACE_WRITE",
+      "READONLY_ADMIN",
+      "SHARING_ADMIN",
+      "SSH_READ",
+      "SSH_WRITE"
+    ]
+  },
+  "ssh.config": {
+    "accepts": [],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "object",
+        "properties": {
+          "bindiface": {
+            "_name_": "bindiface",
+            "_required_": true,
+            "type": "array",
+            "items": [
+              {
+                "type": "string"
+              }
+            ]
+          },
+          "compression": {
+            "_name_": "compression",
+            "_required_": true,
+            "type": "boolean"
+          },
+          "host_dsa_key": {
+            "_name_": "host_dsa_key",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "host_dsa_key_cert_pub": {
+            "_name_": "host_dsa_key_cert_pub",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "host_dsa_key_pub": {
+            "_name_": "host_dsa_key_pub",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "host_ecdsa_key": {
+            "_name_": "host_ecdsa_key",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "host_ecdsa_key_cert_pub": {
+            "_name_": "host_ecdsa_key_cert_pub",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "host_ecdsa_key_pub": {
+            "_name_": "host_ecdsa_key_pub",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "host_ed25519_key": {
+            "_name_": "host_ed25519_key",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "host_ed25519_key_cert_pub": {
+            "_name_": "host_ed25519_key_cert_pub",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "host_ed25519_key_pub": {
+            "_name_": "host_ed25519_key_pub",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "host_key": {
+            "_name_": "host_key",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "host_key_pub": {
+            "_name_": "host_key_pub",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "host_rsa_key": {
+            "_name_": "host_rsa_key",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "host_rsa_key_cert_pub": {
+            "_name_": "host_rsa_key_cert_pub",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "host_rsa_key_pub": {
+            "_name_": "host_rsa_key_pub",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "id": {
+            "_name_": "id",
+            "_required_": true,
+            "type": "integer"
+          },
+          "kerberosauth": {
+            "_name_": "kerberosauth",
+            "_required_": true,
+            "type": "boolean"
+          },
+          "options": {
+            "_name_": "options",
+            "_required_": true,
+            "type": "string"
+          },
+          "password_login_groups": {
+            "_name_": "password_login_groups",
+            "_required_": true,
+            "type": "array",
+            "items": [
+              {
+                "type": "string"
+              }
+            ]
+          },
+          "passwordauth": {
+            "_name_": "passwordauth",
+            "_required_": true,
+            "type": "boolean"
+          },
+          "privatekey": {
+            "_name_": "privatekey",
+            "_required_": true,
+            "type": "string"
+          },
+          "sftp_log_facility": {
+            "_name_": "sftp_log_facility",
+            "_required_": true,
+            "type": "string",
+            "enum": [
+              "",
+              "DAEMON",
+              "USER",
+              "AUTH",
+              "LOCAL0",
+              "LOCAL1",
+              "LOCAL2",
+              "LOCAL3",
+              "LOCAL4",
+              "LOCAL5",
+              "LOCAL6",
+              "LOCAL7"
+            ]
+          },
+          "sftp_log_level": {
+            "_name_": "sftp_log_level",
+            "_required_": true,
+            "type": "string",
+            "enum": [
+              "",
+              "QUIET",
+              "FATAL",
+              "ERROR",
+              "INFO",
+              "VERBOSE",
+              "DEBUG",
+              "DEBUG2",
+              "DEBUG3"
+            ]
+          },
+          "tcpfwd": {
+            "_name_": "tcpfwd",
+            "_required_": true,
+            "type": "boolean"
+          },
+          "tcpport": {
+            "_name_": "tcpport",
+            "_required_": true,
+            "type": "integer"
+          },
+          "weak_ciphers": {
+            "_name_": "weak_ciphers",
+            "_required_": true,
+            "type": "array",
+            "items": [
+              {
+                "type": "string",
+                "enum": [
+                  "AES128-CBC",
+                  "NONE"
+                ]
+              }
+            ]
+          }
+        },
+        "required": [
+          "bindiface",
+          "compression",
+          "host_dsa_key",
+          "host_dsa_key_cert_pub",
+          "host_dsa_key_pub",
+          "host_ecdsa_key",
+          "host_ecdsa_key_cert_pub",
+          "host_ecdsa_key_pub",
+          "host_ed25519_key",
+          "host_ed25519_key_cert_pub",
+          "host_ed25519_key_pub",
+          "host_key",
+          "host_key_pub",
+          "host_rsa_key",
+          "host_rsa_key_cert_pub",
+          "host_rsa_key_pub",
+          "id",
+          "kerberosauth",
+          "options",
+          "password_login_groups",
+          "passwordauth",
+          "privatekey",
+          "sftp_log_facility",
+          "sftp_log_level",
+          "tcpfwd",
+          "tcpport",
+          "weak_ciphers"
+        ],
+        "additionalProperties": false
+      }
+    ],
+    "roles": [
+      "READONLY_ADMIN",
+      "SHARING_ADMIN",
+      "SSH_READ",
+      "SSH_WRITE"
+    ]
+  },
+  "ssh.update": {
+    "accepts": [
+      {
+        "_name_": "data",
+        "_required_": true,
+        "type": "object",
+        "properties": {
+          "bindiface": {
+            "_name_": "bindiface",
+            "_required_": false,
+            "type": "array",
+            "items": [
+              {
+                "type": "string"
+              }
+            ]
+          },
+          "compression": {
+            "_name_": "compression",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "kerberosauth": {
+            "_name_": "kerberosauth",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "options": {
+            "_name_": "options",
+            "_required_": false,
+            "type": "string"
+          },
+          "password_login_groups": {
+            "_name_": "password_login_groups",
+            "_required_": false,
+            "type": "array",
+            "items": [
+              {
+                "type": "string"
+              }
+            ]
+          },
+          "passwordauth": {
+            "_name_": "passwordauth",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "sftp_log_facility": {
+            "_name_": "sftp_log_facility",
+            "_required_": false,
+            "type": "string",
+            "enum": [
+              "",
+              "DAEMON",
+              "USER",
+              "AUTH",
+              "LOCAL0",
+              "LOCAL1",
+              "LOCAL2",
+              "LOCAL3",
+              "LOCAL4",
+              "LOCAL5",
+              "LOCAL6",
+              "LOCAL7"
+            ]
+          },
+          "sftp_log_level": {
+            "_name_": "sftp_log_level",
+            "_required_": false,
+            "type": "string",
+            "enum": [
+              "",
+              "QUIET",
+              "FATAL",
+              "ERROR",
+              "INFO",
+              "VERBOSE",
+              "DEBUG",
+              "DEBUG2",
+              "DEBUG3"
+            ]
+          },
+          "tcpfwd": {
+            "_name_": "tcpfwd",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "tcpport": {
+            "_name_": "tcpport",
+            "_required_": false,
+            "type": "integer"
+          },
+          "weak_ciphers": {
+            "_name_": "weak_ciphers",
+            "_required_": false,
+            "type": "array",
+            "items": [
+              {
+                "type": "string",
+                "enum": [
+                  "AES128-CBC",
+                  "NONE"
+                ]
+              }
+            ]
+          }
+        },
+        "additionalProperties": false
+      }
+    ],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "object",
+        "properties": {
+          "bindiface": {
+            "_name_": "bindiface",
+            "_required_": true,
+            "type": "array",
+            "items": [
+              {
+                "type": "string"
+              }
+            ]
+          },
+          "compression": {
+            "_name_": "compression",
+            "_required_": true,
+            "type": "boolean"
+          },
+          "host_dsa_key": {
+            "_name_": "host_dsa_key",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "host_dsa_key_cert_pub": {
+            "_name_": "host_dsa_key_cert_pub",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "host_dsa_key_pub": {
+            "_name_": "host_dsa_key_pub",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "host_ecdsa_key": {
+            "_name_": "host_ecdsa_key",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "host_ecdsa_key_cert_pub": {
+            "_name_": "host_ecdsa_key_cert_pub",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "host_ecdsa_key_pub": {
+            "_name_": "host_ecdsa_key_pub",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "host_ed25519_key": {
+            "_name_": "host_ed25519_key",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "host_ed25519_key_cert_pub": {
+            "_name_": "host_ed25519_key_cert_pub",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "host_ed25519_key_pub": {
+            "_name_": "host_ed25519_key_pub",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "host_key": {
+            "_name_": "host_key",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "host_key_pub": {
+            "_name_": "host_key_pub",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "host_rsa_key": {
+            "_name_": "host_rsa_key",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "host_rsa_key_cert_pub": {
+            "_name_": "host_rsa_key_cert_pub",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "host_rsa_key_pub": {
+            "_name_": "host_rsa_key_pub",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "id": {
+            "_name_": "id",
+            "_required_": true,
+            "type": "integer"
+          },
+          "kerberosauth": {
+            "_name_": "kerberosauth",
+            "_required_": true,
+            "type": "boolean"
+          },
+          "options": {
+            "_name_": "options",
+            "_required_": true,
+            "type": "string"
+          },
+          "password_login_groups": {
+            "_name_": "password_login_groups",
+            "_required_": true,
+            "type": "array",
+            "items": [
+              {
+                "type": "string"
+              }
+            ]
+          },
+          "passwordauth": {
+            "_name_": "passwordauth",
+            "_required_": true,
+            "type": "boolean"
+          },
+          "privatekey": {
+            "_name_": "privatekey",
+            "_required_": true,
+            "type": "string"
+          },
+          "sftp_log_facility": {
+            "_name_": "sftp_log_facility",
+            "_required_": true,
+            "type": "string",
+            "enum": [
+              "",
+              "DAEMON",
+              "USER",
+              "AUTH",
+              "LOCAL0",
+              "LOCAL1",
+              "LOCAL2",
+              "LOCAL3",
+              "LOCAL4",
+              "LOCAL5",
+              "LOCAL6",
+              "LOCAL7"
+            ]
+          },
+          "sftp_log_level": {
+            "_name_": "sftp_log_level",
+            "_required_": true,
+            "type": "string",
+            "enum": [
+              "",
+              "QUIET",
+              "FATAL",
+              "ERROR",
+              "INFO",
+              "VERBOSE",
+              "DEBUG",
+              "DEBUG2",
+              "DEBUG3"
+            ]
+          },
+          "tcpfwd": {
+            "_name_": "tcpfwd",
+            "_required_": true,
+            "type": "boolean"
+          },
+          "tcpport": {
+            "_name_": "tcpport",
+            "_required_": true,
+            "type": "integer"
+          },
+          "weak_ciphers": {
+            "_name_": "weak_ciphers",
+            "_required_": true,
+            "type": "array",
+            "items": [
+              {
+                "type": "string",
+                "enum": [
+                  "AES128-CBC",
+                  "NONE"
+                ]
+              }
+            ]
+          }
+        },
+        "required": [
+          "bindiface",
+          "compression",
+          "host_dsa_key",
+          "host_dsa_key_cert_pub",
+          "host_dsa_key_pub",
+          "host_ecdsa_key",
+          "host_ecdsa_key_cert_pub",
+          "host_ecdsa_key_pub",
+          "host_ed25519_key",
+          "host_ed25519_key_cert_pub",
+          "host_ed25519_key_pub",
+          "host_key",
+          "host_key_pub",
+          "host_rsa_key",
+          "host_rsa_key_cert_pub",
+          "host_rsa_key_pub",
+          "id",
+          "kerberosauth",
+          "options",
+          "password_login_groups",
+          "passwordauth",
+          "privatekey",
+          "sftp_log_facility",
+          "sftp_log_level",
+          "tcpfwd",
+          "tcpport",
+          "weak_ciphers"
+        ],
+        "additionalProperties": false
+      }
+    ],
+    "roles": [
+      "SSH_WRITE"
+    ]
+  }
+}

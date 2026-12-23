@@ -1,0 +1,40 @@
+---
+source: crates/truenas-mcp/src/tools/server/tests.rs
+expression: "serde_json::to_string_pretty(tool).unwrap()"
+---
+{
+  "name": "truenas_create_snapshot",
+  "title": "Create a snapshot",
+  "description": "Create a named snapshot and return its current properties. Use dry_run to preview the call. (write)",
+  "inputSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "additionalProperties": false,
+    "properties": {
+      "dataset": {
+        "description": "Dataset to snapshot.",
+        "type": "string"
+      },
+      "dry_run": {
+        "default": false,
+        "type": "boolean"
+      },
+      "name": {
+        "description": "Name of the new snapshot.",
+        "type": "string"
+      }
+    },
+    "required": [
+      "dataset",
+      "name"
+    ],
+    "title": "NewSnapshot",
+    "type": "object"
+  },
+  "annotations": {
+    "title": "Create a snapshot",
+    "readOnlyHint": false,
+    "destructiveHint": false,
+    "idempotentHint": false,
+    "openWorldHint": false
+  }
+}

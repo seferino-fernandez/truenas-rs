@@ -1,0 +1,503 @@
+{
+  "ups.config": {
+    "accepts": [],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "object",
+        "properties": {
+          "complete_identifier": {
+            "_name_": "complete_identifier",
+            "_required_": true,
+            "type": "string"
+          },
+          "description": {
+            "_name_": "description",
+            "_required_": true,
+            "type": "string"
+          },
+          "driver": {
+            "_name_": "driver",
+            "_required_": true,
+            "type": "string"
+          },
+          "extrausers": {
+            "_name_": "extrausers",
+            "_required_": true,
+            "type": "string"
+          },
+          "hostsync": {
+            "_name_": "hostsync",
+            "_required_": true,
+            "type": "integer"
+          },
+          "id": {
+            "_name_": "id",
+            "_required_": true,
+            "type": "integer"
+          },
+          "identifier": {
+            "_name_": "identifier",
+            "_required_": true,
+            "type": "string"
+          },
+          "mode": {
+            "_name_": "mode",
+            "_required_": true,
+            "type": "string",
+            "enum": [
+              "MASTER",
+              "SLAVE"
+            ]
+          },
+          "monpwd": {
+            "_name_": "monpwd",
+            "_required_": true,
+            "type": "string"
+          },
+          "monuser": {
+            "_name_": "monuser",
+            "_required_": true,
+            "type": "string"
+          },
+          "nocommwarntime": {
+            "_name_": "nocommwarntime",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "options": {
+            "_name_": "options",
+            "_required_": true,
+            "type": "string"
+          },
+          "optionsupsd": {
+            "_name_": "optionsupsd",
+            "_required_": true,
+            "type": "string"
+          },
+          "port": {
+            "_name_": "port",
+            "_required_": true,
+            "type": "string"
+          },
+          "powerdown": {
+            "_name_": "powerdown",
+            "_required_": true,
+            "type": "boolean"
+          },
+          "remotehost": {
+            "_name_": "remotehost",
+            "_required_": true,
+            "type": "string"
+          },
+          "remoteport": {
+            "_name_": "remoteport",
+            "_required_": true,
+            "type": "integer"
+          },
+          "rmonitor": {
+            "_name_": "rmonitor",
+            "_required_": true,
+            "type": "boolean"
+          },
+          "shutdown": {
+            "_name_": "shutdown",
+            "_required_": true,
+            "type": "string",
+            "enum": [
+              "LOWBATT",
+              "BATT"
+            ]
+          },
+          "shutdowncmd": {
+            "_name_": "shutdowncmd",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "shutdowntimer": {
+            "_name_": "shutdowntimer",
+            "_required_": true,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "complete_identifier",
+          "description",
+          "driver",
+          "extrausers",
+          "hostsync",
+          "id",
+          "identifier",
+          "mode",
+          "monpwd",
+          "monuser",
+          "nocommwarntime",
+          "options",
+          "optionsupsd",
+          "port",
+          "powerdown",
+          "remotehost",
+          "remoteport",
+          "rmonitor",
+          "shutdown",
+          "shutdowncmd",
+          "shutdowntimer"
+        ],
+        "additionalProperties": false
+      }
+    ],
+    "roles": [
+      "READONLY_ADMIN",
+      "SHARING_ADMIN",
+      "SYSTEM_GENERAL_READ",
+      "SYSTEM_GENERAL_WRITE"
+    ]
+  },
+  "ups.driver_choices": {
+    "accepts": [],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "object",
+        "additionalProperties": {
+          "type": "string"
+        }
+      }
+    ],
+    "roles": [
+      "READONLY_ADMIN",
+      "SHARING_ADMIN",
+      "SYSTEM_GENERAL_READ",
+      "SYSTEM_GENERAL_WRITE"
+    ]
+  },
+  "ups.port_choices": {
+    "accepts": [],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "array",
+        "items": [
+          {
+            "type": "string"
+          }
+        ]
+      }
+    ],
+    "roles": [
+      "READONLY_ADMIN",
+      "SHARING_ADMIN",
+      "SYSTEM_GENERAL_READ",
+      "SYSTEM_GENERAL_WRITE"
+    ]
+  },
+  "ups.update": {
+    "accepts": [
+      {
+        "_name_": "ups_update",
+        "_required_": true,
+        "type": "object",
+        "properties": {
+          "description": {
+            "_name_": "description",
+            "_required_": false,
+            "type": "string"
+          },
+          "driver": {
+            "_name_": "driver",
+            "_required_": false,
+            "type": "string"
+          },
+          "extrausers": {
+            "_name_": "extrausers",
+            "_required_": false,
+            "type": "string"
+          },
+          "hostsync": {
+            "_name_": "hostsync",
+            "_required_": false,
+            "type": "integer"
+          },
+          "identifier": {
+            "_name_": "identifier",
+            "_required_": false,
+            "type": "string"
+          },
+          "mode": {
+            "_name_": "mode",
+            "_required_": false,
+            "type": "string",
+            "enum": [
+              "MASTER",
+              "SLAVE"
+            ]
+          },
+          "monpwd": {
+            "_name_": "monpwd",
+            "_required_": false,
+            "type": "string"
+          },
+          "monuser": {
+            "_name_": "monuser",
+            "_required_": false,
+            "type": "string"
+          },
+          "nocommwarntime": {
+            "_name_": "nocommwarntime",
+            "_required_": false,
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "options": {
+            "_name_": "options",
+            "_required_": false,
+            "type": "string"
+          },
+          "optionsupsd": {
+            "_name_": "optionsupsd",
+            "_required_": false,
+            "type": "string"
+          },
+          "port": {
+            "_name_": "port",
+            "_required_": false,
+            "type": "string"
+          },
+          "powerdown": {
+            "_name_": "powerdown",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "remotehost": {
+            "_name_": "remotehost",
+            "_required_": false,
+            "type": "string"
+          },
+          "remoteport": {
+            "_name_": "remoteport",
+            "_required_": false,
+            "type": "integer"
+          },
+          "rmonitor": {
+            "_name_": "rmonitor",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "shutdown": {
+            "_name_": "shutdown",
+            "_required_": false,
+            "type": "string",
+            "enum": [
+              "LOWBATT",
+              "BATT"
+            ]
+          },
+          "shutdowncmd": {
+            "_name_": "shutdowncmd",
+            "_required_": false,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "shutdowntimer": {
+            "_name_": "shutdowntimer",
+            "_required_": false,
+            "type": "integer"
+          }
+        },
+        "additionalProperties": false
+      }
+    ],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "object",
+        "properties": {
+          "complete_identifier": {
+            "_name_": "complete_identifier",
+            "_required_": true,
+            "type": "string"
+          },
+          "description": {
+            "_name_": "description",
+            "_required_": true,
+            "type": "string"
+          },
+          "driver": {
+            "_name_": "driver",
+            "_required_": true,
+            "type": "string"
+          },
+          "extrausers": {
+            "_name_": "extrausers",
+            "_required_": true,
+            "type": "string"
+          },
+          "hostsync": {
+            "_name_": "hostsync",
+            "_required_": true,
+            "type": "integer"
+          },
+          "id": {
+            "_name_": "id",
+            "_required_": true,
+            "type": "integer"
+          },
+          "identifier": {
+            "_name_": "identifier",
+            "_required_": true,
+            "type": "string"
+          },
+          "mode": {
+            "_name_": "mode",
+            "_required_": true,
+            "type": "string",
+            "enum": [
+              "MASTER",
+              "SLAVE"
+            ]
+          },
+          "monpwd": {
+            "_name_": "monpwd",
+            "_required_": true,
+            "type": "string"
+          },
+          "monuser": {
+            "_name_": "monuser",
+            "_required_": true,
+            "type": "string"
+          },
+          "nocommwarntime": {
+            "_name_": "nocommwarntime",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "options": {
+            "_name_": "options",
+            "_required_": true,
+            "type": "string"
+          },
+          "optionsupsd": {
+            "_name_": "optionsupsd",
+            "_required_": true,
+            "type": "string"
+          },
+          "port": {
+            "_name_": "port",
+            "_required_": true,
+            "type": "string"
+          },
+          "powerdown": {
+            "_name_": "powerdown",
+            "_required_": true,
+            "type": "boolean"
+          },
+          "remotehost": {
+            "_name_": "remotehost",
+            "_required_": true,
+            "type": "string"
+          },
+          "remoteport": {
+            "_name_": "remoteport",
+            "_required_": true,
+            "type": "integer"
+          },
+          "rmonitor": {
+            "_name_": "rmonitor",
+            "_required_": true,
+            "type": "boolean"
+          },
+          "shutdown": {
+            "_name_": "shutdown",
+            "_required_": true,
+            "type": "string",
+            "enum": [
+              "LOWBATT",
+              "BATT"
+            ]
+          },
+          "shutdowncmd": {
+            "_name_": "shutdowncmd",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "shutdowntimer": {
+            "_name_": "shutdowntimer",
+            "_required_": true,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "complete_identifier",
+          "description",
+          "driver",
+          "extrausers",
+          "hostsync",
+          "id",
+          "identifier",
+          "mode",
+          "monpwd",
+          "monuser",
+          "nocommwarntime",
+          "options",
+          "optionsupsd",
+          "port",
+          "powerdown",
+          "remotehost",
+          "remoteport",
+          "rmonitor",
+          "shutdown",
+          "shutdowncmd",
+          "shutdowntimer"
+        ],
+        "additionalProperties": false
+      }
+    ],
+    "roles": [
+      "SYSTEM_GENERAL_WRITE"
+    ]
+  }
+}

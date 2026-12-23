@@ -1,0 +1,185 @@
+[
+  {
+    "active_workloads": {
+      "container_details": [
+        {
+          "id": "b3c9b1b0c6c49856d7f3508678ff0cc8aa73dd1e3539004c4f5a186320f9551b",
+          "image": "ghcr.io/corentinth/it-tools:2024.10.22-7ca5933@sha256:8b8128748339583ca951af03dfe02a9a4d7363f61a216226fc28030731a5a61f",
+          "port_config": [],
+          "service_name": "web",
+          "state": "running",
+          "volume_mounts": []
+        }
+      ],
+      "containers": 1,
+      "images": [
+        "ghcr.io/corentinth/it-tools:2024.10.22-7ca5933@sha256:8b8128748339583ca951af03dfe02a9a4d7363f61a216226fc28030731a5a61f"
+      ],
+      "networks": [
+        {
+          "Attachable": false,
+          "ConfigFrom": {
+            "Network": ""
+          },
+          "ConfigOnly": false,
+          "Containers": {},
+          "Created": "2026-11-20T23:44:05.573449479-08:00",
+          "Driver": "bridge",
+          "EnableIPv4": true,
+          "EnableIPv6": true,
+          "IPAM": {
+            "Config": [
+              {
+                "Gateway": "172.16.2.1",
+                "Subnet": "172.16.2.0/24"
+              },
+              {
+                "Gateway": "fdd0:0:0:2::1",
+                "Subnet": "fdd0:0:0:2::/64"
+              }
+            ],
+            "Driver": "default",
+            "Options": null
+          },
+          "Id": "7c6e7f054b2313c1a16196e59240c563ea303415c0e3d7b049d7415920d88a84",
+          "Ingress": false,
+          "Internal": false,
+          "Labels": {
+            "com.docker.compose.config-hash": "20fc841542500fa3a659c3f8da17a92c7906828a5dc5e35bc57171ff7d56d897",
+            "com.docker.compose.network": "default",
+            "com.docker.compose.project": "ix-rs25-custom",
+            "com.docker.compose.version": "2.38.1"
+          },
+          "Name": "ix-rs25-custom_default",
+          "Options": {
+            "com.docker.network.enable_ipv6": "true"
+          },
+          "Scope": "local"
+        }
+      ],
+      "used_host_ips": [],
+      "used_ports": [],
+      "volumes": []
+    },
+    "custom_app": true,
+    "human_version": "1.0.0_custom",
+    "id": "rs25-custom",
+    "image_updates_available": false,
+    "latest_version": null,
+    "metadata": {
+      "app_version": "custom",
+      "capabilities": [],
+      "description": "[recorded text]",
+      "home": "",
+      "host_mounts": [],
+      "maintainers": [],
+      "name": "[recorded text]",
+      "run_as_context": [],
+      "sources": [],
+      "title": "[recorded text]",
+      "train": "stable",
+      "version": "1.0.0"
+    },
+    "migrated": false,
+    "name": "rs25-custom",
+    "notes": null,
+    "portals": {},
+    "state": "RUNNING",
+    "upgrade_available": false,
+    "version": "1.0.0"
+  },
+  {
+    "active_workloads": {
+      "container_details": [],
+      "containers": 0,
+      "images": [],
+      "networks": [],
+      "used_host_ips": [],
+      "used_ports": [],
+      "volumes": []
+    },
+    "custom_app": false,
+    "human_version": "2024.10.22-7ca5933_1.1.14",
+    "id": "rs25-it-tools",
+    "image_updates_available": false,
+    "latest_version": "1.1.14",
+    "metadata": {
+      "app_version": "2024.10.22-7ca5933",
+      "capabilities": [
+        {
+          "description": "[recorded text]",
+          "name": "[recorded text]"
+        },
+        {
+          "description": "[recorded text]",
+          "name": "[recorded text]"
+        },
+        {
+          "description": "[recorded text]",
+          "name": "[recorded text]"
+        },
+        {
+          "description": "[recorded text]",
+          "name": "[recorded text]"
+        },
+        {
+          "description": "[recorded text]",
+          "name": "[recorded text]"
+        },
+        {
+          "description": "[recorded text]",
+          "name": "[recorded text]"
+        }
+      ],
+      "categories": [
+        "productivity"
+      ],
+      "changelog_url": "https://github.com/CorentinTh/it-tools/blob/main/CHANGELOG.md",
+      "date_added": "2025-01-24",
+      "description": "[recorded text]",
+      "home": "https://it-tools.tech",
+      "host_mounts": [],
+      "icon": "https://media.sys.truenas.net/apps/it-tools/icons/icon.svg",
+      "keywords": [
+        "tools"
+      ],
+      "last_update": "2026-11-18 09:27:01",
+      "lib_version": "2.3.20",
+      "lib_version_hash": "cb54aeb50c3d06a90e5d9e80a852317db8336b4c68456aaaa6ce61fc2f8ed1dd",
+      "maintainers": [
+        {
+          "email": "[recorded text]",
+          "name": "[recorded text]",
+          "url": "https://www.truenas.com/"
+        }
+      ],
+      "name": "[recorded text]",
+      "run_as_context": [
+        {
+          "description": "[recorded text]",
+          "gid": 0,
+          "group_name": "[recorded text]",
+          "uid": 0,
+          "user_name": "[recorded text]"
+        }
+      ],
+      "screenshots": [],
+      "sources": [
+        "https://apps.truenas.com/catalog/it-tools_community/",
+        "https://github.com/CorentinTh/it-tools/"
+      ],
+      "title": "[recorded text]",
+      "train": "community",
+      "version": "1.1.14"
+    },
+    "migrated": false,
+    "name": "rs25-it-tools",
+    "notes": "[recorded text]",
+    "portals": {
+      "Web UI": "http://10.0.2.15:30063/"
+    },
+    "state": "STOPPED",
+    "upgrade_available": false,
+    "version": "1.1.14"
+  }
+]

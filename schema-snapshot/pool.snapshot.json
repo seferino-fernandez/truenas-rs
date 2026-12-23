@@ -1,0 +1,1224 @@
+{
+  "pool.snapshot.clone": {
+    "accepts": [
+      {
+        "_name_": "data",
+        "_required_": true,
+        "type": "object",
+        "properties": {
+          "dataset_dst": {
+            "_name_": "dataset_dst",
+            "_required_": true,
+            "type": "string"
+          },
+          "dataset_properties": {
+            "_name_": "dataset_properties",
+            "_required_": false,
+            "type": "object"
+          },
+          "snapshot": {
+            "_name_": "snapshot",
+            "_required_": true,
+            "type": "string"
+          }
+        },
+        "required": [
+          "dataset_dst",
+          "snapshot"
+        ],
+        "additionalProperties": false
+      }
+    ],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "boolean",
+        "enum": [
+          true
+        ],
+        "const": true
+      }
+    ],
+    "roles": [
+      "DATASET_WRITE",
+      "REPLICATION_ADMIN",
+      "SHARING_ADMIN",
+      "SNAPSHOT_WRITE"
+    ]
+  },
+  "pool.snapshot.create": {
+    "accepts": [
+      {
+        "_name_": "data",
+        "_required_": true,
+        "anyOf": [
+          {
+            "type": "object",
+            "properties": {
+              "dataset": {
+                "_name_": "dataset",
+                "_required_": true,
+                "type": "string"
+              },
+              "exclude": {
+                "_name_": "exclude",
+                "_required_": false,
+                "type": "array",
+                "items": [
+                  {
+                    "type": "string"
+                  }
+                ]
+              },
+              "name": {
+                "_name_": "name",
+                "_required_": true,
+                "type": "string"
+              },
+              "properties": {
+                "_name_": "properties",
+                "_required_": false,
+                "type": "object"
+              },
+              "recursive": {
+                "_name_": "recursive",
+                "_required_": false,
+                "type": "boolean"
+              },
+              "vmware_sync": {
+                "_name_": "vmware_sync",
+                "_required_": false,
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "dataset",
+              "name"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "dataset": {
+                "_name_": "dataset",
+                "_required_": true,
+                "type": "string"
+              },
+              "exclude": {
+                "_name_": "exclude",
+                "_required_": false,
+                "type": "array",
+                "items": [
+                  {
+                    "type": "string"
+                  }
+                ]
+              },
+              "naming_schema": {
+                "_name_": "naming_schema",
+                "_required_": true,
+                "type": "string"
+              },
+              "properties": {
+                "_name_": "properties",
+                "_required_": false,
+                "type": "object"
+              },
+              "recursive": {
+                "_name_": "recursive",
+                "_required_": false,
+                "type": "boolean"
+              },
+              "vmware_sync": {
+                "_name_": "vmware_sync",
+                "_required_": false,
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "dataset",
+              "naming_schema"
+            ],
+            "additionalProperties": false
+          }
+        ]
+      }
+    ],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "object",
+        "properties": {
+          "createtxg": {
+            "_name_": "createtxg",
+            "_required_": true,
+            "type": "string"
+          },
+          "dataset": {
+            "_name_": "dataset",
+            "_required_": true,
+            "type": "string"
+          },
+          "id": {
+            "_name_": "id",
+            "_required_": true,
+            "type": "string"
+          },
+          "name": {
+            "_name_": "name",
+            "_required_": true,
+            "type": "string"
+          },
+          "pool": {
+            "_name_": "pool",
+            "_required_": true,
+            "type": "string"
+          },
+          "properties": {
+            "_name_": "properties",
+            "_required_": true,
+            "type": "object",
+            "additionalProperties": {
+              "type": "object",
+              "properties": {
+                "parsed": {
+                  "_name_": "parsed",
+                  "_required_": true
+                },
+                "rawvalue": {
+                  "_name_": "rawvalue",
+                  "_required_": true,
+                  "type": "string"
+                },
+                "source": {
+                  "_name_": "source",
+                  "_required_": true,
+                  "type": "string",
+                  "enum": [
+                    "NONE",
+                    "DEFAULT",
+                    "LOCAL",
+                    "TEMPORARY",
+                    "INHERITED",
+                    "RECEIVED"
+                  ]
+                },
+                "value": {
+                  "_name_": "value",
+                  "_required_": true,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "parsed",
+                "rawvalue",
+                "source",
+                "value"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "snapshot_name": {
+            "_name_": "snapshot_name",
+            "_required_": true,
+            "type": "string"
+          },
+          "type": {
+            "_name_": "type",
+            "_required_": true,
+            "type": "string",
+            "enum": [
+              "SNAPSHOT"
+            ],
+            "const": "SNAPSHOT"
+          }
+        },
+        "required": [
+          "createtxg",
+          "dataset",
+          "id",
+          "name",
+          "pool",
+          "properties",
+          "snapshot_name",
+          "type"
+        ],
+        "additionalProperties": false
+      }
+    ],
+    "roles": [
+      "REPLICATION_ADMIN",
+      "SNAPSHOT_WRITE"
+    ]
+  },
+  "pool.snapshot.delete": {
+    "accepts": [
+      {
+        "_name_": "id",
+        "_required_": true,
+        "type": "string"
+      },
+      {
+        "_name_": "options",
+        "_required_": false,
+        "type": "object",
+        "properties": {
+          "defer": {
+            "_name_": "defer",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "recursive": {
+            "_name_": "recursive",
+            "_required_": false,
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false
+      }
+    ],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "boolean",
+        "enum": [
+          true
+        ],
+        "const": true
+      }
+    ],
+    "roles": [
+      "SNAPSHOT_DELETE"
+    ]
+  },
+  "pool.snapshot.get_instance": {
+    "accepts": [
+      {
+        "_name_": "id",
+        "_required_": true,
+        "type": "string"
+      },
+      {
+        "_name_": "options",
+        "_required_": false,
+        "type": "object",
+        "properties": {
+          "count": {
+            "_name_": "count",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "extra": {
+            "_name_": "extra",
+            "_required_": false,
+            "type": "object"
+          },
+          "force_sql_filters": {
+            "_name_": "force_sql_filters",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "get": {
+            "_name_": "get",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "limit": {
+            "_name_": "limit",
+            "_required_": false,
+            "type": "integer"
+          },
+          "offset": {
+            "_name_": "offset",
+            "_required_": false,
+            "type": "integer"
+          },
+          "order_by": {
+            "_name_": "order_by",
+            "_required_": false,
+            "type": "array",
+            "items": [
+              {
+                "type": "string"
+              }
+            ]
+          },
+          "select": {
+            "_name_": "select",
+            "_required_": false,
+            "type": "array",
+            "items": [
+              {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "array",
+                    "items": [
+                      {}
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "additionalProperties": false
+      }
+    ],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "object",
+        "properties": {
+          "createtxg": {
+            "_name_": "createtxg",
+            "_required_": true,
+            "type": "string"
+          },
+          "dataset": {
+            "_name_": "dataset",
+            "_required_": true,
+            "type": "string"
+          },
+          "holds": {
+            "_name_": "holds",
+            "_required_": false,
+            "type": "object",
+            "properties": {
+              "truenas": {
+                "_name_": "truenas",
+                "_required_": false,
+                "type": "integer"
+              }
+            },
+            "additionalProperties": false
+          },
+          "id": {
+            "_name_": "id",
+            "_required_": true,
+            "type": "string"
+          },
+          "name": {
+            "_name_": "name",
+            "_required_": true,
+            "type": "string"
+          },
+          "pool": {
+            "_name_": "pool",
+            "_required_": true,
+            "type": "string"
+          },
+          "properties": {
+            "_name_": "properties",
+            "_required_": true,
+            "type": "object",
+            "additionalProperties": {
+              "type": "object",
+              "properties": {
+                "parsed": {
+                  "_name_": "parsed",
+                  "_required_": true
+                },
+                "rawvalue": {
+                  "_name_": "rawvalue",
+                  "_required_": true,
+                  "type": "string"
+                },
+                "source": {
+                  "_name_": "source",
+                  "_required_": true,
+                  "type": "string",
+                  "enum": [
+                    "NONE",
+                    "DEFAULT",
+                    "LOCAL",
+                    "TEMPORARY",
+                    "INHERITED",
+                    "RECEIVED"
+                  ]
+                },
+                "value": {
+                  "_name_": "value",
+                  "_required_": true,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "parsed",
+                "rawvalue",
+                "source",
+                "value"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "retention": {
+            "_name_": "retention",
+            "_required_": false,
+            "anyOf": [
+              {
+                "oneOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "datetime": {
+                        "_name_": "datetime",
+                        "_required_": true,
+                        "type": "string"
+                      },
+                      "periodic_snapshot_task_id": {
+                        "_name_": "periodic_snapshot_task_id",
+                        "_required_": true,
+                        "type": "integer"
+                      },
+                      "source": {
+                        "_name_": "source",
+                        "_required_": true,
+                        "type": "string",
+                        "enum": [
+                          "periodic_snapshot_task"
+                        ],
+                        "const": "periodic_snapshot_task"
+                      }
+                    },
+                    "required": [
+                      "datetime",
+                      "periodic_snapshot_task_id",
+                      "source"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "datetime": {
+                        "_name_": "datetime",
+                        "_required_": true,
+                        "type": "string"
+                      },
+                      "source": {
+                        "_name_": "source",
+                        "_required_": true,
+                        "type": "string",
+                        "enum": [
+                          "property"
+                        ],
+                        "const": "property"
+                      }
+                    },
+                    "required": [
+                      "datetime",
+                      "source"
+                    ],
+                    "additionalProperties": false
+                  }
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "snapshot_name": {
+            "_name_": "snapshot_name",
+            "_required_": true,
+            "type": "string"
+          },
+          "type": {
+            "_name_": "type",
+            "_required_": true,
+            "type": "string",
+            "enum": [
+              "SNAPSHOT"
+            ],
+            "const": "SNAPSHOT"
+          }
+        },
+        "required": [
+          "createtxg",
+          "dataset",
+          "id",
+          "name",
+          "pool",
+          "properties",
+          "snapshot_name",
+          "type"
+        ],
+        "additionalProperties": false
+      }
+    ],
+    "roles": [
+      "READONLY_ADMIN",
+      "REPLICATION_ADMIN",
+      "SHARING_ADMIN",
+      "SNAPSHOT_READ",
+      "SNAPSHOT_WRITE"
+    ]
+  },
+  "pool.snapshot.hold": {
+    "accepts": [
+      {
+        "_name_": "id",
+        "_required_": true,
+        "type": "string"
+      },
+      {
+        "_name_": "options",
+        "_required_": false,
+        "type": "object",
+        "properties": {
+          "recursive": {
+            "_name_": "recursive",
+            "_required_": false,
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false
+      }
+    ],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "null"
+      }
+    ],
+    "roles": [
+      "REPLICATION_ADMIN",
+      "SNAPSHOT_WRITE"
+    ]
+  },
+  "pool.snapshot.query": {
+    "accepts": [
+      {
+        "_name_": "filters",
+        "_required_": false,
+        "type": "array",
+        "items": [
+          {}
+        ]
+      },
+      {
+        "_name_": "options",
+        "_required_": false,
+        "type": "object",
+        "properties": {
+          "count": {
+            "_name_": "count",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "extra": {
+            "_name_": "extra",
+            "_required_": false,
+            "type": "object"
+          },
+          "force_sql_filters": {
+            "_name_": "force_sql_filters",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "get": {
+            "_name_": "get",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "limit": {
+            "_name_": "limit",
+            "_required_": false,
+            "type": "integer"
+          },
+          "offset": {
+            "_name_": "offset",
+            "_required_": false,
+            "type": "integer"
+          },
+          "order_by": {
+            "_name_": "order_by",
+            "_required_": false,
+            "type": "array",
+            "items": [
+              {
+                "type": "string"
+              }
+            ]
+          },
+          "select": {
+            "_name_": "select",
+            "_required_": false,
+            "type": "array",
+            "items": [
+              {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "array",
+                    "items": [
+                      {}
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "additionalProperties": false
+      }
+    ],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "anyOf": [
+          {
+            "type": "array",
+            "items": [
+              {
+                "type": "object",
+                "properties": {
+                  "createtxg": {
+                    "_name_": "createtxg",
+                    "_required_": false,
+                    "type": "string"
+                  },
+                  "dataset": {
+                    "_name_": "dataset",
+                    "_required_": false,
+                    "type": "string"
+                  },
+                  "holds": {
+                    "_name_": "holds",
+                    "_required_": false,
+                    "type": "object",
+                    "properties": {
+                      "truenas": {
+                        "_name_": "truenas",
+                        "_required_": false,
+                        "type": "integer"
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  "id": {
+                    "_name_": "id",
+                    "_required_": false,
+                    "type": "string"
+                  },
+                  "name": {
+                    "_name_": "name",
+                    "_required_": false,
+                    "type": "string"
+                  },
+                  "pool": {
+                    "_name_": "pool",
+                    "_required_": false,
+                    "type": "string"
+                  },
+                  "properties": {
+                    "_name_": "properties",
+                    "_required_": false,
+                    "type": "object",
+                    "additionalProperties": {
+                      "type": "object",
+                      "properties": {
+                        "parsed": {
+                          "_name_": "parsed",
+                          "_required_": true
+                        },
+                        "rawvalue": {
+                          "_name_": "rawvalue",
+                          "_required_": true,
+                          "type": "string"
+                        },
+                        "source": {
+                          "_name_": "source",
+                          "_required_": true,
+                          "type": "string",
+                          "enum": [
+                            "NONE",
+                            "DEFAULT",
+                            "LOCAL",
+                            "TEMPORARY",
+                            "INHERITED",
+                            "RECEIVED"
+                          ]
+                        },
+                        "value": {
+                          "_name_": "value",
+                          "_required_": true,
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "parsed",
+                        "rawvalue",
+                        "source",
+                        "value"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "retention": {
+                    "_name_": "retention",
+                    "_required_": false,
+                    "anyOf": [
+                      {
+                        "oneOf": [
+                          {
+                            "type": "object",
+                            "properties": {
+                              "datetime": {
+                                "_name_": "datetime",
+                                "_required_": true,
+                                "type": "string"
+                              },
+                              "periodic_snapshot_task_id": {
+                                "_name_": "periodic_snapshot_task_id",
+                                "_required_": true,
+                                "type": "integer"
+                              },
+                              "source": {
+                                "_name_": "source",
+                                "_required_": true,
+                                "type": "string",
+                                "enum": [
+                                  "periodic_snapshot_task"
+                                ],
+                                "const": "periodic_snapshot_task"
+                              }
+                            },
+                            "required": [
+                              "datetime",
+                              "periodic_snapshot_task_id",
+                              "source"
+                            ],
+                            "additionalProperties": false
+                          },
+                          {
+                            "type": "object",
+                            "properties": {
+                              "datetime": {
+                                "_name_": "datetime",
+                                "_required_": true,
+                                "type": "string"
+                              },
+                              "source": {
+                                "_name_": "source",
+                                "_required_": true,
+                                "type": "string",
+                                "enum": [
+                                  "property"
+                                ],
+                                "const": "property"
+                              }
+                            },
+                            "required": [
+                              "datetime",
+                              "source"
+                            ],
+                            "additionalProperties": false
+                          }
+                        ]
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "snapshot_name": {
+                    "_name_": "snapshot_name",
+                    "_required_": false,
+                    "type": "string"
+                  },
+                  "type": {
+                    "_name_": "type",
+                    "_required_": false,
+                    "type": "string",
+                    "enum": [
+                      "SNAPSHOT"
+                    ],
+                    "const": "SNAPSHOT"
+                  }
+                },
+                "additionalProperties": false
+              }
+            ]
+          },
+          {
+            "type": "object",
+            "properties": {
+              "createtxg": {
+                "_name_": "createtxg",
+                "_required_": false,
+                "type": "string"
+              },
+              "dataset": {
+                "_name_": "dataset",
+                "_required_": false,
+                "type": "string"
+              },
+              "holds": {
+                "_name_": "holds",
+                "_required_": false
+              },
+              "id": {
+                "_name_": "id",
+                "_required_": false,
+                "type": "string"
+              },
+              "name": {
+                "_name_": "name",
+                "_required_": false,
+                "type": "string"
+              },
+              "pool": {
+                "_name_": "pool",
+                "_required_": false,
+                "type": "string"
+              },
+              "properties": {
+                "_name_": "properties",
+                "_required_": false,
+                "type": "object",
+                "additionalProperties": {}
+              },
+              "retention": {
+                "_name_": "retention",
+                "_required_": false,
+                "anyOf": [
+                  {
+                    "oneOf": [
+                      {},
+                      {}
+                    ]
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "snapshot_name": {
+                "_name_": "snapshot_name",
+                "_required_": false,
+                "type": "string"
+              },
+              "type": {
+                "_name_": "type",
+                "_required_": false,
+                "type": "string",
+                "enum": [
+                  "SNAPSHOT"
+                ],
+                "const": "SNAPSHOT"
+              }
+            },
+            "additionalProperties": false
+          },
+          {
+            "type": "integer"
+          }
+        ]
+      }
+    ],
+    "roles": [
+      "READONLY_ADMIN",
+      "REPLICATION_ADMIN",
+      "SHARING_ADMIN",
+      "SNAPSHOT_READ",
+      "SNAPSHOT_WRITE"
+    ]
+  },
+  "pool.snapshot.release": {
+    "accepts": [
+      {
+        "_name_": "id",
+        "_required_": true,
+        "type": "string"
+      },
+      {
+        "_name_": "options",
+        "_required_": false,
+        "type": "object",
+        "properties": {
+          "recursive": {
+            "_name_": "recursive",
+            "_required_": false,
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false
+      }
+    ],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "null"
+      }
+    ],
+    "roles": [
+      "REPLICATION_ADMIN",
+      "SNAPSHOT_WRITE"
+    ]
+  },
+  "pool.snapshot.rename": {
+    "accepts": [
+      {
+        "_name_": "id",
+        "_required_": true,
+        "type": "string"
+      },
+      {
+        "_name_": "options",
+        "_required_": true,
+        "type": "object",
+        "properties": {
+          "force": {
+            "_name_": "force",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "new_name": {
+            "_name_": "new_name",
+            "_required_": true,
+            "type": "string"
+          }
+        },
+        "required": [
+          "new_name"
+        ],
+        "additionalProperties": false
+      }
+    ],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "null"
+      }
+    ],
+    "roles": [
+      "REPLICATION_ADMIN",
+      "SNAPSHOT_WRITE"
+    ]
+  },
+  "pool.snapshot.rollback": {
+    "accepts": [
+      {
+        "_name_": "id",
+        "_required_": true,
+        "type": "string"
+      },
+      {
+        "_name_": "options",
+        "_required_": false,
+        "type": "object",
+        "properties": {
+          "force": {
+            "_name_": "force",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "recursive": {
+            "_name_": "recursive",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "recursive_clones": {
+            "_name_": "recursive_clones",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "recursive_rollback": {
+            "_name_": "recursive_rollback",
+            "_required_": false,
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false
+      }
+    ],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "null"
+      }
+    ],
+    "roles": [
+      "POOL_WRITE",
+      "REPLICATION_ADMIN",
+      "SNAPSHOT_WRITE"
+    ]
+  },
+  "pool.snapshot.update": {
+    "accepts": [
+      {
+        "_name_": "id",
+        "_required_": true,
+        "type": "string"
+      },
+      {
+        "_name_": "data",
+        "_required_": true,
+        "type": "object",
+        "properties": {
+          "user_properties_remove": {
+            "_name_": "user_properties_remove",
+            "_required_": false,
+            "type": "array",
+            "items": [
+              {
+                "type": "string"
+              }
+            ]
+          },
+          "user_properties_update": {
+            "_name_": "user_properties_update",
+            "_required_": false,
+            "type": "array",
+            "items": [
+              {
+                "type": "object",
+                "properties": {
+                  "key": {
+                    "_name_": "key",
+                    "_required_": true,
+                    "type": "string"
+                  },
+                  "value": {
+                    "_name_": "value",
+                    "_required_": true,
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "key",
+                  "value"
+                ],
+                "additionalProperties": false
+              }
+            ]
+          }
+        },
+        "additionalProperties": false
+      }
+    ],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "object",
+        "properties": {
+          "createtxg": {
+            "_name_": "createtxg",
+            "_required_": true,
+            "type": "string"
+          },
+          "dataset": {
+            "_name_": "dataset",
+            "_required_": true,
+            "type": "string"
+          },
+          "id": {
+            "_name_": "id",
+            "_required_": true,
+            "type": "string"
+          },
+          "name": {
+            "_name_": "name",
+            "_required_": true,
+            "type": "string"
+          },
+          "pool": {
+            "_name_": "pool",
+            "_required_": true,
+            "type": "string"
+          },
+          "properties": {
+            "_name_": "properties",
+            "_required_": true,
+            "type": "object",
+            "additionalProperties": {
+              "type": "object",
+              "properties": {
+                "parsed": {
+                  "_name_": "parsed",
+                  "_required_": true
+                },
+                "rawvalue": {
+                  "_name_": "rawvalue",
+                  "_required_": true,
+                  "type": "string"
+                },
+                "source": {
+                  "_name_": "source",
+                  "_required_": true,
+                  "type": "string",
+                  "enum": [
+                    "NONE",
+                    "DEFAULT",
+                    "LOCAL",
+                    "TEMPORARY",
+                    "INHERITED",
+                    "RECEIVED"
+                  ]
+                },
+                "value": {
+                  "_name_": "value",
+                  "_required_": true,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "parsed",
+                "rawvalue",
+                "source",
+                "value"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "snapshot_name": {
+            "_name_": "snapshot_name",
+            "_required_": true,
+            "type": "string"
+          },
+          "type": {
+            "_name_": "type",
+            "_required_": true,
+            "type": "string",
+            "enum": [
+              "SNAPSHOT"
+            ],
+            "const": "SNAPSHOT"
+          }
+        },
+        "required": [
+          "createtxg",
+          "dataset",
+          "id",
+          "name",
+          "pool",
+          "properties",
+          "snapshot_name",
+          "type"
+        ],
+        "additionalProperties": false
+      }
+    ],
+    "roles": [
+      "REPLICATION_ADMIN",
+      "SNAPSHOT_WRITE"
+    ]
+  }
+}

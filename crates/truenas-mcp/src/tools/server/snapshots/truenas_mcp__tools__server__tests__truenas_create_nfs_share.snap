@@ -1,0 +1,57 @@
+---
+source: crates/truenas-mcp/src/tools/server/tests.rs
+expression: "serde_json::to_string_pretty(tool).unwrap()"
+---
+{
+  "name": "truenas_create_nfs_share",
+  "title": "Create an NFS share",
+  "description": "Create an NFS share for a directory. This does not start the NFS service: check `truenas_list_services`, and start `nfs` with `truenas_start_service` if it is not running. (write)",
+  "inputSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "additionalProperties": false,
+    "properties": {
+      "comment": {
+        "description": "Set the share comment.",
+        "type": "string"
+      },
+      "dry_run": {
+        "default": false,
+        "type": "boolean"
+      },
+      "hosts": {
+        "description": "Hosts permitted to access the share.",
+        "items": {
+          "type": "string"
+        },
+        "type": "array"
+      },
+      "networks": {
+        "description": "Networks permitted to access the share.",
+        "items": {
+          "type": "string"
+        },
+        "type": "array"
+      },
+      "path": {
+        "description": "Directory to share.",
+        "type": "string"
+      },
+      "ro": {
+        "description": "Set read-only access.",
+        "type": "boolean"
+      }
+    },
+    "required": [
+      "path"
+    ],
+    "title": "NewNfsShare",
+    "type": "object"
+  },
+  "annotations": {
+    "title": "Create an NFS share",
+    "readOnlyHint": false,
+    "destructiveHint": false,
+    "idempotentHint": false,
+    "openWorldHint": false
+  }
+}

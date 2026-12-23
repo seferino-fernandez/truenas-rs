@@ -1,0 +1,317 @@
+{
+  "nvmet.global.config": {
+    "accepts": [],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "object",
+        "properties": {
+          "ana": {
+            "_name_": "ana",
+            "_required_": true,
+            "type": "boolean"
+          },
+          "basenqn": {
+            "_name_": "basenqn",
+            "_required_": true,
+            "type": "string"
+          },
+          "id": {
+            "_name_": "id",
+            "_required_": true,
+            "type": "integer"
+          },
+          "kernel": {
+            "_name_": "kernel",
+            "_required_": true,
+            "type": "boolean"
+          },
+          "rdma": {
+            "_name_": "rdma",
+            "_required_": true,
+            "type": "boolean"
+          },
+          "xport_referral": {
+            "_name_": "xport_referral",
+            "_required_": true,
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "ana",
+          "basenqn",
+          "id",
+          "kernel",
+          "rdma",
+          "xport_referral"
+        ],
+        "additionalProperties": false
+      }
+    ],
+    "roles": [
+      "READONLY_ADMIN",
+      "SHARING_ADMIN",
+      "SHARING_NVME_TARGET_READ",
+      "SHARING_NVME_TARGET_WRITE",
+      "SHARING_READ",
+      "SHARING_WRITE"
+    ]
+  },
+  "nvmet.global.sessions": {
+    "accepts": [
+      {
+        "_name_": "filters",
+        "_required_": false,
+        "type": "array",
+        "items": [
+          {}
+        ]
+      },
+      {
+        "_name_": "options",
+        "_required_": false,
+        "type": "object",
+        "properties": {
+          "count": {
+            "_name_": "count",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "extra": {
+            "_name_": "extra",
+            "_required_": false,
+            "type": "object"
+          },
+          "force_sql_filters": {
+            "_name_": "force_sql_filters",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "get": {
+            "_name_": "get",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "limit": {
+            "_name_": "limit",
+            "_required_": false,
+            "type": "integer"
+          },
+          "offset": {
+            "_name_": "offset",
+            "_required_": false,
+            "type": "integer"
+          },
+          "order_by": {
+            "_name_": "order_by",
+            "_required_": false,
+            "type": "array",
+            "items": [
+              {
+                "type": "string"
+              }
+            ]
+          },
+          "select": {
+            "_name_": "select",
+            "_required_": false,
+            "type": "array",
+            "items": [
+              {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "array",
+                    "items": [
+                      {}
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "additionalProperties": false
+      }
+    ],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "anyOf": [
+          {
+            "type": "array",
+            "items": [
+              {
+                "type": "object",
+                "properties": {
+                  "ctrl": {
+                    "_name_": "ctrl",
+                    "_required_": false,
+                    "type": "integer"
+                  },
+                  "host_traddr": {
+                    "_name_": "host_traddr",
+                    "_required_": false,
+                    "type": "string"
+                  },
+                  "hostnqn": {
+                    "_name_": "hostnqn",
+                    "_required_": false,
+                    "type": "string"
+                  },
+                  "port_id": {
+                    "_name_": "port_id",
+                    "_required_": false,
+                    "type": "integer"
+                  },
+                  "subsys_id": {
+                    "_name_": "subsys_id",
+                    "_required_": false,
+                    "type": "integer"
+                  }
+                },
+                "additionalProperties": false
+              }
+            ]
+          },
+          {
+            "type": "object",
+            "properties": {
+              "ctrl": {
+                "_name_": "ctrl",
+                "_required_": false,
+                "type": "integer"
+              },
+              "host_traddr": {
+                "_name_": "host_traddr",
+                "_required_": false,
+                "type": "string"
+              },
+              "hostnqn": {
+                "_name_": "hostnqn",
+                "_required_": false,
+                "type": "string"
+              },
+              "port_id": {
+                "_name_": "port_id",
+                "_required_": false,
+                "type": "integer"
+              },
+              "subsys_id": {
+                "_name_": "subsys_id",
+                "_required_": false,
+                "type": "integer"
+              }
+            },
+            "additionalProperties": false
+          },
+          {
+            "type": "integer"
+          }
+        ]
+      }
+    ],
+    "roles": [
+      "READONLY_ADMIN",
+      "SHARING_ADMIN",
+      "SHARING_NVME_TARGET_READ",
+      "SHARING_NVME_TARGET_WRITE",
+      "SHARING_READ",
+      "SHARING_WRITE"
+    ]
+  },
+  "nvmet.global.update": {
+    "accepts": [
+      {
+        "_name_": "nvmet_update",
+        "_required_": true,
+        "type": "object",
+        "properties": {
+          "ana": {
+            "_name_": "ana",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "basenqn": {
+            "_name_": "basenqn",
+            "_required_": false,
+            "type": "string"
+          },
+          "kernel": {
+            "_name_": "kernel",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "rdma": {
+            "_name_": "rdma",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "xport_referral": {
+            "_name_": "xport_referral",
+            "_required_": false,
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false
+      }
+    ],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "object",
+        "properties": {
+          "ana": {
+            "_name_": "ana",
+            "_required_": true,
+            "type": "boolean"
+          },
+          "basenqn": {
+            "_name_": "basenqn",
+            "_required_": true,
+            "type": "string"
+          },
+          "id": {
+            "_name_": "id",
+            "_required_": true,
+            "type": "integer"
+          },
+          "kernel": {
+            "_name_": "kernel",
+            "_required_": true,
+            "type": "boolean"
+          },
+          "rdma": {
+            "_name_": "rdma",
+            "_required_": true,
+            "type": "boolean"
+          },
+          "xport_referral": {
+            "_name_": "xport_referral",
+            "_required_": true,
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "ana",
+          "basenqn",
+          "id",
+          "kernel",
+          "rdma",
+          "xport_referral"
+        ],
+        "additionalProperties": false
+      }
+    ],
+    "roles": [
+      "SHARING_ADMIN",
+      "SHARING_NVME_TARGET_WRITE",
+      "SHARING_WRITE"
+    ]
+  }
+}

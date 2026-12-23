@@ -1,0 +1,274 @@
+[
+  {
+    "jsonrpc": "2.0",
+    "method": "collection_update",
+    "params": {
+      "collection": "core.get_jobs",
+      "fields": {
+        "abortable": false,
+        "arguments": [
+          "tank",
+          "START"
+        ],
+        "credentials": {
+          "data": {
+            "api_key": {
+              "id": 1,
+              "name": "truenas-rs-rs-admin"
+            },
+            "login_at": {
+              "$date": 1795483011000
+            },
+            "login_id": "00000000-0000-4000-8000-000000000001",
+            "username": "rs-admin"
+          },
+          "type": "API_KEY"
+        },
+        "description": "[recorded text]",
+        "error": null,
+        "exc_info": null,
+        "exception": null,
+        "id": 854,
+        "logs_excerpt": null,
+        "logs_path": null,
+        "message_ids": [
+          15
+        ],
+        "method": "pool.scrub.scrub",
+        "progress": {
+          "description": "[recorded text]",
+          "extra": null,
+          "percent": 0
+        },
+        "result": null,
+        "result_encoding_error": null,
+        "state": "WAITING",
+        "time_finished": null,
+        "time_started": {
+          "$date": 1795483012000
+        },
+        "transient": false
+      },
+      "id": 854,
+      "msg": "added"
+    }
+  },
+  {
+    "jsonrpc": "2.0",
+    "method": "collection_update",
+    "params": {
+      "collection": "core.get_jobs",
+      "fields": {
+        "abortable": false,
+        "arguments": [
+          "tank",
+          "START"
+        ],
+        "credentials": {
+          "data": {
+            "api_key": {
+              "id": 1,
+              "name": "truenas-rs-rs-admin"
+            },
+            "login_at": {
+              "$date": 1795483011000
+            },
+            "login_id": "00000000-0000-4000-8000-000000000001",
+            "username": "rs-admin"
+          },
+          "type": "API_KEY"
+        },
+        "description": "[recorded text]",
+        "error": null,
+        "exc_info": null,
+        "exception": null,
+        "id": 854,
+        "logs_excerpt": null,
+        "logs_path": null,
+        "message_ids": [
+          15
+        ],
+        "method": "pool.scrub.scrub",
+        "progress": {
+          "description": "[recorded text]",
+          "extra": null,
+          "percent": 0
+        },
+        "result": null,
+        "result_encoding_error": null,
+        "state": "RUNNING",
+        "time_finished": null,
+        "time_started": {
+          "$date": 1795483012000
+        },
+        "transient": false
+      },
+      "id": 854,
+      "msg": "changed"
+    }
+  },
+  {
+    "jsonrpc": "2.0",
+    "method": "collection_update",
+    "params": {
+      "collection": "core.get_jobs",
+      "fields": {
+        "abortable": false,
+        "arguments": [
+          "tank",
+          "START"
+        ],
+        "credentials": {
+          "data": {
+            "api_key": {
+              "id": 1,
+              "name": "truenas-rs-rs-admin"
+            },
+            "login_at": {
+              "$date": 1795483011000
+            },
+            "login_id": "00000000-0000-4000-8000-000000000001",
+            "username": "rs-admin"
+          },
+          "type": "API_KEY"
+        },
+        "description": "[recorded text]",
+        "error": null,
+        "exc_info": null,
+        "exception": null,
+        "id": 854,
+        "logs_excerpt": null,
+        "logs_path": null,
+        "message_ids": [
+          15
+        ],
+        "method": "pool.scrub.scrub",
+        "progress": {
+          "description": "[recorded text]",
+          "extra": null,
+          "percent": 76
+        },
+        "result": null,
+        "result_encoding_error": null,
+        "state": "RUNNING",
+        "time_finished": null,
+        "time_started": {
+          "$date": 1795483012000
+        },
+        "transient": false
+      },
+      "id": 854,
+      "msg": "changed"
+    }
+  },
+  {
+    "jsonrpc": "2.0",
+    "method": "collection_update",
+    "params": {
+      "collection": "core.get_jobs",
+      "fields": {
+        "abortable": false,
+        "arguments": [
+          "tank",
+          "START"
+        ],
+        "credentials": {
+          "data": {
+            "api_key": {
+              "id": 1,
+              "name": "truenas-rs-rs-admin"
+            },
+            "login_at": {
+              "$date": 1795483011000
+            },
+            "login_id": "00000000-0000-4000-8000-000000000001",
+            "username": "rs-admin"
+          },
+          "type": "API_KEY"
+        },
+        "description": "[recorded text]",
+        "error": null,
+        "exc_info": null,
+        "exception": null,
+        "id": 854,
+        "logs_excerpt": null,
+        "logs_path": null,
+        "message_ids": [
+          15
+        ],
+        "method": "pool.scrub.scrub",
+        "progress": {
+          "description": "[recorded text]",
+          "extra": null,
+          "percent": 100
+        },
+        "result": null,
+        "result_encoding_error": null,
+        "state": "RUNNING",
+        "time_finished": null,
+        "time_started": {
+          "$date": 1795483012000
+        },
+        "transient": false
+      },
+      "id": 854,
+      "msg": "changed"
+    }
+  },
+  {
+    "jsonrpc": "2.0",
+    "method": "collection_update",
+    "params": {
+      "collection": "core.get_jobs",
+      "fields": {
+        "abortable": false,
+        "arguments": [
+          "tank",
+          "START"
+        ],
+        "credentials": {
+          "data": {
+            "api_key": {
+              "id": 1,
+              "name": "truenas-rs-rs-admin"
+            },
+            "login_at": {
+              "$date": 1795483011000
+            },
+            "login_id": "00000000-0000-4000-8000-000000000001",
+            "username": "rs-admin"
+          },
+          "type": "API_KEY"
+        },
+        "description": "[recorded text]",
+        "error": null,
+        "exc_info": null,
+        "exception": null,
+        "id": 854,
+        "logs_excerpt": null,
+        "logs_path": null,
+        "message_ids": [
+          15
+        ],
+        "method": "pool.scrub.scrub",
+        "progress": {
+          "description": "[recorded text]",
+          "extra": null,
+          "percent": 100
+        },
+        "result": null,
+        "result_encoding_error": null,
+        "state": "SUCCESS",
+        "time_finished": {
+          "$date": 1795483013000
+        },
+        "time_started": {
+          "$date": 1795483012000
+        },
+        "transient": false
+      },
+      "id": 854,
+      "msg": "changed"
+    }
+  }
+]

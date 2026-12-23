@@ -1,0 +1,815 @@
+{
+  "audit.config": {
+    "accepts": [],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "object",
+        "properties": {
+          "enabled_services": {
+            "_name_": "enabled_services",
+            "_required_": true,
+            "type": "object",
+            "properties": {
+              "MIDDLEWARE": {
+                "_name_": "MIDDLEWARE",
+                "_required_": true,
+                "type": "array",
+                "items": [
+                  {}
+                ]
+              },
+              "SMB": {
+                "_name_": "SMB",
+                "_required_": true,
+                "type": "array",
+                "items": [
+                  {}
+                ]
+              },
+              "SUDO": {
+                "_name_": "SUDO",
+                "_required_": true,
+                "type": "array",
+                "items": [
+                  {
+                    "type": "string"
+                  }
+                ]
+              }
+            },
+            "required": [
+              "MIDDLEWARE",
+              "SMB",
+              "SUDO"
+            ],
+            "additionalProperties": false
+          },
+          "id": {
+            "_name_": "id",
+            "_required_": true,
+            "type": "integer"
+          },
+          "quota": {
+            "_name_": "quota",
+            "_required_": true,
+            "type": "integer"
+          },
+          "quota_fill_critical": {
+            "_name_": "quota_fill_critical",
+            "_required_": true,
+            "type": "integer"
+          },
+          "quota_fill_warning": {
+            "_name_": "quota_fill_warning",
+            "_required_": true,
+            "type": "integer"
+          },
+          "remote_logging_enabled": {
+            "_name_": "remote_logging_enabled",
+            "_required_": true,
+            "type": "boolean"
+          },
+          "reservation": {
+            "_name_": "reservation",
+            "_required_": true,
+            "type": "integer"
+          },
+          "retention": {
+            "_name_": "retention",
+            "_required_": true,
+            "type": "integer"
+          },
+          "space": {
+            "_name_": "space",
+            "_required_": true,
+            "type": "object",
+            "properties": {
+              "available": {
+                "_name_": "available",
+                "_required_": true,
+                "type": "integer"
+              },
+              "used": {
+                "_name_": "used",
+                "_required_": true,
+                "type": "integer"
+              },
+              "used_by_dataset": {
+                "_name_": "used_by_dataset",
+                "_required_": true,
+                "type": "integer"
+              },
+              "used_by_reservation": {
+                "_name_": "used_by_reservation",
+                "_required_": true,
+                "type": "integer"
+              },
+              "used_by_snapshots": {
+                "_name_": "used_by_snapshots",
+                "_required_": true,
+                "type": "integer"
+              }
+            },
+            "required": [
+              "available",
+              "used",
+              "used_by_dataset",
+              "used_by_reservation",
+              "used_by_snapshots"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "enabled_services",
+          "id",
+          "quota",
+          "quota_fill_critical",
+          "quota_fill_warning",
+          "remote_logging_enabled",
+          "reservation",
+          "retention",
+          "space"
+        ],
+        "additionalProperties": false
+      }
+    ],
+    "roles": [
+      "READONLY_ADMIN",
+      "SHARING_ADMIN",
+      "SYSTEM_AUDIT_READ"
+    ]
+  },
+  "audit.download_report": {
+    "accepts": [
+      {
+        "_name_": "data",
+        "_required_": true,
+        "type": "object",
+        "properties": {
+          "report_name": {
+            "_name_": "report_name",
+            "_required_": true,
+            "type": "string"
+          }
+        },
+        "required": [
+          "report_name"
+        ],
+        "additionalProperties": false
+      }
+    ],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "null"
+      }
+    ],
+    "roles": [
+      "READONLY_ADMIN",
+      "SHARING_ADMIN",
+      "SYSTEM_AUDIT_READ"
+    ]
+  },
+  "audit.export": {
+    "accepts": [
+      {
+        "_name_": "data",
+        "_required_": false,
+        "type": "object",
+        "properties": {
+          "export_format": {
+            "_name_": "export_format",
+            "_required_": false,
+            "type": "string",
+            "enum": [
+              "CSV",
+              "JSON",
+              "YAML"
+            ]
+          },
+          "query-filters": {
+            "_name_": "query-filters",
+            "_required_": false,
+            "type": "array",
+            "items": [
+              {}
+            ]
+          },
+          "query-options": {
+            "_name_": "query-options",
+            "_required_": false,
+            "type": "object",
+            "properties": {
+              "count": {
+                "_name_": "count",
+                "_required_": false,
+                "type": "boolean"
+              },
+              "extra": {
+                "_name_": "extra",
+                "_required_": false,
+                "type": "object"
+              },
+              "force_sql_filters": {
+                "_name_": "force_sql_filters",
+                "_required_": false,
+                "type": "boolean"
+              },
+              "get": {
+                "_name_": "get",
+                "_required_": false,
+                "type": "boolean"
+              },
+              "limit": {
+                "_name_": "limit",
+                "_required_": false,
+                "type": "integer"
+              },
+              "offset": {
+                "_name_": "offset",
+                "_required_": false,
+                "type": "integer"
+              },
+              "order_by": {
+                "_name_": "order_by",
+                "_required_": false,
+                "type": "array",
+                "items": [
+                  {
+                    "type": "string"
+                  }
+                ]
+              },
+              "select": {
+                "_name_": "select",
+                "_required_": false,
+                "type": "array",
+                "items": [
+                  {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "array",
+                        "items": [
+                          {}
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            },
+            "additionalProperties": false
+          },
+          "remote_controller": {
+            "_name_": "remote_controller",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "services": {
+            "_name_": "services",
+            "_required_": false,
+            "type": "array",
+            "items": [
+              {
+                "type": "string",
+                "enum": [
+                  "MIDDLEWARE",
+                  "SMB",
+                  "SUDO",
+                  "SYSTEM"
+                ]
+              }
+            ]
+          }
+        },
+        "additionalProperties": false
+      }
+    ],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "string"
+      }
+    ],
+    "roles": [
+      "READONLY_ADMIN",
+      "SHARING_ADMIN",
+      "SYSTEM_AUDIT_READ"
+    ]
+  },
+  "audit.query": {
+    "accepts": [
+      {
+        "_name_": "data",
+        "_required_": false,
+        "type": "object",
+        "properties": {
+          "query-filters": {
+            "_name_": "query-filters",
+            "_required_": false,
+            "type": "array",
+            "items": [
+              {}
+            ]
+          },
+          "query-options": {
+            "_name_": "query-options",
+            "_required_": false,
+            "type": "object",
+            "properties": {
+              "count": {
+                "_name_": "count",
+                "_required_": false,
+                "type": "boolean"
+              },
+              "extra": {
+                "_name_": "extra",
+                "_required_": false,
+                "type": "object"
+              },
+              "force_sql_filters": {
+                "_name_": "force_sql_filters",
+                "_required_": false,
+                "type": "boolean"
+              },
+              "get": {
+                "_name_": "get",
+                "_required_": false,
+                "type": "boolean"
+              },
+              "limit": {
+                "_name_": "limit",
+                "_required_": false,
+                "type": "integer"
+              },
+              "offset": {
+                "_name_": "offset",
+                "_required_": false,
+                "type": "integer"
+              },
+              "order_by": {
+                "_name_": "order_by",
+                "_required_": false,
+                "type": "array",
+                "items": [
+                  {
+                    "type": "string"
+                  }
+                ]
+              },
+              "select": {
+                "_name_": "select",
+                "_required_": false,
+                "type": "array",
+                "items": [
+                  {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "array",
+                        "items": [
+                          {}
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            },
+            "additionalProperties": false
+          },
+          "remote_controller": {
+            "_name_": "remote_controller",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "services": {
+            "_name_": "services",
+            "_required_": false,
+            "type": "array",
+            "items": [
+              {
+                "type": "string",
+                "enum": [
+                  "MIDDLEWARE",
+                  "SMB",
+                  "SUDO",
+                  "SYSTEM"
+                ]
+              }
+            ]
+          }
+        },
+        "additionalProperties": false
+      }
+    ],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "anyOf": [
+          {
+            "type": "integer"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "address": {
+                "_name_": "address",
+                "_required_": false,
+                "type": "string"
+              },
+              "audit_id": {
+                "_name_": "audit_id",
+                "_required_": false,
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "event": {
+                "_name_": "event",
+                "_required_": false,
+                "type": "string"
+              },
+              "event_data": {
+                "_name_": "event_data",
+                "_required_": false,
+                "anyOf": [
+                  {
+                    "type": "object"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "message_timestamp": {
+                "_name_": "message_timestamp",
+                "_required_": false,
+                "type": "integer"
+              },
+              "service": {
+                "_name_": "service",
+                "_required_": false,
+                "type": "string",
+                "enum": [
+                  "MIDDLEWARE",
+                  "SMB",
+                  "SUDO",
+                  "SYSTEM"
+                ]
+              },
+              "service_data": {
+                "_name_": "service_data",
+                "_required_": false,
+                "anyOf": [
+                  {
+                    "type": "object"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "session": {
+                "_name_": "session",
+                "_required_": false,
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "success": {
+                "_name_": "success",
+                "_required_": false,
+                "type": "boolean"
+              },
+              "timestamp": {
+                "_name_": "timestamp",
+                "_required_": false,
+                "type": "string"
+              },
+              "username": {
+                "_name_": "username",
+                "_required_": false,
+                "type": "string"
+              }
+            },
+            "additionalProperties": true
+          },
+          {
+            "type": "array",
+            "items": [
+              {
+                "type": "object",
+                "properties": {
+                  "address": {
+                    "_name_": "address",
+                    "_required_": false,
+                    "type": "string"
+                  },
+                  "audit_id": {
+                    "_name_": "audit_id",
+                    "_required_": false,
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "integer"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "event": {
+                    "_name_": "event",
+                    "_required_": false,
+                    "type": "string"
+                  },
+                  "event_data": {
+                    "_name_": "event_data",
+                    "_required_": false,
+                    "anyOf": [
+                      {
+                        "type": "object"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "message_timestamp": {
+                    "_name_": "message_timestamp",
+                    "_required_": false,
+                    "type": "integer"
+                  },
+                  "service": {
+                    "_name_": "service",
+                    "_required_": false,
+                    "type": "string",
+                    "enum": [
+                      "MIDDLEWARE",
+                      "SMB",
+                      "SUDO",
+                      "SYSTEM"
+                    ]
+                  },
+                  "service_data": {
+                    "_name_": "service_data",
+                    "_required_": false,
+                    "anyOf": [
+                      {
+                        "type": "object"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "session": {
+                    "_name_": "session",
+                    "_required_": false,
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "integer"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "success": {
+                    "_name_": "success",
+                    "_required_": false,
+                    "type": "boolean"
+                  },
+                  "timestamp": {
+                    "_name_": "timestamp",
+                    "_required_": false,
+                    "type": "string"
+                  },
+                  "username": {
+                    "_name_": "username",
+                    "_required_": false,
+                    "type": "string"
+                  }
+                },
+                "additionalProperties": true
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "roles": [
+      "READONLY_ADMIN",
+      "SHARING_ADMIN",
+      "SYSTEM_AUDIT_READ"
+    ]
+  },
+  "audit.update": {
+    "accepts": [
+      {
+        "_name_": "data",
+        "_required_": true,
+        "type": "object",
+        "properties": {
+          "quota": {
+            "_name_": "quota",
+            "_required_": false,
+            "type": "integer"
+          },
+          "quota_fill_critical": {
+            "_name_": "quota_fill_critical",
+            "_required_": false,
+            "type": "integer"
+          },
+          "quota_fill_warning": {
+            "_name_": "quota_fill_warning",
+            "_required_": false,
+            "type": "integer"
+          },
+          "reservation": {
+            "_name_": "reservation",
+            "_required_": false,
+            "type": "integer"
+          },
+          "retention": {
+            "_name_": "retention",
+            "_required_": false,
+            "type": "integer"
+          }
+        },
+        "additionalProperties": false
+      }
+    ],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "object",
+        "properties": {
+          "enabled_services": {
+            "_name_": "enabled_services",
+            "_required_": true,
+            "type": "object",
+            "properties": {
+              "MIDDLEWARE": {
+                "_name_": "MIDDLEWARE",
+                "_required_": true,
+                "type": "array",
+                "items": [
+                  {}
+                ]
+              },
+              "SMB": {
+                "_name_": "SMB",
+                "_required_": true,
+                "type": "array",
+                "items": [
+                  {}
+                ]
+              },
+              "SUDO": {
+                "_name_": "SUDO",
+                "_required_": true,
+                "type": "array",
+                "items": [
+                  {
+                    "type": "string"
+                  }
+                ]
+              }
+            },
+            "required": [
+              "MIDDLEWARE",
+              "SMB",
+              "SUDO"
+            ],
+            "additionalProperties": false
+          },
+          "id": {
+            "_name_": "id",
+            "_required_": true,
+            "type": "integer"
+          },
+          "quota": {
+            "_name_": "quota",
+            "_required_": true,
+            "type": "integer"
+          },
+          "quota_fill_critical": {
+            "_name_": "quota_fill_critical",
+            "_required_": true,
+            "type": "integer"
+          },
+          "quota_fill_warning": {
+            "_name_": "quota_fill_warning",
+            "_required_": true,
+            "type": "integer"
+          },
+          "remote_logging_enabled": {
+            "_name_": "remote_logging_enabled",
+            "_required_": true,
+            "type": "boolean"
+          },
+          "reservation": {
+            "_name_": "reservation",
+            "_required_": true,
+            "type": "integer"
+          },
+          "retention": {
+            "_name_": "retention",
+            "_required_": true,
+            "type": "integer"
+          },
+          "space": {
+            "_name_": "space",
+            "_required_": true,
+            "type": "object",
+            "properties": {
+              "available": {
+                "_name_": "available",
+                "_required_": true,
+                "type": "integer"
+              },
+              "used": {
+                "_name_": "used",
+                "_required_": true,
+                "type": "integer"
+              },
+              "used_by_dataset": {
+                "_name_": "used_by_dataset",
+                "_required_": true,
+                "type": "integer"
+              },
+              "used_by_reservation": {
+                "_name_": "used_by_reservation",
+                "_required_": true,
+                "type": "integer"
+              },
+              "used_by_snapshots": {
+                "_name_": "used_by_snapshots",
+                "_required_": true,
+                "type": "integer"
+              }
+            },
+            "required": [
+              "available",
+              "used",
+              "used_by_dataset",
+              "used_by_reservation",
+              "used_by_snapshots"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "enabled_services",
+          "id",
+          "quota",
+          "quota_fill_critical",
+          "quota_fill_warning",
+          "remote_logging_enabled",
+          "reservation",
+          "retention",
+          "space"
+        ],
+        "additionalProperties": false
+      }
+    ],
+    "roles": [
+      "SYSTEM_AUDIT_WRITE"
+    ]
+  }
+}

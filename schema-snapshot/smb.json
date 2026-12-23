@@ -1,0 +1,960 @@
+{
+  "smb.bindip_choices": {
+    "accepts": [],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "object",
+        "additionalProperties": {
+          "type": "string"
+        }
+      }
+    ],
+    "roles": [
+      "READONLY_ADMIN",
+      "SHARING_ADMIN",
+      "SHARING_READ",
+      "SHARING_SMB_READ",
+      "SHARING_SMB_WRITE",
+      "SHARING_WRITE"
+    ]
+  },
+  "smb.config": {
+    "accepts": [],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "object",
+        "properties": {
+          "aapl_extensions": {
+            "_name_": "aapl_extensions",
+            "_required_": true,
+            "type": "boolean"
+          },
+          "admin_group": {
+            "_name_": "admin_group",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "bindip": {
+            "_name_": "bindip",
+            "_required_": true,
+            "type": "array",
+            "items": [
+              {
+                "type": "string"
+              }
+            ]
+          },
+          "debug": {
+            "_name_": "debug",
+            "_required_": true,
+            "type": "boolean"
+          },
+          "description": {
+            "_name_": "description",
+            "_required_": true,
+            "type": "string"
+          },
+          "dirmask": {
+            "_name_": "dirmask",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "string",
+                "enum": [
+                  "DEFAULT"
+                ],
+                "const": "DEFAULT"
+              }
+            ]
+          },
+          "enable_smb1": {
+            "_name_": "enable_smb1",
+            "_required_": true,
+            "type": "boolean"
+          },
+          "encryption": {
+            "_name_": "encryption",
+            "_required_": true,
+            "type": "string",
+            "enum": [
+              "DEFAULT",
+              "NEGOTIATE",
+              "DESIRED",
+              "REQUIRED"
+            ]
+          },
+          "filemask": {
+            "_name_": "filemask",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "string",
+                "enum": [
+                  "DEFAULT"
+                ],
+                "const": "DEFAULT"
+              }
+            ]
+          },
+          "guest": {
+            "_name_": "guest",
+            "_required_": true,
+            "type": "string"
+          },
+          "id": {
+            "_name_": "id",
+            "_required_": true,
+            "type": "integer"
+          },
+          "localmaster": {
+            "_name_": "localmaster",
+            "_required_": true,
+            "type": "boolean"
+          },
+          "multichannel": {
+            "_name_": "multichannel",
+            "_required_": true,
+            "type": "boolean"
+          },
+          "netbiosalias": {
+            "_name_": "netbiosalias",
+            "_required_": true,
+            "type": "array",
+            "items": [
+              {
+                "type": "string"
+              }
+            ]
+          },
+          "netbiosname": {
+            "_name_": "netbiosname",
+            "_required_": true,
+            "type": "string"
+          },
+          "ntlmv1_auth": {
+            "_name_": "ntlmv1_auth",
+            "_required_": true,
+            "type": "boolean"
+          },
+          "server_sid": {
+            "_name_": "server_sid",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "smb_options": {
+            "_name_": "smb_options",
+            "_required_": true,
+            "type": "string"
+          },
+          "syslog": {
+            "_name_": "syslog",
+            "_required_": true,
+            "type": "boolean"
+          },
+          "unixcharset": {
+            "_name_": "unixcharset",
+            "_required_": true,
+            "type": "string",
+            "enum": [
+              "UTF-8",
+              "GB2312",
+              "HZ-GB-2312",
+              "CP1361",
+              "BIG5",
+              "BIG5HKSCS",
+              "CP037",
+              "CP273",
+              "CP424",
+              "CP437",
+              "CP500",
+              "CP775",
+              "CP850",
+              "CP852",
+              "CP855",
+              "CP857",
+              "CP858",
+              "CP860",
+              "CP861",
+              "CP862",
+              "CP863",
+              "CP864",
+              "CP865",
+              "CP866",
+              "CP869",
+              "CP932",
+              "CP949",
+              "CP950",
+              "CP1026",
+              "CP1125",
+              "CP1140",
+              "CP1250",
+              "CP1251",
+              "CP1252",
+              "CP1253",
+              "CP1254",
+              "CP1255",
+              "CP1256",
+              "CP1257",
+              "CP1258",
+              "EUC_JIS_2004",
+              "EUC_JISX0213",
+              "EUC_JP",
+              "EUC_KR",
+              "GB18030",
+              "GBK",
+              "HZ",
+              "ISO2022_JP",
+              "ISO2022_JP_1",
+              "ISO2022_JP_2",
+              "ISO2022_JP_2004",
+              "ISO2022_JP_3",
+              "ISO2022_JP_EXT",
+              "ISO2022_KR",
+              "ISO8859_1",
+              "ISO8859_2",
+              "ISO8859_3",
+              "ISO8859_4",
+              "ISO8859_5",
+              "ISO8859_6",
+              "ISO8859_7",
+              "ISO8859_8",
+              "ISO8859_9",
+              "ISO8859_10",
+              "ISO8859_11",
+              "ISO8859_13",
+              "ISO8859_14",
+              "ISO8859_15",
+              "ISO8859_16",
+              "JOHAB",
+              "KOI8_R",
+              "KZ1048",
+              "LATIN_1",
+              "MAC_CYRILLIC",
+              "MAC_GREEK",
+              "MAC_ICELAND",
+              "MAC_LATIN2",
+              "MAC_ROMAN",
+              "MAC_TURKISH",
+              "PTCP154",
+              "SHIFT_JIS",
+              "SHIFT_JIS_2004",
+              "SHIFT_JISX0213",
+              "TIS_620",
+              "UTF_16",
+              "UTF_16_BE",
+              "UTF_16_LE"
+            ]
+          },
+          "workgroup": {
+            "_name_": "workgroup",
+            "_required_": true,
+            "type": "string"
+          }
+        },
+        "required": [
+          "aapl_extensions",
+          "admin_group",
+          "bindip",
+          "debug",
+          "description",
+          "dirmask",
+          "enable_smb1",
+          "encryption",
+          "filemask",
+          "guest",
+          "id",
+          "localmaster",
+          "multichannel",
+          "netbiosalias",
+          "netbiosname",
+          "ntlmv1_auth",
+          "server_sid",
+          "smb_options",
+          "syslog",
+          "unixcharset",
+          "workgroup"
+        ],
+        "additionalProperties": false
+      }
+    ],
+    "roles": [
+      "READONLY_ADMIN",
+      "SHARING_ADMIN",
+      "SHARING_READ",
+      "SHARING_SMB_READ",
+      "SHARING_SMB_WRITE",
+      "SHARING_WRITE"
+    ]
+  },
+  "smb.unixcharset_choices": {
+    "accepts": [],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "object",
+        "additionalProperties": {
+          "type": "string",
+          "enum": [
+            "UTF-8",
+            "GB2312",
+            "HZ-GB-2312",
+            "CP1361",
+            "BIG5",
+            "BIG5HKSCS",
+            "CP037",
+            "CP273",
+            "CP424",
+            "CP437",
+            "CP500",
+            "CP775",
+            "CP850",
+            "CP852",
+            "CP855",
+            "CP857",
+            "CP858",
+            "CP860",
+            "CP861",
+            "CP862",
+            "CP863",
+            "CP864",
+            "CP865",
+            "CP866",
+            "CP869",
+            "CP932",
+            "CP949",
+            "CP950",
+            "CP1026",
+            "CP1125",
+            "CP1140",
+            "CP1250",
+            "CP1251",
+            "CP1252",
+            "CP1253",
+            "CP1254",
+            "CP1255",
+            "CP1256",
+            "CP1257",
+            "CP1258",
+            "EUC_JIS_2004",
+            "EUC_JISX0213",
+            "EUC_JP",
+            "EUC_KR",
+            "GB18030",
+            "GBK",
+            "HZ",
+            "ISO2022_JP",
+            "ISO2022_JP_1",
+            "ISO2022_JP_2",
+            "ISO2022_JP_2004",
+            "ISO2022_JP_3",
+            "ISO2022_JP_EXT",
+            "ISO2022_KR",
+            "ISO8859_1",
+            "ISO8859_2",
+            "ISO8859_3",
+            "ISO8859_4",
+            "ISO8859_5",
+            "ISO8859_6",
+            "ISO8859_7",
+            "ISO8859_8",
+            "ISO8859_9",
+            "ISO8859_10",
+            "ISO8859_11",
+            "ISO8859_13",
+            "ISO8859_14",
+            "ISO8859_15",
+            "ISO8859_16",
+            "JOHAB",
+            "KOI8_R",
+            "KZ1048",
+            "LATIN_1",
+            "MAC_CYRILLIC",
+            "MAC_GREEK",
+            "MAC_ICELAND",
+            "MAC_LATIN2",
+            "MAC_ROMAN",
+            "MAC_TURKISH",
+            "PTCP154",
+            "SHIFT_JIS",
+            "SHIFT_JIS_2004",
+            "SHIFT_JISX0213",
+            "TIS_620",
+            "UTF_16",
+            "UTF_16_BE",
+            "UTF_16_LE"
+          ]
+        }
+      }
+    ],
+    "roles": [
+      "READONLY_ADMIN",
+      "SHARING_ADMIN",
+      "SHARING_READ",
+      "SHARING_SMB_READ",
+      "SHARING_SMB_WRITE",
+      "SHARING_WRITE"
+    ]
+  },
+  "smb.update": {
+    "accepts": [
+      {
+        "_name_": "smb_update",
+        "_required_": true,
+        "type": "object",
+        "properties": {
+          "aapl_extensions": {
+            "_name_": "aapl_extensions",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "admin_group": {
+            "_name_": "admin_group",
+            "_required_": false,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "bindip": {
+            "_name_": "bindip",
+            "_required_": false,
+            "type": "array",
+            "items": [
+              {
+                "type": "string"
+              }
+            ]
+          },
+          "debug": {
+            "_name_": "debug",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "description": {
+            "_name_": "description",
+            "_required_": false,
+            "type": "string"
+          },
+          "dirmask": {
+            "_name_": "dirmask",
+            "_required_": false,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "string",
+                "enum": [
+                  "DEFAULT"
+                ],
+                "const": "DEFAULT"
+              }
+            ]
+          },
+          "enable_smb1": {
+            "_name_": "enable_smb1",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "encryption": {
+            "_name_": "encryption",
+            "_required_": false,
+            "type": "string",
+            "enum": [
+              "DEFAULT",
+              "NEGOTIATE",
+              "DESIRED",
+              "REQUIRED"
+            ]
+          },
+          "filemask": {
+            "_name_": "filemask",
+            "_required_": false,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "string",
+                "enum": [
+                  "DEFAULT"
+                ],
+                "const": "DEFAULT"
+              }
+            ]
+          },
+          "guest": {
+            "_name_": "guest",
+            "_required_": false,
+            "type": "string"
+          },
+          "localmaster": {
+            "_name_": "localmaster",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "multichannel": {
+            "_name_": "multichannel",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "netbiosalias": {
+            "_name_": "netbiosalias",
+            "_required_": false,
+            "type": "array",
+            "items": [
+              {
+                "type": "string"
+              }
+            ]
+          },
+          "netbiosname": {
+            "_name_": "netbiosname",
+            "_required_": false,
+            "type": "string"
+          },
+          "ntlmv1_auth": {
+            "_name_": "ntlmv1_auth",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "server_sid": {
+            "_name_": "server_sid",
+            "_required_": false,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "smb_options": {
+            "_name_": "smb_options",
+            "_required_": false,
+            "type": "string"
+          },
+          "syslog": {
+            "_name_": "syslog",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "unixcharset": {
+            "_name_": "unixcharset",
+            "_required_": false,
+            "type": "string",
+            "enum": [
+              "UTF-8",
+              "GB2312",
+              "HZ-GB-2312",
+              "CP1361",
+              "BIG5",
+              "BIG5HKSCS",
+              "CP037",
+              "CP273",
+              "CP424",
+              "CP437",
+              "CP500",
+              "CP775",
+              "CP850",
+              "CP852",
+              "CP855",
+              "CP857",
+              "CP858",
+              "CP860",
+              "CP861",
+              "CP862",
+              "CP863",
+              "CP864",
+              "CP865",
+              "CP866",
+              "CP869",
+              "CP932",
+              "CP949",
+              "CP950",
+              "CP1026",
+              "CP1125",
+              "CP1140",
+              "CP1250",
+              "CP1251",
+              "CP1252",
+              "CP1253",
+              "CP1254",
+              "CP1255",
+              "CP1256",
+              "CP1257",
+              "CP1258",
+              "EUC_JIS_2004",
+              "EUC_JISX0213",
+              "EUC_JP",
+              "EUC_KR",
+              "GB18030",
+              "GBK",
+              "HZ",
+              "ISO2022_JP",
+              "ISO2022_JP_1",
+              "ISO2022_JP_2",
+              "ISO2022_JP_2004",
+              "ISO2022_JP_3",
+              "ISO2022_JP_EXT",
+              "ISO2022_KR",
+              "ISO8859_1",
+              "ISO8859_2",
+              "ISO8859_3",
+              "ISO8859_4",
+              "ISO8859_5",
+              "ISO8859_6",
+              "ISO8859_7",
+              "ISO8859_8",
+              "ISO8859_9",
+              "ISO8859_10",
+              "ISO8859_11",
+              "ISO8859_13",
+              "ISO8859_14",
+              "ISO8859_15",
+              "ISO8859_16",
+              "JOHAB",
+              "KOI8_R",
+              "KZ1048",
+              "LATIN_1",
+              "MAC_CYRILLIC",
+              "MAC_GREEK",
+              "MAC_ICELAND",
+              "MAC_LATIN2",
+              "MAC_ROMAN",
+              "MAC_TURKISH",
+              "PTCP154",
+              "SHIFT_JIS",
+              "SHIFT_JIS_2004",
+              "SHIFT_JISX0213",
+              "TIS_620",
+              "UTF_16",
+              "UTF_16_BE",
+              "UTF_16_LE"
+            ]
+          },
+          "workgroup": {
+            "_name_": "workgroup",
+            "_required_": false,
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      }
+    ],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "object",
+        "properties": {
+          "aapl_extensions": {
+            "_name_": "aapl_extensions",
+            "_required_": true,
+            "type": "boolean"
+          },
+          "admin_group": {
+            "_name_": "admin_group",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "bindip": {
+            "_name_": "bindip",
+            "_required_": true,
+            "type": "array",
+            "items": [
+              {
+                "type": "string"
+              }
+            ]
+          },
+          "debug": {
+            "_name_": "debug",
+            "_required_": true,
+            "type": "boolean"
+          },
+          "description": {
+            "_name_": "description",
+            "_required_": true,
+            "type": "string"
+          },
+          "dirmask": {
+            "_name_": "dirmask",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "string",
+                "enum": [
+                  "DEFAULT"
+                ],
+                "const": "DEFAULT"
+              }
+            ]
+          },
+          "enable_smb1": {
+            "_name_": "enable_smb1",
+            "_required_": true,
+            "type": "boolean"
+          },
+          "encryption": {
+            "_name_": "encryption",
+            "_required_": true,
+            "type": "string",
+            "enum": [
+              "DEFAULT",
+              "NEGOTIATE",
+              "DESIRED",
+              "REQUIRED"
+            ]
+          },
+          "filemask": {
+            "_name_": "filemask",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "string",
+                "enum": [
+                  "DEFAULT"
+                ],
+                "const": "DEFAULT"
+              }
+            ]
+          },
+          "guest": {
+            "_name_": "guest",
+            "_required_": true,
+            "type": "string"
+          },
+          "id": {
+            "_name_": "id",
+            "_required_": true,
+            "type": "integer"
+          },
+          "localmaster": {
+            "_name_": "localmaster",
+            "_required_": true,
+            "type": "boolean"
+          },
+          "multichannel": {
+            "_name_": "multichannel",
+            "_required_": true,
+            "type": "boolean"
+          },
+          "netbiosalias": {
+            "_name_": "netbiosalias",
+            "_required_": true,
+            "type": "array",
+            "items": [
+              {
+                "type": "string"
+              }
+            ]
+          },
+          "netbiosname": {
+            "_name_": "netbiosname",
+            "_required_": true,
+            "type": "string"
+          },
+          "ntlmv1_auth": {
+            "_name_": "ntlmv1_auth",
+            "_required_": true,
+            "type": "boolean"
+          },
+          "server_sid": {
+            "_name_": "server_sid",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "smb_options": {
+            "_name_": "smb_options",
+            "_required_": true,
+            "type": "string"
+          },
+          "syslog": {
+            "_name_": "syslog",
+            "_required_": true,
+            "type": "boolean"
+          },
+          "unixcharset": {
+            "_name_": "unixcharset",
+            "_required_": true,
+            "type": "string",
+            "enum": [
+              "UTF-8",
+              "GB2312",
+              "HZ-GB-2312",
+              "CP1361",
+              "BIG5",
+              "BIG5HKSCS",
+              "CP037",
+              "CP273",
+              "CP424",
+              "CP437",
+              "CP500",
+              "CP775",
+              "CP850",
+              "CP852",
+              "CP855",
+              "CP857",
+              "CP858",
+              "CP860",
+              "CP861",
+              "CP862",
+              "CP863",
+              "CP864",
+              "CP865",
+              "CP866",
+              "CP869",
+              "CP932",
+              "CP949",
+              "CP950",
+              "CP1026",
+              "CP1125",
+              "CP1140",
+              "CP1250",
+              "CP1251",
+              "CP1252",
+              "CP1253",
+              "CP1254",
+              "CP1255",
+              "CP1256",
+              "CP1257",
+              "CP1258",
+              "EUC_JIS_2004",
+              "EUC_JISX0213",
+              "EUC_JP",
+              "EUC_KR",
+              "GB18030",
+              "GBK",
+              "HZ",
+              "ISO2022_JP",
+              "ISO2022_JP_1",
+              "ISO2022_JP_2",
+              "ISO2022_JP_2004",
+              "ISO2022_JP_3",
+              "ISO2022_JP_EXT",
+              "ISO2022_KR",
+              "ISO8859_1",
+              "ISO8859_2",
+              "ISO8859_3",
+              "ISO8859_4",
+              "ISO8859_5",
+              "ISO8859_6",
+              "ISO8859_7",
+              "ISO8859_8",
+              "ISO8859_9",
+              "ISO8859_10",
+              "ISO8859_11",
+              "ISO8859_13",
+              "ISO8859_14",
+              "ISO8859_15",
+              "ISO8859_16",
+              "JOHAB",
+              "KOI8_R",
+              "KZ1048",
+              "LATIN_1",
+              "MAC_CYRILLIC",
+              "MAC_GREEK",
+              "MAC_ICELAND",
+              "MAC_LATIN2",
+              "MAC_ROMAN",
+              "MAC_TURKISH",
+              "PTCP154",
+              "SHIFT_JIS",
+              "SHIFT_JIS_2004",
+              "SHIFT_JISX0213",
+              "TIS_620",
+              "UTF_16",
+              "UTF_16_BE",
+              "UTF_16_LE"
+            ]
+          },
+          "workgroup": {
+            "_name_": "workgroup",
+            "_required_": true,
+            "type": "string"
+          }
+        },
+        "required": [
+          "aapl_extensions",
+          "admin_group",
+          "bindip",
+          "debug",
+          "description",
+          "dirmask",
+          "enable_smb1",
+          "encryption",
+          "filemask",
+          "guest",
+          "id",
+          "localmaster",
+          "multichannel",
+          "netbiosalias",
+          "netbiosname",
+          "ntlmv1_auth",
+          "server_sid",
+          "smb_options",
+          "syslog",
+          "unixcharset",
+          "workgroup"
+        ],
+        "additionalProperties": false
+      }
+    ],
+    "roles": [
+      "SHARING_ADMIN",
+      "SHARING_SMB_WRITE",
+      "SHARING_WRITE"
+    ]
+  }
+}

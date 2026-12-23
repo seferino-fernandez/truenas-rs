@@ -1,0 +1,737 @@
+{
+  "initshutdownscript.create": {
+    "accepts": [
+      {
+        "_name_": "data",
+        "_required_": true,
+        "type": "object",
+        "properties": {
+          "command": {
+            "_name_": "command",
+            "_required_": false,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "comment": {
+            "_name_": "comment",
+            "_required_": false,
+            "type": "string"
+          },
+          "enabled": {
+            "_name_": "enabled",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "script": {
+            "_name_": "script",
+            "_required_": false,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "timeout": {
+            "_name_": "timeout",
+            "_required_": false,
+            "type": "integer"
+          },
+          "type": {
+            "_name_": "type",
+            "_required_": true,
+            "type": "string",
+            "enum": [
+              "COMMAND",
+              "SCRIPT"
+            ]
+          },
+          "when": {
+            "_name_": "when",
+            "_required_": true,
+            "type": "string",
+            "enum": [
+              "PREINIT",
+              "POSTINIT",
+              "SHUTDOWN"
+            ]
+          }
+        },
+        "required": [
+          "type",
+          "when"
+        ],
+        "additionalProperties": false
+      }
+    ],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "object",
+        "properties": {
+          "command": {
+            "_name_": "command",
+            "_required_": false,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "comment": {
+            "_name_": "comment",
+            "_required_": false,
+            "type": "string"
+          },
+          "enabled": {
+            "_name_": "enabled",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "id": {
+            "_name_": "id",
+            "_required_": true,
+            "type": "integer"
+          },
+          "script": {
+            "_name_": "script",
+            "_required_": false,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "timeout": {
+            "_name_": "timeout",
+            "_required_": false,
+            "type": "integer"
+          },
+          "type": {
+            "_name_": "type",
+            "_required_": true,
+            "type": "string",
+            "enum": [
+              "COMMAND",
+              "SCRIPT"
+            ]
+          },
+          "when": {
+            "_name_": "when",
+            "_required_": true,
+            "type": "string",
+            "enum": [
+              "PREINIT",
+              "POSTINIT",
+              "SHUTDOWN"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "type",
+          "when"
+        ],
+        "additionalProperties": false
+      }
+    ],
+    "roles": [
+      "SYSTEM_CRON_WRITE"
+    ]
+  },
+  "initshutdownscript.delete": {
+    "accepts": [
+      {
+        "_name_": "id",
+        "_required_": true,
+        "type": "integer"
+      }
+    ],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "boolean",
+        "enum": [
+          true
+        ],
+        "const": true
+      }
+    ],
+    "roles": [
+      "SYSTEM_CRON_WRITE"
+    ]
+  },
+  "initshutdownscript.get_instance": {
+    "accepts": [
+      {
+        "_name_": "id",
+        "_required_": true,
+        "type": "integer"
+      },
+      {
+        "_name_": "options",
+        "_required_": false,
+        "type": "object",
+        "properties": {
+          "count": {
+            "_name_": "count",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "extra": {
+            "_name_": "extra",
+            "_required_": false,
+            "type": "object"
+          },
+          "force_sql_filters": {
+            "_name_": "force_sql_filters",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "get": {
+            "_name_": "get",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "limit": {
+            "_name_": "limit",
+            "_required_": false,
+            "type": "integer"
+          },
+          "offset": {
+            "_name_": "offset",
+            "_required_": false,
+            "type": "integer"
+          },
+          "order_by": {
+            "_name_": "order_by",
+            "_required_": false,
+            "type": "array",
+            "items": [
+              {
+                "type": "string"
+              }
+            ]
+          },
+          "select": {
+            "_name_": "select",
+            "_required_": false,
+            "type": "array",
+            "items": [
+              {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "array",
+                    "items": [
+                      {}
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "additionalProperties": false
+      }
+    ],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "object",
+        "properties": {
+          "command": {
+            "_name_": "command",
+            "_required_": false,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "comment": {
+            "_name_": "comment",
+            "_required_": false,
+            "type": "string"
+          },
+          "enabled": {
+            "_name_": "enabled",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "id": {
+            "_name_": "id",
+            "_required_": true,
+            "type": "integer"
+          },
+          "script": {
+            "_name_": "script",
+            "_required_": false,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "timeout": {
+            "_name_": "timeout",
+            "_required_": false,
+            "type": "integer"
+          },
+          "type": {
+            "_name_": "type",
+            "_required_": true,
+            "type": "string",
+            "enum": [
+              "COMMAND",
+              "SCRIPT"
+            ]
+          },
+          "when": {
+            "_name_": "when",
+            "_required_": true,
+            "type": "string",
+            "enum": [
+              "PREINIT",
+              "POSTINIT",
+              "SHUTDOWN"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "type",
+          "when"
+        ],
+        "additionalProperties": false
+      }
+    ],
+    "roles": [
+      "READONLY_ADMIN",
+      "SHARING_ADMIN",
+      "SYSTEM_CRON_READ",
+      "SYSTEM_CRON_WRITE"
+    ]
+  },
+  "initshutdownscript.query": {
+    "accepts": [
+      {
+        "_name_": "filters",
+        "_required_": false,
+        "type": "array",
+        "items": [
+          {}
+        ]
+      },
+      {
+        "_name_": "options",
+        "_required_": false,
+        "type": "object",
+        "properties": {
+          "count": {
+            "_name_": "count",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "extra": {
+            "_name_": "extra",
+            "_required_": false,
+            "type": "object"
+          },
+          "force_sql_filters": {
+            "_name_": "force_sql_filters",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "get": {
+            "_name_": "get",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "limit": {
+            "_name_": "limit",
+            "_required_": false,
+            "type": "integer"
+          },
+          "offset": {
+            "_name_": "offset",
+            "_required_": false,
+            "type": "integer"
+          },
+          "order_by": {
+            "_name_": "order_by",
+            "_required_": false,
+            "type": "array",
+            "items": [
+              {
+                "type": "string"
+              }
+            ]
+          },
+          "select": {
+            "_name_": "select",
+            "_required_": false,
+            "type": "array",
+            "items": [
+              {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "array",
+                    "items": [
+                      {}
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "additionalProperties": false
+      }
+    ],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "anyOf": [
+          {
+            "type": "array",
+            "items": [
+              {
+                "type": "object",
+                "properties": {
+                  "command": {
+                    "_name_": "command",
+                    "_required_": false,
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "comment": {
+                    "_name_": "comment",
+                    "_required_": false,
+                    "type": "string"
+                  },
+                  "enabled": {
+                    "_name_": "enabled",
+                    "_required_": false,
+                    "type": "boolean"
+                  },
+                  "id": {
+                    "_name_": "id",
+                    "_required_": false,
+                    "type": "integer"
+                  },
+                  "script": {
+                    "_name_": "script",
+                    "_required_": false,
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "timeout": {
+                    "_name_": "timeout",
+                    "_required_": false,
+                    "type": "integer"
+                  },
+                  "type": {
+                    "_name_": "type",
+                    "_required_": false,
+                    "type": "string",
+                    "enum": [
+                      "COMMAND",
+                      "SCRIPT"
+                    ]
+                  },
+                  "when": {
+                    "_name_": "when",
+                    "_required_": false,
+                    "type": "string",
+                    "enum": [
+                      "PREINIT",
+                      "POSTINIT",
+                      "SHUTDOWN"
+                    ]
+                  }
+                },
+                "additionalProperties": false
+              }
+            ]
+          },
+          {
+            "type": "object",
+            "properties": {
+              "command": {
+                "_name_": "command",
+                "_required_": false,
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "comment": {
+                "_name_": "comment",
+                "_required_": false,
+                "type": "string"
+              },
+              "enabled": {
+                "_name_": "enabled",
+                "_required_": false,
+                "type": "boolean"
+              },
+              "id": {
+                "_name_": "id",
+                "_required_": false,
+                "type": "integer"
+              },
+              "script": {
+                "_name_": "script",
+                "_required_": false,
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "timeout": {
+                "_name_": "timeout",
+                "_required_": false,
+                "type": "integer"
+              },
+              "type": {
+                "_name_": "type",
+                "_required_": false,
+                "type": "string",
+                "enum": [
+                  "COMMAND",
+                  "SCRIPT"
+                ]
+              },
+              "when": {
+                "_name_": "when",
+                "_required_": false,
+                "type": "string",
+                "enum": [
+                  "PREINIT",
+                  "POSTINIT",
+                  "SHUTDOWN"
+                ]
+              }
+            },
+            "additionalProperties": false
+          },
+          {
+            "type": "integer"
+          }
+        ]
+      }
+    ],
+    "roles": [
+      "READONLY_ADMIN",
+      "SHARING_ADMIN",
+      "SYSTEM_CRON_READ",
+      "SYSTEM_CRON_WRITE"
+    ]
+  },
+  "initshutdownscript.update": {
+    "accepts": [
+      {
+        "_name_": "id",
+        "_required_": true,
+        "type": "integer"
+      },
+      {
+        "_name_": "data",
+        "_required_": true,
+        "type": "object",
+        "properties": {
+          "command": {
+            "_name_": "command",
+            "_required_": false,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "comment": {
+            "_name_": "comment",
+            "_required_": false,
+            "type": "string"
+          },
+          "enabled": {
+            "_name_": "enabled",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "script": {
+            "_name_": "script",
+            "_required_": false,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "timeout": {
+            "_name_": "timeout",
+            "_required_": false,
+            "type": "integer"
+          },
+          "type": {
+            "_name_": "type",
+            "_required_": false,
+            "type": "string",
+            "enum": [
+              "COMMAND",
+              "SCRIPT"
+            ]
+          },
+          "when": {
+            "_name_": "when",
+            "_required_": false,
+            "type": "string",
+            "enum": [
+              "PREINIT",
+              "POSTINIT",
+              "SHUTDOWN"
+            ]
+          }
+        },
+        "additionalProperties": false
+      }
+    ],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "object",
+        "properties": {
+          "command": {
+            "_name_": "command",
+            "_required_": false,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "comment": {
+            "_name_": "comment",
+            "_required_": false,
+            "type": "string"
+          },
+          "enabled": {
+            "_name_": "enabled",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "id": {
+            "_name_": "id",
+            "_required_": true,
+            "type": "integer"
+          },
+          "script": {
+            "_name_": "script",
+            "_required_": false,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "timeout": {
+            "_name_": "timeout",
+            "_required_": false,
+            "type": "integer"
+          },
+          "type": {
+            "_name_": "type",
+            "_required_": true,
+            "type": "string",
+            "enum": [
+              "COMMAND",
+              "SCRIPT"
+            ]
+          },
+          "when": {
+            "_name_": "when",
+            "_required_": true,
+            "type": "string",
+            "enum": [
+              "PREINIT",
+              "POSTINIT",
+              "SHUTDOWN"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "type",
+          "when"
+        ],
+        "additionalProperties": false
+      }
+    ],
+    "roles": [
+      "SYSTEM_CRON_WRITE"
+    ]
+  }
+}

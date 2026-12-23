@@ -1,0 +1,473 @@
+{
+  "iscsi.targetextent.create": {
+    "accepts": [
+      {
+        "_name_": "iscsi_target_to_extent_create",
+        "_required_": true,
+        "type": "object",
+        "properties": {
+          "extent": {
+            "_name_": "extent",
+            "_required_": true,
+            "type": "integer"
+          },
+          "lunid": {
+            "_name_": "lunid",
+            "_required_": false,
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "target": {
+            "_name_": "target",
+            "_required_": true,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "extent",
+          "target"
+        ],
+        "additionalProperties": false
+      }
+    ],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "object",
+        "properties": {
+          "extent": {
+            "_name_": "extent",
+            "_required_": true,
+            "type": "integer"
+          },
+          "id": {
+            "_name_": "id",
+            "_required_": true,
+            "type": "integer"
+          },
+          "lunid": {
+            "_name_": "lunid",
+            "_required_": true,
+            "type": "integer"
+          },
+          "target": {
+            "_name_": "target",
+            "_required_": true,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "extent",
+          "id",
+          "lunid",
+          "target"
+        ],
+        "additionalProperties": false
+      }
+    ],
+    "roles": [
+      "SHARING_ADMIN",
+      "SHARING_ISCSI_TARGETEXTENT_WRITE",
+      "SHARING_ISCSI_WRITE",
+      "SHARING_WRITE"
+    ]
+  },
+  "iscsi.targetextent.delete": {
+    "accepts": [
+      {
+        "_name_": "id",
+        "_required_": true,
+        "type": "integer"
+      },
+      {
+        "_name_": "force",
+        "_required_": false,
+        "type": "boolean"
+      }
+    ],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "boolean",
+        "enum": [
+          true
+        ],
+        "const": true
+      }
+    ],
+    "roles": [
+      "SHARING_ADMIN",
+      "SHARING_ISCSI_TARGETEXTENT_WRITE",
+      "SHARING_ISCSI_WRITE",
+      "SHARING_WRITE"
+    ]
+  },
+  "iscsi.targetextent.get_instance": {
+    "accepts": [
+      {
+        "_name_": "id",
+        "_required_": true,
+        "type": "integer"
+      },
+      {
+        "_name_": "options",
+        "_required_": false,
+        "type": "object",
+        "properties": {
+          "count": {
+            "_name_": "count",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "extra": {
+            "_name_": "extra",
+            "_required_": false,
+            "type": "object"
+          },
+          "force_sql_filters": {
+            "_name_": "force_sql_filters",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "get": {
+            "_name_": "get",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "limit": {
+            "_name_": "limit",
+            "_required_": false,
+            "type": "integer"
+          },
+          "offset": {
+            "_name_": "offset",
+            "_required_": false,
+            "type": "integer"
+          },
+          "order_by": {
+            "_name_": "order_by",
+            "_required_": false,
+            "type": "array",
+            "items": [
+              {
+                "type": "string"
+              }
+            ]
+          },
+          "select": {
+            "_name_": "select",
+            "_required_": false,
+            "type": "array",
+            "items": [
+              {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "array",
+                    "items": [
+                      {}
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "additionalProperties": false
+      }
+    ],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "object",
+        "properties": {
+          "extent": {
+            "_name_": "extent",
+            "_required_": true,
+            "type": "integer"
+          },
+          "id": {
+            "_name_": "id",
+            "_required_": true,
+            "type": "integer"
+          },
+          "lunid": {
+            "_name_": "lunid",
+            "_required_": true,
+            "type": "integer"
+          },
+          "target": {
+            "_name_": "target",
+            "_required_": true,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "extent",
+          "id",
+          "lunid",
+          "target"
+        ],
+        "additionalProperties": false
+      }
+    ],
+    "roles": [
+      "READONLY_ADMIN",
+      "SHARING_ADMIN",
+      "SHARING_ISCSI_READ",
+      "SHARING_ISCSI_TARGETEXTENT_READ",
+      "SHARING_ISCSI_TARGETEXTENT_WRITE",
+      "SHARING_ISCSI_WRITE",
+      "SHARING_READ",
+      "SHARING_WRITE"
+    ]
+  },
+  "iscsi.targetextent.query": {
+    "accepts": [
+      {
+        "_name_": "filters",
+        "_required_": false,
+        "type": "array",
+        "items": [
+          {}
+        ]
+      },
+      {
+        "_name_": "options",
+        "_required_": false,
+        "type": "object",
+        "properties": {
+          "count": {
+            "_name_": "count",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "extra": {
+            "_name_": "extra",
+            "_required_": false,
+            "type": "object"
+          },
+          "force_sql_filters": {
+            "_name_": "force_sql_filters",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "get": {
+            "_name_": "get",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "limit": {
+            "_name_": "limit",
+            "_required_": false,
+            "type": "integer"
+          },
+          "offset": {
+            "_name_": "offset",
+            "_required_": false,
+            "type": "integer"
+          },
+          "order_by": {
+            "_name_": "order_by",
+            "_required_": false,
+            "type": "array",
+            "items": [
+              {
+                "type": "string"
+              }
+            ]
+          },
+          "select": {
+            "_name_": "select",
+            "_required_": false,
+            "type": "array",
+            "items": [
+              {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "array",
+                    "items": [
+                      {}
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "additionalProperties": false
+      }
+    ],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "anyOf": [
+          {
+            "type": "array",
+            "items": [
+              {
+                "type": "object",
+                "properties": {
+                  "extent": {
+                    "_name_": "extent",
+                    "_required_": false,
+                    "type": "integer"
+                  },
+                  "id": {
+                    "_name_": "id",
+                    "_required_": false,
+                    "type": "integer"
+                  },
+                  "lunid": {
+                    "_name_": "lunid",
+                    "_required_": false,
+                    "type": "integer"
+                  },
+                  "target": {
+                    "_name_": "target",
+                    "_required_": false,
+                    "type": "integer"
+                  }
+                },
+                "additionalProperties": false
+              }
+            ]
+          },
+          {
+            "type": "object",
+            "properties": {
+              "extent": {
+                "_name_": "extent",
+                "_required_": false,
+                "type": "integer"
+              },
+              "id": {
+                "_name_": "id",
+                "_required_": false,
+                "type": "integer"
+              },
+              "lunid": {
+                "_name_": "lunid",
+                "_required_": false,
+                "type": "integer"
+              },
+              "target": {
+                "_name_": "target",
+                "_required_": false,
+                "type": "integer"
+              }
+            },
+            "additionalProperties": false
+          },
+          {
+            "type": "integer"
+          }
+        ]
+      }
+    ],
+    "roles": [
+      "READONLY_ADMIN",
+      "SHARING_ADMIN",
+      "SHARING_ISCSI_READ",
+      "SHARING_ISCSI_TARGETEXTENT_READ",
+      "SHARING_ISCSI_TARGETEXTENT_WRITE",
+      "SHARING_ISCSI_WRITE",
+      "SHARING_READ",
+      "SHARING_WRITE"
+    ]
+  },
+  "iscsi.targetextent.update": {
+    "accepts": [
+      {
+        "_name_": "id",
+        "_required_": true,
+        "type": "integer"
+      },
+      {
+        "_name_": "iscsi_target_to_extent_update",
+        "_required_": true,
+        "type": "object",
+        "properties": {
+          "extent": {
+            "_name_": "extent",
+            "_required_": false,
+            "type": "integer"
+          },
+          "id": {
+            "_name_": "id",
+            "_required_": false,
+            "type": "integer"
+          },
+          "lunid": {
+            "_name_": "lunid",
+            "_required_": false,
+            "type": "integer"
+          },
+          "target": {
+            "_name_": "target",
+            "_required_": false,
+            "type": "integer"
+          }
+        },
+        "additionalProperties": false
+      }
+    ],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "object",
+        "properties": {
+          "extent": {
+            "_name_": "extent",
+            "_required_": true,
+            "type": "integer"
+          },
+          "id": {
+            "_name_": "id",
+            "_required_": true,
+            "type": "integer"
+          },
+          "lunid": {
+            "_name_": "lunid",
+            "_required_": true,
+            "type": "integer"
+          },
+          "target": {
+            "_name_": "target",
+            "_required_": true,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "extent",
+          "id",
+          "lunid",
+          "target"
+        ],
+        "additionalProperties": false
+      }
+    ],
+    "roles": [
+      "SHARING_ADMIN",
+      "SHARING_ISCSI_TARGETEXTENT_WRITE",
+      "SHARING_ISCSI_WRITE",
+      "SHARING_WRITE"
+    ]
+  }
+}

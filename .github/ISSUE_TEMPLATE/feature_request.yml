@@ -1,0 +1,25 @@
+name: Feature request
+description: A TrueNAS operation or behaviour you would like the CLI, MCP server or library to support
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What are you trying to do?
+      description: The task, and how you do it today (web interface, midclt, `truenas call`, a script).
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: What would help?
+      description: The command, tool or method you have in mind, and the TrueNAS API method if you know it.
+  - type: dropdown
+    id: part
+    attributes:
+      label: Which part?
+      multiple: true
+      options:
+        - truenas (CLI)
+        - truenas-mcp (MCP server)
+        - truenas-core (library)

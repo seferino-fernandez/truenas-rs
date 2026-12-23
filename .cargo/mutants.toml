@@ -1,0 +1,4 @@
+test_tool = "nextest"
+profile = "mutants"
+additional_cargo_args = ["--all-features"]
+exclude_globs = ["crates/truenas-fake/**", "crates/truenas-schema-snapshot/**"]

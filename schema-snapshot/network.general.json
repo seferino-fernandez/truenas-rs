@@ -1,0 +1,99 @@
+{
+  "network.general.summary": {
+    "accepts": [],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "object",
+        "properties": {
+          "default_routes": {
+            "_name_": "default_routes",
+            "_required_": true,
+            "type": "array",
+            "items": [
+              {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "enum": [
+                      ""
+                    ],
+                    "const": ""
+                  },
+                  {
+                    "type": "string"
+                  }
+                ]
+              }
+            ]
+          },
+          "ips": {
+            "_name_": "ips",
+            "_required_": true,
+            "type": "object",
+            "additionalProperties": {
+              "type": "object",
+              "properties": {
+                "IPV4": {
+                  "_name_": "IPV4",
+                  "_required_": false,
+                  "type": "array",
+                  "items": [
+                    {
+                      "type": "string"
+                    }
+                  ]
+                },
+                "IPV6": {
+                  "_name_": "IPV6",
+                  "_required_": false,
+                  "type": "array",
+                  "items": [
+                    {
+                      "type": "string"
+                    }
+                  ]
+                }
+              },
+              "additionalProperties": false
+            }
+          },
+          "nameservers": {
+            "_name_": "nameservers",
+            "_required_": true,
+            "type": "array",
+            "items": [
+              {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "enum": [
+                      ""
+                    ],
+                    "const": ""
+                  },
+                  {
+                    "type": "string"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "required": [
+          "default_routes",
+          "ips",
+          "nameservers"
+        ],
+        "additionalProperties": false
+      }
+    ],
+    "roles": [
+      "NETWORK_GENERAL_READ",
+      "NETWORK_GENERAL_WRITE",
+      "READONLY_ADMIN",
+      "SHARING_ADMIN"
+    ]
+  }
+}

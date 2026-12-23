@@ -1,0 +1,48 @@
+[
+  {
+    "args": {
+      "direction": "PUSH",
+      "id": 1,
+      "path": "/mnt/tank/rs25-scratch"
+    },
+    "datetime": {
+      "$date": 1795247173000
+    },
+    "dismissed": false,
+    "formatted": "[recorded text]",
+    "id": "9b8ba08f-d44a-4e57-9758-e83168d39222",
+    "key": "1",
+    "klass": "RsyncFailed",
+    "last_occurrence": {
+      "$date": 1795247173000
+    },
+    "level": "CRITICAL",
+    "mail": null,
+    "node": "Controller A",
+    "one_shot": true,
+    "source": "",
+    "text": "[recorded text]",
+    "uuid": "9b8ba08f-d44a-4e57-9758-e83168d39222"
+  },
+  {
+    "args": "tank",
+    "datetime": {
+      "$date": 1795247174000
+    },
+    "dismissed": false,
+    "formatted": "[recorded text]",
+    "id": "1edbfc7c-a35d-4822-a493-9497aa20ee8f",
+    "key": "\"tank\"",
+    "klass": "ScrubStarted",
+    "last_occurrence": {
+      "$date": 1795247174000
+    },
+    "level": "INFO",
+    "mail": null,
+    "node": "Controller A",
+    "one_shot": false,
+    "source": "",
+    "text": "[recorded text]",
+    "uuid": "1edbfc7c-a35d-4822-a493-9497aa20ee8f"
+  }
+]

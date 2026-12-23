@@ -1,0 +1,88 @@
+---
+source: crates/truenas-mcp/src/tools/server/tests.rs
+expression: "serde_json::to_string_pretty(tool).unwrap()"
+---
+{
+  "name": "truenas_list_smb_shares",
+  "title": "List SMB shares",
+  "description": "List shared directories and their access settings. Use truenas_list_services to check whether the SMB service (cifs) is running.",
+  "inputSchema": {
+    "$defs": {
+      "FilterTerm": {
+        "additionalProperties": false,
+        "properties": {
+          "field": {
+            "enum": [
+              "id",
+              "name",
+              "path",
+              "enabled",
+              "readonly",
+              "comment"
+            ],
+            "type": "string"
+          },
+          "op": {
+            "enum": [
+              "=",
+              "!=",
+              ">",
+              "<",
+              "^"
+            ],
+            "type": "string"
+          },
+          "value": {
+            "description": "Text, a number, integer bytes or a boolean according to the field."
+          }
+        },
+        "required": [
+          "field",
+          "op",
+          "value"
+        ],
+        "type": "object"
+      }
+    },
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "additionalProperties": false,
+    "properties": {
+      "filter": {
+        "description": "Match all supplied filter terms.",
+        "items": {
+          "$ref": "#/$defs/FilterTerm"
+        },
+        "type": "array"
+      },
+      "limit": {
+        "default": 50,
+        "description": "Maximum records to return.",
+        "format": "uint32",
+        "maximum": 1000,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "offset": {
+        "default": 0,
+        "description": "Number of records to skip.",
+        "format": "uint64",
+        "minimum": 0,
+        "type": "integer"
+      },
+      "sort": {
+        "description": "Sort by id, name, path, enabled or comment, optionally prefixed with - for descending.",
+        "type": "string"
+      }
+    },
+    "required": [],
+    "title": "Window",
+    "type": "object"
+  },
+  "annotations": {
+    "title": "List SMB shares",
+    "readOnlyHint": true,
+    "destructiveHint": false,
+    "idempotentHint": false,
+    "openWorldHint": false
+  }
+}

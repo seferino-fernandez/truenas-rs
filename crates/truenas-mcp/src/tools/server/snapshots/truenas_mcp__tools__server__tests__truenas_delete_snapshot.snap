@@ -1,0 +1,35 @@
+---
+source: crates/truenas-mcp/src/tools/server/tests.rs
+expression: "serde_json::to_string_pretty(tool).unwrap()"
+---
+{
+  "name": "truenas_delete_snapshot",
+  "title": "Delete a snapshot",
+  "description": "Delete a snapshot. With confirmation enabled, destructive calls request confirmation with a preview before sending. (destructive)",
+  "inputSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "additionalProperties": false,
+    "properties": {
+      "dry_run": {
+        "default": false,
+        "type": "boolean"
+      },
+      "id": {
+        "description": "Dataset and snapshot name joined by @.",
+        "type": "string"
+      }
+    },
+    "required": [
+      "id"
+    ],
+    "title": "DeleteSnapshot",
+    "type": "object"
+  },
+  "annotations": {
+    "title": "Delete a snapshot",
+    "readOnlyHint": false,
+    "destructiveHint": true,
+    "idempotentHint": false,
+    "openWorldHint": false
+  }
+}

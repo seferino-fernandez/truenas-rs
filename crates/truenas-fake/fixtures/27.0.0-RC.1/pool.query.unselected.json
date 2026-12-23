@@ -1,0 +1,166 @@
+[
+  {
+    "allocated": 2351104,
+    "allocated_str": "2351104",
+    "autotrim": {
+      "parsed": "off",
+      "rawvalue": "off",
+      "source": "DEFAULT",
+      "value": "off"
+    },
+    "dedup_table_quota": "auto",
+    "dedup_table_size": 0,
+    "expand": null,
+    "fragmentation": "0",
+    "free": 8050712576,
+    "free_str": "8050712576",
+    "freeing": 0,
+    "freeing_str": "0",
+    "guid": "4651654714493706139",
+    "healthy": true,
+    "id": 1,
+    "name": "tank",
+    "path": "/mnt/tank",
+    "scan": null,
+    "size": 8053063680,
+    "size_str": "8053063680",
+    "status": "ONLINE",
+    "status_code": "OK",
+    "status_detail": null,
+    "topology": {
+      "cache": [],
+      "data": [
+        {
+          "children": [
+            {
+              "children": [],
+              "device": "vdb1",
+              "disk": "vdb",
+              "guid": "16127575825898961031",
+              "name": "/dev/disk/by-partuuid/63d815e9-525b-4369-8823-4be953d5e30d",
+              "path": "/dev/disk/by-partuuid/63d815e9-525b-4369-8823-4be953d5e30d",
+              "stats": {
+                "allocated": 0,
+                "bytes": [
+                  0,
+                  1495040,
+                  6250496,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "checksum_errors": 0,
+                "configured_ashift": 12,
+                "fragmentation": 0,
+                "logical_ashift": 9,
+                "ops": [
+                  0,
+                  133,
+                  554,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "physical_ashift": 9,
+                "read_errors": 0,
+                "self_healed": 0,
+                "size": 0,
+                "timestamp": 181841752323,
+                "write_errors": 0
+              },
+              "status": "ONLINE",
+              "type": "DISK",
+              "unavail_disk": null
+            },
+            {
+              "children": [],
+              "device": "vdc1",
+              "disk": "vdc",
+              "guid": "3531283841868384884",
+              "name": "/dev/disk/by-partuuid/a8bbd137-b8f8-4753-902a-53e65eccbfb9",
+              "path": "/dev/disk/by-partuuid/a8bbd137-b8f8-4753-902a-53e65eccbfb9",
+              "stats": {
+                "allocated": 0,
+                "bytes": [
+                  0,
+                  1232896,
+                  6250496,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "checksum_errors": 0,
+                "configured_ashift": 12,
+                "fragmentation": 0,
+                "logical_ashift": 9,
+                "ops": [
+                  0,
+                  120,
+                  546,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "physical_ashift": 9,
+                "read_errors": 0,
+                "self_healed": 0,
+                "size": 0,
+                "timestamp": 181841901289,
+                "write_errors": 0
+              },
+              "status": "ONLINE",
+              "type": "DISK",
+              "unavail_disk": null
+            }
+          ],
+          "guid": "6495799551637234544",
+          "name": "mirror-0",
+          "path": null,
+          "stats": {
+            "allocated": 2351104,
+            "bytes": [
+              0,
+              2727936,
+              12500992,
+              0,
+              0,
+              0,
+              0
+            ],
+            "checksum_errors": 0,
+            "configured_ashift": 12,
+            "fragmentation": 0,
+            "logical_ashift": 9,
+            "ops": [
+              0,
+              253,
+              1100,
+              0,
+              0,
+              0,
+              0
+            ],
+            "physical_ashift": 9,
+            "read_errors": 0,
+            "self_healed": 0,
+            "size": 8053063680,
+            "timestamp": 181841611016,
+            "write_errors": 0
+          },
+          "status": "ONLINE",
+          "type": "MIRROR",
+          "unavail_disk": null
+        }
+      ],
+      "dedup": [],
+      "log": [],
+      "spare": [],
+      "special": []
+    },
+    "warning": false
+  }
+]

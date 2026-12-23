@@ -1,0 +1,44 @@
+name: Bug report
+description: Something in the truenas CLI, truenas-mcp or truenas-core does not work as documented
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Report security problems privately instead: see SECURITY.md.
+        Remove API keys, hostnames, serial numbers and other private details from anything you paste.
+  - type: dropdown
+    id: part
+    attributes:
+      label: Which part?
+      options:
+        - truenas (CLI)
+        - truenas-mcp (MCP server)
+        - truenas-core (library)
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: truenas-rs version
+      description: Output of `truenas --version` or `truenas-mcp --version`, or the crate version
+    validations:
+      required: true
+  - type: input
+    id: truenas-version
+    attributes:
+      label: TrueNAS version
+      description: The `VERSION` column of `truenas status`
+  - type: input
+    id: install
+    attributes:
+      label: How you installed it and on what OS
+      placeholder: Homebrew on macOS, cargo binstall on Debian, ...
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened
+      description: The command or tool call, what you expected, and what you got. Run with `-vvv` for debug logs.
+      render: shell
+    validations:
+      required: true

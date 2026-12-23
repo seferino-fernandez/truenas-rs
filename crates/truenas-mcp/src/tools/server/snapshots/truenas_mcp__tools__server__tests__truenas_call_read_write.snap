@@ -1,0 +1,39 @@
+---
+source: crates/truenas-mcp/src/tools/server/tests.rs
+expression: "serde_json::to_string_pretty(tool).unwrap()"
+---
+{
+  "name": "truenas_call",
+  "title": "Call a TrueNAS method",
+  "description": "Call a method by name. Use dry_run to preview it. With confirmation enabled, destructive and unknown methods show the preview first. Job methods return an id immediately for truenas_follow_job. (destructive)",
+  "inputSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "additionalProperties": false,
+    "properties": {
+      "dry_run": {
+        "default": false,
+        "type": "boolean"
+      },
+      "method": {
+        "type": "string"
+      },
+      "params": {
+        "default": [],
+        "items": true,
+        "type": "array"
+      }
+    },
+    "required": [
+      "method"
+    ],
+    "title": "Arguments",
+    "type": "object"
+  },
+  "annotations": {
+    "title": "Call a TrueNAS method",
+    "readOnlyHint": false,
+    "destructiveHint": true,
+    "idempotentHint": false,
+    "openWorldHint": true
+  }
+}

@@ -1,0 +1,10 @@
+[
+  {
+    "comment": "",
+    "enabled": true,
+    "id": 1,
+    "name": "rs-test-smb-share",
+    "path": "/mnt/tank/rs-test-smb-share",
+    "readonly": false
+  }
+]

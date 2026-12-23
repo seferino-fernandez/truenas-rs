@@ -1,0 +1,59 @@
+[package]
+name = "truenas-core"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+homepage.workspace = true
+repository.workspace = true
+documentation = "https://docs.rs/truenas-core"
+rust-version.workspace = true
+description = "Unofficial async Rust client library for the TrueNAS API"
+readme = "README.md"
+keywords = ["api", "client", "async", "websocket", "truenas"]
+categories = ["api-bindings", "asynchronous"]
+
+[package.metadata.docs.rs]
+all-features = true
+
+[features]
+# Exercise stricter method classifications in adapter tests.
+test-class-override = []
+# Derive `schemars::JsonSchema` on the public API models so MCP/rmcp consumers
+# can advertise tool output schemas. Off by default to keep the core client free
+# of the schemars dependency.
+schema = ["dep:schemars"]
+
+[dependencies]
+jiff.workspace = true
+secrecy.workspace = true
+tokio-tungstenite.workspace = true
+httparse.workspace = true
+rustls.workspace = true
+tokio-rustls.workspace = true
+aws-lc-rs.workspace = true
+x509-parser.workspace = true
+rustls-native-certs.workspace = true
+futures-util.workspace = true
+serde.workspace = true
+serde_json = { workspace = true, features = ["float_roundtrip"] }
+tokio = { workspace = true, features = ["io-util"] }
+thiserror.workspace = true
+tracing.workspace = true
+url.workspace = true
+schemars = { workspace = true, optional = true }
+
+[dev-dependencies]
+dirs.workspace = true
+truenas-fake = { path = "../truenas-fake" }
+tokio = {
+  workspace = true,
+  features = [
+    "test-util",
+    "macros",
+    "rt-multi-thread",
+  ]
+}
+tempfile.workspace = true
+
+[lints]
+workspace = true

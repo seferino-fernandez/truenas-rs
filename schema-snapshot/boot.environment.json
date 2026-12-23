@@ -1,0 +1,515 @@
+{
+  "boot.environment.activate": {
+    "accepts": [
+      {
+        "_name_": "boot_environment_activate",
+        "_required_": true,
+        "type": "object",
+        "properties": {
+          "id": {
+            "_name_": "id",
+            "_required_": true,
+            "type": "string"
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "additionalProperties": false
+      }
+    ],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "object",
+        "properties": {
+          "activated": {
+            "_name_": "activated",
+            "_required_": true,
+            "type": "boolean"
+          },
+          "active": {
+            "_name_": "active",
+            "_required_": true,
+            "type": "boolean"
+          },
+          "can_activate": {
+            "_name_": "can_activate",
+            "_required_": true,
+            "type": "boolean"
+          },
+          "created": {
+            "_name_": "created",
+            "_required_": true,
+            "type": "string"
+          },
+          "dataset": {
+            "_name_": "dataset",
+            "_required_": true,
+            "type": "string"
+          },
+          "id": {
+            "_name_": "id",
+            "_required_": true,
+            "type": "string"
+          },
+          "keep": {
+            "_name_": "keep",
+            "_required_": true,
+            "type": "boolean"
+          },
+          "used": {
+            "_name_": "used",
+            "_required_": true,
+            "type": "string"
+          },
+          "used_bytes": {
+            "_name_": "used_bytes",
+            "_required_": true,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "activated",
+          "active",
+          "can_activate",
+          "created",
+          "dataset",
+          "id",
+          "keep",
+          "used",
+          "used_bytes"
+        ],
+        "additionalProperties": false
+      }
+    ],
+    "roles": [
+      "BOOT_ENV_WRITE"
+    ]
+  },
+  "boot.environment.clone": {
+    "accepts": [
+      {
+        "_name_": "boot_environment_clone",
+        "_required_": true,
+        "type": "object",
+        "properties": {
+          "id": {
+            "_name_": "id",
+            "_required_": true,
+            "type": "string"
+          },
+          "target": {
+            "_name_": "target",
+            "_required_": true,
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "target"
+        ],
+        "additionalProperties": false
+      }
+    ],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "object",
+        "properties": {
+          "activated": {
+            "_name_": "activated",
+            "_required_": true,
+            "type": "boolean"
+          },
+          "active": {
+            "_name_": "active",
+            "_required_": true,
+            "type": "boolean"
+          },
+          "can_activate": {
+            "_name_": "can_activate",
+            "_required_": true,
+            "type": "boolean"
+          },
+          "created": {
+            "_name_": "created",
+            "_required_": true,
+            "type": "string"
+          },
+          "dataset": {
+            "_name_": "dataset",
+            "_required_": true,
+            "type": "string"
+          },
+          "id": {
+            "_name_": "id",
+            "_required_": true,
+            "type": "string"
+          },
+          "keep": {
+            "_name_": "keep",
+            "_required_": true,
+            "type": "boolean"
+          },
+          "used": {
+            "_name_": "used",
+            "_required_": true,
+            "type": "string"
+          },
+          "used_bytes": {
+            "_name_": "used_bytes",
+            "_required_": true,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "activated",
+          "active",
+          "can_activate",
+          "created",
+          "dataset",
+          "id",
+          "keep",
+          "used",
+          "used_bytes"
+        ],
+        "additionalProperties": false
+      }
+    ],
+    "roles": [
+      "BOOT_ENV_WRITE"
+    ]
+  },
+  "boot.environment.destroy": {
+    "accepts": [
+      {
+        "_name_": "boot_environment_destroy",
+        "_required_": true,
+        "type": "object",
+        "properties": {
+          "id": {
+            "_name_": "id",
+            "_required_": true,
+            "type": "string"
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "additionalProperties": false
+      }
+    ],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "null"
+      }
+    ],
+    "roles": [
+      "BOOT_ENV_WRITE"
+    ]
+  },
+  "boot.environment.keep": {
+    "accepts": [
+      {
+        "_name_": "boot_environment_destroy",
+        "_required_": true,
+        "type": "object",
+        "properties": {
+          "id": {
+            "_name_": "id",
+            "_required_": true,
+            "type": "string"
+          },
+          "value": {
+            "_name_": "value",
+            "_required_": true,
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "id",
+          "value"
+        ],
+        "additionalProperties": false
+      }
+    ],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "object",
+        "properties": {
+          "activated": {
+            "_name_": "activated",
+            "_required_": true,
+            "type": "boolean"
+          },
+          "active": {
+            "_name_": "active",
+            "_required_": true,
+            "type": "boolean"
+          },
+          "can_activate": {
+            "_name_": "can_activate",
+            "_required_": true,
+            "type": "boolean"
+          },
+          "created": {
+            "_name_": "created",
+            "_required_": true,
+            "type": "string"
+          },
+          "dataset": {
+            "_name_": "dataset",
+            "_required_": true,
+            "type": "string"
+          },
+          "id": {
+            "_name_": "id",
+            "_required_": true,
+            "type": "string"
+          },
+          "keep": {
+            "_name_": "keep",
+            "_required_": true,
+            "type": "boolean"
+          },
+          "used": {
+            "_name_": "used",
+            "_required_": true,
+            "type": "string"
+          },
+          "used_bytes": {
+            "_name_": "used_bytes",
+            "_required_": true,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "activated",
+          "active",
+          "can_activate",
+          "created",
+          "dataset",
+          "id",
+          "keep",
+          "used",
+          "used_bytes"
+        ],
+        "additionalProperties": false
+      }
+    ],
+    "roles": [
+      "BOOT_ENV_WRITE"
+    ]
+  },
+  "boot.environment.query": {
+    "accepts": [
+      {
+        "_name_": "filters",
+        "_required_": false,
+        "type": "array",
+        "items": [
+          {}
+        ]
+      },
+      {
+        "_name_": "options",
+        "_required_": false,
+        "type": "object",
+        "properties": {
+          "count": {
+            "_name_": "count",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "extra": {
+            "_name_": "extra",
+            "_required_": false,
+            "type": "object"
+          },
+          "force_sql_filters": {
+            "_name_": "force_sql_filters",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "get": {
+            "_name_": "get",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "limit": {
+            "_name_": "limit",
+            "_required_": false,
+            "type": "integer"
+          },
+          "offset": {
+            "_name_": "offset",
+            "_required_": false,
+            "type": "integer"
+          },
+          "order_by": {
+            "_name_": "order_by",
+            "_required_": false,
+            "type": "array",
+            "items": [
+              {
+                "type": "string"
+              }
+            ]
+          },
+          "select": {
+            "_name_": "select",
+            "_required_": false,
+            "type": "array",
+            "items": [
+              {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "array",
+                    "items": [
+                      {}
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "additionalProperties": false
+      }
+    ],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "anyOf": [
+          {
+            "type": "array",
+            "items": [
+              {
+                "type": "object",
+                "properties": {
+                  "activated": {
+                    "_name_": "activated",
+                    "_required_": false,
+                    "type": "boolean"
+                  },
+                  "active": {
+                    "_name_": "active",
+                    "_required_": false,
+                    "type": "boolean"
+                  },
+                  "can_activate": {
+                    "_name_": "can_activate",
+                    "_required_": false,
+                    "type": "boolean"
+                  },
+                  "created": {
+                    "_name_": "created",
+                    "_required_": false,
+                    "type": "string"
+                  },
+                  "dataset": {
+                    "_name_": "dataset",
+                    "_required_": false,
+                    "type": "string"
+                  },
+                  "id": {
+                    "_name_": "id",
+                    "_required_": false,
+                    "type": "string"
+                  },
+                  "keep": {
+                    "_name_": "keep",
+                    "_required_": false,
+                    "type": "boolean"
+                  },
+                  "used": {
+                    "_name_": "used",
+                    "_required_": false,
+                    "type": "string"
+                  },
+                  "used_bytes": {
+                    "_name_": "used_bytes",
+                    "_required_": false,
+                    "type": "integer"
+                  }
+                },
+                "additionalProperties": false
+              }
+            ]
+          },
+          {
+            "type": "object",
+            "properties": {
+              "activated": {
+                "_name_": "activated",
+                "_required_": false,
+                "type": "boolean"
+              },
+              "active": {
+                "_name_": "active",
+                "_required_": false,
+                "type": "boolean"
+              },
+              "can_activate": {
+                "_name_": "can_activate",
+                "_required_": false,
+                "type": "boolean"
+              },
+              "created": {
+                "_name_": "created",
+                "_required_": false,
+                "type": "string"
+              },
+              "dataset": {
+                "_name_": "dataset",
+                "_required_": false,
+                "type": "string"
+              },
+              "id": {
+                "_name_": "id",
+                "_required_": false,
+                "type": "string"
+              },
+              "keep": {
+                "_name_": "keep",
+                "_required_": false,
+                "type": "boolean"
+              },
+              "used": {
+                "_name_": "used",
+                "_required_": false,
+                "type": "string"
+              },
+              "used_bytes": {
+                "_name_": "used_bytes",
+                "_required_": false,
+                "type": "integer"
+              }
+            },
+            "additionalProperties": false
+          },
+          {
+            "type": "integer"
+          }
+        ]
+      }
+    ],
+    "roles": [
+      "BOOT_ENV_READ",
+      "BOOT_ENV_WRITE",
+      "READONLY_ADMIN",
+      "SHARING_ADMIN"
+    ]
+  }
+}

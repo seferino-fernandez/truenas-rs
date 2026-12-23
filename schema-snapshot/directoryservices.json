@@ -1,0 +1,4284 @@
+{
+  "directoryservices.cache_refresh": {
+    "accepts": [],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "null"
+      }
+    ],
+    "roles": [
+      "DIRECTORY_SERVICE_WRITE"
+    ]
+  },
+  "directoryservices.certificate_choices": {
+    "accepts": [],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "object",
+        "additionalProperties": {
+          "type": "string"
+        }
+      }
+    ],
+    "roles": [
+      "DIRECTORY_SERVICE_READ",
+      "DIRECTORY_SERVICE_WRITE",
+      "READONLY_ADMIN",
+      "SHARING_ADMIN"
+    ]
+  },
+  "directoryservices.config": {
+    "accepts": [],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "object",
+        "properties": {
+          "configuration": {
+            "_name_": "configuration",
+            "_required_": false,
+            "anyOf": [
+              {
+                "oneOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "computer_account_ou": {
+                        "_name_": "computer_account_ou",
+                        "_required_": false,
+                        "anyOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "domain": {
+                        "_name_": "domain",
+                        "_required_": true,
+                        "type": "string"
+                      },
+                      "enable_trusted_domains": {
+                        "_name_": "enable_trusted_domains",
+                        "_required_": false,
+                        "type": "boolean"
+                      },
+                      "hostname": {
+                        "_name_": "hostname",
+                        "_required_": true,
+                        "type": "string"
+                      },
+                      "idmap": {
+                        "_name_": "idmap",
+                        "_required_": false,
+                        "type": "object",
+                        "properties": {
+                          "builtin": {
+                            "_name_": "builtin",
+                            "_required_": false,
+                            "type": "object",
+                            "properties": {
+                              "name": {
+                                "_name_": "name",
+                                "_required_": false,
+                                "anyOf": [
+                                  {
+                                    "type": "string"
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ]
+                              },
+                              "range_high": {
+                                "_name_": "range_high",
+                                "_required_": false,
+                                "type": "integer"
+                              },
+                              "range_low": {
+                                "_name_": "range_low",
+                                "_required_": false,
+                                "type": "integer"
+                              }
+                            },
+                            "additionalProperties": false
+                          },
+                          "idmap_domain": {
+                            "_name_": "idmap_domain",
+                            "_required_": false,
+                            "oneOf": [
+                              {
+                                "type": "object",
+                                "properties": {
+                                  "idmap_backend": {
+                                    "_name_": "idmap_backend",
+                                    "_required_": true,
+                                    "type": "string",
+                                    "enum": [
+                                      "AD"
+                                    ],
+                                    "const": "AD"
+                                  },
+                                  "name": {
+                                    "_name_": "name",
+                                    "_required_": false,
+                                    "anyOf": [
+                                      {
+                                        "type": "string"
+                                      },
+                                      {
+                                        "type": "null"
+                                      }
+                                    ]
+                                  },
+                                  "range_high": {
+                                    "_name_": "range_high",
+                                    "_required_": false,
+                                    "type": "integer"
+                                  },
+                                  "range_low": {
+                                    "_name_": "range_low",
+                                    "_required_": false,
+                                    "type": "integer"
+                                  },
+                                  "schema_mode": {
+                                    "_name_": "schema_mode",
+                                    "_required_": true,
+                                    "type": "string",
+                                    "enum": [
+                                      "RFC2307",
+                                      "SFU",
+                                      "SFU20"
+                                    ]
+                                  },
+                                  "unix_nss_info": {
+                                    "_name_": "unix_nss_info",
+                                    "_required_": false,
+                                    "type": "boolean"
+                                  },
+                                  "unix_primary_group": {
+                                    "_name_": "unix_primary_group",
+                                    "_required_": false,
+                                    "type": "boolean"
+                                  }
+                                },
+                                "required": [
+                                  "idmap_backend",
+                                  "schema_mode"
+                                ],
+                                "additionalProperties": false
+                              },
+                              {
+                                "type": "object",
+                                "properties": {
+                                  "idmap_backend": {
+                                    "_name_": "idmap_backend",
+                                    "_required_": true,
+                                    "type": "string",
+                                    "enum": [
+                                      "LDAP"
+                                    ],
+                                    "const": "LDAP"
+                                  },
+                                  "ldap_base_dn": {
+                                    "_name_": "ldap_base_dn",
+                                    "_required_": true,
+                                    "type": "string"
+                                  },
+                                  "ldap_url": {
+                                    "_name_": "ldap_url",
+                                    "_required_": true,
+                                    "type": "string"
+                                  },
+                                  "ldap_user_dn": {
+                                    "_name_": "ldap_user_dn",
+                                    "_required_": true,
+                                    "type": "string"
+                                  },
+                                  "ldap_user_dn_password": {
+                                    "_name_": "ldap_user_dn_password",
+                                    "_required_": true,
+                                    "type": "string"
+                                  },
+                                  "name": {
+                                    "_name_": "name",
+                                    "_required_": false,
+                                    "anyOf": [
+                                      {
+                                        "type": "string"
+                                      },
+                                      {
+                                        "type": "null"
+                                      }
+                                    ]
+                                  },
+                                  "range_high": {
+                                    "_name_": "range_high",
+                                    "_required_": false,
+                                    "type": "integer"
+                                  },
+                                  "range_low": {
+                                    "_name_": "range_low",
+                                    "_required_": false,
+                                    "type": "integer"
+                                  },
+                                  "readonly": {
+                                    "_name_": "readonly",
+                                    "_required_": false,
+                                    "type": "boolean"
+                                  },
+                                  "validate_certificates": {
+                                    "_name_": "validate_certificates",
+                                    "_required_": false,
+                                    "type": "boolean"
+                                  }
+                                },
+                                "required": [
+                                  "idmap_backend",
+                                  "ldap_base_dn",
+                                  "ldap_url",
+                                  "ldap_user_dn",
+                                  "ldap_user_dn_password"
+                                ],
+                                "additionalProperties": false
+                              },
+                              {
+                                "type": "object",
+                                "properties": {
+                                  "bind_path_group": {
+                                    "_name_": "bind_path_group",
+                                    "_required_": true,
+                                    "type": "string"
+                                  },
+                                  "bind_path_user": {
+                                    "_name_": "bind_path_user",
+                                    "_required_": true,
+                                    "type": "string"
+                                  },
+                                  "idmap_backend": {
+                                    "_name_": "idmap_backend",
+                                    "_required_": true,
+                                    "type": "string",
+                                    "enum": [
+                                      "RFC2307"
+                                    ],
+                                    "const": "RFC2307"
+                                  },
+                                  "ldap_realm": {
+                                    "_name_": "ldap_realm",
+                                    "_required_": false,
+                                    "type": "boolean"
+                                  },
+                                  "ldap_url": {
+                                    "_name_": "ldap_url",
+                                    "_required_": true,
+                                    "type": "string"
+                                  },
+                                  "ldap_user_dn": {
+                                    "_name_": "ldap_user_dn",
+                                    "_required_": true,
+                                    "type": "string"
+                                  },
+                                  "ldap_user_dn_password": {
+                                    "_name_": "ldap_user_dn_password",
+                                    "_required_": true,
+                                    "type": "string"
+                                  },
+                                  "name": {
+                                    "_name_": "name",
+                                    "_required_": false,
+                                    "anyOf": [
+                                      {
+                                        "type": "string"
+                                      },
+                                      {
+                                        "type": "null"
+                                      }
+                                    ]
+                                  },
+                                  "range_high": {
+                                    "_name_": "range_high",
+                                    "_required_": false,
+                                    "type": "integer"
+                                  },
+                                  "range_low": {
+                                    "_name_": "range_low",
+                                    "_required_": false,
+                                    "type": "integer"
+                                  },
+                                  "user_cn": {
+                                    "_name_": "user_cn",
+                                    "_required_": false,
+                                    "type": "boolean"
+                                  },
+                                  "validate_certificates": {
+                                    "_name_": "validate_certificates",
+                                    "_required_": false,
+                                    "type": "boolean"
+                                  }
+                                },
+                                "required": [
+                                  "bind_path_group",
+                                  "bind_path_user",
+                                  "idmap_backend",
+                                  "ldap_url",
+                                  "ldap_user_dn",
+                                  "ldap_user_dn_password"
+                                ],
+                                "additionalProperties": false
+                              },
+                              {
+                                "type": "object",
+                                "properties": {
+                                  "idmap_backend": {
+                                    "_name_": "idmap_backend",
+                                    "_required_": true,
+                                    "type": "string",
+                                    "enum": [
+                                      "RID"
+                                    ],
+                                    "const": "RID"
+                                  },
+                                  "name": {
+                                    "_name_": "name",
+                                    "_required_": false,
+                                    "anyOf": [
+                                      {
+                                        "type": "string"
+                                      },
+                                      {
+                                        "type": "null"
+                                      }
+                                    ]
+                                  },
+                                  "range_high": {
+                                    "_name_": "range_high",
+                                    "_required_": false,
+                                    "type": "integer"
+                                  },
+                                  "range_low": {
+                                    "_name_": "range_low",
+                                    "_required_": false,
+                                    "type": "integer"
+                                  },
+                                  "sssd_compat": {
+                                    "_name_": "sssd_compat",
+                                    "_required_": false,
+                                    "type": "boolean"
+                                  }
+                                },
+                                "required": [
+                                  "idmap_backend"
+                                ],
+                                "additionalProperties": false
+                              }
+                            ]
+                          }
+                        },
+                        "additionalProperties": false
+                      },
+                      "service_type": {
+                        "_name_": "service_type",
+                        "_required_": true,
+                        "type": "string",
+                        "enum": [
+                          "ACTIVEDIRECTORY"
+                        ],
+                        "const": "ACTIVEDIRECTORY"
+                      },
+                      "site": {
+                        "_name_": "site",
+                        "_required_": false,
+                        "anyOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "trusted_domains": {
+                        "_name_": "trusted_domains",
+                        "_required_": false,
+                        "type": "array",
+                        "items": [
+                          {
+                            "oneOf": [
+                              {
+                                "type": "object",
+                                "properties": {
+                                  "idmap_backend": {
+                                    "_name_": "idmap_backend",
+                                    "_required_": true,
+                                    "type": "string",
+                                    "enum": [
+                                      "AD"
+                                    ],
+                                    "const": "AD"
+                                  },
+                                  "name": {
+                                    "_name_": "name",
+                                    "_required_": false,
+                                    "anyOf": [
+                                      {
+                                        "type": "string"
+                                      },
+                                      {
+                                        "type": "null"
+                                      }
+                                    ]
+                                  },
+                                  "range_high": {
+                                    "_name_": "range_high",
+                                    "_required_": false,
+                                    "type": "integer"
+                                  },
+                                  "range_low": {
+                                    "_name_": "range_low",
+                                    "_required_": false,
+                                    "type": "integer"
+                                  },
+                                  "schema_mode": {
+                                    "_name_": "schema_mode",
+                                    "_required_": true,
+                                    "type": "string",
+                                    "enum": [
+                                      "RFC2307",
+                                      "SFU",
+                                      "SFU20"
+                                    ]
+                                  },
+                                  "unix_nss_info": {
+                                    "_name_": "unix_nss_info",
+                                    "_required_": false,
+                                    "type": "boolean"
+                                  },
+                                  "unix_primary_group": {
+                                    "_name_": "unix_primary_group",
+                                    "_required_": false,
+                                    "type": "boolean"
+                                  }
+                                },
+                                "required": [
+                                  "idmap_backend",
+                                  "schema_mode"
+                                ],
+                                "additionalProperties": false
+                              },
+                              {
+                                "type": "object",
+                                "properties": {
+                                  "idmap_backend": {
+                                    "_name_": "idmap_backend",
+                                    "_required_": true,
+                                    "type": "string",
+                                    "enum": [
+                                      "LDAP"
+                                    ],
+                                    "const": "LDAP"
+                                  },
+                                  "ldap_base_dn": {
+                                    "_name_": "ldap_base_dn",
+                                    "_required_": true,
+                                    "type": "string"
+                                  },
+                                  "ldap_url": {
+                                    "_name_": "ldap_url",
+                                    "_required_": true,
+                                    "type": "string"
+                                  },
+                                  "ldap_user_dn": {
+                                    "_name_": "ldap_user_dn",
+                                    "_required_": true,
+                                    "type": "string"
+                                  },
+                                  "ldap_user_dn_password": {
+                                    "_name_": "ldap_user_dn_password",
+                                    "_required_": true,
+                                    "type": "string"
+                                  },
+                                  "name": {
+                                    "_name_": "name",
+                                    "_required_": false,
+                                    "anyOf": [
+                                      {
+                                        "type": "string"
+                                      },
+                                      {
+                                        "type": "null"
+                                      }
+                                    ]
+                                  },
+                                  "range_high": {
+                                    "_name_": "range_high",
+                                    "_required_": false,
+                                    "type": "integer"
+                                  },
+                                  "range_low": {
+                                    "_name_": "range_low",
+                                    "_required_": false,
+                                    "type": "integer"
+                                  },
+                                  "readonly": {
+                                    "_name_": "readonly",
+                                    "_required_": false,
+                                    "type": "boolean"
+                                  },
+                                  "validate_certificates": {
+                                    "_name_": "validate_certificates",
+                                    "_required_": false,
+                                    "type": "boolean"
+                                  }
+                                },
+                                "required": [
+                                  "idmap_backend",
+                                  "ldap_base_dn",
+                                  "ldap_url",
+                                  "ldap_user_dn",
+                                  "ldap_user_dn_password"
+                                ],
+                                "additionalProperties": false
+                              },
+                              {
+                                "type": "object",
+                                "properties": {
+                                  "bind_path_group": {
+                                    "_name_": "bind_path_group",
+                                    "_required_": true,
+                                    "type": "string"
+                                  },
+                                  "bind_path_user": {
+                                    "_name_": "bind_path_user",
+                                    "_required_": true,
+                                    "type": "string"
+                                  },
+                                  "idmap_backend": {
+                                    "_name_": "idmap_backend",
+                                    "_required_": true,
+                                    "type": "string",
+                                    "enum": [
+                                      "RFC2307"
+                                    ],
+                                    "const": "RFC2307"
+                                  },
+                                  "ldap_realm": {
+                                    "_name_": "ldap_realm",
+                                    "_required_": false,
+                                    "type": "boolean"
+                                  },
+                                  "ldap_url": {
+                                    "_name_": "ldap_url",
+                                    "_required_": true,
+                                    "type": "string"
+                                  },
+                                  "ldap_user_dn": {
+                                    "_name_": "ldap_user_dn",
+                                    "_required_": true,
+                                    "type": "string"
+                                  },
+                                  "ldap_user_dn_password": {
+                                    "_name_": "ldap_user_dn_password",
+                                    "_required_": true,
+                                    "type": "string"
+                                  },
+                                  "name": {
+                                    "_name_": "name",
+                                    "_required_": false,
+                                    "anyOf": [
+                                      {
+                                        "type": "string"
+                                      },
+                                      {
+                                        "type": "null"
+                                      }
+                                    ]
+                                  },
+                                  "range_high": {
+                                    "_name_": "range_high",
+                                    "_required_": false,
+                                    "type": "integer"
+                                  },
+                                  "range_low": {
+                                    "_name_": "range_low",
+                                    "_required_": false,
+                                    "type": "integer"
+                                  },
+                                  "user_cn": {
+                                    "_name_": "user_cn",
+                                    "_required_": false,
+                                    "type": "boolean"
+                                  },
+                                  "validate_certificates": {
+                                    "_name_": "validate_certificates",
+                                    "_required_": false,
+                                    "type": "boolean"
+                                  }
+                                },
+                                "required": [
+                                  "bind_path_group",
+                                  "bind_path_user",
+                                  "idmap_backend",
+                                  "ldap_url",
+                                  "ldap_user_dn",
+                                  "ldap_user_dn_password"
+                                ],
+                                "additionalProperties": false
+                              },
+                              {
+                                "type": "object",
+                                "properties": {
+                                  "idmap_backend": {
+                                    "_name_": "idmap_backend",
+                                    "_required_": true,
+                                    "type": "string",
+                                    "enum": [
+                                      "RID"
+                                    ],
+                                    "const": "RID"
+                                  },
+                                  "name": {
+                                    "_name_": "name",
+                                    "_required_": false,
+                                    "anyOf": [
+                                      {
+                                        "type": "string"
+                                      },
+                                      {
+                                        "type": "null"
+                                      }
+                                    ]
+                                  },
+                                  "range_high": {
+                                    "_name_": "range_high",
+                                    "_required_": false,
+                                    "type": "integer"
+                                  },
+                                  "range_low": {
+                                    "_name_": "range_low",
+                                    "_required_": false,
+                                    "type": "integer"
+                                  },
+                                  "sssd_compat": {
+                                    "_name_": "sssd_compat",
+                                    "_required_": false,
+                                    "type": "boolean"
+                                  }
+                                },
+                                "required": [
+                                  "idmap_backend"
+                                ],
+                                "additionalProperties": false
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      "use_default_domain": {
+                        "_name_": "use_default_domain",
+                        "_required_": false,
+                        "type": "boolean"
+                      }
+                    },
+                    "required": [
+                      "domain",
+                      "hostname",
+                      "service_type"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "basedn": {
+                        "_name_": "basedn",
+                        "_required_": true,
+                        "type": "string"
+                      },
+                      "domain": {
+                        "_name_": "domain",
+                        "_required_": true,
+                        "type": "string"
+                      },
+                      "hostname": {
+                        "_name_": "hostname",
+                        "_required_": true,
+                        "type": "string"
+                      },
+                      "service_type": {
+                        "_name_": "service_type",
+                        "_required_": true,
+                        "type": "string",
+                        "enum": [
+                          "IPA"
+                        ],
+                        "const": "IPA"
+                      },
+                      "smb_domain": {
+                        "_name_": "smb_domain",
+                        "_required_": false,
+                        "anyOf": [
+                          {
+                            "type": "object",
+                            "properties": {
+                              "domain_name": {
+                                "_name_": "domain_name",
+                                "_required_": false,
+                                "anyOf": [
+                                  {
+                                    "type": "string"
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ]
+                              },
+                              "domain_sid": {
+                                "_name_": "domain_sid",
+                                "_required_": false,
+                                "anyOf": [
+                                  {
+                                    "type": "string"
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ]
+                              },
+                              "idmap_backend": {
+                                "_name_": "idmap_backend",
+                                "_required_": true,
+                                "type": "string",
+                                "enum": [
+                                  "SSS"
+                                ],
+                                "const": "SSS"
+                              },
+                              "name": {
+                                "_name_": "name",
+                                "_required_": false,
+                                "anyOf": [
+                                  {
+                                    "type": "string"
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ]
+                              },
+                              "range_high": {
+                                "_name_": "range_high",
+                                "_required_": false,
+                                "type": "integer"
+                              },
+                              "range_low": {
+                                "_name_": "range_low",
+                                "_required_": false,
+                                "type": "integer"
+                              }
+                            },
+                            "required": [
+                              "idmap_backend"
+                            ],
+                            "additionalProperties": false
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "target_server": {
+                        "_name_": "target_server",
+                        "_required_": true,
+                        "type": "string"
+                      },
+                      "validate_certificates": {
+                        "_name_": "validate_certificates",
+                        "_required_": false,
+                        "type": "boolean"
+                      }
+                    },
+                    "required": [
+                      "basedn",
+                      "domain",
+                      "hostname",
+                      "service_type",
+                      "target_server"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "attribute_maps": {
+                        "_name_": "attribute_maps",
+                        "_required_": false,
+                        "type": "object",
+                        "properties": {
+                          "group": {
+                            "_name_": "group",
+                            "_required_": false,
+                            "type": "object",
+                            "properties": {
+                              "group_gid": {
+                                "_name_": "group_gid",
+                                "_required_": false,
+                                "anyOf": [
+                                  {
+                                    "type": "string"
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ]
+                              },
+                              "group_member": {
+                                "_name_": "group_member",
+                                "_required_": false,
+                                "anyOf": [
+                                  {
+                                    "type": "string"
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ]
+                              },
+                              "group_object_class": {
+                                "_name_": "group_object_class",
+                                "_required_": false,
+                                "anyOf": [
+                                  {
+                                    "type": "string"
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ]
+                              }
+                            },
+                            "additionalProperties": false
+                          },
+                          "netgroup": {
+                            "_name_": "netgroup",
+                            "_required_": false,
+                            "type": "object",
+                            "properties": {
+                              "netgroup_member": {
+                                "_name_": "netgroup_member",
+                                "_required_": false,
+                                "anyOf": [
+                                  {
+                                    "type": "string"
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ]
+                              },
+                              "netgroup_object_class": {
+                                "_name_": "netgroup_object_class",
+                                "_required_": false,
+                                "anyOf": [
+                                  {
+                                    "type": "string"
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ]
+                              },
+                              "netgroup_triple": {
+                                "_name_": "netgroup_triple",
+                                "_required_": false,
+                                "anyOf": [
+                                  {
+                                    "type": "string"
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ]
+                              }
+                            },
+                            "additionalProperties": false
+                          },
+                          "passwd": {
+                            "_name_": "passwd",
+                            "_required_": false,
+                            "type": "object",
+                            "properties": {
+                              "user_gecos": {
+                                "_name_": "user_gecos",
+                                "_required_": false,
+                                "anyOf": [
+                                  {
+                                    "type": "string"
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ]
+                              },
+                              "user_gid": {
+                                "_name_": "user_gid",
+                                "_required_": false,
+                                "anyOf": [
+                                  {
+                                    "type": "string"
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ]
+                              },
+                              "user_home_directory": {
+                                "_name_": "user_home_directory",
+                                "_required_": false,
+                                "anyOf": [
+                                  {
+                                    "type": "string"
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ]
+                              },
+                              "user_name": {
+                                "_name_": "user_name",
+                                "_required_": false,
+                                "anyOf": [
+                                  {
+                                    "type": "string"
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ]
+                              },
+                              "user_object_class": {
+                                "_name_": "user_object_class",
+                                "_required_": false,
+                                "anyOf": [
+                                  {
+                                    "type": "string"
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ]
+                              },
+                              "user_shell": {
+                                "_name_": "user_shell",
+                                "_required_": false,
+                                "anyOf": [
+                                  {
+                                    "type": "string"
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ]
+                              },
+                              "user_uid": {
+                                "_name_": "user_uid",
+                                "_required_": false,
+                                "anyOf": [
+                                  {
+                                    "type": "string"
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ]
+                              }
+                            },
+                            "additionalProperties": false
+                          },
+                          "shadow": {
+                            "_name_": "shadow",
+                            "_required_": false,
+                            "type": "object",
+                            "properties": {
+                              "shadow_expire": {
+                                "_name_": "shadow_expire",
+                                "_required_": false,
+                                "anyOf": [
+                                  {
+                                    "type": "string"
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ]
+                              },
+                              "shadow_inactive": {
+                                "_name_": "shadow_inactive",
+                                "_required_": false,
+                                "anyOf": [
+                                  {
+                                    "type": "string"
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ]
+                              },
+                              "shadow_last_change": {
+                                "_name_": "shadow_last_change",
+                                "_required_": false,
+                                "anyOf": [
+                                  {
+                                    "type": "string"
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ]
+                              },
+                              "shadow_max": {
+                                "_name_": "shadow_max",
+                                "_required_": false,
+                                "anyOf": [
+                                  {
+                                    "type": "string"
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ]
+                              },
+                              "shadow_min": {
+                                "_name_": "shadow_min",
+                                "_required_": false,
+                                "anyOf": [
+                                  {
+                                    "type": "string"
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ]
+                              },
+                              "shadow_warning": {
+                                "_name_": "shadow_warning",
+                                "_required_": false,
+                                "anyOf": [
+                                  {
+                                    "type": "string"
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ]
+                              }
+                            },
+                            "additionalProperties": false
+                          }
+                        },
+                        "additionalProperties": false
+                      },
+                      "auxiliary_parameters": {
+                        "_name_": "auxiliary_parameters",
+                        "_required_": false,
+                        "anyOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "basedn": {
+                        "_name_": "basedn",
+                        "_required_": true,
+                        "type": "string"
+                      },
+                      "schema": {
+                        "_name_": "schema",
+                        "_required_": false,
+                        "type": "string",
+                        "enum": [
+                          "RFC2307",
+                          "RFC2307BIS"
+                        ]
+                      },
+                      "search_bases": {
+                        "_name_": "search_bases",
+                        "_required_": false,
+                        "type": "object",
+                        "properties": {
+                          "base_group": {
+                            "_name_": "base_group",
+                            "_required_": false,
+                            "anyOf": [
+                              {
+                                "type": "string"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "base_netgroup": {
+                            "_name_": "base_netgroup",
+                            "_required_": false,
+                            "anyOf": [
+                              {
+                                "type": "string"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "base_user": {
+                            "_name_": "base_user",
+                            "_required_": false,
+                            "anyOf": [
+                              {
+                                "type": "string"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          }
+                        },
+                        "additionalProperties": false
+                      },
+                      "server_urls": {
+                        "_name_": "server_urls",
+                        "_required_": true,
+                        "type": "array",
+                        "items": [
+                          {
+                            "type": "string"
+                          }
+                        ]
+                      },
+                      "service_type": {
+                        "_name_": "service_type",
+                        "_required_": true,
+                        "type": "string",
+                        "enum": [
+                          "LDAP"
+                        ],
+                        "const": "LDAP"
+                      },
+                      "starttls": {
+                        "_name_": "starttls",
+                        "_required_": false,
+                        "type": "boolean"
+                      },
+                      "validate_certificates": {
+                        "_name_": "validate_certificates",
+                        "_required_": false,
+                        "type": "boolean"
+                      }
+                    },
+                    "required": [
+                      "basedn",
+                      "server_urls",
+                      "service_type"
+                    ],
+                    "additionalProperties": false
+                  }
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "credential": {
+            "_name_": "credential",
+            "_required_": true,
+            "anyOf": [
+              {
+                "oneOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "credential_type": {
+                        "_name_": "credential_type",
+                        "_required_": true,
+                        "type": "string",
+                        "enum": [
+                          "KERBEROS_USER"
+                        ],
+                        "const": "KERBEROS_USER"
+                      },
+                      "password": {
+                        "_name_": "password",
+                        "_required_": true,
+                        "type": "string"
+                      },
+                      "username": {
+                        "_name_": "username",
+                        "_required_": true,
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "credential_type",
+                      "password",
+                      "username"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "credential_type": {
+                        "_name_": "credential_type",
+                        "_required_": true,
+                        "type": "string",
+                        "enum": [
+                          "KERBEROS_PRINCIPAL"
+                        ],
+                        "const": "KERBEROS_PRINCIPAL"
+                      },
+                      "principal": {
+                        "_name_": "principal",
+                        "_required_": true,
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "credential_type",
+                      "principal"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "binddn": {
+                        "_name_": "binddn",
+                        "_required_": true,
+                        "type": "string"
+                      },
+                      "bindpw": {
+                        "_name_": "bindpw",
+                        "_required_": true,
+                        "type": "string"
+                      },
+                      "credential_type": {
+                        "_name_": "credential_type",
+                        "_required_": true,
+                        "type": "string",
+                        "enum": [
+                          "LDAP_PLAIN"
+                        ],
+                        "const": "LDAP_PLAIN"
+                      }
+                    },
+                    "required": [
+                      "binddn",
+                      "bindpw",
+                      "credential_type"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "credential_type": {
+                        "_name_": "credential_type",
+                        "_required_": true,
+                        "type": "string",
+                        "enum": [
+                          "LDAP_ANONYMOUS"
+                        ],
+                        "const": "LDAP_ANONYMOUS"
+                      }
+                    },
+                    "required": [
+                      "credential_type"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "client_certificate": {
+                        "_name_": "client_certificate",
+                        "_required_": true,
+                        "type": "string"
+                      },
+                      "credential_type": {
+                        "_name_": "credential_type",
+                        "_required_": true,
+                        "type": "string",
+                        "enum": [
+                          "LDAP_MTLS"
+                        ],
+                        "const": "LDAP_MTLS"
+                      }
+                    },
+                    "required": [
+                      "client_certificate",
+                      "credential_type"
+                    ],
+                    "additionalProperties": false
+                  }
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "enable": {
+            "_name_": "enable",
+            "_required_": true,
+            "type": "boolean"
+          },
+          "enable_account_cache": {
+            "_name_": "enable_account_cache",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "enable_dns_updates": {
+            "_name_": "enable_dns_updates",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "id": {
+            "_name_": "id",
+            "_required_": true,
+            "type": "integer"
+          },
+          "kerberos_realm": {
+            "_name_": "kerberos_realm",
+            "_required_": false,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "service_type": {
+            "_name_": "service_type",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "ACTIVEDIRECTORY",
+                  "IPA",
+                  "LDAP"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "timeout": {
+            "_name_": "timeout",
+            "_required_": false,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "credential",
+          "enable",
+          "id",
+          "service_type"
+        ],
+        "additionalProperties": false
+      }
+    ],
+    "roles": [
+      "DIRECTORY_SERVICE_READ",
+      "DIRECTORY_SERVICE_WRITE",
+      "READONLY_ADMIN",
+      "SHARING_ADMIN"
+    ]
+  },
+  "directoryservices.leave": {
+    "accepts": [
+      {
+        "_name_": "credential",
+        "_required_": true,
+        "type": "object",
+        "properties": {
+          "credential": {
+            "_name_": "credential",
+            "_required_": true,
+            "type": "object",
+            "properties": {
+              "credential_type": {
+                "_name_": "credential_type",
+                "_required_": true,
+                "type": "string",
+                "enum": [
+                  "KERBEROS_USER"
+                ],
+                "const": "KERBEROS_USER"
+              },
+              "password": {
+                "_name_": "password",
+                "_required_": true,
+                "type": "string"
+              },
+              "username": {
+                "_name_": "username",
+                "_required_": true,
+                "type": "string"
+              }
+            },
+            "required": [
+              "credential_type",
+              "password",
+              "username"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "credential"
+        ],
+        "additionalProperties": false
+      }
+    ],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "null"
+      }
+    ],
+    "roles": [
+      "DIRECTORY_SERVICE_WRITE"
+    ]
+  },
+  "directoryservices.status": {
+    "accepts": [],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "object",
+        "properties": {
+          "status": {
+            "_name_": "status",
+            "_required_": false,
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "DISABLED",
+                  "FAULTED",
+                  "LEAVING",
+                  "JOINING",
+                  "HEALTHY"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "status_msg": {
+            "_name_": "status_msg",
+            "_required_": false,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "type": {
+            "_name_": "type",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "ACTIVEDIRECTORY",
+                  "IPA",
+                  "LDAP"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "type"
+        ],
+        "additionalProperties": false
+      }
+    ],
+    "roles": []
+  },
+  "directoryservices.sync_keytab": {
+    "accepts": [],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "null"
+      }
+    ],
+    "roles": [
+      "DIRECTORY_SERVICE_WRITE"
+    ]
+  },
+  "directoryservices.update": {
+    "accepts": [
+      {
+        "_name_": "directoryservices_update",
+        "_required_": true,
+        "type": "object",
+        "properties": {
+          "configuration": {
+            "_name_": "configuration",
+            "_required_": false,
+            "anyOf": [
+              {
+                "oneOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "computer_account_ou": {
+                        "_name_": "computer_account_ou",
+                        "_required_": false,
+                        "anyOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "domain": {
+                        "_name_": "domain",
+                        "_required_": true,
+                        "type": "string"
+                      },
+                      "enable_trusted_domains": {
+                        "_name_": "enable_trusted_domains",
+                        "_required_": false,
+                        "type": "boolean"
+                      },
+                      "hostname": {
+                        "_name_": "hostname",
+                        "_required_": true,
+                        "type": "string"
+                      },
+                      "idmap": {
+                        "_name_": "idmap",
+                        "_required_": false,
+                        "type": "object",
+                        "properties": {
+                          "builtin": {
+                            "_name_": "builtin",
+                            "_required_": false,
+                            "type": "object",
+                            "properties": {
+                              "name": {
+                                "_name_": "name",
+                                "_required_": false,
+                                "anyOf": [
+                                  {
+                                    "type": "string"
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ]
+                              },
+                              "range_high": {
+                                "_name_": "range_high",
+                                "_required_": false,
+                                "type": "integer"
+                              },
+                              "range_low": {
+                                "_name_": "range_low",
+                                "_required_": false,
+                                "type": "integer"
+                              }
+                            },
+                            "additionalProperties": false
+                          },
+                          "idmap_domain": {
+                            "_name_": "idmap_domain",
+                            "_required_": false,
+                            "oneOf": [
+                              {
+                                "type": "object",
+                                "properties": {
+                                  "idmap_backend": {
+                                    "_name_": "idmap_backend",
+                                    "_required_": true,
+                                    "type": "string",
+                                    "enum": [
+                                      "AD"
+                                    ],
+                                    "const": "AD"
+                                  },
+                                  "name": {
+                                    "_name_": "name",
+                                    "_required_": false,
+                                    "anyOf": [
+                                      {
+                                        "type": "string"
+                                      },
+                                      {
+                                        "type": "null"
+                                      }
+                                    ]
+                                  },
+                                  "range_high": {
+                                    "_name_": "range_high",
+                                    "_required_": false,
+                                    "type": "integer"
+                                  },
+                                  "range_low": {
+                                    "_name_": "range_low",
+                                    "_required_": false,
+                                    "type": "integer"
+                                  },
+                                  "schema_mode": {
+                                    "_name_": "schema_mode",
+                                    "_required_": true,
+                                    "type": "string",
+                                    "enum": [
+                                      "RFC2307",
+                                      "SFU",
+                                      "SFU20"
+                                    ]
+                                  },
+                                  "unix_nss_info": {
+                                    "_name_": "unix_nss_info",
+                                    "_required_": false,
+                                    "type": "boolean"
+                                  },
+                                  "unix_primary_group": {
+                                    "_name_": "unix_primary_group",
+                                    "_required_": false,
+                                    "type": "boolean"
+                                  }
+                                },
+                                "required": [
+                                  "idmap_backend",
+                                  "schema_mode"
+                                ],
+                                "additionalProperties": false
+                              },
+                              {
+                                "type": "object",
+                                "properties": {
+                                  "idmap_backend": {
+                                    "_name_": "idmap_backend",
+                                    "_required_": true,
+                                    "type": "string",
+                                    "enum": [
+                                      "LDAP"
+                                    ],
+                                    "const": "LDAP"
+                                  },
+                                  "ldap_base_dn": {
+                                    "_name_": "ldap_base_dn",
+                                    "_required_": true,
+                                    "type": "string"
+                                  },
+                                  "ldap_url": {
+                                    "_name_": "ldap_url",
+                                    "_required_": true,
+                                    "type": "string"
+                                  },
+                                  "ldap_user_dn": {
+                                    "_name_": "ldap_user_dn",
+                                    "_required_": true,
+                                    "type": "string"
+                                  },
+                                  "ldap_user_dn_password": {
+                                    "_name_": "ldap_user_dn_password",
+                                    "_required_": true,
+                                    "type": "string"
+                                  },
+                                  "name": {
+                                    "_name_": "name",
+                                    "_required_": false,
+                                    "anyOf": [
+                                      {
+                                        "type": "string"
+                                      },
+                                      {
+                                        "type": "null"
+                                      }
+                                    ]
+                                  },
+                                  "range_high": {
+                                    "_name_": "range_high",
+                                    "_required_": false,
+                                    "type": "integer"
+                                  },
+                                  "range_low": {
+                                    "_name_": "range_low",
+                                    "_required_": false,
+                                    "type": "integer"
+                                  },
+                                  "readonly": {
+                                    "_name_": "readonly",
+                                    "_required_": false,
+                                    "type": "boolean"
+                                  },
+                                  "validate_certificates": {
+                                    "_name_": "validate_certificates",
+                                    "_required_": false,
+                                    "type": "boolean"
+                                  }
+                                },
+                                "required": [
+                                  "idmap_backend",
+                                  "ldap_base_dn",
+                                  "ldap_url",
+                                  "ldap_user_dn",
+                                  "ldap_user_dn_password"
+                                ],
+                                "additionalProperties": false
+                              },
+                              {
+                                "type": "object",
+                                "properties": {
+                                  "bind_path_group": {
+                                    "_name_": "bind_path_group",
+                                    "_required_": true,
+                                    "type": "string"
+                                  },
+                                  "bind_path_user": {
+                                    "_name_": "bind_path_user",
+                                    "_required_": true,
+                                    "type": "string"
+                                  },
+                                  "idmap_backend": {
+                                    "_name_": "idmap_backend",
+                                    "_required_": true,
+                                    "type": "string",
+                                    "enum": [
+                                      "RFC2307"
+                                    ],
+                                    "const": "RFC2307"
+                                  },
+                                  "ldap_realm": {
+                                    "_name_": "ldap_realm",
+                                    "_required_": false,
+                                    "type": "boolean"
+                                  },
+                                  "ldap_url": {
+                                    "_name_": "ldap_url",
+                                    "_required_": true,
+                                    "type": "string"
+                                  },
+                                  "ldap_user_dn": {
+                                    "_name_": "ldap_user_dn",
+                                    "_required_": true,
+                                    "type": "string"
+                                  },
+                                  "ldap_user_dn_password": {
+                                    "_name_": "ldap_user_dn_password",
+                                    "_required_": true,
+                                    "type": "string"
+                                  },
+                                  "name": {
+                                    "_name_": "name",
+                                    "_required_": false,
+                                    "anyOf": [
+                                      {
+                                        "type": "string"
+                                      },
+                                      {
+                                        "type": "null"
+                                      }
+                                    ]
+                                  },
+                                  "range_high": {
+                                    "_name_": "range_high",
+                                    "_required_": false,
+                                    "type": "integer"
+                                  },
+                                  "range_low": {
+                                    "_name_": "range_low",
+                                    "_required_": false,
+                                    "type": "integer"
+                                  },
+                                  "user_cn": {
+                                    "_name_": "user_cn",
+                                    "_required_": false,
+                                    "type": "boolean"
+                                  },
+                                  "validate_certificates": {
+                                    "_name_": "validate_certificates",
+                                    "_required_": false,
+                                    "type": "boolean"
+                                  }
+                                },
+                                "required": [
+                                  "bind_path_group",
+                                  "bind_path_user",
+                                  "idmap_backend",
+                                  "ldap_url",
+                                  "ldap_user_dn",
+                                  "ldap_user_dn_password"
+                                ],
+                                "additionalProperties": false
+                              },
+                              {
+                                "type": "object",
+                                "properties": {
+                                  "idmap_backend": {
+                                    "_name_": "idmap_backend",
+                                    "_required_": true,
+                                    "type": "string",
+                                    "enum": [
+                                      "RID"
+                                    ],
+                                    "const": "RID"
+                                  },
+                                  "name": {
+                                    "_name_": "name",
+                                    "_required_": false,
+                                    "anyOf": [
+                                      {
+                                        "type": "string"
+                                      },
+                                      {
+                                        "type": "null"
+                                      }
+                                    ]
+                                  },
+                                  "range_high": {
+                                    "_name_": "range_high",
+                                    "_required_": false,
+                                    "type": "integer"
+                                  },
+                                  "range_low": {
+                                    "_name_": "range_low",
+                                    "_required_": false,
+                                    "type": "integer"
+                                  },
+                                  "sssd_compat": {
+                                    "_name_": "sssd_compat",
+                                    "_required_": false,
+                                    "type": "boolean"
+                                  }
+                                },
+                                "required": [
+                                  "idmap_backend"
+                                ],
+                                "additionalProperties": false
+                              }
+                            ]
+                          }
+                        },
+                        "additionalProperties": false
+                      },
+                      "service_type": {
+                        "_name_": "service_type",
+                        "_required_": true,
+                        "type": "string",
+                        "enum": [
+                          "ACTIVEDIRECTORY"
+                        ],
+                        "const": "ACTIVEDIRECTORY"
+                      },
+                      "site": {
+                        "_name_": "site",
+                        "_required_": false,
+                        "anyOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "trusted_domains": {
+                        "_name_": "trusted_domains",
+                        "_required_": false,
+                        "type": "array",
+                        "items": [
+                          {
+                            "oneOf": [
+                              {
+                                "type": "object",
+                                "properties": {
+                                  "idmap_backend": {
+                                    "_name_": "idmap_backend",
+                                    "_required_": true,
+                                    "type": "string",
+                                    "enum": [
+                                      "AD"
+                                    ],
+                                    "const": "AD"
+                                  },
+                                  "name": {
+                                    "_name_": "name",
+                                    "_required_": false,
+                                    "anyOf": [
+                                      {
+                                        "type": "string"
+                                      },
+                                      {
+                                        "type": "null"
+                                      }
+                                    ]
+                                  },
+                                  "range_high": {
+                                    "_name_": "range_high",
+                                    "_required_": false,
+                                    "type": "integer"
+                                  },
+                                  "range_low": {
+                                    "_name_": "range_low",
+                                    "_required_": false,
+                                    "type": "integer"
+                                  },
+                                  "schema_mode": {
+                                    "_name_": "schema_mode",
+                                    "_required_": true,
+                                    "type": "string",
+                                    "enum": [
+                                      "RFC2307",
+                                      "SFU",
+                                      "SFU20"
+                                    ]
+                                  },
+                                  "unix_nss_info": {
+                                    "_name_": "unix_nss_info",
+                                    "_required_": false,
+                                    "type": "boolean"
+                                  },
+                                  "unix_primary_group": {
+                                    "_name_": "unix_primary_group",
+                                    "_required_": false,
+                                    "type": "boolean"
+                                  }
+                                },
+                                "required": [
+                                  "idmap_backend",
+                                  "schema_mode"
+                                ],
+                                "additionalProperties": false
+                              },
+                              {
+                                "type": "object",
+                                "properties": {
+                                  "idmap_backend": {
+                                    "_name_": "idmap_backend",
+                                    "_required_": true,
+                                    "type": "string",
+                                    "enum": [
+                                      "LDAP"
+                                    ],
+                                    "const": "LDAP"
+                                  },
+                                  "ldap_base_dn": {
+                                    "_name_": "ldap_base_dn",
+                                    "_required_": true,
+                                    "type": "string"
+                                  },
+                                  "ldap_url": {
+                                    "_name_": "ldap_url",
+                                    "_required_": true,
+                                    "type": "string"
+                                  },
+                                  "ldap_user_dn": {
+                                    "_name_": "ldap_user_dn",
+                                    "_required_": true,
+                                    "type": "string"
+                                  },
+                                  "ldap_user_dn_password": {
+                                    "_name_": "ldap_user_dn_password",
+                                    "_required_": true,
+                                    "type": "string"
+                                  },
+                                  "name": {
+                                    "_name_": "name",
+                                    "_required_": false,
+                                    "anyOf": [
+                                      {
+                                        "type": "string"
+                                      },
+                                      {
+                                        "type": "null"
+                                      }
+                                    ]
+                                  },
+                                  "range_high": {
+                                    "_name_": "range_high",
+                                    "_required_": false,
+                                    "type": "integer"
+                                  },
+                                  "range_low": {
+                                    "_name_": "range_low",
+                                    "_required_": false,
+                                    "type": "integer"
+                                  },
+                                  "readonly": {
+                                    "_name_": "readonly",
+                                    "_required_": false,
+                                    "type": "boolean"
+                                  },
+                                  "validate_certificates": {
+                                    "_name_": "validate_certificates",
+                                    "_required_": false,
+                                    "type": "boolean"
+                                  }
+                                },
+                                "required": [
+                                  "idmap_backend",
+                                  "ldap_base_dn",
+                                  "ldap_url",
+                                  "ldap_user_dn",
+                                  "ldap_user_dn_password"
+                                ],
+                                "additionalProperties": false
+                              },
+                              {
+                                "type": "object",
+                                "properties": {
+                                  "bind_path_group": {
+                                    "_name_": "bind_path_group",
+                                    "_required_": true,
+                                    "type": "string"
+                                  },
+                                  "bind_path_user": {
+                                    "_name_": "bind_path_user",
+                                    "_required_": true,
+                                    "type": "string"
+                                  },
+                                  "idmap_backend": {
+                                    "_name_": "idmap_backend",
+                                    "_required_": true,
+                                    "type": "string",
+                                    "enum": [
+                                      "RFC2307"
+                                    ],
+                                    "const": "RFC2307"
+                                  },
+                                  "ldap_realm": {
+                                    "_name_": "ldap_realm",
+                                    "_required_": false,
+                                    "type": "boolean"
+                                  },
+                                  "ldap_url": {
+                                    "_name_": "ldap_url",
+                                    "_required_": true,
+                                    "type": "string"
+                                  },
+                                  "ldap_user_dn": {
+                                    "_name_": "ldap_user_dn",
+                                    "_required_": true,
+                                    "type": "string"
+                                  },
+                                  "ldap_user_dn_password": {
+                                    "_name_": "ldap_user_dn_password",
+                                    "_required_": true,
+                                    "type": "string"
+                                  },
+                                  "name": {
+                                    "_name_": "name",
+                                    "_required_": false,
+                                    "anyOf": [
+                                      {
+                                        "type": "string"
+                                      },
+                                      {
+                                        "type": "null"
+                                      }
+                                    ]
+                                  },
+                                  "range_high": {
+                                    "_name_": "range_high",
+                                    "_required_": false,
+                                    "type": "integer"
+                                  },
+                                  "range_low": {
+                                    "_name_": "range_low",
+                                    "_required_": false,
+                                    "type": "integer"
+                                  },
+                                  "user_cn": {
+                                    "_name_": "user_cn",
+                                    "_required_": false,
+                                    "type": "boolean"
+                                  },
+                                  "validate_certificates": {
+                                    "_name_": "validate_certificates",
+                                    "_required_": false,
+                                    "type": "boolean"
+                                  }
+                                },
+                                "required": [
+                                  "bind_path_group",
+                                  "bind_path_user",
+                                  "idmap_backend",
+                                  "ldap_url",
+                                  "ldap_user_dn",
+                                  "ldap_user_dn_password"
+                                ],
+                                "additionalProperties": false
+                              },
+                              {
+                                "type": "object",
+                                "properties": {
+                                  "idmap_backend": {
+                                    "_name_": "idmap_backend",
+                                    "_required_": true,
+                                    "type": "string",
+                                    "enum": [
+                                      "RID"
+                                    ],
+                                    "const": "RID"
+                                  },
+                                  "name": {
+                                    "_name_": "name",
+                                    "_required_": false,
+                                    "anyOf": [
+                                      {
+                                        "type": "string"
+                                      },
+                                      {
+                                        "type": "null"
+                                      }
+                                    ]
+                                  },
+                                  "range_high": {
+                                    "_name_": "range_high",
+                                    "_required_": false,
+                                    "type": "integer"
+                                  },
+                                  "range_low": {
+                                    "_name_": "range_low",
+                                    "_required_": false,
+                                    "type": "integer"
+                                  },
+                                  "sssd_compat": {
+                                    "_name_": "sssd_compat",
+                                    "_required_": false,
+                                    "type": "boolean"
+                                  }
+                                },
+                                "required": [
+                                  "idmap_backend"
+                                ],
+                                "additionalProperties": false
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      "use_default_domain": {
+                        "_name_": "use_default_domain",
+                        "_required_": false,
+                        "type": "boolean"
+                      }
+                    },
+                    "required": [
+                      "domain",
+                      "hostname",
+                      "service_type"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "basedn": {
+                        "_name_": "basedn",
+                        "_required_": true,
+                        "type": "string"
+                      },
+                      "domain": {
+                        "_name_": "domain",
+                        "_required_": true,
+                        "type": "string"
+                      },
+                      "hostname": {
+                        "_name_": "hostname",
+                        "_required_": true,
+                        "type": "string"
+                      },
+                      "service_type": {
+                        "_name_": "service_type",
+                        "_required_": true,
+                        "type": "string",
+                        "enum": [
+                          "IPA"
+                        ],
+                        "const": "IPA"
+                      },
+                      "smb_domain": {
+                        "_name_": "smb_domain",
+                        "_required_": false,
+                        "anyOf": [
+                          {
+                            "type": "object",
+                            "properties": {
+                              "domain_name": {
+                                "_name_": "domain_name",
+                                "_required_": false,
+                                "anyOf": [
+                                  {
+                                    "type": "string"
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ]
+                              },
+                              "domain_sid": {
+                                "_name_": "domain_sid",
+                                "_required_": false,
+                                "anyOf": [
+                                  {
+                                    "type": "string"
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ]
+                              },
+                              "idmap_backend": {
+                                "_name_": "idmap_backend",
+                                "_required_": true,
+                                "type": "string",
+                                "enum": [
+                                  "SSS"
+                                ],
+                                "const": "SSS"
+                              },
+                              "name": {
+                                "_name_": "name",
+                                "_required_": false,
+                                "anyOf": [
+                                  {
+                                    "type": "string"
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ]
+                              },
+                              "range_high": {
+                                "_name_": "range_high",
+                                "_required_": false,
+                                "type": "integer"
+                              },
+                              "range_low": {
+                                "_name_": "range_low",
+                                "_required_": false,
+                                "type": "integer"
+                              }
+                            },
+                            "required": [
+                              "idmap_backend"
+                            ],
+                            "additionalProperties": false
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "target_server": {
+                        "_name_": "target_server",
+                        "_required_": true,
+                        "type": "string"
+                      },
+                      "validate_certificates": {
+                        "_name_": "validate_certificates",
+                        "_required_": false,
+                        "type": "boolean"
+                      }
+                    },
+                    "required": [
+                      "basedn",
+                      "domain",
+                      "hostname",
+                      "service_type",
+                      "target_server"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "attribute_maps": {
+                        "_name_": "attribute_maps",
+                        "_required_": false,
+                        "type": "object",
+                        "properties": {
+                          "group": {
+                            "_name_": "group",
+                            "_required_": false,
+                            "type": "object",
+                            "properties": {
+                              "group_gid": {
+                                "_name_": "group_gid",
+                                "_required_": false,
+                                "anyOf": [
+                                  {
+                                    "type": "string"
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ]
+                              },
+                              "group_member": {
+                                "_name_": "group_member",
+                                "_required_": false,
+                                "anyOf": [
+                                  {
+                                    "type": "string"
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ]
+                              },
+                              "group_object_class": {
+                                "_name_": "group_object_class",
+                                "_required_": false,
+                                "anyOf": [
+                                  {
+                                    "type": "string"
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ]
+                              }
+                            },
+                            "additionalProperties": false
+                          },
+                          "netgroup": {
+                            "_name_": "netgroup",
+                            "_required_": false,
+                            "type": "object",
+                            "properties": {
+                              "netgroup_member": {
+                                "_name_": "netgroup_member",
+                                "_required_": false,
+                                "anyOf": [
+                                  {
+                                    "type": "string"
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ]
+                              },
+                              "netgroup_object_class": {
+                                "_name_": "netgroup_object_class",
+                                "_required_": false,
+                                "anyOf": [
+                                  {
+                                    "type": "string"
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ]
+                              },
+                              "netgroup_triple": {
+                                "_name_": "netgroup_triple",
+                                "_required_": false,
+                                "anyOf": [
+                                  {
+                                    "type": "string"
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ]
+                              }
+                            },
+                            "additionalProperties": false
+                          },
+                          "passwd": {
+                            "_name_": "passwd",
+                            "_required_": false,
+                            "type": "object",
+                            "properties": {
+                              "user_gecos": {
+                                "_name_": "user_gecos",
+                                "_required_": false,
+                                "anyOf": [
+                                  {
+                                    "type": "string"
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ]
+                              },
+                              "user_gid": {
+                                "_name_": "user_gid",
+                                "_required_": false,
+                                "anyOf": [
+                                  {
+                                    "type": "string"
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ]
+                              },
+                              "user_home_directory": {
+                                "_name_": "user_home_directory",
+                                "_required_": false,
+                                "anyOf": [
+                                  {
+                                    "type": "string"
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ]
+                              },
+                              "user_name": {
+                                "_name_": "user_name",
+                                "_required_": false,
+                                "anyOf": [
+                                  {
+                                    "type": "string"
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ]
+                              },
+                              "user_object_class": {
+                                "_name_": "user_object_class",
+                                "_required_": false,
+                                "anyOf": [
+                                  {
+                                    "type": "string"
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ]
+                              },
+                              "user_shell": {
+                                "_name_": "user_shell",
+                                "_required_": false,
+                                "anyOf": [
+                                  {
+                                    "type": "string"
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ]
+                              },
+                              "user_uid": {
+                                "_name_": "user_uid",
+                                "_required_": false,
+                                "anyOf": [
+                                  {
+                                    "type": "string"
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ]
+                              }
+                            },
+                            "additionalProperties": false
+                          },
+                          "shadow": {
+                            "_name_": "shadow",
+                            "_required_": false,
+                            "type": "object",
+                            "properties": {
+                              "shadow_expire": {
+                                "_name_": "shadow_expire",
+                                "_required_": false,
+                                "anyOf": [
+                                  {
+                                    "type": "string"
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ]
+                              },
+                              "shadow_inactive": {
+                                "_name_": "shadow_inactive",
+                                "_required_": false,
+                                "anyOf": [
+                                  {
+                                    "type": "string"
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ]
+                              },
+                              "shadow_last_change": {
+                                "_name_": "shadow_last_change",
+                                "_required_": false,
+                                "anyOf": [
+                                  {
+                                    "type": "string"
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ]
+                              },
+                              "shadow_max": {
+                                "_name_": "shadow_max",
+                                "_required_": false,
+                                "anyOf": [
+                                  {
+                                    "type": "string"
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ]
+                              },
+                              "shadow_min": {
+                                "_name_": "shadow_min",
+                                "_required_": false,
+                                "anyOf": [
+                                  {
+                                    "type": "string"
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ]
+                              },
+                              "shadow_warning": {
+                                "_name_": "shadow_warning",
+                                "_required_": false,
+                                "anyOf": [
+                                  {
+                                    "type": "string"
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ]
+                              }
+                            },
+                            "additionalProperties": false
+                          }
+                        },
+                        "additionalProperties": false
+                      },
+                      "auxiliary_parameters": {
+                        "_name_": "auxiliary_parameters",
+                        "_required_": false,
+                        "anyOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "basedn": {
+                        "_name_": "basedn",
+                        "_required_": true,
+                        "type": "string"
+                      },
+                      "schema": {
+                        "_name_": "schema",
+                        "_required_": false,
+                        "type": "string",
+                        "enum": [
+                          "RFC2307",
+                          "RFC2307BIS"
+                        ]
+                      },
+                      "search_bases": {
+                        "_name_": "search_bases",
+                        "_required_": false,
+                        "type": "object",
+                        "properties": {
+                          "base_group": {
+                            "_name_": "base_group",
+                            "_required_": false,
+                            "anyOf": [
+                              {
+                                "type": "string"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "base_netgroup": {
+                            "_name_": "base_netgroup",
+                            "_required_": false,
+                            "anyOf": [
+                              {
+                                "type": "string"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "base_user": {
+                            "_name_": "base_user",
+                            "_required_": false,
+                            "anyOf": [
+                              {
+                                "type": "string"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          }
+                        },
+                        "additionalProperties": false
+                      },
+                      "server_urls": {
+                        "_name_": "server_urls",
+                        "_required_": true,
+                        "type": "array",
+                        "items": [
+                          {
+                            "type": "string"
+                          }
+                        ]
+                      },
+                      "service_type": {
+                        "_name_": "service_type",
+                        "_required_": true,
+                        "type": "string",
+                        "enum": [
+                          "LDAP"
+                        ],
+                        "const": "LDAP"
+                      },
+                      "starttls": {
+                        "_name_": "starttls",
+                        "_required_": false,
+                        "type": "boolean"
+                      },
+                      "validate_certificates": {
+                        "_name_": "validate_certificates",
+                        "_required_": false,
+                        "type": "boolean"
+                      }
+                    },
+                    "required": [
+                      "basedn",
+                      "server_urls",
+                      "service_type"
+                    ],
+                    "additionalProperties": false
+                  }
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "credential": {
+            "_name_": "credential",
+            "_required_": false,
+            "anyOf": [
+              {
+                "oneOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "credential_type": {
+                        "_name_": "credential_type",
+                        "_required_": true,
+                        "type": "string",
+                        "enum": [
+                          "KERBEROS_USER"
+                        ],
+                        "const": "KERBEROS_USER"
+                      },
+                      "password": {
+                        "_name_": "password",
+                        "_required_": true,
+                        "type": "string"
+                      },
+                      "username": {
+                        "_name_": "username",
+                        "_required_": true,
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "credential_type",
+                      "password",
+                      "username"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "credential_type": {
+                        "_name_": "credential_type",
+                        "_required_": true,
+                        "type": "string",
+                        "enum": [
+                          "KERBEROS_PRINCIPAL"
+                        ],
+                        "const": "KERBEROS_PRINCIPAL"
+                      },
+                      "principal": {
+                        "_name_": "principal",
+                        "_required_": true,
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "credential_type",
+                      "principal"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "binddn": {
+                        "_name_": "binddn",
+                        "_required_": true,
+                        "type": "string"
+                      },
+                      "bindpw": {
+                        "_name_": "bindpw",
+                        "_required_": true,
+                        "type": "string"
+                      },
+                      "credential_type": {
+                        "_name_": "credential_type",
+                        "_required_": true,
+                        "type": "string",
+                        "enum": [
+                          "LDAP_PLAIN"
+                        ],
+                        "const": "LDAP_PLAIN"
+                      }
+                    },
+                    "required": [
+                      "binddn",
+                      "bindpw",
+                      "credential_type"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "credential_type": {
+                        "_name_": "credential_type",
+                        "_required_": true,
+                        "type": "string",
+                        "enum": [
+                          "LDAP_ANONYMOUS"
+                        ],
+                        "const": "LDAP_ANONYMOUS"
+                      }
+                    },
+                    "required": [
+                      "credential_type"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "client_certificate": {
+                        "_name_": "client_certificate",
+                        "_required_": true,
+                        "type": "string"
+                      },
+                      "credential_type": {
+                        "_name_": "credential_type",
+                        "_required_": true,
+                        "type": "string",
+                        "enum": [
+                          "LDAP_MTLS"
+                        ],
+                        "const": "LDAP_MTLS"
+                      }
+                    },
+                    "required": [
+                      "client_certificate",
+                      "credential_type"
+                    ],
+                    "additionalProperties": false
+                  }
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "enable": {
+            "_name_": "enable",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "enable_account_cache": {
+            "_name_": "enable_account_cache",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "enable_dns_updates": {
+            "_name_": "enable_dns_updates",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "force": {
+            "_name_": "force",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "kerberos_realm": {
+            "_name_": "kerberos_realm",
+            "_required_": false,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "service_type": {
+            "_name_": "service_type",
+            "_required_": false,
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "ACTIVEDIRECTORY",
+                  "IPA",
+                  "LDAP"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "timeout": {
+            "_name_": "timeout",
+            "_required_": false,
+            "type": "integer"
+          }
+        },
+        "additionalProperties": false
+      }
+    ],
+    "returns": [
+      {
+        "_name_": "result",
+        "_required_": true,
+        "type": "object",
+        "properties": {
+          "configuration": {
+            "_name_": "configuration",
+            "_required_": false,
+            "anyOf": [
+              {
+                "oneOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "computer_account_ou": {
+                        "_name_": "computer_account_ou",
+                        "_required_": false,
+                        "anyOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "domain": {
+                        "_name_": "domain",
+                        "_required_": true,
+                        "type": "string"
+                      },
+                      "enable_trusted_domains": {
+                        "_name_": "enable_trusted_domains",
+                        "_required_": false,
+                        "type": "boolean"
+                      },
+                      "hostname": {
+                        "_name_": "hostname",
+                        "_required_": true,
+                        "type": "string"
+                      },
+                      "idmap": {
+                        "_name_": "idmap",
+                        "_required_": false,
+                        "type": "object",
+                        "properties": {
+                          "builtin": {
+                            "_name_": "builtin",
+                            "_required_": false,
+                            "type": "object",
+                            "properties": {
+                              "name": {
+                                "_name_": "name",
+                                "_required_": false,
+                                "anyOf": [
+                                  {
+                                    "type": "string"
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ]
+                              },
+                              "range_high": {
+                                "_name_": "range_high",
+                                "_required_": false,
+                                "type": "integer"
+                              },
+                              "range_low": {
+                                "_name_": "range_low",
+                                "_required_": false,
+                                "type": "integer"
+                              }
+                            },
+                            "additionalProperties": false
+                          },
+                          "idmap_domain": {
+                            "_name_": "idmap_domain",
+                            "_required_": false,
+                            "oneOf": [
+                              {
+                                "type": "object",
+                                "properties": {
+                                  "idmap_backend": {
+                                    "_name_": "idmap_backend",
+                                    "_required_": true,
+                                    "type": "string",
+                                    "enum": [
+                                      "AD"
+                                    ],
+                                    "const": "AD"
+                                  },
+                                  "name": {
+                                    "_name_": "name",
+                                    "_required_": false,
+                                    "anyOf": [
+                                      {
+                                        "type": "string"
+                                      },
+                                      {
+                                        "type": "null"
+                                      }
+                                    ]
+                                  },
+                                  "range_high": {
+                                    "_name_": "range_high",
+                                    "_required_": false,
+                                    "type": "integer"
+                                  },
+                                  "range_low": {
+                                    "_name_": "range_low",
+                                    "_required_": false,
+                                    "type": "integer"
+                                  },
+                                  "schema_mode": {
+                                    "_name_": "schema_mode",
+                                    "_required_": true,
+                                    "type": "string",
+                                    "enum": [
+                                      "RFC2307",
+                                      "SFU",
+                                      "SFU20"
+                                    ]
+                                  },
+                                  "unix_nss_info": {
+                                    "_name_": "unix_nss_info",
+                                    "_required_": false,
+                                    "type": "boolean"
+                                  },
+                                  "unix_primary_group": {
+                                    "_name_": "unix_primary_group",
+                                    "_required_": false,
+                                    "type": "boolean"
+                                  }
+                                },
+                                "required": [
+                                  "idmap_backend",
+                                  "schema_mode"
+                                ],
+                                "additionalProperties": false
+                              },
+                              {
+                                "type": "object",
+                                "properties": {
+                                  "idmap_backend": {
+                                    "_name_": "idmap_backend",
+                                    "_required_": true,
+                                    "type": "string",
+                                    "enum": [
+                                      "LDAP"
+                                    ],
+                                    "const": "LDAP"
+                                  },
+                                  "ldap_base_dn": {
+                                    "_name_": "ldap_base_dn",
+                                    "_required_": true,
+                                    "type": "string"
+                                  },
+                                  "ldap_url": {
+                                    "_name_": "ldap_url",
+                                    "_required_": true,
+                                    "type": "string"
+                                  },
+                                  "ldap_user_dn": {
+                                    "_name_": "ldap_user_dn",
+                                    "_required_": true,
+                                    "type": "string"
+                                  },
+                                  "ldap_user_dn_password": {
+                                    "_name_": "ldap_user_dn_password",
+                                    "_required_": true,
+                                    "type": "string"
+                                  },
+                                  "name": {
+                                    "_name_": "name",
+                                    "_required_": false,
+                                    "anyOf": [
+                                      {
+                                        "type": "string"
+                                      },
+                                      {
+                                        "type": "null"
+                                      }
+                                    ]
+                                  },
+                                  "range_high": {
+                                    "_name_": "range_high",
+                                    "_required_": false,
+                                    "type": "integer"
+                                  },
+                                  "range_low": {
+                                    "_name_": "range_low",
+                                    "_required_": false,
+                                    "type": "integer"
+                                  },
+                                  "readonly": {
+                                    "_name_": "readonly",
+                                    "_required_": false,
+                                    "type": "boolean"
+                                  },
+                                  "validate_certificates": {
+                                    "_name_": "validate_certificates",
+                                    "_required_": false,
+                                    "type": "boolean"
+                                  }
+                                },
+                                "required": [
+                                  "idmap_backend",
+                                  "ldap_base_dn",
+                                  "ldap_url",
+                                  "ldap_user_dn",
+                                  "ldap_user_dn_password"
+                                ],
+                                "additionalProperties": false
+                              },
+                              {
+                                "type": "object",
+                                "properties": {
+                                  "bind_path_group": {
+                                    "_name_": "bind_path_group",
+                                    "_required_": true,
+                                    "type": "string"
+                                  },
+                                  "bind_path_user": {
+                                    "_name_": "bind_path_user",
+                                    "_required_": true,
+                                    "type": "string"
+                                  },
+                                  "idmap_backend": {
+                                    "_name_": "idmap_backend",
+                                    "_required_": true,
+                                    "type": "string",
+                                    "enum": [
+                                      "RFC2307"
+                                    ],
+                                    "const": "RFC2307"
+                                  },
+                                  "ldap_realm": {
+                                    "_name_": "ldap_realm",
+                                    "_required_": false,
+                                    "type": "boolean"
+                                  },
+                                  "ldap_url": {
+                                    "_name_": "ldap_url",
+                                    "_required_": true,
+                                    "type": "string"
+                                  },
+                                  "ldap_user_dn": {
+                                    "_name_": "ldap_user_dn",
+                                    "_required_": true,
+                                    "type": "string"
+                                  },
+                                  "ldap_user_dn_password": {
+                                    "_name_": "ldap_user_dn_password",
+                                    "_required_": true,
+                                    "type": "string"
+                                  },
+                                  "name": {
+                                    "_name_": "name",
+                                    "_required_": false,
+                                    "anyOf": [
+                                      {
+                                        "type": "string"
+                                      },
+                                      {
+                                        "type": "null"
+                                      }
+                                    ]
+                                  },
+                                  "range_high": {
+                                    "_name_": "range_high",
+                                    "_required_": false,
+                                    "type": "integer"
+                                  },
+                                  "range_low": {
+                                    "_name_": "range_low",
+                                    "_required_": false,
+                                    "type": "integer"
+                                  },
+                                  "user_cn": {
+                                    "_name_": "user_cn",
+                                    "_required_": false,
+                                    "type": "boolean"
+                                  },
+                                  "validate_certificates": {
+                                    "_name_": "validate_certificates",
+                                    "_required_": false,
+                                    "type": "boolean"
+                                  }
+                                },
+                                "required": [
+                                  "bind_path_group",
+                                  "bind_path_user",
+                                  "idmap_backend",
+                                  "ldap_url",
+                                  "ldap_user_dn",
+                                  "ldap_user_dn_password"
+                                ],
+                                "additionalProperties": false
+                              },
+                              {
+                                "type": "object",
+                                "properties": {
+                                  "idmap_backend": {
+                                    "_name_": "idmap_backend",
+                                    "_required_": true,
+                                    "type": "string",
+                                    "enum": [
+                                      "RID"
+                                    ],
+                                    "const": "RID"
+                                  },
+                                  "name": {
+                                    "_name_": "name",
+                                    "_required_": false,
+                                    "anyOf": [
+                                      {
+                                        "type": "string"
+                                      },
+                                      {
+                                        "type": "null"
+                                      }
+                                    ]
+                                  },
+                                  "range_high": {
+                                    "_name_": "range_high",
+                                    "_required_": false,
+                                    "type": "integer"
+                                  },
+                                  "range_low": {
+                                    "_name_": "range_low",
+                                    "_required_": false,
+                                    "type": "integer"
+                                  },
+                                  "sssd_compat": {
+                                    "_name_": "sssd_compat",
+                                    "_required_": false,
+                                    "type": "boolean"
+                                  }
+                                },
+                                "required": [
+                                  "idmap_backend"
+                                ],
+                                "additionalProperties": false
+                              }
+                            ]
+                          }
+                        },
+                        "additionalProperties": false
+                      },
+                      "service_type": {
+                        "_name_": "service_type",
+                        "_required_": true,
+                        "type": "string",
+                        "enum": [
+                          "ACTIVEDIRECTORY"
+                        ],
+                        "const": "ACTIVEDIRECTORY"
+                      },
+                      "site": {
+                        "_name_": "site",
+                        "_required_": false,
+                        "anyOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "trusted_domains": {
+                        "_name_": "trusted_domains",
+                        "_required_": false,
+                        "type": "array",
+                        "items": [
+                          {
+                            "oneOf": [
+                              {
+                                "type": "object",
+                                "properties": {
+                                  "idmap_backend": {
+                                    "_name_": "idmap_backend",
+                                    "_required_": true,
+                                    "type": "string",
+                                    "enum": [
+                                      "AD"
+                                    ],
+                                    "const": "AD"
+                                  },
+                                  "name": {
+                                    "_name_": "name",
+                                    "_required_": false,
+                                    "anyOf": [
+                                      {
+                                        "type": "string"
+                                      },
+                                      {
+                                        "type": "null"
+                                      }
+                                    ]
+                                  },
+                                  "range_high": {
+                                    "_name_": "range_high",
+                                    "_required_": false,
+                                    "type": "integer"
+                                  },
+                                  "range_low": {
+                                    "_name_": "range_low",
+                                    "_required_": false,
+                                    "type": "integer"
+                                  },
+                                  "schema_mode": {
+                                    "_name_": "schema_mode",
+                                    "_required_": true,
+                                    "type": "string",
+                                    "enum": [
+                                      "RFC2307",
+                                      "SFU",
+                                      "SFU20"
+                                    ]
+                                  },
+                                  "unix_nss_info": {
+                                    "_name_": "unix_nss_info",
+                                    "_required_": false,
+                                    "type": "boolean"
+                                  },
+                                  "unix_primary_group": {
+                                    "_name_": "unix_primary_group",
+                                    "_required_": false,
+                                    "type": "boolean"
+                                  }
+                                },
+                                "required": [
+                                  "idmap_backend",
+                                  "schema_mode"
+                                ],
+                                "additionalProperties": false
+                              },
+                              {
+                                "type": "object",
+                                "properties": {
+                                  "idmap_backend": {
+                                    "_name_": "idmap_backend",
+                                    "_required_": true,
+                                    "type": "string",
+                                    "enum": [
+                                      "LDAP"
+                                    ],
+                                    "const": "LDAP"
+                                  },
+                                  "ldap_base_dn": {
+                                    "_name_": "ldap_base_dn",
+                                    "_required_": true,
+                                    "type": "string"
+                                  },
+                                  "ldap_url": {
+                                    "_name_": "ldap_url",
+                                    "_required_": true,
+                                    "type": "string"
+                                  },
+                                  "ldap_user_dn": {
+                                    "_name_": "ldap_user_dn",
+                                    "_required_": true,
+                                    "type": "string"
+                                  },
+                                  "ldap_user_dn_password": {
+                                    "_name_": "ldap_user_dn_password",
+                                    "_required_": true,
+                                    "type": "string"
+                                  },
+                                  "name": {
+                                    "_name_": "name",
+                                    "_required_": false,
+                                    "anyOf": [
+                                      {
+                                        "type": "string"
+                                      },
+                                      {
+                                        "type": "null"
+                                      }
+                                    ]
+                                  },
+                                  "range_high": {
+                                    "_name_": "range_high",
+                                    "_required_": false,
+                                    "type": "integer"
+                                  },
+                                  "range_low": {
+                                    "_name_": "range_low",
+                                    "_required_": false,
+                                    "type": "integer"
+                                  },
+                                  "readonly": {
+                                    "_name_": "readonly",
+                                    "_required_": false,
+                                    "type": "boolean"
+                                  },
+                                  "validate_certificates": {
+                                    "_name_": "validate_certificates",
+                                    "_required_": false,
+                                    "type": "boolean"
+                                  }
+                                },
+                                "required": [
+                                  "idmap_backend",
+                                  "ldap_base_dn",
+                                  "ldap_url",
+                                  "ldap_user_dn",
+                                  "ldap_user_dn_password"
+                                ],
+                                "additionalProperties": false
+                              },
+                              {
+                                "type": "object",
+                                "properties": {
+                                  "bind_path_group": {
+                                    "_name_": "bind_path_group",
+                                    "_required_": true,
+                                    "type": "string"
+                                  },
+                                  "bind_path_user": {
+                                    "_name_": "bind_path_user",
+                                    "_required_": true,
+                                    "type": "string"
+                                  },
+                                  "idmap_backend": {
+                                    "_name_": "idmap_backend",
+                                    "_required_": true,
+                                    "type": "string",
+                                    "enum": [
+                                      "RFC2307"
+                                    ],
+                                    "const": "RFC2307"
+                                  },
+                                  "ldap_realm": {
+                                    "_name_": "ldap_realm",
+                                    "_required_": false,
+                                    "type": "boolean"
+                                  },
+                                  "ldap_url": {
+                                    "_name_": "ldap_url",
+                                    "_required_": true,
+                                    "type": "string"
+                                  },
+                                  "ldap_user_dn": {
+                                    "_name_": "ldap_user_dn",
+                                    "_required_": true,
+                                    "type": "string"
+                                  },
+                                  "ldap_user_dn_password": {
+                                    "_name_": "ldap_user_dn_password",
+                                    "_required_": true,
+                                    "type": "string"
+                                  },
+                                  "name": {
+                                    "_name_": "name",
+                                    "_required_": false,
+                                    "anyOf": [
+                                      {
+                                        "type": "string"
+                                      },
+                                      {
+                                        "type": "null"
+                                      }
+                                    ]
+                                  },
+                                  "range_high": {
+                                    "_name_": "range_high",
+                                    "_required_": false,
+                                    "type": "integer"
+                                  },
+                                  "range_low": {
+                                    "_name_": "range_low",
+                                    "_required_": false,
+                                    "type": "integer"
+                                  },
+                                  "user_cn": {
+                                    "_name_": "user_cn",
+                                    "_required_": false,
+                                    "type": "boolean"
+                                  },
+                                  "validate_certificates": {
+                                    "_name_": "validate_certificates",
+                                    "_required_": false,
+                                    "type": "boolean"
+                                  }
+                                },
+                                "required": [
+                                  "bind_path_group",
+                                  "bind_path_user",
+                                  "idmap_backend",
+                                  "ldap_url",
+                                  "ldap_user_dn",
+                                  "ldap_user_dn_password"
+                                ],
+                                "additionalProperties": false
+                              },
+                              {
+                                "type": "object",
+                                "properties": {
+                                  "idmap_backend": {
+                                    "_name_": "idmap_backend",
+                                    "_required_": true,
+                                    "type": "string",
+                                    "enum": [
+                                      "RID"
+                                    ],
+                                    "const": "RID"
+                                  },
+                                  "name": {
+                                    "_name_": "name",
+                                    "_required_": false,
+                                    "anyOf": [
+                                      {
+                                        "type": "string"
+                                      },
+                                      {
+                                        "type": "null"
+                                      }
+                                    ]
+                                  },
+                                  "range_high": {
+                                    "_name_": "range_high",
+                                    "_required_": false,
+                                    "type": "integer"
+                                  },
+                                  "range_low": {
+                                    "_name_": "range_low",
+                                    "_required_": false,
+                                    "type": "integer"
+                                  },
+                                  "sssd_compat": {
+                                    "_name_": "sssd_compat",
+                                    "_required_": false,
+                                    "type": "boolean"
+                                  }
+                                },
+                                "required": [
+                                  "idmap_backend"
+                                ],
+                                "additionalProperties": false
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      "use_default_domain": {
+                        "_name_": "use_default_domain",
+                        "_required_": false,
+                        "type": "boolean"
+                      }
+                    },
+                    "required": [
+                      "domain",
+                      "hostname",
+                      "service_type"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "basedn": {
+                        "_name_": "basedn",
+                        "_required_": true,
+                        "type": "string"
+                      },
+                      "domain": {
+                        "_name_": "domain",
+                        "_required_": true,
+                        "type": "string"
+                      },
+                      "hostname": {
+                        "_name_": "hostname",
+                        "_required_": true,
+                        "type": "string"
+                      },
+                      "service_type": {
+                        "_name_": "service_type",
+                        "_required_": true,
+                        "type": "string",
+                        "enum": [
+                          "IPA"
+                        ],
+                        "const": "IPA"
+                      },
+                      "smb_domain": {
+                        "_name_": "smb_domain",
+                        "_required_": false,
+                        "anyOf": [
+                          {
+                            "type": "object",
+                            "properties": {
+                              "domain_name": {
+                                "_name_": "domain_name",
+                                "_required_": false,
+                                "anyOf": [
+                                  {
+                                    "type": "string"
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ]
+                              },
+                              "domain_sid": {
+                                "_name_": "domain_sid",
+                                "_required_": false,
+                                "anyOf": [
+                                  {
+                                    "type": "string"
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ]
+                              },
+                              "idmap_backend": {
+                                "_name_": "idmap_backend",
+                                "_required_": true,
+                                "type": "string",
+                                "enum": [
+                                  "SSS"
+                                ],
+                                "const": "SSS"
+                              },
+                              "name": {
+                                "_name_": "name",
+                                "_required_": false,
+                                "anyOf": [
+                                  {
+                                    "type": "string"
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ]
+                              },
+                              "range_high": {
+                                "_name_": "range_high",
+                                "_required_": false,
+                                "type": "integer"
+                              },
+                              "range_low": {
+                                "_name_": "range_low",
+                                "_required_": false,
+                                "type": "integer"
+                              }
+                            },
+                            "required": [
+                              "idmap_backend"
+                            ],
+                            "additionalProperties": false
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "target_server": {
+                        "_name_": "target_server",
+                        "_required_": true,
+                        "type": "string"
+                      },
+                      "validate_certificates": {
+                        "_name_": "validate_certificates",
+                        "_required_": false,
+                        "type": "boolean"
+                      }
+                    },
+                    "required": [
+                      "basedn",
+                      "domain",
+                      "hostname",
+                      "service_type",
+                      "target_server"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "attribute_maps": {
+                        "_name_": "attribute_maps",
+                        "_required_": false,
+                        "type": "object",
+                        "properties": {
+                          "group": {
+                            "_name_": "group",
+                            "_required_": false,
+                            "type": "object",
+                            "properties": {
+                              "group_gid": {
+                                "_name_": "group_gid",
+                                "_required_": false,
+                                "anyOf": [
+                                  {
+                                    "type": "string"
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ]
+                              },
+                              "group_member": {
+                                "_name_": "group_member",
+                                "_required_": false,
+                                "anyOf": [
+                                  {
+                                    "type": "string"
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ]
+                              },
+                              "group_object_class": {
+                                "_name_": "group_object_class",
+                                "_required_": false,
+                                "anyOf": [
+                                  {
+                                    "type": "string"
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ]
+                              }
+                            },
+                            "additionalProperties": false
+                          },
+                          "netgroup": {
+                            "_name_": "netgroup",
+                            "_required_": false,
+                            "type": "object",
+                            "properties": {
+                              "netgroup_member": {
+                                "_name_": "netgroup_member",
+                                "_required_": false,
+                                "anyOf": [
+                                  {
+                                    "type": "string"
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ]
+                              },
+                              "netgroup_object_class": {
+                                "_name_": "netgroup_object_class",
+                                "_required_": false,
+                                "anyOf": [
+                                  {
+                                    "type": "string"
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ]
+                              },
+                              "netgroup_triple": {
+                                "_name_": "netgroup_triple",
+                                "_required_": false,
+                                "anyOf": [
+                                  {
+                                    "type": "string"
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ]
+                              }
+                            },
+                            "additionalProperties": false
+                          },
+                          "passwd": {
+                            "_name_": "passwd",
+                            "_required_": false,
+                            "type": "object",
+                            "properties": {
+                              "user_gecos": {
+                                "_name_": "user_gecos",
+                                "_required_": false,
+                                "anyOf": [
+                                  {
+                                    "type": "string"
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ]
+                              },
+                              "user_gid": {
+                                "_name_": "user_gid",
+                                "_required_": false,
+                                "anyOf": [
+                                  {
+                                    "type": "string"
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ]
+                              },
+                              "user_home_directory": {
+                                "_name_": "user_home_directory",
+                                "_required_": false,
+                                "anyOf": [
+                                  {
+                                    "type": "string"
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ]
+                              },
+                              "user_name": {
+                                "_name_": "user_name",
+                                "_required_": false,
+                                "anyOf": [
+                                  {
+                                    "type": "string"
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ]
+                              },
+                              "user_object_class": {
+                                "_name_": "user_object_class",
+                                "_required_": false,
+                                "anyOf": [
+                                  {
+                                    "type": "string"
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ]
+                              },
+                              "user_shell": {
+                                "_name_": "user_shell",
+                                "_required_": false,
+                                "anyOf": [
+                                  {
+                                    "type": "string"
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ]
+                              },
+                              "user_uid": {
+                                "_name_": "user_uid",
+                                "_required_": false,
+                                "anyOf": [
+                                  {
+                                    "type": "string"
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ]
+                              }
+                            },
+                            "additionalProperties": false
+                          },
+                          "shadow": {
+                            "_name_": "shadow",
+                            "_required_": false,
+                            "type": "object",
+                            "properties": {
+                              "shadow_expire": {
+                                "_name_": "shadow_expire",
+                                "_required_": false,
+                                "anyOf": [
+                                  {
+                                    "type": "string"
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ]
+                              },
+                              "shadow_inactive": {
+                                "_name_": "shadow_inactive",
+                                "_required_": false,
+                                "anyOf": [
+                                  {
+                                    "type": "string"
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ]
+                              },
+                              "shadow_last_change": {
+                                "_name_": "shadow_last_change",
+                                "_required_": false,
+                                "anyOf": [
+                                  {
+                                    "type": "string"
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ]
+                              },
+                              "shadow_max": {
+                                "_name_": "shadow_max",
+                                "_required_": false,
+                                "anyOf": [
+                                  {
+                                    "type": "string"
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ]
+                              },
+                              "shadow_min": {
+                                "_name_": "shadow_min",
+                                "_required_": false,
+                                "anyOf": [
+                                  {
+                                    "type": "string"
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ]
+                              },
+                              "shadow_warning": {
+                                "_name_": "shadow_warning",
+                                "_required_": false,
+                                "anyOf": [
+                                  {
+                                    "type": "string"
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ]
+                              }
+                            },
+                            "additionalProperties": false
+                          }
+                        },
+                        "additionalProperties": false
+                      },
+                      "auxiliary_parameters": {
+                        "_name_": "auxiliary_parameters",
+                        "_required_": false,
+                        "anyOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "basedn": {
+                        "_name_": "basedn",
+                        "_required_": true,
+                        "type": "string"
+                      },
+                      "schema": {
+                        "_name_": "schema",
+                        "_required_": false,
+                        "type": "string",
+                        "enum": [
+                          "RFC2307",
+                          "RFC2307BIS"
+                        ]
+                      },
+                      "search_bases": {
+                        "_name_": "search_bases",
+                        "_required_": false,
+                        "type": "object",
+                        "properties": {
+                          "base_group": {
+                            "_name_": "base_group",
+                            "_required_": false,
+                            "anyOf": [
+                              {
+                                "type": "string"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "base_netgroup": {
+                            "_name_": "base_netgroup",
+                            "_required_": false,
+                            "anyOf": [
+                              {
+                                "type": "string"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "base_user": {
+                            "_name_": "base_user",
+                            "_required_": false,
+                            "anyOf": [
+                              {
+                                "type": "string"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          }
+                        },
+                        "additionalProperties": false
+                      },
+                      "server_urls": {
+                        "_name_": "server_urls",
+                        "_required_": true,
+                        "type": "array",
+                        "items": [
+                          {
+                            "type": "string"
+                          }
+                        ]
+                      },
+                      "service_type": {
+                        "_name_": "service_type",
+                        "_required_": true,
+                        "type": "string",
+                        "enum": [
+                          "LDAP"
+                        ],
+                        "const": "LDAP"
+                      },
+                      "starttls": {
+                        "_name_": "starttls",
+                        "_required_": false,
+                        "type": "boolean"
+                      },
+                      "validate_certificates": {
+                        "_name_": "validate_certificates",
+                        "_required_": false,
+                        "type": "boolean"
+                      }
+                    },
+                    "required": [
+                      "basedn",
+                      "server_urls",
+                      "service_type"
+                    ],
+                    "additionalProperties": false
+                  }
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "credential": {
+            "_name_": "credential",
+            "_required_": true,
+            "anyOf": [
+              {
+                "oneOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "credential_type": {
+                        "_name_": "credential_type",
+                        "_required_": true,
+                        "type": "string",
+                        "enum": [
+                          "KERBEROS_USER"
+                        ],
+                        "const": "KERBEROS_USER"
+                      },
+                      "password": {
+                        "_name_": "password",
+                        "_required_": true,
+                        "type": "string"
+                      },
+                      "username": {
+                        "_name_": "username",
+                        "_required_": true,
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "credential_type",
+                      "password",
+                      "username"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "credential_type": {
+                        "_name_": "credential_type",
+                        "_required_": true,
+                        "type": "string",
+                        "enum": [
+                          "KERBEROS_PRINCIPAL"
+                        ],
+                        "const": "KERBEROS_PRINCIPAL"
+                      },
+                      "principal": {
+                        "_name_": "principal",
+                        "_required_": true,
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "credential_type",
+                      "principal"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "binddn": {
+                        "_name_": "binddn",
+                        "_required_": true,
+                        "type": "string"
+                      },
+                      "bindpw": {
+                        "_name_": "bindpw",
+                        "_required_": true,
+                        "type": "string"
+                      },
+                      "credential_type": {
+                        "_name_": "credential_type",
+                        "_required_": true,
+                        "type": "string",
+                        "enum": [
+                          "LDAP_PLAIN"
+                        ],
+                        "const": "LDAP_PLAIN"
+                      }
+                    },
+                    "required": [
+                      "binddn",
+                      "bindpw",
+                      "credential_type"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "credential_type": {
+                        "_name_": "credential_type",
+                        "_required_": true,
+                        "type": "string",
+                        "enum": [
+                          "LDAP_ANONYMOUS"
+                        ],
+                        "const": "LDAP_ANONYMOUS"
+                      }
+                    },
+                    "required": [
+                      "credential_type"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "client_certificate": {
+                        "_name_": "client_certificate",
+                        "_required_": true,
+                        "type": "string"
+                      },
+                      "credential_type": {
+                        "_name_": "credential_type",
+                        "_required_": true,
+                        "type": "string",
+                        "enum": [
+                          "LDAP_MTLS"
+                        ],
+                        "const": "LDAP_MTLS"
+                      }
+                    },
+                    "required": [
+                      "client_certificate",
+                      "credential_type"
+                    ],
+                    "additionalProperties": false
+                  }
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "enable": {
+            "_name_": "enable",
+            "_required_": true,
+            "type": "boolean"
+          },
+          "enable_account_cache": {
+            "_name_": "enable_account_cache",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "enable_dns_updates": {
+            "_name_": "enable_dns_updates",
+            "_required_": false,
+            "type": "boolean"
+          },
+          "id": {
+            "_name_": "id",
+            "_required_": true,
+            "type": "integer"
+          },
+          "kerberos_realm": {
+            "_name_": "kerberos_realm",
+            "_required_": false,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "service_type": {
+            "_name_": "service_type",
+            "_required_": true,
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "ACTIVEDIRECTORY",
+                  "IPA",
+                  "LDAP"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "timeout": {
+            "_name_": "timeout",
+            "_required_": false,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "credential",
+          "enable",
+          "id",
+          "service_type"
+        ],
+        "additionalProperties": false
+      }
+    ],
+    "roles": [
+      "DIRECTORY_SERVICE_WRITE"
+    ]
+  }
+}
