@@ -23,7 +23,11 @@ semver-check:
         echo "Shallow clone: fetch history and tags with git fetch --unshallow --tags." >&2; exit 1; \
     fi
     @if tag=$(git describe --tags --abbrev=0 --match 'v*' --exclude '*-*' 2>/dev/null); then \
-        cargo semver-checks check-release -p truenas-core --baseline-rev "$tag" --only-explicit-features --features schema; \
+        if git log --format=%s "$tag..HEAD" | grep -Eq '^[a-z]+(\([^)]*\))?!:'; then \
+            echo "A commit since $tag is marked as breaking, so the next release may break the API."; \
+            set -- --release-type major; \
+        fi; \
+        cargo semver-checks check-release -p truenas-core --baseline-rev "$tag" --only-explicit-features --features schema "$@"; \
     else \
         echo "No release tag in this complete clone. Skipping cargo semver-checks."; \
     fi

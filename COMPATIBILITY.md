@@ -76,7 +76,7 @@ The minimum Rust version is the pinned toolchain, currently Rust 1.100. `rust-ve
 
 ## Compatibility checks in `just verify`
 
-`just compatibility` runs locally inside `just verify` and in the full-history CI job. It runs `cargo semver-checks` on `truenas-core` against the newest release tag, with `--only-explicit-features --features schema`. It selects the tag with `git describe --tags --abbrev=0 --match 'v*' --exclude '*-*'`. In a complete clone with no such tag, it skips the check with a message. In a shallow clone, it fails and says to fetch history.
+`just compatibility` runs locally inside `just verify` and in the full-history CI job. It runs `cargo semver-checks` on `truenas-core` against the newest release tag, with `--only-explicit-features --features schema`. It selects the tag with `git describe --tags --abbrev=0 --match 'v*' --exclude '*-*'`. When a commit since that tag is marked as breaking with `!`, the next release may break the API, so the comparison allows breaks. In a complete clone with no such tag, it skips the check with a message. In a shallow clone, it fails and says to fetch history.
 
 The gate also requires regenerating and comparing the checked-in listing at `crates/truenas-core/public-api.txt`. Regenerate it with `just public-api` after an API change. The listing covers the `schema` feature. It produces the listing on the pinned stable toolchain in two steps:
 
