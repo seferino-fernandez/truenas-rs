@@ -8,7 +8,8 @@ use futures_util::{
     Sink, SinkExt, StreamExt,
     stream::{SplitSink, SplitStream},
 };
-use serde_json::{Value, json};
+use serde::de::DeserializeOwned;
+use serde_json::{Value, json, value::RawValue};
 use tokio::io::{AsyncRead, AsyncWrite};
 use tokio::sync::{mpsc, oneshot, watch};
 use tokio::time::{Instant, sleep_until, timeout_at};
@@ -18,7 +19,9 @@ use tokio_tungstenite::tungstenite::{
     protocol::{CloseFrame, frame::coding::CloseCode},
 };
 
-use crate::{Error, Interruption, LoginFailure, Result, Session, secret::SecretScrubber};
+use crate::{
+    Error, Interruption, LoginFailure, Result, Session, call::decode_json, secret::SecretScrubber,
+};
 
 #[cfg(test)]
 pub(crate) mod test_support {
@@ -118,7 +121,7 @@ pub(crate) use jobs::{JobInterest, JobRequest};
 mod subscriptions;
 use subscriptions::{Listener, ListenerKind, Operation, Subscriptions};
 
-type Reply<T = Value> = oneshot::Sender<Result<T>>;
+type Reply<T> = oneshot::Sender<Result<T>>;
 
 const MAX_REQUEST_BYTES: usize = 64 * 1024;
 const MAX_IN_FLIGHT: usize = 20;
@@ -126,8 +129,8 @@ const IDLE_BEFORE_PING: Duration = Duration::from_secs(30);
 const PING_GRACE: Duration = Duration::from_secs(10);
 
 enum Rpc {
-    Login(Reply),
-    Call(String, Reply),
+    Login(Reply<Value>),
+    Call(String, Reply<Box<RawValue>>),
     Subscribe(String),
     Unsubscribe(String),
 }
@@ -143,7 +146,11 @@ impl Rpc {
     }
 
     fn closed(&self) -> bool {
-        matches!(self, Self::Call(_, reply) | Self::Login(reply) if reply.is_closed())
+        match self {
+            Self::Call(_, reply) => reply.is_closed(),
+            Self::Login(reply) => reply.is_closed(),
+            Self::Subscribe(_) | Self::Unsubscribe(_) => false,
+        }
     }
 }
 
@@ -241,7 +248,7 @@ impl Connection {
         method: String,
         params: Value,
         deadline: Option<Instant>,
-    ) -> Result<Value> {
+    ) -> Result<Box<RawValue>> {
         self.submit(
             |reply| Submission::Rpc(Rpc::Call(method, reply)),
             params,
@@ -399,7 +406,10 @@ impl Driver {
         if frame.len() > MAX_REQUEST_BYTES {
             drop(last_id);
             match submission {
-                Submission::Rpc(Rpc::Call(_, reply) | Rpc::Login(reply)) => {
+                Submission::Rpc(Rpc::Call(_, reply)) => {
+                    let _caller_gone = reply.send(Err(Error::RequestTooLarge));
+                }
+                Submission::Rpc(Rpc::Login(reply)) => {
                     let _caller_gone = reply.send(Err(Error::RequestTooLarge));
                 }
                 Submission::Job(_, reply) => {
@@ -722,24 +732,52 @@ enum ReplyAction {
     Lost,
 }
 
-fn notification(response: &mut Value, driver: &mut Driver, api_key: &SecretScrubber) -> bool {
-    if response.get("id").is_none()
-        && response.get("jsonrpc").and_then(Value::as_str) == Some("2.0")
-    {
-        match response.get("method").and_then(Value::as_str) {
+/// One JSON-RPC message, split into members that are still JSON text.
+///
+/// Splitting a large reply costs far less than decoding it, which is left to its caller
+/// so that the driver can go on serving other calls.
+struct Frame<'a>(HashMap<String, &'a RawValue>);
+
+impl<'a> Frame<'a> {
+    fn parse(text: &'a str) -> Option<Self> {
+        serde_json::from_str(text).ok().map(Self)
+    }
+
+    /// Decodes a member, treating one that does not match `T` as absent.
+    fn read<T: DeserializeOwned>(&self, member: &str) -> Option<T> {
+        decode_json(self.0.get(member)?).ok()
+    }
+
+    fn is_json_rpc(&self) -> bool {
+        self.read::<String>("jsonrpc").as_deref() == Some("2.0")
+    }
+
+    fn result(&self, method: &str, api_key: &SecretScrubber) -> Result<&'a RawValue> {
+        if !self.is_json_rpc() {
+            return Err(Error::UnexpectedResponse);
+        }
+        match (self.0.get("result"), self.0.get("error")) {
+            (Some(result), None) => Ok(result),
+            (None, Some(error)) => Err(Error::from_rpc(method, decode_json(error)?, api_key)),
+            _ => Err(Error::UnexpectedResponse),
+        }
+    }
+}
+
+fn notification(frame: &Frame<'_>, driver: &mut Driver, api_key: &SecretScrubber) -> bool {
+    if !frame.0.contains_key("id") && frame.is_json_rpc() {
+        match frame.read::<String>("method").as_deref() {
             Some("collection_update") => {
-                if let Some(params) = response.get_mut("params") {
-                    driver.collection_update(params.take(), api_key);
+                if let Some(params) = frame.read("params") {
+                    driver.collection_update(params, api_key);
                 } else {
                     tracing::warn!("ignoring malformed collection_update");
                 }
                 return true;
             }
             Some("notify_unsubscribed") => {
-                if let Some(name) = response
-                    .pointer("/params/collection")
-                    .and_then(Value::as_str)
-                {
+                let params = frame.read::<Value>("params").unwrap_or_default();
+                if let Some(name) = params.get("collection").and_then(Value::as_str) {
                     driver.end_subscription(name, &api_key.scrub_text(name));
                 }
                 return true;
@@ -757,17 +795,16 @@ fn dispatch(
     api_key: &SecretScrubber,
     status: &watch::Sender<Status>,
 ) -> ReplyAction {
-    let Ok(mut response) = serde_json::from_str::<Value>(text) else {
-        tracing::warn!("ignoring non-JSON WebSocket text");
+    let Some(frame) = Frame::parse(text) else {
+        tracing::warn!("ignoring WebSocket text that is not a JSON object");
         return ReplyAction::Continue;
     };
-    if notification(&mut response, driver, api_key) {
+    if notification(&frame, driver, api_key) {
         return ReplyAction::Continue;
     }
-    let Some(call) = response
-        .get("id")
-        .and_then(Value::as_u64)
-        .and_then(|id| driver.requests.pending.remove(&id))
+    let Some(call) = frame
+        .read("id")
+        .and_then(|id: u64| driver.requests.pending.remove(&id))
     else {
         tracing::warn!("ignoring message without a pending request");
         return ReplyAction::Continue;
@@ -777,22 +814,19 @@ fn dispatch(
     }
     match call.kind {
         RequestKind::Rpc(Rpc::Subscribe(name)) => {
-            let id = rpc_result(&mut response, "core.subscribe", api_key).and_then(|result| {
-                if let Value::String(id) = result {
-                    Ok(id)
-                } else {
-                    Err(Error::UnexpectedResponse)
-                }
-            });
+            let id = frame
+                .result("core.subscribe", api_key)
+                .and_then(decode_json::<String>);
             let action = after_reply(&id, status);
             let op = driver.subscriptions.subscribed(&name, id);
             driver.after_subscription(op, action)
         }
         RequestKind::Rpc(Rpc::Unsubscribe(name)) => {
-            if !matches!(
-                rpc_result(&mut response, "core.unsubscribe", api_key),
-                Ok(Value::Null)
-            ) {
+            if frame
+                .result("core.unsubscribe", api_key)
+                .and_then(decode_json::<()>)
+                .is_err()
+            {
                 // The old subscription may still be live. Disconnecting releases
                 // it before another reader can open a replacement.
                 return ReplyAction::Lost;
@@ -801,13 +835,15 @@ fn dispatch(
             driver.after_subscription(op, ReplyAction::Continue)
         }
         RequestKind::Rpc(Rpc::Login(reply)) => {
-            let result = rpc_result(&mut response, "auth.login_ex", api_key)
+            let result = frame
+                .result("auth.login_ex", api_key)
+                .and_then(decode_json)
                 .and_then(|value| login_result(value, api_key));
             driver.logged_in |= result.is_ok();
             finish_call(result, reply, status)
         }
         RequestKind::Job(tag) => {
-            let action = match driver.jobs.replied(tag, &mut response, api_key, status) {
+            let action = match driver.jobs.replied(tag, &frame, api_key, status) {
                 jobs::Answer::Finished(action) => action,
                 jobs::Answer::Lookup(request, reply, deadline, params) => {
                     if driver.enqueue(Submission::Job(request, reply), &params, deadline) {
@@ -821,7 +857,8 @@ fn dispatch(
             action
         }
         RequestKind::Rpc(Rpc::Call(method, reply)) => {
-            finish_call(rpc_result(&mut response, &method, api_key), reply, status)
+            let result = frame.result(&method, api_key).map(RawValue::to_owned);
+            finish_call(result, reply, status)
         }
     }
 }
@@ -849,23 +886,6 @@ fn after_reply<T>(result: &Result<T>, status: &watch::Sender<Status>) -> ReplyAc
             ReplyAction::Drop
         }
         _ => ReplyAction::Continue,
-    }
-}
-
-fn rpc_result(response: &mut Value, method: &str, api_key: &SecretScrubber) -> Result<Value> {
-    if response.get("jsonrpc").and_then(Value::as_str) != Some("2.0") {
-        Err(Error::UnexpectedResponse)
-    } else if let Some(error) = response.get_mut("error").map(Value::take) {
-        if response.get("result").is_some() {
-            Err(Error::UnexpectedResponse)
-        } else {
-            Err(Error::from_rpc(method, error, api_key))
-        }
-    } else {
-        response
-            .get_mut("result")
-            .map(Value::take)
-            .ok_or(Error::UnexpectedResponse)
     }
 }
 
@@ -989,6 +1009,43 @@ mod tests {
         peer.send(Message::text(reply.to_string())).await.unwrap();
     }
 
+    /// Test fault: the peer sends replies that break the JSON-RPC envelope.
+    #[tokio::test(start_paused = true)]
+    async fn only_a_valid_envelope_completes_a_call() {
+        let (connection, mut peer) = wire().await;
+        for (members, accepted) in [
+            (r#""jsonrpc":"2.0","result":null"#, true),
+            (r#""jsonrpc":"2.0","result":1,"result":2"#, true),
+            (
+                r#""jsonrpc":"2.0","result":1,"method":"collection_update""#,
+                true,
+            ),
+            (r#""jsonrpc":"2.0""#, false),
+            (r#""result":1"#, false),
+            (r#""jsonrpc":2.0,"result":1"#, false),
+            (r#""jsonrpc":"1.0","result":1"#, false),
+            (r#""jsonrpc":"2.0","result":1,"error":{"code":1}"#, false),
+            (r#""jsonrpc":"2.0","result":null,"error":null"#, false),
+            (r#""jsonrpc":"2.0","result":1,"error":1e999"#, false),
+            (r#""jsonrpc":"2.0","error":null"#, false),
+            (r#""jsonrpc":"2.0","error":"text""#, false),
+            (r#""jsonrpc":"2.0","error":{"code":"text"}"#, false),
+        ] {
+            let call = connection.request("core.ping".into(), json!([]), deadline(60));
+            let reply = async {
+                let id = &request_from(&mut peer).await["id"];
+                let text = format!(r#"{{"id":{id},{members}}}"#);
+                peer.send(Message::text(text)).await.unwrap();
+            };
+            let (result, ()) = tokio::join!(call, reply);
+            match result {
+                Ok(_) => assert!(accepted, "{members}"),
+                Err(Error::UnexpectedResponse) => assert!(!accepted, "{members}"),
+                Err(error) => panic!("{members}: {error}"),
+            }
+        }
+    }
+
     #[tokio::test(start_paused = true)]
     async fn queues_in_order_and_keeps_a_timed_out_server_slot_until_its_reply() {
         let (connection, mut peer) = wire().await;
@@ -1008,6 +1065,10 @@ mod tests {
             assert_eq!(request_from(&mut peer).await["id"], id);
         }
 
+        let mut abandoned =
+            Box::pin(connection.request("disk.query".into(), json!([]), deadline(60)));
+        assert!(futures_util::poll!(&mut abandoned).is_pending());
+        drop(abandoned);
         let queued_timeout = connection.request("core.ping".into(), json!([]), deadline(2));
         let queued_first = connection.request("user.query".into(), json!([]), deadline(60));
         let queued_second = connection.request("pool.query".into(), json!([]), deadline(60));
@@ -1056,7 +1117,7 @@ mod tests {
         frame.extend(text.bytes());
         tokio::time::advance(Duration::from_secs(5)).await;
         peer.get_mut().write_all(&frame).await.unwrap();
-        assert_eq!(call.await.unwrap(), "pong");
+        assert_eq!(call.await.unwrap().get(), r#""pong""#);
         let received = Instant::now();
         assert!(matches!(peer.next().await, Some(Ok(Message::Ping(_)))));
         assert_eq!(received.elapsed(), IDLE_BEFORE_PING);

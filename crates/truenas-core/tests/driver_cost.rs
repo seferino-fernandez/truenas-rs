@@ -1,12 +1,17 @@
 //! Opt-in measurements against the public Client over loopback TLS.
 
+use std::collections::HashMap;
 use std::fmt::Arguments;
 use std::hint::black_box;
+use std::pin::pin;
 use std::time::{Duration, Instant};
 
+use futures_util::poll;
+use serde::de::DeserializeOwned;
+use serde_json::value::RawValue;
 use serde_json::{Value, json};
 use tokio::task::JoinHandle;
-use truenas_core::{Call, Client, Trust};
+use truenas_core::{Call, Client, Dataset, Trust};
 use truenas_fake::{Fake, Leaf, Listener, Received, recorded};
 
 const PING: &str = "core.ping";
@@ -47,18 +52,26 @@ async fn connect() -> MeasurementResult<(Fake, Client, JoinHandle<std::io::Resul
     Ok((fake, client, task))
 }
 
-async fn timed_call(call: Call<Value>) -> truenas_core::Result<(Duration, Value)> {
+async fn timed_call<T: DeserializeOwned>(call: Call<T>) -> truenas_core::Result<(Duration, T)> {
     let start = Instant::now();
     let result = call.send().await;
     Ok((start.elapsed(), result?))
 }
 
-fn assert_ping(result: &Value) {
+fn assert_ping(result: &str) {
     assert_eq!(result, "pong");
 }
 
-fn assert_dataset_rows(result: &Value, expected_rows: usize) {
-    assert_eq!(result.as_array().map(Vec::len), Some(expected_rows));
+fn assert_dataset_rows(datasets: &[Dataset], expected_rows: usize) {
+    assert_eq!(datasets.len(), expected_rows);
+}
+
+fn dataset_call(client: &Client) -> Call<Vec<Dataset>> {
+    client.call(DATASET_QUERY, ()).decode()
+}
+
+fn ping_call(client: &Client) -> Call<String> {
+    client.call(PING, ()).decode()
 }
 
 #[expect(
@@ -86,16 +99,16 @@ fn print_header() {
     ));
 }
 
-async fn measure_call(
+async fn measure_call<T: DeserializeOwned>(
     fake: &Fake,
-    client: &Client,
     label: &str,
-    method: &str,
-    check: impl Fn(&Value),
+    build: impl Fn() -> Call<T>,
+    check: impl Fn(&T),
 ) -> MeasurementResult {
     // Warm up and reuse the actual request fields and reply result for the standalone timings.
-    let reply = client.call(method, ()).send().await?;
-    check(&reply);
+    let reply = build().raw().send().await?;
+    let call = build();
+    let method = call.method();
     let log = fake.received();
     let Some(Received::Text(request)) = log.last() else {
         return Err("the fake must receive the warm-up call".into());
@@ -109,7 +122,7 @@ async fn measure_call(
 
     let mut round_trips = [Duration::ZERO; ITERATIONS];
     for sample in &mut round_trips {
-        let (elapsed, result) = timed_call(client.call(method, ())).await?;
+        let (elapsed, result) = timed_call(build()).await?;
         check(&result);
         *sample = elapsed;
     }
@@ -126,21 +139,32 @@ async fn measure_call(
         drop(black_box(encoded));
     }
 
-    let mut parses = [Duration::ZERO; ITERATIONS];
-    for sample in &mut parses {
-        // Mirrors the full-frame `Value` parse in `dispatch`.
+    let mut scans = [Duration::ZERO; ITERATIONS];
+    let mut decodes = [Duration::ZERO; ITERATIONS];
+    for (scan, decode) in scans.iter_mut().zip(&mut decodes) {
+        // Mirrors how `dispatch` splits a frame and copies out the result for its caller.
         let start = Instant::now();
-        let parsed = serde_json::from_str::<Value>(black_box(&reply));
-        *sample = start.elapsed();
-        let parsed = black_box(parsed?);
-        check(parsed.get("result").ok_or("expected a reply result")?);
+        let members = serde_json::from_str::<HashMap<String, &RawValue>>(black_box(&reply))?;
+        let result = members
+            .get("result")
+            .copied()
+            .map(RawValue::to_owned)
+            .ok_or("expected a reply result")?;
+        *scan = start.elapsed();
+
+        // Mirrors how `Call::send` decodes that result.
+        let decode_start = Instant::now();
+        let decoded = serde_json::from_str::<T>(black_box(&result).get());
+        *decode = decode_start.elapsed();
+        check(&black_box(decoded?));
     }
 
     print_line(format_args!("{label} ({} reply bytes)", reply.len()));
     print_header();
     print_sample("Public round trip", &mut round_trips);
     print_sample("Standalone call encode", &mut encodes);
-    print_sample("Standalone reply parse", &mut parses);
+    print_sample("Standalone frame scan", &mut scans);
+    print_sample("Standalone result decode", &mut decodes);
     Ok(())
 }
 
@@ -151,15 +175,18 @@ async fn encode_parse_and_round_trip() -> MeasurementResult {
     let large = large_datasets(&rows);
     let (fake, client, peer) = connect().await?;
 
-    measure_call(&fake, &client, PING, PING, assert_ping).await?;
+    measure_call(&fake, PING, || ping_call(&client), |pong| assert_ping(pong)).await?;
     for (label, reply, expected_rows) in [
         ("pool.dataset.query, 3 rows", Value::Array(rows), 3),
         ("pool.dataset.query, 1,000 rows", large, LARGE_ROWS),
     ] {
         fake.answer(DATASET_QUERY, reply);
-        measure_call(&fake, &client, label, DATASET_QUERY, |result| {
-            assert_dataset_rows(result, expected_rows);
-        })
+        measure_call(
+            &fake,
+            label,
+            || dataset_call(&client),
+            |datasets| assert_dataset_rows(datasets, expected_rows),
+        )
         .await?;
     }
     client.close().await;
@@ -168,14 +195,14 @@ async fn encode_parse_and_round_trip() -> MeasurementResult {
 }
 
 async fn paired_ping(client: &Client) -> truenas_core::Result<Duration> {
-    let query = client.call(DATASET_QUERY, ()).send();
-    let ping = timed_call(client.call(PING, ()));
     // On this current-thread runtime the first polls submit both calls before the driver runs.
     // Queue the dataset request first so the fake sends its reply before the ping reply.
-    let (datasets, pong) = tokio::join!(biased; query, ping);
-    assert_dataset_rows(&datasets?, LARGE_ROWS);
-    let (elapsed, pong) = pong?;
+    let mut query = pin!(dataset_call(client).send());
+    assert!(poll!(&mut query).is_pending());
+    // Leave the datasets undecoded until the ping returns, as if another thread decoded them.
+    let (elapsed, pong) = timed_call(ping_call(client)).await?;
     assert_ping(&pong);
+    assert_dataset_rows(&query.await?, LARGE_ROWS);
     Ok(elapsed)
 }
 
@@ -193,10 +220,10 @@ async fn ping_with_large_reply_in_flight() -> MeasurementResult {
     let (fake, client, peer) = connect().await?;
     fake.answer(DATASET_QUERY, large_datasets(&recorded_datasets()?));
 
-    assert_ping(&client.call(PING, ()).send().await?);
+    assert_ping(&ping_call(&client).send().await?);
     let mut alone = [Duration::ZERO; ITERATIONS];
     for sample in &mut alone {
-        let (elapsed, pong) = timed_call(client.call(PING, ())).await?;
+        let (elapsed, pong) = timed_call(ping_call(&client)).await?;
         assert_ping(&pong);
         *sample = elapsed;
     }

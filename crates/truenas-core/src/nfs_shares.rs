@@ -4,7 +4,7 @@ use crate::query::{
     Filter, Query, Queryable,
     fields::{Field, FieldMap, FieldType, Sort},
 };
-use crate::{Call, Client, Error, Resource, Result, shares};
+use crate::{Call, Client, Error, Resource, Result, call::MethodResult, shares};
 use serde::Serialize;
 
 /// A directory shared over NFS.
@@ -91,9 +91,8 @@ impl NfsShare {
         "id", "path", "enabled", "ro", "networks", "hosts", "comment",
     ];
 
-    fn changed(value: serde_json::Value) -> Result<Self> {
-        let share: Self =
-            serde_json::from_value(value).map_err(|_error| Error::UnexpectedResponse)?;
+    fn changed(result: MethodResult) -> Result<Self> {
+        let share: Self = result.decode()?;
         if share.id.is_none() || share.path.is_none() {
             return Err(Error::UnexpectedResponse);
         }

@@ -2,6 +2,7 @@
 
 use crate::{
     Call, Client, Error, Resource, Result,
+    call::MethodResult,
     query::{
         Filter, Query, Queryable,
         fields::{Field, FieldMap, FieldType, Sort},
@@ -69,9 +70,8 @@ impl Client {
 }
 
 impl SmbShare {
-    fn changed(value: serde_json::Value) -> Result<Self> {
-        let share: Self =
-            serde_json::from_value(value).map_err(|_error| Error::UnexpectedResponse)?;
+    fn changed(result: MethodResult) -> Result<Self> {
+        let share: Self = result.decode()?;
         if share.id.is_none() || share.name.is_none() || share.path.is_none() {
             return Err(Error::UnexpectedResponse);
         }

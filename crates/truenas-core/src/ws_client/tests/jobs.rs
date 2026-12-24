@@ -651,13 +651,11 @@ async fn custom_job_decoder_runs_without_deserialize_owned() {
 
     let (fake, client) = setup().await;
     let make_call = || {
-        crate::JobCall(client.call(SCRUB, ("tank", "START")).decode_with(|value| {
-            if value == Value::Null {
-                Ok(CustomOutcome("null-result"))
-            } else {
-                Err(Error::UnexpectedResponse)
-            }
-        }))
+        crate::JobCall(
+            client
+                .call(SCRUB, ("tank", "START"))
+                .decode_with(|result| result.decode::<()>().map(|()| CustomOutcome("null-result"))),
+        )
     };
 
     accept(&fake, scrub(SCRUB_25)).unwrap();
