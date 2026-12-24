@@ -50,6 +50,59 @@ fn invalid_connection_settings_stop_the_server_at_startup() {
     }
 }
 
+#[cfg(target_os = "linux")]
+#[test]
+fn a_second_default_config_file_is_reported_at_startup() {
+    let directory = tempfile::tempdir().unwrap();
+    let [platform, home] = ["xdg", "home/.config"].map(|name| {
+        let folder = directory.path().join(name).join("truenas");
+        std::fs::create_dir_all(&folder).unwrap();
+        folder.join("config.toml")
+    });
+    std::fs::write(&platform, "username = \"platform\"\n").unwrap();
+    std::fs::write(&home, "username = \"home\"\n").unwrap();
+    for (address, startup) in [
+        ("https://nas.example", "truenas-mcp starting"),
+        ("", "base_url is required"),
+    ] {
+        Command::cargo_bin("truenas-mcp")
+            .unwrap()
+            .env_clear()
+            .env("HOME", directory.path().join("home"))
+            .env("XDG_CONFIG_HOME", directory.path().join("xdg"))
+            .env("TRUENAS_BASE_URL", address)
+            .env("TRUENAS_API_KEY", "test-key")
+            .write_stdin("")
+            .assert()
+            .stderr(contains(startup))
+            .stderr(contains(format!(
+                "truenas-mcp: warning: using config file {}; {} also exists and is not read",
+                platform.display(),
+                home.display()
+            )));
+    }
+}
+
+#[test]
+fn a_ca_file_without_certificates_is_reported_like_other_startup_errors() {
+    let config = tempfile::NamedTempFile::new().unwrap();
+    let ca = tempfile::NamedTempFile::new().unwrap();
+    std::fs::write(ca.path(), "not a certificate").unwrap();
+    Command::cargo_bin("truenas-mcp")
+        .unwrap()
+        .env_clear()
+        .env("TRUENAS_BASE_URL", "https://nas.example")
+        .env("TRUENAS_USERNAME", "rs-admin")
+        .env("TRUENAS_API_KEY", "test-key")
+        .env("TRUENAS_TLS_CA_FILE", ca.path())
+        .arg("--config")
+        .arg(config.path())
+        .write_stdin("")
+        .assert()
+        .code(1)
+        .stderr(contains("truenas-mcp: invalid connection setting: "));
+}
+
 #[test]
 fn connection_flags_appear_only_in_long_help() {
     let help = |flag| {
@@ -88,7 +141,11 @@ fn help_lists_verbosity_flags() {
         .arg("--help")
         .assert()
         .success()
-        .stdout(contains("--verbose").and(contains("--quiet")));
+        .stdout(
+            contains("--verbose")
+                .and(contains("--quiet"))
+                .and(contains("RUST_LOG overrides them all")),
+        );
 }
 
 #[test]

@@ -1,5 +1,6 @@
 #[cfg(any(test, feature = "test-env"))]
 use std::collections::HashMap;
+use std::ffi::OsString;
 
 /// Source of configuration environment variables.
 ///
@@ -8,20 +9,21 @@ use std::collections::HashMap;
 pub(crate) trait Env {
     /// Returns the raw value for `key`, or `None` if unset.
     ///
-    /// Mirrors `std::env::var(key).ok()`: empty strings round-trip as
-    /// `Some("")`. Call sites that want to treat empty as missing should
+    /// Mirrors `std::env::var_os(key)`: a value that is not UTF-8 is returned as it is,
+    /// so a caller can report it instead of taking it for unset. Empty strings
+    /// round-trip as `Some("")`. Call sites that want to treat empty as missing should
     /// layer [`env_non_empty`] on top.
-    fn get(&self, key: &str) -> Option<String>;
+    fn get(&self, key: &str) -> Option<OsString>;
 }
 
-/// Production [`Env`] backed by `std::env::var`. Zero state.
+/// Production [`Env`] backed by `std::env::var_os`. Zero state.
 #[derive(Debug, Default, Clone, Copy)]
 #[non_exhaustive]
 pub(crate) struct SystemEnv;
 
 impl Env for SystemEnv {
-    fn get(&self, key: &str) -> Option<String> {
-        std::env::var(key).ok()
+    fn get(&self, key: &str) -> Option<OsString> {
+        std::env::var_os(key)
     }
 }
 
@@ -34,7 +36,7 @@ impl Env for SystemEnv {
 #[non_exhaustive]
 #[cfg(any(test, feature = "test-env"))]
 pub struct MapEnv {
-    vars: HashMap<String, String>,
+    vars: HashMap<String, OsString>,
 }
 
 #[cfg(any(test, feature = "test-env"))]
@@ -49,7 +51,7 @@ impl MapEnv {
     pub fn with<K, V>(mut self, key: K, value: V) -> Self
     where
         K: Into<String>,
-        V: Into<String>,
+        V: Into<OsString>,
     {
         self.vars.insert(key.into(), value.into());
         self
@@ -58,7 +60,7 @@ impl MapEnv {
 
 #[cfg(any(test, feature = "test-env"))]
 impl Env for MapEnv {
-    fn get(&self, key: &str) -> Option<String> {
+    fn get(&self, key: &str) -> Option<OsString> {
         self.vars.get(key).cloned()
     }
 }
@@ -68,6 +70,6 @@ impl Env for MapEnv {
 /// Treats empty strings as "unset" so a `FOO=` line in a `.env` file or a
 /// cleared-but-not-unset shell variable does not clobber a value coming from
 /// TOML or defaults.
-pub(crate) fn env_non_empty(env: &impl Env, key: &str) -> Option<String> {
+pub(crate) fn env_non_empty(env: &impl Env, key: &str) -> Option<OsString> {
     env.get(key).filter(|value| !value.is_empty())
 }

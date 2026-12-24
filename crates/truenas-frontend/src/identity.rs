@@ -87,7 +87,7 @@ mod tests {
             .with("TRUENAS_BASE_URL", &listener.base_url)
             .with("TRUENAS_USERNAME", "rs-admin")
             .with("TRUENAS_API_KEY", "test-key")
-            .with("TRUENAS_TLS_CA_FILE", ca.to_string_lossy())
+            .with("TRUENAS_TLS_CA_FILE", &ca)
             .with("TRUENAS_API_VERSION", "current");
         let config =
             Config::load_with_env(Some(&config_path), &ConfigOverrides::default(), &env).unwrap();

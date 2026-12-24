@@ -885,6 +885,20 @@ async fn loose_config_warning_respects_quiet_and_stays_off_stdout() {
             stderr,
             "flags: {flags:?}"
         );
+
+        // A warning can explain why loading fails, so it is printed then too.
+        let failed = run_raw(
+            &[flags, &["whoami"]].concat(),
+            MapEnv::new().with("TRUENAS_CONFIG", config.path()),
+            MemoryTerminal::new(),
+        )
+        .await;
+        assert_eq!(failed.code, 1, "{failed:?}");
+        assert_eq!(
+            String::from_utf8(failed.stderr).unwrap(),
+            format!("{stderr}truenas: configuration error: base_url is required\n"),
+            "flags: {flags:?}"
+        );
     }
 }
 

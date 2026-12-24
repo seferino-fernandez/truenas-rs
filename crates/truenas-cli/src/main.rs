@@ -20,9 +20,9 @@ use clap_complete::env::Shells;
 use clap_verbosity_flag::Verbosity;
 use std::path::PathBuf;
 use std::process::ExitCode;
-use truenas_frontend::ConfigOverrides;
 use truenas_frontend::cli::{self, CompletionShell, ConnectionArgs};
 use truenas_frontend::logging::LevelFilter;
+use truenas_frontend::{ConfigOverrides, LoadError};
 use ui::{OutputFormat, Ui};
 
 /// Applies when neither `-v`/`-q`, `TRUENAS_LOG_LEVEL` nor `[log] level` sets one.
@@ -222,7 +222,7 @@ where
     L: FnOnce(
         Option<&std::path::Path>,
         &ConfigOverrides,
-    ) -> truenas_frontend::Result<truenas_frontend::Config>,
+    ) -> std::result::Result<truenas_frontend::Config, LoadError>,
 {
     let argv: Vec<std::ffi::OsString> = args.into_iter().map(Into::into).collect();
     let cli = match Cli::parse_args(&argv) {
@@ -303,7 +303,7 @@ async fn try_main(
     load_config: impl FnOnce(
         Option<&std::path::Path>,
         &ConfigOverrides,
-    ) -> truenas_frontend::Result<truenas_frontend::Config>,
+    ) -> std::result::Result<truenas_frontend::Config, LoadError>,
 ) -> Result<()> {
     if let Command::Completions { shell } = &cli.command {
         return ui.stdout(|out| cli::write_completions(*shell, Cli::tagged_command(), out));
@@ -317,7 +317,13 @@ async fn try_main(
             .into()
         });
     }
-    let config = load_config(cli.config.as_deref(), &cli.overrides())?;
+    let config = match load_config(cli.config.as_deref(), &cli.overrides()) {
+        Ok(config) => config,
+        Err(LoadError { error, warnings }) => {
+            ui.warn(warnings.iter().map(String::as_str))?;
+            return Err((*error).into());
+        }
+    };
     ui.init_logging(&config)?;
     let mut client = CommandClient { config, handle };
     dispatch_connected(&cli.command, &mut client, ui).await

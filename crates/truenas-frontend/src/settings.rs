@@ -7,8 +7,9 @@ use crate::files::{
     ConfigPathSource, Document, FileWarnings, cannot_read, read_resolved_config, read_secret_file,
     resolve_config_path,
 };
-use crate::{ConfigError, Result};
+use crate::{ConfigError, LoadError, Result};
 use std::{
+    ffi::OsString,
     path::{Path, PathBuf},
     time::Duration,
 };
@@ -36,6 +37,8 @@ enum Layer {
 enum EnvMode {
     Trimmed,
     Verbatim,
+    /// A file path, kept as it is even when it is not UTF-8.
+    Path,
     /// Preserves whitespace and treats an empty value as explicitly set rather
     /// than falling through to a lower layer.
     Exact,
@@ -76,44 +79,6 @@ impl Row {
             },
         }
     }
-
-    fn resolve<T: Clone>(
-        &self,
-        flag: Option<&T>,
-        env: &impl Env,
-        file: &Document<'_>,
-        parse: fn(&str) -> Parsed<T>,
-    ) -> Result<Option<(Layer, T)>> {
-        if let Some(flag) = flag {
-            return Ok(Some((Layer::Flag, flag.clone())));
-        }
-        if let Some(raw) = env.get(self.env) {
-            let value = match self.mode {
-                EnvMode::Verbatim | EnvMode::Exact => raw.as_str(),
-                EnvMode::Trimmed => raw.trim(),
-            };
-            if !value.is_empty() || self.mode == EnvMode::Exact {
-                return parse(value)
-                    .map(|parsed| Some((Layer::Environment, parsed)))
-                    .map_err(|error| self.env_error(raw, error).into());
-            }
-        }
-        file.get(self.key)
-            .map(|value| {
-                parse(value)
-                    .map(|parsed| (Layer::File, parsed))
-                    .map_err(|error| {
-                        let reason = error.reason();
-                        let mut diagnostic = format!("expected {}", self.expected);
-                        if reason != diagnostic {
-                            diagnostic.push_str("; ");
-                            diagnostic.push_str(reason);
-                        }
-                        file.invalid(self.key, &diagnostic).into()
-                    })
-            })
-            .transpose()
-    }
 }
 
 macro_rules! fallback {
@@ -141,6 +106,8 @@ macro_rules! output_type {
 struct Setting<T> {
     row: Row,
     parse: fn(&str) -> Parsed<T>,
+    /// Converts an environment value without requiring UTF-8. Set for paths only.
+    native: Option<fn(OsString) -> T>,
 }
 
 impl<T: Clone> Setting<T> {
@@ -159,7 +126,45 @@ impl<T: Clone> Setting<T> {
         env: &impl Env,
         file: &Document<'_>,
     ) -> Result<Option<(Layer, T)>> {
-        self.row.resolve(flag, env, file, self.parse)
+        if let Some(flag) = flag {
+            return Ok(Some((Layer::Flag, flag.clone())));
+        }
+        if let Some(raw) = env.get(self.row.env) {
+            if let Some(native) = self.native
+                && !raw.is_empty()
+            {
+                return Ok(Some((Layer::Environment, native(raw))));
+            }
+            let raw = raw.into_string().map_err(|raw| {
+                let error = ParseError::invalid("expected UTF-8");
+                self.row
+                    .env_error(raw.to_string_lossy().into_owned(), error)
+            })?;
+            let value = match self.row.mode {
+                EnvMode::Verbatim | EnvMode::Path | EnvMode::Exact => raw.as_str(),
+                EnvMode::Trimmed => raw.trim(),
+            };
+            if !value.is_empty() || self.row.mode == EnvMode::Exact {
+                return (self.parse)(value)
+                    .map(|parsed| Some((Layer::Environment, parsed)))
+                    .map_err(|error| self.row.env_error(raw, error).into());
+            }
+        }
+        file.get(self.row.key)
+            .map(|value| {
+                (self.parse)(value)
+                    .map(|parsed| (Layer::File, parsed))
+                    .map_err(|error| {
+                        let reason = error.reason();
+                        let mut diagnostic = format!("expected {}", self.row.expected);
+                        if reason != diagnostic {
+                            diagnostic.push_str("; ");
+                            diagnostic.push_str(reason);
+                        }
+                        file.invalid(self.row.key, &diagnostic).into()
+                    })
+            })
+            .transpose()
     }
 }
 
@@ -191,7 +196,7 @@ macro_rules! settings {
         }
 
         impl Config {
-            fn resolve($flags: &ConfigOverrides, $env: &impl Env, $file: &Document<'_>, mut warnings: FileWarnings) -> Result<Self> {
+            fn resolve($flags: &ConfigOverrides, $env: &impl Env, $file: &Document<'_>, warnings: &mut FileWarnings) -> Result<Self> {
                 $(
                     let selected = TABLE.$name.select($flags.$name.as_ref(), $env, $file)?;
                     let $name = fallback!(selected.map(|(_, value)| value), $fallback, $key $(, $default)?);
@@ -202,15 +207,24 @@ macro_rules! settings {
                 Ok(Self {
                     $($name,)+
                     trust: sources.trust()?,
-                    api_key: sources.key(&mut warnings)?,
-                    file_warnings: warnings.messages,
+                    api_key: sources.key(warnings)?,
+                    file_warnings: std::mem::take(&mut warnings.messages),
                 })
             }
         }
     };
 }
 
-// Paths supplied on the command line can contain platform-native, non-UTF-8 bytes.
+// Paths can contain platform-native, non-UTF-8 bytes, from the command line and from the
+// environment.
+macro_rules! native_value {
+    (Path) => {
+        Some(PathBuf::from)
+    };
+    ($mode:ident) => {
+        None
+    };
+}
 macro_rules! flag_parser {
     ($setting:expr) => {
         $setting.flag_parser()
@@ -238,6 +252,7 @@ macro_rules! arguments {
                     possible_values: $values,
                 },
                 parse: $parse,
+                native: native_value!($mode),
             },)+
         };
         pub(crate) const ROWS: &[Row] = &[$(TABLE.$name.row,)+];
@@ -313,11 +328,11 @@ settings! { flags, env, file;
              config::KEY, ["api-key", long_help = "Override the API key. Visible in process listings (e.g. ps); prefer TRUENAS_API_KEY, TRUENAS_API_KEY_FILE, or config.toml."]);
         #[arg(skip)]
         api_key_file: PathBuf, "api_key_file",
-            ("TRUENAS_API_KEY_FILE", String, "a file path", Verbatim, Never, None,
+            ("TRUENAS_API_KEY_FILE", String, "a file path", Path, Never, None,
              config::PATH, []);
         /// Trust a certificate authority from this file.
         tls_ca_file: PathBuf, "tls.ca_file",
-            ("TRUENAS_TLS_CA_FILE", String, "a file path", Verbatim, Never, None,
+            ("TRUENAS_TLS_CA_FILE", String, "a file path", Path, Never, None,
              config::PATH, ["tls-ca-file" => clap::builder::PathBufValueParser::new()]);
         /// Trust a SHA-256 certificate fingerprint.
         tls_fingerprint: Fingerprint, "tls.fingerprint",
@@ -388,7 +403,7 @@ impl Config {
     /// Resolves the process environment and selected file.
     ///
     /// # Errors
-    /// Returns:
+    /// Returns a [`LoadError`] holding the warnings found so far and:
     ///
     /// - [`Error::Config`](crate::Error::Config) for a missing, invalid or conflicting
     ///   setting, or a configuration file named by `path` or `TRUENAS_CONFIG` that does
@@ -396,7 +411,10 @@ impl Config {
     /// - [`Error::Io`](crate::Error::Io) when an existing configuration file, or a key or
     ///   CA file, cannot be read.
     /// - [`Error::Client`](crate::Error::Client) when no API key is set or it is blank.
-    pub fn load(path: Option<&Path>, flags: &ConfigOverrides) -> Result<Self> {
+    pub fn load(
+        path: Option<&Path>,
+        flags: &ConfigOverrides,
+    ) -> std::result::Result<Self, LoadError> {
         Self::load_resolved(resolve_config_path(path, &SystemEnv), flags, &SystemEnv)
     }
     /// Resolves settings with an isolated test environment.
@@ -408,16 +426,27 @@ impl Config {
         path: Option<&Path>,
         flags: &ConfigOverrides,
         env: &crate::MapEnv,
-    ) -> Result<Self> {
+    ) -> std::result::Result<Self, LoadError> {
         Self::load_resolved(resolve_config_path(path, env), flags, env)
     }
     pub(crate) fn load_resolved(
         path: Option<(PathBuf, ConfigPathSource)>,
         flags: &ConfigOverrides,
         env: &impl Env,
-    ) -> Result<Self> {
+    ) -> std::result::Result<Self, LoadError> {
         let mut warnings = FileWarnings::default();
-        let data = read_resolved_config(path, Some(&mut warnings))?;
+        Self::read(path, flags, env, &mut warnings).map_err(|error| LoadError {
+            error: Box::new(error),
+            warnings: warnings.messages,
+        })
+    }
+    fn read(
+        path: Option<(PathBuf, ConfigPathSource)>,
+        flags: &ConfigOverrides,
+        env: &impl Env,
+        warnings: &mut FileWarnings,
+    ) -> Result<Self> {
+        let data = read_resolved_config(path, warnings)?;
         let file = match &data {
             Some((file_path, text)) => Document::parse(file_path, text)?,
             None => Document::default(),
@@ -428,8 +457,8 @@ impl Config {
     pub const fn log_level(&self) -> LevelFilter {
         self.log.0
     }
-    /// Startup warnings from configuration resolution: file permission warnings
-    /// followed by any invalid log-level fallback warning.
+    /// Startup warnings from configuration resolution: a second default configuration
+    /// file, file permissions, then any invalid log-level fallback.
     pub fn warnings(&self) -> impl Iterator<Item = &str> {
         self.file_warnings
             .iter()
@@ -474,19 +503,23 @@ mod env_tests {
     where
         T::Err: std::fmt::Display,
     {
-        let row = Row {
-            key: "port",
-            mode: EnvMode::Trimmed,
-            redaction: Redaction::Never,
-            possible_values: None,
-            env: key,
-            kind: Kind::Integer,
-            expected: "an integer",
+        let setting = Setting {
+            row: Row {
+                key: "port",
+                mode: EnvMode::Trimmed,
+                redaction: Redaction::Never,
+                possible_values: None,
+                env: key,
+                kind: Kind::Integer,
+                expected: "an integer",
+            },
+            parse: |s| {
+                s.parse::<T>()
+                    .map_err(|e| ParseError::invalid(e.to_string()))
+            },
+            native: None,
         };
-        let selected = row.resolve(None, env, &Document::default(), |s| {
-            s.parse::<T>()
-                .map_err(|e| ParseError::invalid(e.to_string()))
-        })?;
+        let selected = setting.select(None, env, &Document::default())?;
         Ok(selected.map(|(_, v)| v))
     }
     #[test]

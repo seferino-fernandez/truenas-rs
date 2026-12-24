@@ -15,8 +15,8 @@ pub(crate) enum ConfigPathSource {
     Explicit,
     /// `TRUENAS_CONFIG` named the path.
     Env,
-    /// The path is a default location: the platform configuration directory or
-    /// `~/.config/truenas/config.toml`.
+    /// The path is a default location: `truenas/config.toml` in the platform
+    /// configuration directory or in `~/.config`.
     Default,
 }
 
@@ -30,25 +30,58 @@ pub(crate) fn resolve_config_path(
     if let Some(p) = env_non_empty(env, "TRUENAS_CONFIG") {
         return Some((PathBuf::from(p), ConfigPathSource::Env));
     }
-    let platform_path = dirs::config_dir().map(|dir| dir.join("truenas").join("config.toml"));
-    let default_path = match platform_path {
-        Some(p) if p.exists() => Some(p),
-        _ => dirs::home_dir().map(|dir| dir.join(".config").join("truenas").join("config.toml")),
-    };
-    default_path.map(|p| (p, ConfigPathSource::Default))
+    let mut candidates = default_config_paths();
+    let last = candidates.pop()?;
+    let default_path = candidates.into_iter().find(|p| p.exists()).unwrap_or(last);
+    Some((default_path, ConfigPathSource::Default))
+}
+
+/// Default locations in the order they are tried: the platform configuration directory,
+/// then `~/.config`.
+fn default_config_paths() -> Vec<PathBuf> {
+    let home = dirs::home_dir().map(|dir| dir.join(".config"));
+    [dirs::config_dir(), home]
+        .into_iter()
+        .flatten()
+        .map(|dir| dir.join("truenas").join("config.toml"))
+        .collect()
+}
+
+/// Names each other default location that holds a file, since only `used` is read.
+fn ignored_config_files(used: &Path, candidates: &[PathBuf]) -> Vec<String> {
+    let used_file = used.canonicalize().ok();
+    candidates
+        .iter()
+        // Compare real files: both names lead to the same one on most Linux systems.
+        .filter(|path| {
+            path.canonicalize()
+                .is_ok_and(|file| Some(file) != used_file)
+        })
+        .map(|path| {
+            format!(
+                "using config file {}; {} also exists and is not read",
+                used.display(),
+                path.display()
+            )
+        })
+        .collect()
 }
 
 /// Reads a resolved configuration file. A missing file is an error unless the
 /// path is a default location.
 pub(crate) fn read_resolved_config(
     resolved: Option<(PathBuf, ConfigPathSource)>,
-    warnings: Option<&mut FileWarnings>,
+    warnings: &mut FileWarnings,
 ) -> Result<Option<(PathBuf, String)>> {
     let Some((path, source)) = resolved else {
         return Ok(None);
     };
-    if matches!(source, ConfigPathSource::Default) && !path.exists() {
-        return Ok(None);
+    if matches!(source, ConfigPathSource::Default) {
+        if !path.exists() {
+            return Ok(None);
+        }
+        let ignored = ignored_config_files(&path, &default_config_paths());
+        warnings.messages.extend(ignored);
     }
     match read_text_file(&path, "config file", warnings) {
         Ok(text) => Ok(Some((path, text))),
@@ -74,18 +107,12 @@ pub(crate) struct FileWarnings {
     seen: Vec<(u64, u64)>,
 }
 
-fn read_text_file(
-    path: &Path,
-    kind: &str,
-    warnings: Option<&mut FileWarnings>,
-) -> std::io::Result<String> {
+fn read_text_file(path: &Path, kind: &str, warnings: &mut FileWarnings) -> std::io::Result<String> {
     let file = File::open(path)?;
     let text = std::io::read_to_string(&file)?;
     #[cfg(unix)]
     // Metadata is best-effort and comes from the same file handle as the text.
-    if let Some(warnings) = warnings
-        && let Ok(metadata) = file.metadata()
-    {
+    if let Ok(metadata) = file.metadata() {
         use std::os::unix::fs::{MetadataExt, PermissionsExt};
 
         let mode = metadata.permissions().mode() & 0o7777;
@@ -110,7 +137,7 @@ pub(crate) fn cannot_read(what: &str, error: &std::io::Error) -> std::io::Error 
 }
 
 pub(crate) fn read_secret_file(path: &Path, warnings: &mut FileWarnings) -> Result<SecretString> {
-    let raw = read_text_file(path, "API key file", Some(warnings))
+    let raw = read_text_file(path, "API key file", warnings)
         .map_err(|error| cannot_read("the API key file (api_key_file)", &error))?;
     Ok(SecretString::from(raw.trim().to_string()))
 }
@@ -282,4 +309,36 @@ fn valid_keys(table: &str) -> String {
         .into_iter()
         .collect::<Vec<_>>()
         .join(", ")
+}
+
+#[cfg(test)]
+mod tests {
+    use super::ignored_config_files;
+
+    #[test]
+    fn a_second_default_config_file_is_named_as_ignored() {
+        let directory = tempfile::tempdir().unwrap();
+        let [used, other, missing] = ["used", "other", "missing"].map(|n| directory.path().join(n));
+        std::fs::write(&used, "").unwrap();
+        std::fs::write(&other, "").unwrap();
+        assert_eq!(
+            ignored_config_files(&used, &[used.clone(), other.clone(), missing]),
+            [format!(
+                "using config file {}; {} also exists and is not read",
+                used.display(),
+                other.display()
+            )]
+        );
+    }
+
+    #[cfg(unix)]
+    #[test]
+    fn a_link_to_the_config_file_in_use_is_not_reported() {
+        let directory = tempfile::tempdir().unwrap();
+        let used = directory.path().join("used");
+        let link = directory.path().join("link");
+        std::fs::write(&used, "").unwrap();
+        std::os::unix::fs::symlink(&used, &link).unwrap();
+        assert_eq!(ignored_config_files(&used, &[link]), [] as [String; 0]);
+    }
 }

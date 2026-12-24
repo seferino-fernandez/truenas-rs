@@ -1,7 +1,8 @@
 # TrueNAS example configuration
 #
 # Copy to ~/.config/truenas/config.toml, or pass --config / TRUENAS_CONFIG (a file
-# named either way must exist; the default location may be absent).
+# named either way must exist; the default location may be absent). The README names
+# the folder that each system searches before ~/.config.
 # Precedence: CLI flag > TRUENAS_* env > TRUENAS_*_FILE env > this file > defaults.
 # A secret is read only from the layer that wins, so a lower layer's *_file is
 # never opened. Invalid values fail at startup naming their source; TOML errors
