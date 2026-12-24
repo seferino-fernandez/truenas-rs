@@ -24,7 +24,7 @@ fn minimum_holds_every_oversize_diagnostic_and_empty_list() {
         ResultBudget::Raw(MethodClass::Write),
         ResultBudget::Fixed,
     ] {
-        let result = budget.oversized(max, max, true);
+        let result = budget.oversized(max, max, || true);
         let text = error_text(&result);
         assert!(text.len() <= MIN_RESPONSE_BYTES);
         assert_eq!(error_kind(&result), "response_too_large");

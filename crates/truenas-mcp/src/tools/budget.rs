@@ -2,6 +2,7 @@
 
 use rmcp::ErrorData;
 use rmcp::model::{CallToolRequestParams, CallToolResult};
+use serde::Deserialize;
 use serde_json::Value;
 use truenas_core::MethodClass;
 
@@ -56,17 +57,16 @@ impl ResultBudget {
         if result.is_error == Some(true) {
             return Ok(Diagnostic::shorten_error_text(text, limit));
         }
-        let done = serde_json::from_str::<Value>(text)
-            .is_ok_and(|payload| payload.get("status").and_then(Value::as_str) == Some("done"));
-        Ok(self.oversized(size, limit, done))
+        Ok(self.oversized(size, limit, || is_done(text)))
     }
 
-    fn oversized(&self, size: usize, limit: usize, done: bool) -> CallToolResult {
+    /// Calls `done` only when the message depends on it: never for list tools or raw reads.
+    fn oversized(&self, size: usize, limit: usize, done: impl Fn() -> bool) -> CallToolResult {
         let mut message = format!("The {size}-byte result exceeds max_response_bytes ({limit}).");
         let hint = match self {
             Self::List(hint) => hint,
             Self::Raw(MethodClass::Read) => RAW_READ_HINT,
-            Self::Raw(_) | Self::Fixed if done => {
+            Self::Raw(_) | Self::Fixed if done() => {
                 message.push_str(" The call was sent and completed. Only its result was too large to return. Do not send it again.");
                 RAISE_LIMIT
             }
@@ -74,6 +74,16 @@ impl ResultBudget {
         };
         Diagnostic::oversized(message, hint)
     }
+}
+
+/// Whether the result reports a completed request, read without building the rest of it.
+fn is_done(text: &str) -> bool {
+    #[derive(Deserialize)]
+    struct Envelope<'a> {
+        status: &'a str,
+    }
+
+    serde_json::from_str::<Envelope<'_>>(text).is_ok_and(|envelope| envelope.status == "done")
 }
 
 #[cfg(test)]
