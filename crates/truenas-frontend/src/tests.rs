@@ -70,7 +70,7 @@ fn config_file(contents: &str) -> (tempfile::TempDir, PathBuf) {
 }
 
 fn load(path: &Path, overrides: &ConfigOverrides, env: &MapEnv) -> Result<Config> {
-    Config::load_with_env(Some(path), overrides, env)
+    Config::load_with_env(Some(path), overrides, env).map_err(|failed| *failed.error)
 }
 
 fn assert_loaded_key(path: &Path, overrides: &ConfigOverrides, env: &MapEnv, expected: &str) {
@@ -134,7 +134,7 @@ fn config_and_api_key_file_each_warn_once() {
 
     for env in [
         address_and_user(),
-        address_and_user().with("TRUENAS_API_KEY_FILE", key.to_string_lossy()),
+        address_and_user().with("TRUENAS_API_KEY_FILE", &key),
     ] {
         set_mode(&path, 0o600);
         set_mode(&key, 0o600);
@@ -173,7 +173,7 @@ fn config_warns_once_when_the_key_file_is_an_alias() {
     let alias = directory.path().join("key");
     std::fs::hard_link(&path, &alias).unwrap();
     set_mode(&path, 0o644);
-    let env = address_and_user().with("TRUENAS_API_KEY_FILE", alias.to_string_lossy());
+    let env = address_and_user().with("TRUENAS_API_KEY_FILE", &alias);
     let config = load(&path, &ConfigOverrides::default(), &env).unwrap();
     let expected = format!(
         "config file {} has group or other permissions (mode 0644); chmod 600 it",
@@ -276,7 +276,7 @@ fn env_api_key_file_beats_toml_api_key() {
     let (directory, path) = config_file("api_key = \"toml-key\"\n");
     let secret = directory.path().join("api-key");
     std::fs::write(&secret, "file-key\n").unwrap();
-    let env = address_and_user().with("TRUENAS_API_KEY_FILE", secret.to_string_lossy());
+    let env = address_and_user().with("TRUENAS_API_KEY_FILE", &secret);
     assert_loaded_key(&path, &ConfigOverrides::default(), &env, "file-key");
 }
 
@@ -371,7 +371,7 @@ fn newline_only_api_key_file_is_rejected() {
     let (directory, path) = config_file("api_key = \"toml-key\"\n");
     let secret = directory.path().join("api-key");
     std::fs::write(&secret, "\n").unwrap();
-    let env = address_and_user().with("TRUENAS_API_KEY_FILE", secret.to_string_lossy());
+    let env = address_and_user().with("TRUENAS_API_KEY_FILE", &secret);
     assert_missing_key(&path, &env);
 }
 
@@ -848,9 +848,9 @@ fn missing_explicit_config_file_errors_with_path() {
 fn missing_env_config_file_errors_with_path_and_variable() {
     let directory = tempfile::tempdir().unwrap();
     let missing = directory.path().join("typo.toml");
-    let env = MapEnv::new().with("TRUENAS_CONFIG", missing.to_string_lossy());
-    let err = Config::load_with_env(None, &ConfigOverrides::default(), &env).unwrap_err();
-    let message = missing_message(err);
+    let env = MapEnv::new().with("TRUENAS_CONFIG", &missing);
+    let failed = Config::load_with_env(None, &ConfigOverrides::default(), &env).unwrap_err();
+    let message = missing_message(*failed.error);
     assert_eq!(
         message,
         format!(
@@ -1161,10 +1161,7 @@ fn missing_key_and_ca_files_name_their_setting_but_not_the_value() {
 #[test]
 fn missing_ca_fails_at_resolution() {
     let (dir, path) = config_file("");
-    let env = connection_env().with(
-        "TRUENAS_TLS_CA_FILE",
-        dir.path().join("missing.pem").to_string_lossy(),
-    );
+    let env = connection_env().with("TRUENAS_TLS_CA_FILE", dir.path().join("missing.pem"));
     assert!(
         matches!(load(&path,&ConfigOverrides::default(),&env),Err(Error::Io(err)) if err.kind()==std::io::ErrorKind::NotFound)
     );
@@ -1198,11 +1195,68 @@ fn config_path_example_preserves_the_selected_source() {
     );
 }
 
+#[cfg(unix)]
+#[test]
+fn environment_paths_keep_bytes_that_are_not_utf8() {
+    use crate::files::resolve_config_path;
+    use std::{ffi::OsStr, os::unix::ffi::OsStrExt};
+    let raw = OsStr::from_bytes(b"/nonexistent/config-\xff.toml");
+    assert_eq!(
+        resolve_config_path(None, &MapEnv::new().with("TRUENAS_CONFIG", raw)),
+        Some((PathBuf::from(raw), ConfigPathSource::Env))
+    );
+
+    let (_directory, path) = config_file("");
+    for key in ["TRUENAS_API_KEY_FILE", "TRUENAS_TLS_CA_FILE"] {
+        let env = address_and_user().with(key, raw);
+        let error = load(&path, &ConfigOverrides::default(), &env).unwrap_err();
+        assert!(matches!(error, Error::Io(_)), "{key}: {error}");
+    }
+}
+
+#[cfg(unix)]
+#[test]
+fn environment_values_that_are_not_utf8_stop_startup() {
+    use std::{ffi::OsStr, os::unix::ffi::OsStrExt};
+    let raw = OsStr::from_bytes(b"value-sentinel-\xff");
+    let (_directory, path) = config_file("");
+    for key in [
+        "TRUENAS_BASE_URL",
+        "TRUENAS_USERNAME",
+        "TRUENAS_LOG_LEVEL",
+        "TRUENAS_MCP_READ_ONLY",
+        "TRUENAS_TLS_FINGERPRINT",
+    ] {
+        let env = connection_env().with(key, raw);
+        let error = load(&path, &ConfigOverrides::default(), &env).unwrap_err();
+        assert_eq!(
+            error.to_string(),
+            format!(
+                "configuration error: invalid {key} value \"value-sentinel-\u{fffd}\": expected UTF-8"
+            )
+        );
+    }
+}
+
+#[cfg(unix)]
+#[test]
+fn api_key_that_is_not_utf8_stops_startup_and_stays_secret() {
+    use std::{ffi::OsStr, os::unix::ffi::OsStrExt};
+    let raw = OsStr::from_bytes(b"key-sentinel-\xff");
+    let (_directory, path) = config_file("");
+    let env = address_and_user().with("TRUENAS_API_KEY", raw);
+    let error = load(&path, &ConfigOverrides::default(), &env).unwrap_err();
+    assert_eq!(
+        error.to_string(),
+        "configuration error: invalid TRUENAS_API_KEY: expected UTF-8"
+    );
+}
+
 #[test]
 fn config_override_example_skips_the_lower_secret_file() {
     let file = tempfile::NamedTempFile::new().unwrap();
     let env = MapEnv::new()
-        .with("TRUENAS_CONFIG", file.path().to_string_lossy())
+        .with("TRUENAS_CONFIG", file.path())
         .with("TRUENAS_API_KEY_FILE", "/nonexistent/api-key");
     let cli = Flags::try_parse_from([
         "truenas",

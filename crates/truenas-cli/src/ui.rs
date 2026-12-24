@@ -23,7 +23,12 @@ pub(crate) trait Terminal: Send + Sync {
     fn read_stdin_to_end(&self, buf: &mut Vec<u8>) -> io::Result<usize>;
     fn is_interactive(&self) -> bool;
     fn stderr_ansi(&self) -> bool;
-    fn install_logging(&self, level: LevelFilter, ansi: bool) -> truenas_frontend::Result<()>;
+    /// Returns a warning when `RUST_LOG` is invalid and was ignored.
+    fn install_logging(
+        &self,
+        level: LevelFilter,
+        ansi: bool,
+    ) -> truenas_frontend::Result<Option<String>>;
 }
 
 /// Production [`Terminal`] backed by process stdio, environment, and global tracing.
@@ -64,7 +69,11 @@ impl Terminal for StdioTerminal {
         anstream::AutoStream::choice(&io::stderr()) != anstream::ColorChoice::Never
     }
 
-    fn install_logging(&self, level: LevelFilter, ansi: bool) -> truenas_frontend::Result<()> {
+    fn install_logging(
+        &self,
+        level: LevelFilter,
+        ansi: bool,
+    ) -> truenas_frontend::Result<Option<String>> {
         Ok(truenas_frontend::logging::init(
             level,
             &["truenas_core"],
@@ -197,13 +206,19 @@ impl Ui {
     }
 
     pub(crate) fn init_logging(&self, config: &truenas_frontend::Config) -> Result<()> {
+        let ignored = self
+            .terminal
+            .install_logging(config.log_level(), self.ansi)?;
+        self.warn(config.warnings().chain(ignored.as_deref()))
+    }
+
+    /// Prints startup warnings unless `--quiet` is set.
+    pub(crate) fn warn<'a>(&self, warnings: impl IntoIterator<Item = &'a str>) -> Result<()> {
         if !self.quiet {
-            for warning in config.warnings() {
+            for warning in warnings {
                 self.note(format_args!("truenas: warning: {warning}"))?;
             }
         }
-        self.terminal
-            .install_logging(config.log_level(), self.ansi)?;
         Ok(())
     }
 
@@ -457,8 +472,8 @@ mod memory {
             &self,
             _level: LevelFilter,
             _ansi: bool,
-        ) -> truenas_frontend::Result<()> {
-            Ok(())
+        ) -> truenas_frontend::Result<Option<String>> {
+            Ok(None)
         }
     }
 }

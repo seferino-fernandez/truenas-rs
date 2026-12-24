@@ -141,8 +141,18 @@ Both binaries require `base_url`, `username` and `api_key` or `api_key_file`.
 Use the browser address with `https://` or `wss://` and no path. TrueNAS would
 revoke the key over plain HTTP, including on loopback.
 
-A `config.toml` needs three lines. The default location is
-`~/.config/truenas/config.toml`.
+A `config.toml` needs three lines. The binaries look for
+`truenas/config.toml` in the system's configuration folder first, then in
+`~/.config`:
+
+| System | Configuration folder |
+| --- | --- |
+| Linux | `$XDG_CONFIG_HOME`, or `~/.config` when that is unset |
+| macOS | `~/Library/Application Support` |
+| Windows | `%APPDATA%` |
+
+Only the first file found is read. If both exist, a startup warning names the one
+that is ignored.
 
 ```toml
 base_url = "https://nas.example"
@@ -160,7 +170,8 @@ built-in defaults. See [`config.toml.example`](config.toml.example) for every se
 Only the winning layer of a secret is read, so a `*_FILE` behind a higher layer
 is never opened. On Unix, either binary warns if the config file or the API key file has group or other permissions.
 Mistakes fail at startup: an env value that
-does not parse is an error naming the variable, a config file named by
+does not parse, or is not UTF-8 where the setting is not a path, is an error naming
+the variable, a config file named by
 `--config` or `TRUENAS_CONFIG` must exist, and a TOML error reports the line and
 column without echoing the line.
 
@@ -196,16 +207,23 @@ See the [MCP server README](crates/truenas-mcp/README.md) for tool details.
 
 ## Logging and verbosity flag
 
-Both binaries take `-v`/`--verbose` and `-q`/`--quiet` flags: `-q` silent;
-`-v` warn, `-vv` info, `-vvv` debug, `-vvvv` trace. Default level precedence,
-highest first:
+Both binaries take `-v`/`--verbose` and `-q`/`--quiet` flags, which count from the
+built-in default:
+
+| Binary | Default | More | Less |
+| --- | --- | --- | --- |
+| `truenas` | `error` | `-v` warn, `-vv` info, `-vvv` debug, `-vvvv` trace | `-q` silent |
+| `truenas-mcp` | `info` | `-v` debug, `-vv` trace | `-q` warn, `-qq` error, `-qqq` silent |
+
+Level precedence, highest first:
 
 `RUST_LOG`, then `-v`/`-q` (when passed), then `TRUENAS_LOG_LEVEL` / `[log] level`, then the built-in default
 
-The built-in default is `error` for the `truenas` CLI and `info` for the
-`truenas-mcp` server. An invalid configured level prints a warning and falls back
-to that default. For example, `truenas system info -v` enables warnings.
-`RUST_LOG` can set a target-specific level, such as `RUST_LOG=truenas_core=debug`.
+An invalid configured level prints a warning and falls back to the built-in
+default. An invalid `RUST_LOG`, such as a misspelled level, prints a warning and
+is ignored. `RUST_LOG` can set a target-specific level, such as
+`RUST_LOG=truenas_core=debug`. Naming another library needs a level too, such as
+`RUST_LOG=rustls=debug`.
 
 ## Shell completions
 

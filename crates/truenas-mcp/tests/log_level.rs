@@ -78,9 +78,9 @@ fn toml_log_level_warn_hides_startup_line() {
 
 #[test]
 fn verbosity_flag_beats_configured_level() {
-    // `-vv` is info, which shows the startup line the configured `warn` hides.
+    // `-v` is debug, which shows the startup line the configured `warn` hides.
     let stderr = startup_stderr("[log]\nlevel = \"warn\"\n", |command| {
-        command.arg("-vv");
+        command.arg("-v");
     });
     assert!(contains(STARTUP_LINE).eval(&stderr), "stderr: {stderr}");
 }
@@ -94,6 +94,21 @@ fn invalid_log_level_warns_and_falls_back_to_info() {
         contains("truenas-mcp: warning: ignoring invalid log level \"loud\"")
             .and(contains("using info"))
             .eval(&stderr),
+        "stderr: {stderr}"
+    );
+    assert!(contains(STARTUP_LINE).eval(&stderr), "stderr: {stderr}");
+}
+
+#[test]
+fn invalid_rust_log_warns_and_falls_back_to_the_configured_level() {
+    let stderr = startup_stderr("", |command| {
+        command.env("RUST_LOG", "truenas_mcp=loud");
+    });
+    assert!(
+        contains(
+            "truenas-mcp: warning: ignoring invalid RUST_LOG \"truenas_mcp=loud\"; using info"
+        )
+        .eval(&stderr),
         "stderr: {stderr}"
     );
     assert!(contains(STARTUP_LINE).eval(&stderr), "stderr: {stderr}");

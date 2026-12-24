@@ -1,6 +1,6 @@
 //! Shared tracing subscriber initialization that keeps message contents out of the logs.
 
-use std::io;
+use std::{ffi::OsStr, io};
 
 pub use tracing::level_filters::LevelFilter;
 use tracing_subscriber::{
@@ -14,17 +14,66 @@ use tracing_subscriber::{
 /// Installs the global stderr tracing subscriber for a binary.
 ///
 /// Uses `RUST_LOG` when set; otherwise builds a default filter applying `level`
-/// to each entry in `targets`. Always suppresses the `tungstenite` and `rmcp` events
-/// that dump whole messages, which can hold API keys and passwords.
+/// to each entry in `targets`. An invalid `RUST_LOG`, such as a misspelled level, also
+/// gets that default, and the returned warning says so. Always suppresses the
+/// `tungstenite` and `rmcp` events that dump whole messages, which can hold API keys and
+/// passwords.
 ///
 /// # Errors
 ///
 /// Returns [`TryInitError`] if the process already has a global subscriber or logger,
 /// and leaves that one in place.
-pub fn init(level: LevelFilter, targets: &[&str], ansi: bool) -> Result<(), TryInitError> {
-    let filter =
-        EnvFilter::try_from_default_env().unwrap_or_else(|_| default_filter(level, targets));
-    build_subscriber(filter, ansi, io::stderr).try_init()
+pub fn init(
+    level: LevelFilter,
+    targets: &[&str],
+    ansi: bool,
+) -> Result<Option<String>, TryInitError> {
+    let rust_log = std::env::var_os(EnvFilter::DEFAULT_ENV);
+    let (filter, warning) = select_filter(rust_log.as_deref(), level, targets);
+    build_subscriber(filter, ansi, io::stderr).try_init()?;
+    Ok(warning)
+}
+
+fn select_filter(
+    rust_log: Option<&OsStr>,
+    level: LevelFilter,
+    targets: &[&str],
+) -> (EnvFilter, Option<String>) {
+    // An empty variable counts as unset, as it does for the settings. So does a list of
+    // empty entries.
+    let has_entries = |raw: &&OsStr| raw.as_encoded_bytes().iter().any(|&byte| byte != b',');
+    let Some(raw) = rust_log.filter(has_entries) else {
+        return (default_filter(level, targets), None);
+    };
+    let directives = raw.to_str();
+    let misspelled = directives.and_then(|directives| misspelled_level(directives, targets));
+    if misspelled.is_none()
+        && let Some(filter) = directives.and_then(|text| EnvFilter::try_new(text).ok())
+    {
+        return (filter, None);
+    }
+    let raw = raw.to_string_lossy();
+    let reason = misspelled.map_or_else(String::new, |word| format!(" ({word:?} is not a level)"));
+    let warning = format!("ignoring invalid RUST_LOG {raw:?}{reason}; using {level}");
+    (default_filter(level, targets), Some(warning))
+}
+
+/// Finds a lone word that is neither a level nor one of `targets`.
+///
+/// [`EnvFilter`] takes such a word for the name of a target, so a misspelled level would
+/// turn the binary's own logs off without a word.
+fn misspelled_level<'a>(directives: &'a str, targets: &[&str]) -> Option<&'a str> {
+    directives.split(',').find(|word| {
+        !word.is_empty()
+            && !word.contains(['=', '['])
+            && word.parse::<LevelFilter>().is_err()
+            && !targets.iter().any(|target| {
+                target.starts_with(word)
+                    || word
+                        .strip_prefix(target)
+                        .is_some_and(|rest| rest.starts_with("::"))
+            })
+    })
 }
 
 fn default_filter(level: LevelFilter, targets: &[&str]) -> EnvFilter {
@@ -82,7 +131,7 @@ where
 
 #[cfg(test)]
 mod tests {
-    use super::{LevelFilter, build_subscriber, default_filter};
+    use super::{LevelFilter, build_subscriber, default_filter, select_filter};
     use std::io::{self, Write};
     use std::sync::{Arc, Mutex, PoisonError};
     use tracing_subscriber::EnvFilter;
@@ -123,6 +172,54 @@ mod tests {
                     .clone(),
             )
             .unwrap()
+        }
+    }
+
+    #[test]
+    fn valid_rust_log_replaces_the_default_filter() {
+        for (raw, expected) in [
+            ("truenas_core=debug", "truenas_core=debug"),
+            ("DEBUG", "debug"),
+            ("truenas_core", "truenas_core=trace"),
+            ("truenas_core::jobs", "truenas_core::jobs=trace"),
+            ("rustls=info,warn", "rustls=info,warn"),
+        ] {
+            let (filter, warning) =
+                select_filter(Some(raw.as_ref()), LevelFilter::ERROR, &["truenas_core"]);
+            assert_eq!(filter.to_string(), expected, "{raw}");
+            assert_eq!(warning, None, "{raw}");
+        }
+    }
+
+    #[test]
+    fn empty_rust_log_counts_as_unset() {
+        for raw in ["", ","] {
+            let (filter, warning) =
+                select_filter(Some(raw.as_ref()), LevelFilter::ERROR, &["truenas_core"]);
+            assert_eq!(filter.to_string(), "truenas_core=error", "{raw:?}");
+            assert_eq!(warning, None, "{raw:?}");
+        }
+    }
+
+    #[test]
+    fn invalid_rust_log_keeps_the_default_filter_and_warns() {
+        for (raw, reason) in [
+            ("truenas_core=loud", ""),
+            ("verbose", " (\"verbose\" is not a level)"),
+            ("info,rustls", " (\"rustls\" is not a level)"),
+            (
+                "truenas_core:debug",
+                " (\"truenas_core:debug\" is not a level)",
+            ),
+            ("truenas_core ", " (\"truenas_core \" is not a level)"),
+        ] {
+            let (filter, warning) =
+                select_filter(Some(raw.as_ref()), LevelFilter::ERROR, &["truenas_core"]);
+            assert_eq!(filter.to_string(), "truenas_core=error", "{raw}");
+            assert_eq!(
+                warning.as_deref(),
+                Some(format!("ignoring invalid RUST_LOG {raw:?}{reason}; using error").as_str())
+            );
         }
     }
 

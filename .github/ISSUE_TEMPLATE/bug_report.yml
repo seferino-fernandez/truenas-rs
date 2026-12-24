@@ -38,7 +38,7 @@ body:
     id: what-happened
     attributes:
       label: What happened
-      description: The command or tool call, what you expected, and what you got. Run with `-vvv` for debug logs.
+      description: The command or tool call, what you expected, and what you got. For debug logs, run `truenas` with `-vvv` or `truenas-mcp` with `-v`.
       render: shell
     validations:
       required: true

@@ -69,15 +69,17 @@ When the client supports MCP form elicitation (MCP 2026-07-28 MRTR or the legacy
 
 ## Logging verbosity
 
-`-v`/`--verbose` and `-q`/`--quiet` adjust the log level (`-q` silent; `-v` warn,
-`-vv` info, `-vvv` debug, `-vvvv` trace). Default level precedence, highest first:
+`-v`/`--verbose` and `-q`/`--quiet` count from the default level, `info` (`-v` debug,
+`-vv` trace; `-q` warn, `-qq` error, `-qqq` silent). Level precedence, highest first:
 
 `RUST_LOG`, then `-v`/`-q` (when passed), then `TRUENAS_LOG_LEVEL` / config `log.level`, then the default (`info`)
 
 So `truenas-mcp -q` quiets a run without touching config, while
 config / `TRUENAS_LOG_LEVEL` still apply when no flag is given. An invalid
-configured level prints a warning and falls back to `info`. At every verbosity the
-server suppresses the library events that print whole WebSocket frames or MCP
+configured level prints a warning and falls back to `info`. An invalid `RUST_LOG`,
+such as a misspelled level, prints a warning and is ignored. Naming another library
+needs a level too, such as `RUST_LOG=rustls=debug`. At every verbosity the server
+suppresses the library events that print whole WebSocket frames or MCP
 messages, so the login key, call arguments and results stay out of the logs.
 
 ## Tools
@@ -209,8 +211,10 @@ man -l ./man/truenas-mcp.1
 
 ## Configuration
 
-Config file default: `~/.config/truenas/config.toml` (or `--config` / `TRUENAS_CONFIG`).
-A file named by `--config` or `TRUENAS_CONFIG` must exist; the default may be
+Config file default: `truenas/config.toml` in the system's configuration folder, then
+in `~/.config` (or `--config` / `TRUENAS_CONFIG`). The
+[main README](https://github.com/seferino-fernandez/truenas-rs#configuration) lists the
+folder for each system. A file named by `--config` or `TRUENAS_CONFIG` must exist; the default may be
 absent.
 
 Each setting comes from the highest layer that sets it: CLI flag, then

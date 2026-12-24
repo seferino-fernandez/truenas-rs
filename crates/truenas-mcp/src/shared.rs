@@ -1,11 +1,36 @@
 //! Command-line arguments for the MCP server.
 
 use clap::{Parser, Subcommand};
-use clap_verbosity_flag::Verbosity;
+use clap_verbosity_flag::{LogLevel, Verbosity, VerbosityFilter};
 use std::path::PathBuf;
 
 use truenas_frontend::ConfigOverrides;
 use truenas_frontend::cli::{CompletionShell, ConnectionArgs};
+
+/// Counts `-v` and `-q` from [`DEFAULT_LOG_LEVEL`](crate::DEFAULT_LOG_LEVEL), so that
+/// `-v` always logs more than no flag.
+pub(crate) struct ServerLogLevel;
+
+impl LogLevel for ServerLogLevel {
+    fn default_filter() -> VerbosityFilter {
+        crate::DEFAULT_LOG_LEVEL.into()
+    }
+
+    fn verbose_help() -> Option<&'static str> {
+        Some("Log more than the default info: -v debug, -vv trace")
+    }
+
+    fn verbose_long_help() -> Option<&'static str> {
+        Some(
+            "Log more than the default info: -v debug, -vv trace. -v and -q override \
+             TRUENAS_LOG_LEVEL and log.level in config.toml. RUST_LOG overrides them all",
+        )
+    }
+
+    fn quiet_help() -> Option<&'static str> {
+        Some("Log less than the default info: -q warn, -qq error, -qqq nothing")
+    }
+}
 
 /// CLI arguments for the MCP server.
 #[derive(Parser)]
@@ -36,12 +61,9 @@ pub(crate) struct Args {
     #[arg(long, value_name = "PATH")]
     pub config: Option<PathBuf>,
 
-    /// Logging verbosity: `-v` warn, `-vv` info, `-vvv` debug, `-vvvv` trace;
-    /// `-q` silences output. When passed, overrides `TRUENAS_LOG_LEVEL` and
-    /// `[log] level`; with none of them set, the default is info. `RUST_LOG`
-    /// still overrides everything.
+    // Its help text comes from `ServerLogLevel`.
     #[command(flatten)]
-    pub verbosity: Verbosity,
+    pub verbosity: Verbosity<ServerLogLevel>,
 
     #[command(flatten)]
     connection: ConnectionArgs<false>,
@@ -90,6 +112,7 @@ mod tests {
     use super::{Args, connection_test};
     use clap::Parser;
     use std::fs;
+    use tracing::level_filters::LevelFilter;
     use truenas_core::ExposeSecret as _;
     use truenas_frontend::{Config, ConfigOverrides, MapEnv};
 
@@ -100,7 +123,7 @@ mod tests {
         let env = MapEnv::new()
             .with("TRUENAS_BASE_URL", "https://nas.example")
             .with("TRUENAS_USERNAME", "rs-admin")
-            .with("TRUENAS_CONFIG", config.to_string_lossy());
+            .with("TRUENAS_CONFIG", config);
         (directory, env)
     }
 
@@ -134,10 +157,26 @@ mod tests {
     }
 
     #[test]
+    fn verbosity_flags_count_from_the_default_level() {
+        let (_directory, env) = env_with_toml("");
+        for (flags, expected) in [
+            (&[][..], LevelFilter::INFO),
+            (&["-v"], LevelFilter::DEBUG),
+            (&["-vv"], LevelFilter::TRACE),
+            (&["-q"], LevelFilter::WARN),
+            (&["-qq"], LevelFilter::ERROR),
+            (&["-qqq"], LevelFilter::OFF),
+        ] {
+            let config = Config::load_with_env(None, &cli_overrides(flags), &env).unwrap();
+            assert_eq!(config.log_level(), expected, "{flags:?}");
+        }
+    }
+
+    #[test]
     fn cli_api_key_wins_without_reading_env_api_key_file() {
         let (directory, env) = env_with_toml("");
         let missing = directory.path().join("missing-secret");
-        let env = env.with("TRUENAS_API_KEY_FILE", missing.to_string_lossy());
+        let env = env.with("TRUENAS_API_KEY_FILE", missing);
         let overrides = cli_overrides(&["--api-key", "cli-key"]);
         let config = Config::load_with_env(None, &overrides, &env).unwrap();
         assert_eq!(config.api_key.expose_secret(), "cli-key");

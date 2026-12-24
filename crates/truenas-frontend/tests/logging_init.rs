@@ -5,7 +5,8 @@ use truenas_frontend::logging::{self, LevelFilter};
 
 #[test]
 fn init_installs_one_global_subscriber_with_tungstenite_trace_suppressed() {
-    logging::init(LevelFilter::TRACE, &["truenas_core"], false).unwrap();
+    let warning = logging::init(LevelFilter::TRACE, &["truenas_core"], false).unwrap();
+    assert_eq!(warning, None);
     assert!(tracing::dispatcher::has_been_set());
     if std::env::var_os("RUST_LOG").is_none() {
         assert!(tracing::enabled!(

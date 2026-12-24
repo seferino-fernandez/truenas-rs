@@ -38,6 +38,20 @@ pub enum Error {
 /// Result of resolving the binary's settings.
 pub type Result<T> = std::result::Result<T, Error>;
 
+/// A failure to load the settings, with the configuration file warnings found before it.
+///
+/// Print the warnings first. One of them can explain the failure, such as a second
+/// configuration file that is not read.
+#[derive(Debug, thiserror::Error)]
+#[error("{error}")]
+pub struct LoadError {
+    /// Why loading failed.
+    pub error: Box<Error>,
+    /// The warnings about configuration files. [`Config::warnings`] would have returned
+    /// them too.
+    pub warnings: Vec<String>,
+}
+
 #[cfg(test)]
 mod tests;
 

@@ -146,8 +146,10 @@ the state on `TrueNAS` before trying again.
 
 ## Configuration
 
-Config file default location: `~/.config/truenas/config.toml`
-(override with `--config <PATH>` or `TRUENAS_CONFIG`).
+Config file default location: `truenas/config.toml` in the system's configuration
+folder, then in `~/.config` (override with `--config <PATH>` or `TRUENAS_CONFIG`).
+The [main README](https://github.com/seferino-fernandez/truenas-rs#configuration) lists
+the folder for each system.
 
 Resolution precedence (highest first): CLI flag, then `TRUENAS_*` env, then `TRUENAS_*_FILE` env, then `config.toml`, then built-in defaults.
 
@@ -163,7 +165,7 @@ Resolution precedence (highest first): CLI flag, then `TRUENAS_*` env, then `TRU
 | `--api-key` / `TRUENAS_API_KEY` | Required WebSocket login key, unless supplied by file. Visible in process listings; prefer env or file. |
 | `TRUENAS_API_KEY_FILE` | Path to a file containing the API key. |
 | `--config` / `TRUENAS_CONFIG` | Path to `config.toml`. |
-| `TRUENAS_LOG_LEVEL` | Log level: `trace`, `debug`, `info`, `warn`, `error` (default: `error`). |
+| `TRUENAS_LOG_LEVEL` | Log level: `trace`, `debug`, `info`, `warn`, `error`, `off` (default: `error`). |
 
 Prefer `TRUENAS_API_KEY`, `TRUENAS_API_KEY_FILE`, or `config.toml` over `--api-key`
 to avoid exposing the key in process listings (e.g. `ps`).
