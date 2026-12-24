@@ -1,4 +1,4 @@
-//! Shared tracing subscriber initialization with `tungstenite` trace suppression.
+//! Shared tracing subscriber initialization that keeps message contents out of the logs.
 
 use std::io;
 
@@ -14,8 +14,8 @@ use tracing_subscriber::{
 /// Installs the global stderr tracing subscriber for a binary.
 ///
 /// Uses `RUST_LOG` when set; otherwise builds a default filter applying `level`
-/// to each entry in `targets`. Always suppresses `tungstenite` `TRACE` events
-/// so WebSocket frame dumps cannot leak hex-encoded API keys.
+/// to each entry in `targets`. Always suppresses the `tungstenite` and `rmcp` events
+/// that dump whole messages, which can hold API keys and passwords.
 ///
 /// # Errors
 ///
@@ -36,9 +36,34 @@ fn default_filter(level: LevelFilter, targets: &[&str]) -> EnvFilter {
     EnvFilter::new(directives)
 }
 
+/// The most verbose level allowed for library targets that print whole messages above it.
+const MESSAGE_DUMP_LIMITS: [(&str, LevelFilter); 5] = [
+    // TRACE prints frames, including the login key as hex.
+    ("tungstenite", LevelFilter::DEBUG),
+    // DEBUG prints close reasons, which `truenas-core` logs with the login key removed.
+    ("tungstenite::protocol", LevelFilter::INFO),
+    // TRACE prints call arguments and results.
+    ("rmcp", LevelFilter::DEBUG),
+    // DEBUG prints lines that do not parse.
+    ("rmcp::transport", LevelFilter::INFO),
+    // DEBUG prints notifications sent before the first request.
+    ("rmcp::service::server", LevelFilter::INFO),
+];
+
 fn allow_event(metadata: &tracing::Metadata<'_>) -> bool {
-    // Frame traces can include the login key encoded as hex.
-    !(*metadata.level() == tracing::Level::TRACE && metadata.target().starts_with("tungstenite"))
+    MESSAGE_DUMP_LIMITS
+        .iter()
+        .filter(|(target, _)| metadata.target().starts_with(target))
+        .all(|(_, most_verbose)| *metadata.level() <= *most_verbose)
+        && !is_client_error(metadata)
+}
+
+/// Matches the DEBUG event that prints an error sent by the MCP client, which can quote a
+/// result. Its target also logs request ids and method names, so only its field tells it apart.
+fn is_client_error(metadata: &tracing::Metadata<'_>) -> bool {
+    *metadata.level() == tracing::Level::DEBUG
+        && metadata.target().starts_with("rmcp")
+        && metadata.fields().field("error").is_some()
 }
 
 fn build_subscriber<W>(filter: EnvFilter, ansi: bool, writer: W) -> impl tracing::Subscriber
@@ -143,20 +168,32 @@ mod tests {
     }
 
     #[test]
-    fn tungstenite_trace_is_suppressed_even_when_filter_enables_it() {
+    fn message_dumps_are_suppressed_even_when_filter_enables_them() {
         let capture = Capture::default();
-        let filter = EnvFilter::new("trace,tungstenite=trace,tungstenite::protocol::frame=trace");
+        let filter = EnvFilter::new("trace,tungstenite::protocol::frame=trace,rmcp::service=trace");
         tracing::subscriber::with_default(build_subscriber(filter, false, capture.clone()), || {
-            tracing::trace!(target: "tungstenite", "root-frame-secret");
+            tracing::trace!(target: "tungstenite", "frame-secret");
             tracing::trace!(target: "tungstenite::protocol::frame", "nested-frame-secret");
+            tracing::trace!(target: "rmcp::service", "payload-secret");
+            tracing::debug!(target: "rmcp::service::server", "early-notification-secret");
+            tracing::debug!(target: "rmcp::transport::async_rw", "malformed-line-secret");
+            tracing::debug!(target: "rmcp::service", error = "peer-error-secret");
+            tracing::debug!(target: "tungstenite::protocol", "close-reason-secret");
             tracing::debug!(target: "tungstenite", "tungstenite-debug-ok");
+            tracing::debug!(target: "rmcp::service", "rmcp-debug-ok");
+            tracing::info!(target: "rmcp::transport::async_rw", "rmcp-transport-info-ok");
             tracing::trace!(target: "truenas_core", "client-trace-ok");
         });
         let output = capture.text();
-        assert!(!output.contains("root-frame-secret"), "{output}");
-        assert!(!output.contains("nested-frame-secret"), "{output}");
-        assert!(output.contains("tungstenite-debug-ok"), "{output}");
-        assert!(output.contains("client-trace-ok"), "{output}");
+        assert!(!output.contains("secret"), "{output}");
+        for expected in [
+            "tungstenite-debug-ok",
+            "rmcp-debug-ok",
+            "rmcp-transport-info-ok",
+            "client-trace-ok",
+        ] {
+            assert!(output.contains(expected), "{output}");
+        }
     }
 
     #[test]
