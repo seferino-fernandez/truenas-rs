@@ -361,6 +361,23 @@ async fn hidden_change_rejects_access_before_connecting() {
     assert_eq!(h.fake.received(), [] as [Received; 0]);
 }
 
+/// `TrueNAS` lets a read-only key call these, but they write to the system or send the
+/// caller's data out of it.
+#[tokio::test]
+async fn read_only_mode_refuses_methods_that_write_or_send_data_out() {
+    let h = Harness::new(true).await;
+    for method in [
+        "audit.export",
+        "support.similar_issues",
+        "vmware.get_datastores",
+        "vmware.match_datastores_with_datasets",
+    ] {
+        let reply = h.call_err(json!({"method": method, "params": [{}]})).await;
+        assert_eq!(error_kind(&reply), "access_refused", "{method}");
+    }
+    assert_eq!(h.fake.received(), [] as [Received; 0]);
+}
+
 #[tokio::test]
 async fn advertised_tools_preserve_the_list_contract() {
     let mut names_by_mode: Vec<std::collections::BTreeSet<String>> = Vec::new();

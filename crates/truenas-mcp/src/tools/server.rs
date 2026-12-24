@@ -84,7 +84,7 @@ impl AppTools {
              The API key's role determines what TrueNAS itself allows."
         );
         text.push_str(
-            "\n\nA read changes nothing. A write makes a reversible change without data loss or loss of access. \
+            "\n\nA read looks something up and changes none of the user's data or settings. A write makes a reversible change without data loss or loss of access. \
              A destructive method can lose data or interrupt access. Methods with no known class are treated as destructive.",
         );
         if truenas_core::access::allowed(MethodClass::Write, level) {
