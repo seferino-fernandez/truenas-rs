@@ -3,10 +3,12 @@ use std::fmt;
 use serde::Serialize;
 
 mod derived_reads;
+mod reviewed_reads;
 #[cfg(test)]
 mod snapshot_tests;
 
 use derived_reads::DERIVED_READS;
+use reviewed_reads::REVIEWED_READS;
 
 /// How much a method can change on a `TrueNAS` system, ordered by impact.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, PartialOrd, Ord, Serialize)]
@@ -14,7 +16,12 @@ use derived_reads::DERIVED_READS;
 #[serde(rename_all = "lowercase")]
 #[non_exhaustive]
 pub enum MethodClass {
-    /// Changes nothing on the system.
+    /// Looks something up. Changes none of the user's data or settings and sends none of
+    /// the caller's data to a third party.
+    ///
+    /// `TrueNAS` may still do work of its own while it answers, such as refreshing a
+    /// cache, adding an audit entry, starting a service it needs or saving a value that
+    /// was never set.
     #[default]
     Read,
     /// Makes a reversible change without losing data or interrupting access.
@@ -92,9 +99,9 @@ impl MethodClass {
             .and_then(|index| METHOD_CLASSES.get(index))
             .map(|&(_, class)| class)
             .or_else(|| {
-                DERIVED_READS
-                    .binary_search(&method)
-                    .is_ok()
+                [DERIVED_READS, REVIEWED_READS]
+                    .iter()
+                    .any(|reads| reads.binary_search(&method).is_ok())
                     .then_some(Self::Read)
             });
         #[cfg(feature = "test-class-override")]

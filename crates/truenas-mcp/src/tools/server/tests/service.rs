@@ -408,6 +408,25 @@ async fn every_change_tool_obeys_the_access_decision() {
     }
 }
 
+#[tokio::test]
+async fn read_only_mode_refuses_every_change_tool() {
+    let h = Harness::new(true).await;
+    let mut checked = 0;
+    for route in h.tools.routes.values() {
+        if !matches!(route.rules.method, Method::Fixed(_))
+            || route.rules.class() == MethodClass::Read
+        {
+            continue;
+        }
+        let name = &route.tool.name;
+        let reply = call_tool(&h.tools, name, change_arguments(name)).await;
+        assert_eq!(error_kind(&reply), "access_refused", "{name}");
+        checked += 1;
+    }
+    assert_ne!(checked, 0);
+    assert_eq!(h.fake.received(), [] as [Received; 0]);
+}
+
 fn change_arguments(name: &str) -> Value {
     match name {
         "truenas_create_nfs_share" => json!({"path":"/mnt/tank/media"}),

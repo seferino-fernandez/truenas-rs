@@ -4,7 +4,7 @@ expression: instructions
 ---
 This unofficial MCP server administers one TrueNAS system through its API. It is running in read-write (`read_only = false`) mode with `confirm_destructive = "auto"`. The API key's role determines what TrueNAS itself allows.
 
-A read changes nothing. A write makes a reversible change without data loss or loss of access. A destructive method can lose data or interrupt access. Methods with no known class are treated as destructive.
+A read looks something up and changes none of the user's data or settings. A write makes a reversible change without data loss or loss of access. A destructive method can lose data or interrupt access. Methods with no known class are treated as destructive.
 
 Changes. Use `dry_run: true` to get `status: preview` without sending the change. Check the preview against what was asked before sending or confirming. `status: done` reports a completed request.
 

@@ -29,7 +29,7 @@ use ui::{OutputFormat, Ui};
 const DEFAULT_LOG_LEVEL: LevelFilter = LevelFilter::ERROR;
 
 const OUTPUT_HELP: &str = "Method classes:
-  read         Changes nothing.
+  read         Looks something up. Changes none of your data or settings.
   write        Makes a reversible change without losing data or cutting off access.
   destructive  Can lose data or interrupt access. Prompts at a terminal. Use --yes to send without asking.
 
