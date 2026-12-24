@@ -57,6 +57,40 @@ async fn whoami_caps_tungstenite_trace_during_login() {
     exercise_stdio(&listener.base_url, Some(&listener.ca_pem)).await;
 }
 
+#[tokio::test]
+async fn logs_leave_out_arguments_results_and_what_the_client_sends_back() {
+    let fake = Fake::default();
+    let method = "api_key.create";
+    fake.answer(method, json!({"id":9,"key":"secret-in-result"}));
+    let listener = fake.listen(Leaf::Loopback).await.unwrap();
+    tokio::time::timeout(Duration::from_secs(10), async {
+        let (_dir, child, mut stdin, mut stdout) =
+            launch(&listener.base_url, Some(&listener.ca_pem), false, |_| {});
+        let request = json!({"jsonrpc":"2.0","id":1,"method":"tools/call","params":{
+            "name":"truenas_call",
+            "arguments":{"method":method,"params":[{"name":"secret-in-arguments"}]},
+            "_meta":modern_meta(&json!({}))
+        }});
+        let reply = exchange(&mut stdin, &mut stdout, request).await;
+        assert_eq!(result_json(&reply)["result"]["key"], "secret-in-result");
+        // A client that cannot read a reply may quote it in an error, which has no id.
+        let error = json!({"jsonrpc":"2.0","error":{
+            "code":-32700,"message":"secret-in-error","data":{"key":"secret-in-error-data"}
+        }});
+        let malformed = r#"{"jsonrpc":"2.0","id":2,"params":"secret-in-malformed-line""#;
+        stdin
+            .write_all(format!("{error}\n{malformed}\n").as_bytes())
+            .await
+            .unwrap();
+        drop(stdin);
+        let stderr = finish_stdio(child, stdout).await;
+        assert!(stderr.contains("received request"), "{stderr}");
+        assert!(!stderr.contains("secret-in-"), "{stderr}");
+    })
+    .await
+    .expect("stdio exchange and EOF shutdown must finish within the deadline");
+}
+
 #[cfg(unix)]
 #[tokio::test]
 async fn stdio_loose_config_warning_goes_to_stderr_only() {
@@ -103,7 +137,7 @@ fn launch(
         .env("TRUENAS_API_KEY", "stdio-test-key")
         .env(
             "RUST_LOG",
-            "truenas_mcp=info,tungstenite=trace,tungstenite::protocol::frame=trace",
+            "truenas_mcp=info,rmcp=trace,tungstenite=trace,tungstenite::protocol::frame=trace",
         );
     if let Some(pem) = ca {
         let path = directory.path().join("ca.pem");
@@ -293,6 +327,15 @@ async fn stdio_confirmation_on_each_protocol_revision() {
     }
 }
 
+/// The request metadata that replaces `initialize` from revision 2026-07-28.
+fn modern_meta(capabilities: &Value) -> Value {
+    json!({
+        "io.modelcontextprotocol/protocolVersion": "2026-07-28",
+        "io.modelcontextprotocol/clientInfo": {"name":"stdio-test","version":"0"},
+        "io.modelcontextprotocol/clientCapabilities": capabilities
+    })
+}
+
 async fn confirm_over_stdio(revision: &str, form: bool) {
     let fake = Fake::default();
     let method = "core.job_abort";
@@ -309,11 +352,7 @@ async fn confirm_over_stdio(revision: &str, form: bool) {
     let mut request = json!({"jsonrpc":"2.0","id":3,"method":"tools/call","params":{"name":"truenas_call","arguments":args}});
     let modern = revision == "2026-07-28";
     if modern {
-        request["params"]["_meta"] = json!({
-            "io.modelcontextprotocol/protocolVersion": revision,
-            "io.modelcontextprotocol/clientInfo": {"name":"stdio-test","version":"0"},
-            "io.modelcontextprotocol/clientCapabilities": capabilities
-        });
+        request["params"]["_meta"] = modern_meta(&capabilities);
     } else {
         initialize_and_list(&mut stdin, &mut stdout, revision, &capabilities, false).await;
     }

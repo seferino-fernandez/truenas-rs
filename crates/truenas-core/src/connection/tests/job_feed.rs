@@ -1,5 +1,5 @@
 use super::*;
-use crate::{Client, JobHandle, jobs::Tracking};
+use crate::{Client, JobHandle, call::MethodResult, jobs::Tracking};
 
 const SUB_ID: &str = "7fff6516-cf2e-4010-a97a-8425b38365b7";
 
@@ -15,7 +15,7 @@ fn handle(tracking: Tracking, interest: JobInterest) -> JobHandle<Value> {
     let client = Client::builder("https://nas", "rs-admin", "test-key")
         .connect_lazy()
         .unwrap();
-    JobHandle::new(client, tracking, interest, Ok)
+    JobHandle::new(client, tracking, interest, MethodResult::decode)
 }
 
 fn stage(driver: &mut Driver) -> Value {

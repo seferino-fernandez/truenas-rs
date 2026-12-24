@@ -7,7 +7,7 @@ use std::{
 use futures_util::{FutureExt as _, future::BoxFuture};
 use rustls::pki_types::ServerName;
 use serde::Serialize;
-use serde_json::{Value, json};
+use serde_json::{Value, json, value::RawValue};
 use tokio::io::{AsyncRead, AsyncWrite, ReadBuf};
 use tokio::net::TcpStream;
 use tokio::sync::{OnceCell, watch};
@@ -685,7 +685,7 @@ impl Client {
         Ok(self.acquire(deadline).await?.session.clone())
     }
 
-    pub(crate) async fn request(&self, method: String, params: Value) -> Result<Value> {
+    pub(crate) async fn request(&self, method: String, params: Value) -> Result<Box<RawValue>> {
         let deadline = Instant::now().checked_add(self.call_timeout);
         let active = self.acquire(deadline).await?;
         active.connection.request(method, params, deadline).await

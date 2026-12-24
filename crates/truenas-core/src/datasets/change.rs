@@ -266,8 +266,8 @@ impl Datasets<'_> {
         call.with_at_stake(Change::Delete(data), |client, change| {
             Box::pin(change.at_stake(client))
         })
-        .decode_with(|value| {
-            if value.is_null() || value.as_bool() == Some(true) {
+        .decode_with(|result| {
+            if result.decode::<Option<bool>>()?.unwrap_or(true) {
                 Ok(())
             } else {
                 Err(Error::UnexpectedResponse)

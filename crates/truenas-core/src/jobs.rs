@@ -8,7 +8,7 @@ use tokio::sync::watch;
 
 use crate::{
     ApiError, Call, Client, Error, Resource, Result, Timestamp,
-    call::ResultDecoder,
+    call::{MethodResult, ResultDecoder},
     connection::{JobInterest, JobRequest},
     query::{
         Query, Queryable,
@@ -300,7 +300,7 @@ impl<T> JobHandle<T> {
                 job: Some(self.id()),
             })?;
         match &report.outcome {
-            Some(Outcome::Success(value)) => (self.decode_result)(value.clone()),
+            Some(Outcome::Success(value)) => (self.decode_result)(MethodResult::Job(value.clone())),
             Some(Outcome::Failed(error)) => Err(Error::JobFailed(error.clone())),
             Some(Outcome::InvalidArguments(error)) => Err(Error::InvalidArguments(error.clone())),
             Some(Outcome::Aborted) => Err(Error::JobAborted),
@@ -588,7 +588,12 @@ impl Jobs<'_> {
             .0
             .track_job(JobRequest::follow(id), filter(id), None)
             .await?;
-        Ok(JobHandle::new(self.0.clone(), tracking, interest, Ok))
+        Ok(JobHandle::new(
+            self.0.clone(),
+            tracking,
+            interest,
+            MethodResult::decode,
+        ))
     }
 
     /// Builds an abort request. The job's final state determines its outcome.

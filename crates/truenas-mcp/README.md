@@ -76,8 +76,9 @@ When the client supports MCP form elicitation (MCP 2026-07-28 MRTR or the legacy
 
 So `truenas-mcp -q` quiets a run without touching config, while
 config / `TRUENAS_LOG_LEVEL` still apply when no flag is given. An invalid
-configured level prints a warning and falls back to `info`. The server suppresses
-`tungstenite` frame traces at every verbosity to protect the login key.
+configured level prints a warning and falls back to `info`. At every verbosity the
+server suppresses the library events that print whole WebSocket frames or MCP
+messages, so the login key, call arguments and results stay out of the logs.
 
 ## Tools
 

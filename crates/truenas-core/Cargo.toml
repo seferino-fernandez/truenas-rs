@@ -35,7 +35,7 @@ x509-parser.workspace = true
 rustls-native-certs.workspace = true
 futures-util.workspace = true
 serde.workspace = true
-serde_json = { workspace = true, features = ["float_roundtrip"] }
+serde_json = { workspace = true, features = ["float_roundtrip", "raw_value"] }
 tokio = { workspace = true, features = ["io-util"] }
 thiserror.workspace = true
 tracing.workspace = true

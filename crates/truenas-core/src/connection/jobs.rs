@@ -11,10 +11,10 @@ use serde_json::Value;
 use tokio::sync::{mpsc, oneshot, watch};
 use tokio::time::Instant;
 
-use super::{Command, Reply, ReplyAction, Status, finish_call, rpc_result};
+use super::{Command, Frame, Reply, ReplyAction, Status, finish_call};
 use crate::{
     Error, Interruption, JobId, Result,
-    call::ErrorTranslator,
+    call::{ErrorTranslator, decode_json},
     jobs::{COLLECTION, Report, Tracking, filter, query_row},
     secret::SecretScrubber,
 };
@@ -269,14 +269,16 @@ impl Jobs {
     pub(super) fn replied(
         &mut self,
         tag: Tag,
-        response: &mut Value,
+        frame: &Frame<'_>,
         key: &SecretScrubber,
         status: &watch::Sender<Status>,
     ) -> Answer {
         let Some(mut call) = self.calls.remove(&tag) else {
             return Answer::Finished(ReplyAction::Continue);
         };
-        let result = rpc_result(response, call.request.method(), key)
+        let result = frame
+            .result(call.request.method(), key)
+            .and_then(decode_json)
             .map_err(|error| call.request.translate_error(error))
             .and_then(|answer| self.resolve(call.request, &answer, key));
         let result = match result {

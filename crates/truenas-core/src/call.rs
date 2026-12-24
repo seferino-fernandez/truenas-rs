@@ -9,7 +9,7 @@ use futures_util::future::BoxFuture;
 
 use serde::Serialize;
 use serde::de::DeserializeOwned;
-use serde_json::Value;
+use serde_json::{Value, value::RawValue};
 
 use crate::{Client, Error, MethodClass, Result};
 
@@ -61,7 +61,30 @@ impl<D: Send + Sync + UnwindSafe + RefUnwindSafe> AtStake for Target<D> {
 
 pub(crate) type ErrorTranslator =
     Box<dyn FnOnce(Error) -> Error + Send + Sync + UnwindSafe + RefUnwindSafe>;
-pub(crate) type ResultDecoder<T> = fn(Value) -> Result<T>;
+pub(crate) type ResultDecoder<T> = fn(MethodResult) -> Result<T>;
+
+/// What a method returned, in the form it arrived in.
+pub(crate) enum MethodResult {
+    /// The reply to a call, left as JSON text so it is decoded once, into its final type.
+    Reply(Box<RawValue>),
+    /// The result of a job, from an event or a job lookup that is already decoded.
+    Job(Value),
+}
+
+impl MethodResult {
+    pub(crate) fn decode<T: DeserializeOwned>(self) -> Result<T> {
+        match self {
+            Self::Reply(json) => decode_json(&json),
+            Self::Job(value) => {
+                serde_json::from_value(value).map_err(|_decode_error| Error::UnexpectedResponse)
+            }
+        }
+    }
+}
+
+pub(crate) fn decode_json<T: DeserializeOwned>(json: &RawValue) -> Result<T> {
+    serde_json::from_str(json.get()).map_err(|_decode_error| Error::UnexpectedResponse)
+}
 
 pub(crate) fn translate_error(translate: Option<ErrorTranslator>, error: Error) -> Error {
     if matches!(error, Error::Api(_) | Error::InvalidArguments(_))
@@ -128,13 +151,13 @@ impl Call<Value> {
             params,
             at_stake: None,
             translate: None,
-            decode_result: Ok,
+            decode_result: MethodResult::decode,
         }
     }
 
     pub(crate) fn decode_deleted(self) -> Call<()> {
-        self.decode_with(|value| {
-            if value == Value::Bool(true) {
+        self.decode_with(|result| {
+            if result.decode()? {
                 Ok(())
             } else {
                 Err(Error::UnexpectedResponse)
@@ -147,9 +170,7 @@ impl Call<Value> {
     /// A response that does not match `U` makes [`send`](Self::send) return
     /// [`Error::UnexpectedResponse`]. By then `TrueNAS` has already run the method.
     pub fn decode<U: DeserializeOwned>(self) -> Call<U> {
-        self.decode_with(|value| {
-            serde_json::from_value(value).map_err(|_decode_error| Error::UnexpectedResponse)
-        })
+        self.decode_with(MethodResult::decode)
     }
 }
 
@@ -234,7 +255,7 @@ impl<T> Call<T> {
 
     /// Returns the same call with its response left as JSON.
     pub fn raw(self) -> Call<Value> {
-        self.decode_with(Ok)
+        self.decode_with(MethodResult::decode)
     }
 
     pub(crate) fn decode_with<U>(self, decode_result: ResultDecoder<U>) -> Call<U> {
@@ -284,12 +305,12 @@ impl<T: DeserializeOwned> Call<T> {
     /// already sent runs to completion on `TrueNAS` and its reply is discarded.
     pub async fn send(self) -> Result<T> {
         let parts = self.into_parts()?;
-        let value = parts
+        let reply = parts
             .client
             .request(parts.method, parts.params)
             .await
             .map_err(|error| translate_error(parts.translate, error))?;
-        (parts.decode_result)(value)
+        (parts.decode_result)(MethodResult::Reply(reply))
     }
 }
 
@@ -298,6 +319,27 @@ mod tests {
     use serde_json::json;
 
     use super::*;
+
+    fn reply(json: &str) -> MethodResult {
+        MethodResult::Reply(serde_json::from_str(json).unwrap())
+    }
+
+    /// Test fault: `TrueNAS` builds its replies from mappings, so it should never repeat a key.
+    #[test]
+    fn a_typed_reply_refuses_a_repeated_key() {
+        #[derive(Debug, serde::Deserialize)]
+        struct Row {
+            id: u64,
+        }
+
+        assert_eq!(reply(r#"{"id":1}"#).decode::<Row>().unwrap().id, 1);
+        let repeated = r#"{"id":1,"id":2}"#;
+        assert!(matches!(
+            reply(repeated).decode::<Row>(),
+            Err(Error::UnexpectedResponse)
+        ));
+        assert_eq!(reply(repeated).decode::<Value>().unwrap(), json!({"id": 2}));
+    }
 
     #[test]
     fn preview_display_lists_each_at_stake_sentence() {
