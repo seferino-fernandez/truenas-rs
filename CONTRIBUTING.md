@@ -25,9 +25,10 @@ Run `just` to list the recipes.
 
 `just verify` runs the checks CI runs, apart from the duplicate-code check on
 pull requests: spelling, TOML and ast-grep rules, formatting, Clippy with
-warnings denied, every test with default and all features, rustdoc, API
-compatibility, `cargo deny` and `cargo shear`. Run it locally and make it pass.
-`just fmt` fixes most formatting and Clippy findings.
+warnings denied, every test with all features, the `truenas-core` tests with
+default features, rustdoc, API compatibility, `cargo deny` and `cargo shear`.
+Run it locally and make it pass. `just fmt` fixes most formatting and Clippy
+findings. CI also runs the tests on macOS and Windows.
 
 Tests run against a fake TrueNAS in `crates/truenas-fake`, so no server is
 needed. CLI and tool output is covered by `insta` snapshots: review changed

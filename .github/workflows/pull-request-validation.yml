@@ -22,8 +22,16 @@ env:
 # Every action is pinned to a full 40-character commit SHA (enforced by the
 # ast-grep rule `actions-pinned-by-sha`).
 jobs:
+  # Releases ship binaries for all three systems, so run the tests on each.
   test:
-    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -53,13 +61,16 @@ jobs:
       - name: Run tests (all features)
         run: cargo nextest run --locked --workspace --all-targets --all-features --no-fail-fast
 
-      - name: Run tests (default features)
-        run: cargo nextest run --locked --workspace --no-fail-fast
+      # Other workspace members turn on truenas-core's features, so only a run of
+      # that package alone tests its defaults.
+      - name: Run truenas-core tests (default features)
+        run: cargo nextest run --locked -p truenas-core --no-fail-fast
 
       - name: Run doc tests
         run: cargo test --locked --workspace --doc
 
       - name: Build docs
+        if: runner.os == 'Linux'
         run: cargo doc --locked --workspace --no-deps --all-features
         env:
           RUSTDOCFLAGS: -D warnings

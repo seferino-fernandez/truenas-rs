@@ -1,7 +1,7 @@
 default:
     @just --list
 
-# Full gate: everything CI checks except the PR-only duplicate check
+# Full gate: everything CI checks except the PR-only duplicate check and the macOS and Windows tests
 verify:
     just hygiene
     cargo fmt --all --check
@@ -55,10 +55,10 @@ hygiene:
     ast-grep scan . .github
     ast-grep test
 
-# Run all tests: full feature matrix, default features, and doctests
+# Run all tests: all features, truenas-core with default features, and doctests
 test:
     cargo nextest run --all-targets --all-features
-    cargo nextest run
+    cargo nextest run -p truenas-core
     cargo test --doc --all-features
 
 # Measure call costs and ping latency against a loopback TrueNAS fake
