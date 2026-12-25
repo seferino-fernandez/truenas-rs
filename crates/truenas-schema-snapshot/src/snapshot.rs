@@ -8,7 +8,7 @@ use std::{
 use serde::{Deserialize, Serialize};
 use serde_json::{Number, Value};
 
-use crate::Result;
+use crate::{Result, with_path};
 
 type Namespace = BTreeMap<String, Method>;
 
@@ -128,25 +128,128 @@ fn partition(methods: Value) -> Result<BTreeMap<String, Namespace>> {
 
 pub(super) fn write(directory: &Path, methods: Value) -> Result<()> {
     let namespaces = partition(methods)?;
-    fs::create_dir_all(directory)?;
+    with_path(directory, fs::create_dir_all(directory))?;
 
     for (name, namespace_methods) in &namespaces {
-        let mut file = tempfile::NamedTempFile::new_in(directory)?;
-        serde_json::to_writer_pretty(&mut file, namespace_methods)?;
-        file.write_all(b"\n")?;
-        file.persist(directory.join(format!("{name}.json")))?;
+        let path = directory.join(format!("{name}.json"));
+        let mut file = with_path(directory, tempfile::NamedTempFile::new_in(directory))?;
+        with_path(
+            &path,
+            serde_json::to_writer_pretty(&mut file, namespace_methods),
+        )?;
+        with_path(&path, file.write_all(b"\n"))?;
+        with_path(&path, file.persist(&path))?;
     }
 
-    for entry in directory.read_dir()? {
-        let entry = entry?;
+    for entry in with_path(directory, directory.read_dir())? {
+        let entry = with_path(directory, entry)?;
         let filename = entry.file_name();
         if let Some(namespace) = filename
             .to_str()
             .and_then(|name| name.strip_suffix(".json"))
             && !namespaces.contains_key(namespace)
         {
-            fs::remove_file(entry.path())?;
+            with_path(&entry.path(), fs::remove_file(entry.path()))?;
         }
     }
     Ok(())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use serde_json::json;
+
+    fn method(description: &str) -> Value {
+        json!({
+            "description": description,
+            "accepts": [{"_name_": "id", "_required_": true, "type": "integer", "default": 1}],
+            "returns": [],
+            "roles": ["READONLY_ADMIN"],
+        })
+    }
+
+    #[test]
+    fn partition_groups_by_namespace_and_leaves_out_enterprise_methods() {
+        let namespaces = partition(json!({
+            "pool.query": method("a"),
+            "pool.dataset.query": method("b"),
+            "pool.dataset.create": method("c"),
+            "failover.status": method("d"),
+            "system.version": method("e"),
+        }))
+        .unwrap();
+        let methods: Vec<_> = namespaces
+            .iter()
+            .map(|(name, methods)| (name.as_str(), methods.keys().cloned().collect::<Vec<_>>()))
+            .collect();
+        assert_eq!(
+            methods,
+            [
+                ("pool", vec!["pool.query".to_owned()]),
+                (
+                    "pool.dataset",
+                    vec!["pool.dataset.create".into(), "pool.dataset.query".into()]
+                ),
+            ]
+        );
+    }
+
+    #[test]
+    fn partition_refuses_names_that_are_unsafe_as_files_and_empty_schemas() {
+        for (methods, expected) in [
+            (json!({"ping": method("a")}), "method has no namespace"),
+            (json!({"../pool.query": method("a")}), "invalid method name"),
+            (json!({"pool/x.query": method("a")}), "invalid method name"),
+            (
+                json!({"pool.query": {"accepts": 1}}),
+                "invalid schema for pool.query",
+            ),
+            (json!({"kmip.config": method("a")}), "no capturable methods"),
+        ] {
+            let error = partition(methods).err().unwrap().to_string();
+            assert!(error.contains(expected), "{error}");
+        }
+    }
+
+    #[test]
+    fn write_replaces_the_snapshot_and_keeps_only_structural_keywords() {
+        let directory = tempfile::tempdir().unwrap();
+        fs::write(directory.path().join("removed.json"), "{}").unwrap();
+        fs::write(directory.path().join("README.md"), "kept").unwrap();
+
+        write(directory.path(), json!({"pool.query": method("prose")})).unwrap();
+
+        let mut files: Vec<_> = directory
+            .path()
+            .read_dir()
+            .unwrap()
+            .map(|entry| entry.unwrap().file_name().into_string().unwrap())
+            .collect();
+        files.sort();
+        assert_eq!(files, ["README.md", "pool.json"]);
+        let written = fs::read_to_string(directory.path().join("pool.json")).unwrap();
+        assert!(written.ends_with("}\n"));
+        assert_eq!(
+            serde_json::from_str::<Value>(&written).unwrap(),
+            json!({"pool.query": {
+                "accepts": [{"_name_": "id", "_required_": true, "type": "integer"}],
+                "returns": [],
+                "roles": ["READONLY_ADMIN"],
+            }})
+        );
+    }
+
+    #[test]
+    fn a_failed_write_names_the_path() {
+        let file = tempfile::NamedTempFile::new().unwrap();
+        let directory = file.path().join("schema-snapshot");
+        let error = write(&directory, json!({"pool.query": method("a")})).unwrap_err();
+        assert!(
+            error
+                .to_string()
+                .starts_with(&directory.display().to_string()),
+            "{error}"
+        );
+    }
 }

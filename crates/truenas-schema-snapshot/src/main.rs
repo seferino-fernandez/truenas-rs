@@ -10,6 +10,11 @@ use truenas_core::{ApiVersion, Client, SecretString, Trust};
 
 type Result<T> = std::result::Result<T, Box<dyn std::error::Error>>;
 
+/// Adds the path to a failed file operation.
+fn with_path<T, E: std::fmt::Display>(path: &Path, result: std::result::Result<T, E>) -> Result<T> {
+    result.map_err(|error| format!("{}: {error}", path.display()).into())
+}
+
 const FLOOR_VM: &str = "tn2510";
 const FLOOR_RELEASE: &str = "TrueNAS-25.10.8";
 const FLOOR_PORT: u16 = 25443;
@@ -29,21 +34,19 @@ async fn main() -> Result<()> {
 async fn capture() -> Result<Value> {
     let home = dirs::home_dir().ok_or("cannot find the home directory for the disposable VM")?;
     let vm_root = home.join("vms/truenas-rs");
-    let cert = fs::read(
-        vm_root
-            .join("probes/out")
-            .join(format!("cert_{FLOOR_VM}.der")),
-    )?;
+    let cert_path = vm_root
+        .join("probes/out")
+        .join(format!("cert_{FLOOR_VM}.der"));
+    let cert = with_path(&cert_path, fs::read(&cert_path))?;
     let mut fingerprint = String::new();
     for byte in digest(&SHA256, &cert).as_ref() {
         write!(fingerprint, "{byte:02x}")?;
     }
-    let key = fs::read_to_string(
-        vm_root
-            .join("secrets")
-            .join(FLOOR_VM)
-            .join("rs-admin.apikey"),
-    )?;
+    let key_path = vm_root
+        .join("secrets")
+        .join(FLOOR_VM)
+        .join("rs-admin.apikey");
+    let key = with_path(&key_path, fs::read_to_string(&key_path))?;
     let address = format!("wss://{}:{FLOOR_PORT}", Ipv4Addr::LOCALHOST);
     let client = Client::builder(address, "rs-admin", SecretString::from(key.trim()))
         .api_version(ApiVersion::pinned())
