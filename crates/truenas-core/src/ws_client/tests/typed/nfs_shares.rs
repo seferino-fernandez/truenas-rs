@@ -1,5 +1,5 @@
 use super::*;
-use crate::{NewNfsShare, NfsShare, UpdateNfsShare};
+use crate::{NewNfsShare, NfsShare, NfsShareId, UpdateNfsShare};
 
 #[test]
 fn nfs_share_select_matches_decoder_on_both_releases() {
@@ -41,7 +41,7 @@ async fn nfs_previews_read_the_target_and_send_exactly_the_reviewed_call() {
             verify_preview(
                 &fake,
                 shares.update(
-                    UpdateNfsShare::new(1)
+                    UpdateNfsShare::new(NfsShareId::from(1))
                         .enabled(false)
                         .ro(true)
                         .comment("new"),
@@ -62,7 +62,7 @@ async fn nfs_previews_read_the_target_and_send_exactly_the_reviewed_call() {
         } else {
             verify_preview(
                 &fake,
-                shares.delete(1),
+                shares.delete(NfsShareId::from(1)),
                 ("sharing.nfs.delete", json!([1])),
                 &reads,
                 &[target, "Deleting this share removes client access through it. The data under its path is preserved."],
@@ -78,8 +78,10 @@ async fn missing_nfs_share_prevents_update_and_delete_previews() {
     fake.answer("sharing.nfs.query", json!([]));
     let shares = client.nfs_shares();
     for call in [
-        shares.update(UpdateNfsShare::new(17).ro(false)).raw(),
-        shares.delete(17).raw(),
+        shares
+            .update(UpdateNfsShare::new(NfsShareId::from(17)).ro(false))
+            .raw(),
+        shares.delete(NfsShareId::from(17)).raw(),
     ] {
         assert!(matches!(
             call.preview().await,
@@ -123,7 +125,12 @@ async fn nfs_recordings_decode_on_both_releases() {
                 );
             }
         }
-        client.nfs_shares().delete(1).send().await.unwrap();
+        client
+            .nfs_shares()
+            .delete(NfsShareId::from(1))
+            .send()
+            .await
+            .unwrap();
     }
 }
 
@@ -149,7 +156,7 @@ async fn nfs_changes_require_identity_and_send_only_requested_fields() {
             ),
             (
                 "sharing.nfs.update",
-                shares.update(UpdateNfsShare::new(1).ro(true)),
+                shares.update(UpdateNfsShare::new(NfsShareId::from(1)).ro(true)),
             ),
         ] {
             fake.answer(method, partial.clone());

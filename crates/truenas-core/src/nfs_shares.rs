@@ -4,7 +4,7 @@ use crate::query::{
     Filter, Query, Queryable,
     fields::{Field, FieldMap, FieldType, Sort},
 };
-use crate::{Call, Client, Error, Resource, Result, call::MethodResult, shares};
+use crate::{Call, Client, Error, NfsShareId, Resource, Result, call::MethodResult, shares};
 use serde::Serialize;
 
 /// A directory shared over NFS.
@@ -13,7 +13,7 @@ use serde::Serialize;
 #[non_exhaustive]
 pub struct NfsShare {
     /// Server-assigned share identifier.
-    pub id: Option<u64>,
+    pub id: Option<NfsShareId>,
     /// Shared directory.
     pub path: Option<String>,
     /// Whether this share is enabled.
@@ -70,7 +70,7 @@ impl NewNfsShare {
     }
 }
 
-shares::change_parameters!(UpdateNfsShare, ro);
+shares::change_parameters!(UpdateNfsShare, NfsShareId, ro);
 shares::share_settings!(NewNfsShare, ro);
 shares::share_settings!(UpdateNfsShare, ro);
 
@@ -162,7 +162,7 @@ impl NfsShares<'_> {
 
     /// Builds a destructive call to remove a share while preserving the directory.
     #[doc(alias = "sharing.nfs.delete")]
-    pub fn delete(&self, id: u64) -> Call<()> {
+    pub fn delete(&self, id: NfsShareId) -> Call<()> {
         self.0
             .call("sharing.nfs.delete", [id])
             .with_at_stake(id, |client, id| {
@@ -171,7 +171,7 @@ impl NfsShares<'_> {
             .decode_deleted()
     }
 
-    async fn at_stake(&self, id: u64, data: Option<&UpdateNfsShare>) -> Result<Vec<String>> {
+    async fn at_stake(&self, id: NfsShareId, data: Option<&UpdateNfsShare>) -> Result<Vec<String>> {
         let share = self
             .query()
             .filter(Filter::eq("id", id))

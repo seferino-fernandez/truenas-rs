@@ -24,11 +24,17 @@ async fn empty_updates_refuse_params_preview_and_send_without_connecting() {
             "comments, quota or readonly",
         ),
         (
-            client.nfs_shares().update(UpdateNfsShare::new(1)).raw(),
+            client
+                .nfs_shares()
+                .update(UpdateNfsShare::new(crate::NfsShareId::from(1)))
+                .raw(),
             "enabled, ro or comment",
         ),
         (
-            client.smb_shares().update(UpdateSmbShare::new(1)).raw(),
+            client
+                .smb_shares()
+                .update(UpdateSmbShare::new(crate::SmbShareId::from(1)))
+                .raw(),
             "enabled, readonly or comment",
         ),
     ] {

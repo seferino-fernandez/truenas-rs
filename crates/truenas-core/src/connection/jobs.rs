@@ -230,7 +230,7 @@ impl Jobs {
         if params.get("msg").and_then(Value::as_str) == Some("removed") {
             return;
         }
-        let Some(id) = params.get("id").and_then(Value::as_u64) else {
+        let Some(id) = params.get("id").and_then(Value::as_u64).map(JobId::from) else {
             return;
         };
         let report = || {
@@ -305,7 +305,10 @@ impl Jobs {
     ) -> Result<Resolution> {
         match request {
             JobRequest::Start { accepted, .. } => {
-                let id = answer.as_u64().ok_or(Error::UnexpectedResponse)?;
+                let id = answer
+                    .as_u64()
+                    .map(JobId::from)
+                    .ok_or(Error::UnexpectedResponse)?;
                 match self.reports.get(&id) {
                     Some(Some(tx)) => Ok(Resolution::Handle(Self::tracking(id, tx))),
                     Some(None) => Err(Error::UnexpectedResponse),

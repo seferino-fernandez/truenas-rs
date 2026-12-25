@@ -1192,7 +1192,7 @@ async fn raw_and_typed_calls_return_data_as_sent() {
     record["progress"]["description"] = row["description"].clone();
     record["result"] = row.clone();
     fake.answer("core.get_jobs", json!([record]));
-    let job = client.jobs().get(854).await.unwrap();
+    let job = client.jobs().get(crate::JobId::from(854)).await.unwrap();
     assert_eq!(
         job.progress
             .as_ref()

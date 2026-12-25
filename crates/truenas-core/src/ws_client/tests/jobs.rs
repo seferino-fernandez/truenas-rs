@@ -1,5 +1,5 @@
 use super::*;
-use crate::JobState;
+use crate::{JobId, JobState};
 use futures_util::poll;
 use std::time::UNIX_EPOCH;
 use truenas_fake::jobs::{SCRUB_25, SCRUB_27, accept, event};
@@ -35,7 +35,7 @@ async fn subscribe_job_feed(fake: &Fake, client: &Client) {
     let frames = scrub(SCRUB_25);
     let id = frames[1]["params"]["id"].as_u64().unwrap();
     fake.answer(JOBS, json!([frames[1]["params"]["fields"]]));
-    let handle = client.jobs().follow(id).await.unwrap();
+    let handle = client.jobs().follow(JobId::from(id)).await.unwrap();
     drop(handle);
     deliver(client, fake, vec![]).await;
 }
@@ -80,7 +80,7 @@ async fn start_waits_for_ack_and_preserves_early_progress_on_both_releases() {
         )
         .await;
         let mut job = start.await.unwrap();
-        assert_eq!(job.id(), id);
+        assert_eq!(job.id(), JobId::from(id));
         assert_eq!(job.method(), SCRUB);
         assert_eq!(
             job.time_started(),
@@ -226,7 +226,7 @@ async fn ended_job_subscription_terminates_following_and_next_start_waits_for_fr
     )
     .await;
     let mut second = replacement.await.unwrap();
-    assert_eq!(second.id(), 843);
+    assert_eq!(second.id(), JobId::from(843));
     assert_eq!(requests(&fake, SCRUB).len(), 2);
     assert_eq!(requests(&fake, "auth.login_ex").len(), 1);
     deliver(&client, &fake, rest).await;
@@ -283,7 +283,7 @@ async fn close_interrupts_a_sent_start_but_not_a_lookup() {
     fake.stall(JOBS);
     let start = client.job(SCRUB, ("tank", "START")).start();
     let jobs = client.jobs();
-    let follow = jobs.follow(843);
+    let follow = jobs.follow(JobId::from(843));
     tokio::pin!(start, follow);
     assert!(poll!(&mut start).is_pending());
     assert!(poll!(&mut follow).is_pending());
@@ -486,13 +486,13 @@ async fn concurrent_starts_match_early_reports_by_the_returned_ids() {
     .await;
     let first_job = first.await.unwrap();
     let second_job = second.await.unwrap();
-    assert_eq!(first_job.id(), 854);
+    assert_eq!(first_job.id(), JobId::from(854));
     assert_eq!(
         first_job.latest().description.as_deref(),
         Some("[recorded text]")
     );
     assert_eq!(first_job.latest().percent, Some(76));
-    assert_eq!(second_job.id(), 843);
+    assert_eq!(second_job.id(), JobId::from(843));
     assert_eq!(second_job.latest().state, JobState::Waiting);
     assert_eq!(requests(&fake, SUBSCRIBE).len(), 1);
 }
@@ -507,7 +507,7 @@ async fn start_only_returns_recorded_id_without_subscription_or_lookup() {
     fake.answer(SCRUB, json!(id));
     fake.answer(JOBS, json!([frames[0]["params"]["fields"]]));
     let job = client.pools().scrub("tank", crate::ScrubAction::Start);
-    assert_eq!(job.start_only().await.unwrap(), id);
+    assert_eq!(job.start_only().await.unwrap(), JobId::from(id));
     assert_eq!(requests(&fake, SCRUB).len(), 1);
     assert_eq!(requests(&fake, JOBS), [] as [Value; 0]);
     assert_eq!(requests(&fake, SUBSCRIBE), [] as [Value; 0]);
@@ -520,7 +520,7 @@ async fn early_report_survives_pruning_while_start_is_in_flight() {
     let other_frames = scrub(SCRUB_27);
     let other_id = other_frames[1]["params"]["id"].as_u64().unwrap();
     fake.answer(JOBS, json!([other_frames[1]["params"]["fields"]]));
-    let other = client.jobs().follow(other_id).await.unwrap();
+    let other = client.jobs().follow(JobId::from(other_id)).await.unwrap();
 
     fake.stall(SCRUB);
     let start = client.job(SCRUB, ("tank", "START")).start();
@@ -544,7 +544,7 @@ async fn early_report_survives_pruning_while_start_is_in_flight() {
     )
     .await;
     let mut job = start.await.unwrap();
-    assert_eq!(job.id(), id);
+    assert_eq!(job.id(), JobId::from(id));
     assert_eq!(
         job.progress().await.unwrap().unwrap().state,
         JobState::Waiting
@@ -618,18 +618,18 @@ async fn pruning_releases_the_entry_after_the_last_handle_drops() {
     let fields = &frames[1]["params"]["fields"];
     let id = fields["id"].as_u64().unwrap();
     fake.answer(JOBS, json!([fields]));
-    let first = client.jobs().follow(id).await.unwrap();
+    let first = client.jobs().follow(JobId::from(id)).await.unwrap();
 
     fake.answer(SCRUB, json!(id));
     fake.answer(JOBS, json!([]));
     let second = client.job(SCRUB, ("tank", "START")).start().await.unwrap();
-    assert_eq!(second.id(), id);
+    assert_eq!(second.id(), JobId::from(id));
     drop(second);
     deliver(&client, &fake, vec![]).await;
 
     // `first` is still alive, so pruning keeps the entry and avoids a fallback lookup.
     let third = client.job(SCRUB, ("tank", "START")).start().await.unwrap();
-    assert_eq!(third.id(), id);
+    assert_eq!(third.id(), JobId::from(id));
     assert_eq!(requests(&fake, JOBS).len(), 1);
 
     drop(first);
@@ -765,8 +765,9 @@ async fn job_start_does_not_translate_subscribe_lookup_or_event_errors() {
         .await;
         assert!(matches!(
             result,
-            Err(Error::JobFollowFailed { job: 854, ref source })
-                if matches!(source.as_ref(), Error::Api(api) if api.method() == JOBS)
+            Err(Error::JobFollowFailed { job, ref source })
+                if job == JobId::from(854)
+                    && matches!(source.as_ref(), Error::Api(api) if api.method() == JOBS)
         ));
     }
 

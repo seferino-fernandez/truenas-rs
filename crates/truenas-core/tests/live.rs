@@ -505,7 +505,7 @@ async fn follow_another_connections_job(suite: &Suite) -> TestResult {
         require(
             matches!(
                 suite.read_only.jobs().follow(id).await,
-                Err(Error::NotFound { resource: truenas_core::Resource::Job, id: truenas_core::ResourceId::Number(missing) }) if missing == id
+                Err(Error::NotFound { resource: truenas_core::Resource::Job, id: truenas_core::ResourceId::Number(missing) }) if missing == u64::from(id)
             ),
             "read-only follow should report job not found",
         )?;
@@ -529,7 +529,7 @@ async fn bulk_ping_job_reaches_success(suite: &Suite) -> TestResult {
         .start()
         .await?;
     require(
-        job.method() == "core.bulk" && job.id() > 0,
+        job.method() == "core.bulk" && job.id() > JobId::from(0),
         "unexpected job identity",
     )?;
     let result = time::timeout(Duration::from_secs(30), async {

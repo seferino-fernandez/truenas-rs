@@ -25,8 +25,8 @@ async fn follow_keeps_a_final_event_that_overtakes_the_query() {
     let (fake, client) = setup().await;
     fake.answer(JOBS, json!([running()]));
     fake.before_reply(JOBS, vec![event("changed", &success())]);
-    let mut job = client.jobs().follow(ID).await.unwrap();
-    assert_eq!(job.id(), ID);
+    let mut job = client.jobs().follow(JobId::from(ID)).await.unwrap();
+    assert_eq!(job.id(), JobId::from(ID));
     assert_eq!(job.method(), METHOD);
     assert_eq!(
         job.time_started(),
@@ -59,11 +59,11 @@ async fn finished_follow_reads_masked_result_even_with_a_live_handle() {
     active_row["state"] = json!("RUNNING");
     active_row["result"] = Value::Null;
     fake.answer(JOBS, json!([active_row]));
-    let mut live = client.jobs().follow(4017).await.unwrap();
+    let mut live = client.jobs().follow(JobId::from(4017)).await.unwrap();
     fake.answer(JOBS, json!([row]));
     fake.before_reply(JOBS, vec![event("changed", &final_row)]);
-    let mut racing = client.jobs().follow(4017).await.unwrap();
-    let mut finished = client.jobs().follow(4017).await.unwrap();
+    let mut racing = client.jobs().follow(JobId::from(4017)).await.unwrap();
+    let mut finished = client.jobs().follow(JobId::from(4017)).await.unwrap();
     assert_eq!(live.wait().await.unwrap(), final_row["result"]);
     assert_eq!(racing.wait().await.unwrap(), final_row["result"]);
     assert_eq!(finished.wait().await.unwrap(), "********");
@@ -81,11 +81,11 @@ async fn empty_query_distinguishes_an_accepted_start_from_a_missing_job() {
         Err(Error::JobCannotBeFollowed)
     ));
     assert!(matches!(
-        client.jobs().follow(4106).await,
+        client.jobs().follow(JobId::from(4106)).await,
         Err(Error::NotFound { resource: crate::Resource::Job, id: crate::ResourceId::Number(missing) }) if missing == 4106
     ));
     assert!(matches!(
-        client.jobs().abort(4106).preview().await,
+        client.jobs().abort(JobId::from(4106)).preview().await,
         Err(Error::NotFound { resource: crate::Resource::Job, id: crate::ResourceId::Number(missing) }) if missing == 4106
     ));
     let queries = requests(&fake, JOBS);
@@ -111,9 +111,8 @@ async fn first_lookup_timeout_keeps_the_accepted_id_and_cause() {
         .await
         .err()
         .expect("stalled lookup");
-    assert!(
-        matches!(&error, Error::JobFollowFailed { job: ID, source } if matches!(**source, Error::CallTimedOut))
-    );
+    assert!(matches!(&error, Error::JobFollowFailed { job, source }
+            if *job == JobId::from(ID) && matches!(**source, Error::CallTimedOut)));
     assert_eq!(started.elapsed(), Duration::from_secs(2));
     assert_eq!(
         std::error::Error::source(&error).unwrap().to_string(),
@@ -132,10 +131,10 @@ async fn first_lookup_refusal_keeps_the_accepted_id_and_server_error() {
     let (fake, client) = setup().await;
     fake.answer(METHOD, json!(ID));
     // Unregistered methods receive the fake's method-unavailable reply.
-    let Err(Error::JobFollowFailed { job: ID, source }) = client.job(METHOD, ()).start().await
-    else {
+    let Err(Error::JobFollowFailed { job, source }) = client.job(METHOD, ()).start().await else {
         panic!("expected the accepted job's lookup to be refused")
     };
+    assert_eq!(job, JobId::from(ID));
     assert!(matches!(*source, Error::MethodUnavailable { code: -32601, method } if method == JOBS));
 }
 
@@ -148,7 +147,7 @@ async fn connection_lost_during_first_lookup_keeps_the_accepted_id() {
     let client = client.with_call_timeout(Duration::from_secs(60));
     assert!(matches!(
         client.job(METHOD, ()).start().await,
-        Err(Error::ConnectionLost { job: Some(ID) })
+        Err(Error::ConnectionLost { job: Some(job) }) if job == JobId::from(ID)
     ));
 }
 
@@ -167,7 +166,7 @@ async fn silent_start_finds_a_row_and_follow_ends_with_its_subscription() {
         .start()
         .await
         .unwrap();
-    let mut followed = client.jobs().follow(ID).await.unwrap();
+    let mut followed = client.jobs().follow(JobId::from(ID)).await.unwrap();
     assert_eq!(started.latest().state, JobState::Running);
     deliver(&client, &fake, vec![jobs_ended()]).await;
     for job in [&mut started, &mut followed] {
@@ -179,13 +178,13 @@ async fn silent_start_finds_a_row_and_follow_ends_with_its_subscription() {
 async fn typed_abort_previews_fresh_progress_and_an_ignored_abort_can_succeed() {
     let (fake, client) = setup().await;
     fake.answer(JOBS, json!([running()]));
-    let mut job = client.jobs().follow(ID).await.unwrap();
+    let mut job = client.jobs().follow(JobId::from(ID)).await.unwrap();
     let raw = client.call(ABORT, (ID,)).preview().await.unwrap();
     assert_eq!(raw.at_stake, [] as [String; 0]);
     assert_eq!(requests(&fake, JOBS).len(), 1);
     for (index, (call, release)) in [
         (job.abort(), "25.10.8"),
-        (client.jobs().abort(ID), "27.0.0-RC.1"),
+        (client.jobs().abort(JobId::from(ID)), "27.0.0-RC.1"),
     ]
     .into_iter()
     .enumerate()
@@ -226,7 +225,7 @@ async fn abort_translates_missing_job_only_for_typed_calls() {
         "extra":[[null,missing,2]]}}),
     );
     assert!(matches!(
-        client.jobs().abort(999_999_999).send().await,
+        client.jobs().abort(JobId::from(999_999_999)).send().await,
         Err(Error::NotFound {
             resource: crate::Resource::Job,
             id: crate::ResourceId::Number(999_999_999)
@@ -244,7 +243,7 @@ async fn abort_translates_permission_refusal_only_for_typed_calls() {
     fake.answer_error(ABORT, json!({"code":-32001,"message":"Method call error","data":{
         "errname":"EPERM","error":1,"reason":"[EPERM] Another session owns this Job","extra":null}}));
     assert!(
-        matches!(client.jobs().abort(4004).send().await, Err(Error::NotAuthorized { method }) if method == ABORT)
+        matches!(client.jobs().abort(JobId::from(4004)).send().await, Err(Error::NotAuthorized { method }) if method == ABORT)
     );
     assert!(matches!(
         client.call(ABORT, [4004]).send().await,
@@ -252,7 +251,7 @@ async fn abort_translates_permission_refusal_only_for_typed_calls() {
     ));
     fake.stall(ABORT);
     assert!(matches!(
-        client.jobs().abort(ID).send().await,
+        client.jobs().abort(JobId::from(ID)).send().await,
         Err(Error::CallTimedOut)
     ));
 }
@@ -266,7 +265,7 @@ async fn follow_lookup_waits_for_subscription_acknowledgement() {
     fake.answer(JOBS, json!([frames[0]["params"]["fields"]]));
 
     let jobs = client.jobs();
-    let follow = jobs.follow(id);
+    let follow = jobs.follow(JobId::from(id));
     tokio::pin!(follow);
     assert!(poll!(&mut follow).is_pending());
     deliver(&client, &fake, vec![]).await;
@@ -283,7 +282,7 @@ async fn follow_lookup_waits_for_subscription_acknowledgement() {
     )
     .await;
     let job = follow.await.unwrap();
-    assert_eq!(job.id(), id);
+    assert_eq!(job.id(), JobId::from(id));
     assert_eq!(requests(&fake, JOBS).len(), 1);
     assert_eq!(
         requests(&fake, JOBS)[0]["params"],
@@ -311,7 +310,7 @@ async fn final_event_overtakes_queued_lookup_while_all_slots_are_full() {
 
     let queries_before = requests(&fake, JOBS).len();
     let jobs = client.jobs();
-    let follow = jobs.follow(id);
+    let follow = jobs.follow(JobId::from(id));
     tokio::pin!(follow);
     enqueue_after_feed_ack(follow.as_mut()).await;
     // Lookup is queued behind the 20 full in-flight slots and has not been sent yet.
@@ -345,7 +344,7 @@ fn missing_msg_reaches_the_job_and_warns_without_external_delivery() {
             let frames = scrub(SCRUB_25);
             let id = frames[1]["params"]["id"].as_u64().unwrap();
             fake.answer(JOBS, json!([frames[1]["params"]["fields"]]));
-            let mut job = client.jobs().follow(id).await.unwrap();
+            let mut job = client.jobs().follow(JobId::from(id)).await.unwrap();
             let mut terminal = frames.last().unwrap().clone();
             // Test fault: remove the event kind from an otherwise recorded terminal update.
             terminal["params"].as_object_mut().unwrap().remove("msg");
@@ -373,13 +372,13 @@ async fn last_job_handle_and_named_reader_leave_the_feed_subscribed() {
     let frames = scrub(SCRUB_25);
     let id = frames[1]["params"]["id"].as_u64().unwrap();
     fake.answer(JOBS, json!([frames[1]["params"]["fields"]]));
-    let job = client.jobs().follow(id).await.unwrap();
+    let job = client.jobs().follow(JobId::from(id)).await.unwrap();
     drop(job);
     drop(reader);
     deliver(&client, &fake, vec![]).await;
     assert_eq!(requests(&fake, UNSUBSCRIBE), [] as [Value; 0]);
 
-    let _again = client.jobs().follow(id).await.unwrap();
+    let _again = client.jobs().follow(JobId::from(id)).await.unwrap();
     assert_eq!(requests(&fake, SUBSCRIBE).len(), 1);
 }
 
@@ -390,7 +389,12 @@ async fn abort_preview_formats_description_and_missing_percent_and_rejects_incom
     let mut described = fields("RUNNING", 37, None);
     described["progress"]["description"] = json!("Verifying blocks");
     fake.answer(JOBS, json!([described]));
-    let preview = client.jobs().abort(ID).preview().await.unwrap();
+    let preview = client
+        .jobs()
+        .abort(JobId::from(ID))
+        .preview()
+        .await
+        .unwrap();
     assert_eq!(
         preview.at_stake,
         [
@@ -406,7 +410,12 @@ async fn abort_preview_formats_description_and_missing_percent_and_rejects_incom
         "progress": {"percent": null, "description": null}
     });
     fake.answer(JOBS, json!([no_percent]));
-    let no_percent_preview = client.jobs().abort(ID).preview().await.unwrap();
+    let no_percent_preview = client
+        .jobs()
+        .abort(JobId::from(ID))
+        .preview()
+        .await
+        .unwrap();
     assert_eq!(
         no_percent_preview.at_stake,
         [
@@ -421,7 +430,7 @@ async fn abort_preview_formats_description_and_missing_percent_and_rejects_incom
         fake.answer(JOBS, json!([incomplete]));
         assert!(
             matches!(
-                client.jobs().abort(ID).preview().await,
+                client.jobs().abort(JobId::from(ID)).preview().await,
                 Err(Error::UnexpectedResponse)
             ),
             "expected UnexpectedResponse when {missing_field} is absent"

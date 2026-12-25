@@ -300,7 +300,7 @@ pub truenas_core::error::Error::ConfirmationRequired::method: alloc::string::Str
 pub truenas_core::error::Error::ConfirmationRequired::unclassified: bool
 pub truenas_core::error::Error::Connection(&'static str, alloc::sync::Arc<core::io::error::Error>)
 pub truenas_core::error::Error::ConnectionLost
-pub truenas_core::error::Error::ConnectionLost::job: core::option::Option<truenas_core::jobs::JobId>
+pub truenas_core::error::Error::ConnectionLost::job: core::option::Option<truenas_core::JobId>
 pub truenas_core::error::Error::Declined
 pub truenas_core::error::Error::Declined::method: alloc::string::String
 pub truenas_core::error::Error::Declined::unclassified: bool
@@ -312,7 +312,7 @@ pub truenas_core::error::Error::JobAborted
 pub truenas_core::error::Error::JobCannotBeFollowed
 pub truenas_core::error::Error::JobFailed(truenas_core::error::ApiError)
 pub truenas_core::error::Error::JobFollowFailed
-pub truenas_core::error::Error::JobFollowFailed::job: truenas_core::jobs::JobId
+pub truenas_core::error::Error::JobFollowFailed::job: truenas_core::JobId
 pub truenas_core::error::Error::JobFollowFailed::source: alloc::boxed::Box<Self>
 pub truenas_core::error::Error::LoginFailed(truenas_core::error::LoginFailure)
 pub truenas_core::error::Error::LoginTimeout
@@ -492,6 +492,12 @@ impl core::cmp::PartialEq for truenas_core::error::ResourceId
 pub fn truenas_core::error::ResourceId::eq(&self, &Self) -> bool
 impl core::convert::From<alloc::string::String> for truenas_core::error::ResourceId
 pub fn truenas_core::error::ResourceId::from(alloc::string::String) -> Self
+impl core::convert::From<truenas_core::JobId> for truenas_core::error::ResourceId
+pub fn truenas_core::error::ResourceId::from(truenas_core::JobId) -> Self
+impl core::convert::From<truenas_core::NfsShareId> for truenas_core::error::ResourceId
+pub fn truenas_core::error::ResourceId::from(truenas_core::NfsShareId) -> Self
+impl core::convert::From<truenas_core::SmbShareId> for truenas_core::error::ResourceId
+pub fn truenas_core::error::ResourceId::from(truenas_core::SmbShareId) -> Self
 impl core::convert::From<u64> for truenas_core::error::ResourceId
 pub fn truenas_core::error::ResourceId::from(u64) -> Self
 impl core::fmt::Debug for truenas_core::error::ResourceId
@@ -534,7 +540,7 @@ pub fn truenas_core::error::ArgumentError::deserialize<__D>(__D) -> core::result
 pub truenas_core::error::ErrorReport::errname: core::option::Option<alloc::string::String>
 pub truenas_core::error::ErrorReport::fingerprint: core::option::Option<alloc::string::String>
 pub truenas_core::error::ErrorReport::id: core::option::Option<truenas_core::error::ResourceId>
-pub truenas_core::error::ErrorReport::job: core::option::Option<truenas_core::jobs::JobId>
+pub truenas_core::error::ErrorReport::job: core::option::Option<truenas_core::JobId>
 pub truenas_core::error::ErrorReport::kind: truenas_core::error::ErrorKind
 pub truenas_core::error::ErrorReport::message: alloc::string::String
 pub truenas_core::error::ErrorReport::method: core::option::Option<alloc::string::String>
@@ -639,7 +645,7 @@ pub fn truenas_core::jobs::JobState::deserialize<__D>(__D) -> core::result::Resu
 #[non_exhaustive] pub struct truenas_core::jobs::Job
 pub truenas_core::jobs::Job::abortable: core::option::Option<bool>
 pub truenas_core::jobs::Job::error: core::option::Option<alloc::string::String>
-pub truenas_core::jobs::Job::id: core::option::Option<truenas_core::jobs::JobId>
+pub truenas_core::jobs::Job::id: core::option::Option<truenas_core::JobId>
 pub truenas_core::jobs::Job::method: core::option::Option<alloc::string::String>
 pub truenas_core::jobs::Job::progress: core::option::Option<truenas_core::jobs::JobRowProgress>
 pub truenas_core::jobs::Job::result: core::option::Option<serde_json::value::Value>
@@ -673,13 +679,13 @@ pub fn truenas_core::jobs::JobCall<T>::params(&self) -> truenas_core::Result<&se
 pub async fn truenas_core::jobs::JobCall<T>::preview(&self) -> truenas_core::Result<truenas_core::call::Preview>
 pub async fn truenas_core::jobs::JobCall<T>::run(self) -> truenas_core::Result<T>
 pub async fn truenas_core::jobs::JobCall<T>::start(self) -> truenas_core::Result<truenas_core::jobs::JobHandle<T>>
-pub async fn truenas_core::jobs::JobCall<T>::start_only(self) -> truenas_core::Result<truenas_core::jobs::JobId>
+pub async fn truenas_core::jobs::JobCall<T>::start_only(self) -> truenas_core::Result<truenas_core::JobId>
 impl<T> core::convert::AsRef<truenas_core::call::Call<T>> for truenas_core::jobs::JobCall<T>
 pub fn truenas_core::jobs::JobCall<T>::as_ref(&self) -> &truenas_core::call::Call<T>
 #[non_exhaustive] pub struct truenas_core::jobs::JobHandle<T>
 impl<T> truenas_core::jobs::JobHandle<T>
 pub fn truenas_core::jobs::JobHandle<T>::abort(&self) -> truenas_core::call::Call<()>
-pub fn truenas_core::jobs::JobHandle<T>::id(&self) -> truenas_core::jobs::JobId
+pub fn truenas_core::jobs::JobHandle<T>::id(&self) -> truenas_core::JobId
 pub fn truenas_core::jobs::JobHandle<T>::latest(&self) -> truenas_core::jobs::JobProgress
 pub fn truenas_core::jobs::JobHandle<T>::method(&self) -> &str
 pub async fn truenas_core::jobs::JobHandle<T>::progress(&mut self) -> core::option::Option<truenas_core::Result<truenas_core::jobs::JobProgress>>
@@ -718,11 +724,10 @@ impl<'de> serde_core::de::Deserialize<'de> for truenas_core::jobs::JobRowProgres
 pub fn truenas_core::jobs::JobRowProgress::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
 #[non_exhaustive] pub struct truenas_core::jobs::Jobs<'a>(_)
 impl truenas_core::jobs::Jobs<'_>
-pub fn truenas_core::jobs::Jobs<'_>::abort(&self, truenas_core::jobs::JobId) -> truenas_core::call::Call<()>
-pub async fn truenas_core::jobs::Jobs<'_>::follow(&self, truenas_core::jobs::JobId) -> truenas_core::Result<truenas_core::jobs::JobHandle<serde_json::value::Value>>
-pub async fn truenas_core::jobs::Jobs<'_>::get(&self, truenas_core::jobs::JobId) -> truenas_core::Result<truenas_core::jobs::Job>
+pub fn truenas_core::jobs::Jobs<'_>::abort(&self, truenas_core::JobId) -> truenas_core::call::Call<()>
+pub async fn truenas_core::jobs::Jobs<'_>::follow(&self, truenas_core::JobId) -> truenas_core::Result<truenas_core::jobs::JobHandle<serde_json::value::Value>>
+pub async fn truenas_core::jobs::Jobs<'_>::get(&self, truenas_core::JobId) -> truenas_core::Result<truenas_core::jobs::Job>
 pub fn truenas_core::jobs::Jobs<'_>::query(&self) -> truenas_core::query::Query<truenas_core::jobs::Job>
-pub type truenas_core::jobs::JobId = u64
 pub mod truenas_core::nfs_shares
 #[non_exhaustive] pub struct truenas_core::nfs_shares::NewNfsShare
 impl truenas_core::nfs_shares::NewNfsShare
@@ -745,7 +750,7 @@ pub fn truenas_core::nfs_shares::NewNfsShare::serialize<__S>(&self, __S) -> core
 pub truenas_core::nfs_shares::NfsShare::comment: core::option::Option<alloc::string::String>
 pub truenas_core::nfs_shares::NfsShare::enabled: core::option::Option<bool>
 pub truenas_core::nfs_shares::NfsShare::hosts: core::option::Option<alloc::vec::Vec<alloc::string::String>>
-pub truenas_core::nfs_shares::NfsShare::id: core::option::Option<u64>
+pub truenas_core::nfs_shares::NfsShare::id: core::option::Option<truenas_core::NfsShareId>
 pub truenas_core::nfs_shares::NfsShare::networks: core::option::Option<alloc::vec::Vec<alloc::string::String>>
 pub truenas_core::nfs_shares::NfsShare::path: core::option::Option<alloc::string::String>
 pub truenas_core::nfs_shares::NfsShare::ro: core::option::Option<bool>
@@ -769,7 +774,7 @@ pub fn truenas_core::nfs_shares::NfsShare::deserialize<__D>(__D) -> core::result
 #[non_exhaustive] pub struct truenas_core::nfs_shares::NfsShares<'a>(_)
 impl truenas_core::nfs_shares::NfsShares<'_>
 pub fn truenas_core::nfs_shares::NfsShares<'_>::create(&self, truenas_core::nfs_shares::NewNfsShare) -> truenas_core::call::Call<truenas_core::nfs_shares::NfsShare>
-pub fn truenas_core::nfs_shares::NfsShares<'_>::delete(&self, u64) -> truenas_core::call::Call<()>
+pub fn truenas_core::nfs_shares::NfsShares<'_>::delete(&self, truenas_core::NfsShareId) -> truenas_core::call::Call<()>
 pub fn truenas_core::nfs_shares::NfsShares<'_>::query(&self) -> truenas_core::query::Query<truenas_core::nfs_shares::NfsShare>
 pub fn truenas_core::nfs_shares::NfsShares<'_>::update(&self, truenas_core::nfs_shares::UpdateNfsShare) -> truenas_core::call::Call<truenas_core::nfs_shares::NfsShare>
 #[non_exhaustive] pub struct truenas_core::nfs_shares::UpdateNfsShare
@@ -778,7 +783,7 @@ pub fn truenas_core::nfs_shares::UpdateNfsShare::comment(self, impl core::conver
 pub fn truenas_core::nfs_shares::UpdateNfsShare::ro(self, bool) -> Self
 impl truenas_core::nfs_shares::UpdateNfsShare
 pub fn truenas_core::nfs_shares::UpdateNfsShare::enabled(self, bool) -> Self
-pub fn truenas_core::nfs_shares::UpdateNfsShare::new(u64) -> Self
+pub fn truenas_core::nfs_shares::UpdateNfsShare::new(truenas_core::NfsShareId) -> Self
 impl core::clone::Clone for truenas_core::nfs_shares::UpdateNfsShare
 pub fn truenas_core::nfs_shares::UpdateNfsShare::clone(&self) -> Self
 impl schemars::JsonSchema for truenas_core::nfs_shares::UpdateNfsShare
@@ -1113,7 +1118,7 @@ pub fn truenas_core::smb_shares::NewSmbShare::serialize<__S>(&self, __S) -> core
 #[non_exhaustive] pub struct truenas_core::smb_shares::SmbShare
 pub truenas_core::smb_shares::SmbShare::comment: core::option::Option<alloc::string::String>
 pub truenas_core::smb_shares::SmbShare::enabled: core::option::Option<bool>
-pub truenas_core::smb_shares::SmbShare::id: core::option::Option<u64>
+pub truenas_core::smb_shares::SmbShare::id: core::option::Option<truenas_core::SmbShareId>
 pub truenas_core::smb_shares::SmbShare::name: core::option::Option<alloc::string::String>
 pub truenas_core::smb_shares::SmbShare::path: core::option::Option<alloc::string::String>
 pub truenas_core::smb_shares::SmbShare::readonly: core::option::Option<bool>
@@ -1137,7 +1142,7 @@ pub fn truenas_core::smb_shares::SmbShare::deserialize<__D>(__D) -> core::result
 #[non_exhaustive] pub struct truenas_core::smb_shares::SmbShares<'a>(_)
 impl truenas_core::smb_shares::SmbShares<'_>
 pub fn truenas_core::smb_shares::SmbShares<'_>::create(&self, truenas_core::smb_shares::NewSmbShare) -> truenas_core::call::Call<truenas_core::smb_shares::SmbShare>
-pub fn truenas_core::smb_shares::SmbShares<'_>::delete(&self, u64) -> truenas_core::call::Call<()>
+pub fn truenas_core::smb_shares::SmbShares<'_>::delete(&self, truenas_core::SmbShareId) -> truenas_core::call::Call<()>
 pub fn truenas_core::smb_shares::SmbShares<'_>::query(&self) -> truenas_core::query::Query<truenas_core::smb_shares::SmbShare>
 pub fn truenas_core::smb_shares::SmbShares<'_>::update(&self, truenas_core::smb_shares::UpdateSmbShare) -> truenas_core::call::Call<truenas_core::smb_shares::SmbShare>
 #[non_exhaustive] pub struct truenas_core::smb_shares::UpdateSmbShare
@@ -1146,7 +1151,7 @@ pub fn truenas_core::smb_shares::UpdateSmbShare::comment(self, impl core::conver
 pub fn truenas_core::smb_shares::UpdateSmbShare::readonly(self, bool) -> Self
 impl truenas_core::smb_shares::UpdateSmbShare
 pub fn truenas_core::smb_shares::UpdateSmbShare::enabled(self, bool) -> Self
-pub fn truenas_core::smb_shares::UpdateSmbShare::new(u64) -> Self
+pub fn truenas_core::smb_shares::UpdateSmbShare::new(truenas_core::SmbShareId) -> Self
 impl core::clone::Clone for truenas_core::smb_shares::UpdateSmbShare
 pub fn truenas_core::smb_shares::UpdateSmbShare::clone(&self) -> Self
 impl schemars::JsonSchema for truenas_core::smb_shares::UpdateSmbShare
@@ -1362,7 +1367,7 @@ pub truenas_core::Error::ConfirmationRequired::method: alloc::string::String
 pub truenas_core::Error::ConfirmationRequired::unclassified: bool
 pub truenas_core::Error::Connection(&'static str, alloc::sync::Arc<core::io::error::Error>)
 pub truenas_core::Error::ConnectionLost
-pub truenas_core::Error::ConnectionLost::job: core::option::Option<truenas_core::jobs::JobId>
+pub truenas_core::Error::ConnectionLost::job: core::option::Option<truenas_core::JobId>
 pub truenas_core::Error::Declined
 pub truenas_core::Error::Declined::method: alloc::string::String
 pub truenas_core::Error::Declined::unclassified: bool
@@ -1374,7 +1379,7 @@ pub truenas_core::Error::JobAborted
 pub truenas_core::Error::JobCannotBeFollowed
 pub truenas_core::Error::JobFailed(truenas_core::error::ApiError)
 pub truenas_core::Error::JobFollowFailed
-pub truenas_core::Error::JobFollowFailed::job: truenas_core::jobs::JobId
+pub truenas_core::Error::JobFollowFailed::job: truenas_core::JobId
 pub truenas_core::Error::JobFollowFailed::source: alloc::boxed::Box<Self>
 pub truenas_core::Error::LoginFailed(truenas_core::error::LoginFailure)
 pub truenas_core::Error::LoginTimeout
@@ -1633,6 +1638,12 @@ impl core::cmp::PartialEq for truenas_core::error::ResourceId
 pub fn truenas_core::error::ResourceId::eq(&self, &Self) -> bool
 impl core::convert::From<alloc::string::String> for truenas_core::error::ResourceId
 pub fn truenas_core::error::ResourceId::from(alloc::string::String) -> Self
+impl core::convert::From<truenas_core::JobId> for truenas_core::error::ResourceId
+pub fn truenas_core::error::ResourceId::from(truenas_core::JobId) -> Self
+impl core::convert::From<truenas_core::NfsShareId> for truenas_core::error::ResourceId
+pub fn truenas_core::error::ResourceId::from(truenas_core::NfsShareId) -> Self
+impl core::convert::From<truenas_core::SmbShareId> for truenas_core::error::ResourceId
+pub fn truenas_core::error::ResourceId::from(truenas_core::SmbShareId) -> Self
 impl core::convert::From<u64> for truenas_core::error::ResourceId
 pub fn truenas_core::error::ResourceId::from(u64) -> Self
 impl core::fmt::Debug for truenas_core::error::ResourceId
@@ -1984,7 +1995,7 @@ pub fn truenas_core::disks::Disks<'_>::query(&self) -> truenas_core::query::Quer
 pub truenas_core::ErrorReport::errname: core::option::Option<alloc::string::String>
 pub truenas_core::ErrorReport::fingerprint: core::option::Option<alloc::string::String>
 pub truenas_core::ErrorReport::id: core::option::Option<truenas_core::error::ResourceId>
-pub truenas_core::ErrorReport::job: core::option::Option<truenas_core::jobs::JobId>
+pub truenas_core::ErrorReport::job: core::option::Option<truenas_core::JobId>
 pub truenas_core::ErrorReport::kind: truenas_core::error::ErrorKind
 pub truenas_core::ErrorReport::message: alloc::string::String
 pub truenas_core::ErrorReport::method: core::option::Option<alloc::string::String>
@@ -2039,7 +2050,7 @@ pub fn truenas_core::Fingerprint::from_str(&str) -> truenas_core::Result<Self>
 #[non_exhaustive] pub struct truenas_core::Job
 pub truenas_core::Job::abortable: core::option::Option<bool>
 pub truenas_core::Job::error: core::option::Option<alloc::string::String>
-pub truenas_core::Job::id: core::option::Option<truenas_core::jobs::JobId>
+pub truenas_core::Job::id: core::option::Option<truenas_core::JobId>
 pub truenas_core::Job::method: core::option::Option<alloc::string::String>
 pub truenas_core::Job::progress: core::option::Option<truenas_core::jobs::JobRowProgress>
 pub truenas_core::Job::result: core::option::Option<serde_json::value::Value>
@@ -2073,18 +2084,55 @@ pub fn truenas_core::jobs::JobCall<T>::params(&self) -> truenas_core::Result<&se
 pub async fn truenas_core::jobs::JobCall<T>::preview(&self) -> truenas_core::Result<truenas_core::call::Preview>
 pub async fn truenas_core::jobs::JobCall<T>::run(self) -> truenas_core::Result<T>
 pub async fn truenas_core::jobs::JobCall<T>::start(self) -> truenas_core::Result<truenas_core::jobs::JobHandle<T>>
-pub async fn truenas_core::jobs::JobCall<T>::start_only(self) -> truenas_core::Result<truenas_core::jobs::JobId>
+pub async fn truenas_core::jobs::JobCall<T>::start_only(self) -> truenas_core::Result<truenas_core::JobId>
 impl<T> core::convert::AsRef<truenas_core::call::Call<T>> for truenas_core::jobs::JobCall<T>
 pub fn truenas_core::jobs::JobCall<T>::as_ref(&self) -> &truenas_core::call::Call<T>
 #[non_exhaustive] pub struct truenas_core::JobHandle<T>
 impl<T> truenas_core::jobs::JobHandle<T>
 pub fn truenas_core::jobs::JobHandle<T>::abort(&self) -> truenas_core::call::Call<()>
-pub fn truenas_core::jobs::JobHandle<T>::id(&self) -> truenas_core::jobs::JobId
+pub fn truenas_core::jobs::JobHandle<T>::id(&self) -> truenas_core::JobId
 pub fn truenas_core::jobs::JobHandle<T>::latest(&self) -> truenas_core::jobs::JobProgress
 pub fn truenas_core::jobs::JobHandle<T>::method(&self) -> &str
 pub async fn truenas_core::jobs::JobHandle<T>::progress(&mut self) -> core::option::Option<truenas_core::Result<truenas_core::jobs::JobProgress>>
 pub fn truenas_core::jobs::JobHandle<T>::time_started(&self) -> std::time::SystemTime
 pub async fn truenas_core::jobs::JobHandle<T>::wait(&mut self) -> truenas_core::Result<T>
+pub struct truenas_core::JobId(_)
+impl core::clone::Clone for truenas_core::JobId
+pub fn truenas_core::JobId::clone(&self) -> Self
+impl core::cmp::Eq for truenas_core::JobId
+impl core::cmp::Ord for truenas_core::JobId
+pub fn truenas_core::JobId::cmp(&self, &Self) -> core::cmp::Ordering
+impl core::cmp::PartialEq for truenas_core::JobId
+pub fn truenas_core::JobId::eq(&self, &Self) -> bool
+impl core::cmp::PartialOrd for truenas_core::JobId
+pub fn truenas_core::JobId::partial_cmp(&self, &Self) -> core::option::Option<core::cmp::Ordering>
+impl core::convert::From<truenas_core::JobId> for serde_json::value::Value
+pub fn serde_json::value::Value::from(truenas_core::JobId) -> Self
+impl core::convert::From<truenas_core::JobId> for truenas_core::error::ResourceId
+pub fn truenas_core::error::ResourceId::from(truenas_core::JobId) -> Self
+impl core::convert::From<truenas_core::JobId> for u64
+pub fn u64::from(truenas_core::JobId) -> Self
+impl core::convert::From<u64> for truenas_core::JobId
+pub fn truenas_core::JobId::from(u64) -> Self
+impl core::fmt::Debug for truenas_core::JobId
+pub fn truenas_core::JobId::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::fmt::Display for truenas_core::JobId
+pub fn truenas_core::JobId::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::hash::Hash for truenas_core::JobId
+pub fn truenas_core::JobId::hash<__H: core::hash::Hasher>(&self, &mut __H)
+impl core::marker::Copy for truenas_core::JobId
+impl core::marker::StructuralPartialEq for truenas_core::JobId
+impl core::str::traits::FromStr for truenas_core::JobId
+pub type truenas_core::JobId::Err = core::num::error::ParseIntError
+pub fn truenas_core::JobId::from_str(&str) -> core::result::Result<Self, core::num::error::ParseIntError>
+impl schemars::JsonSchema for truenas_core::JobId
+pub fn truenas_core::JobId::inline_schema() -> bool
+pub fn truenas_core::JobId::json_schema(&mut schemars::generate::SchemaGenerator) -> schemars::schema::Schema
+pub fn truenas_core::JobId::schema_name() -> alloc::borrow::Cow<'static, str>
+impl serde_core::ser::Serialize for truenas_core::JobId
+pub fn truenas_core::JobId::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
+impl<'de> serde_core::de::Deserialize<'de> for truenas_core::JobId
+pub fn truenas_core::JobId::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
 #[non_exhaustive] pub struct truenas_core::JobProgress
 pub truenas_core::JobProgress::description: core::option::Option<alloc::string::String>
 pub truenas_core::JobProgress::percent: core::option::Option<i64>
@@ -2118,9 +2166,9 @@ impl<'de> serde_core::de::Deserialize<'de> for truenas_core::jobs::JobRowProgres
 pub fn truenas_core::jobs::JobRowProgress::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
 #[non_exhaustive] pub struct truenas_core::Jobs<'a>(_)
 impl truenas_core::jobs::Jobs<'_>
-pub fn truenas_core::jobs::Jobs<'_>::abort(&self, truenas_core::jobs::JobId) -> truenas_core::call::Call<()>
-pub async fn truenas_core::jobs::Jobs<'_>::follow(&self, truenas_core::jobs::JobId) -> truenas_core::Result<truenas_core::jobs::JobHandle<serde_json::value::Value>>
-pub async fn truenas_core::jobs::Jobs<'_>::get(&self, truenas_core::jobs::JobId) -> truenas_core::Result<truenas_core::jobs::Job>
+pub fn truenas_core::jobs::Jobs<'_>::abort(&self, truenas_core::JobId) -> truenas_core::call::Call<()>
+pub async fn truenas_core::jobs::Jobs<'_>::follow(&self, truenas_core::JobId) -> truenas_core::Result<truenas_core::jobs::JobHandle<serde_json::value::Value>>
+pub async fn truenas_core::jobs::Jobs<'_>::get(&self, truenas_core::JobId) -> truenas_core::Result<truenas_core::jobs::Job>
 pub fn truenas_core::jobs::Jobs<'_>::query(&self) -> truenas_core::query::Query<truenas_core::jobs::Job>
 #[non_exhaustive] pub struct truenas_core::NewDataset
 pub truenas_core::NewDataset::comments: core::option::Option<alloc::string::String>
@@ -2194,7 +2242,7 @@ pub fn truenas_core::snapshots::NewSnapshot::serialize<__S>(&self, __S) -> core:
 pub truenas_core::NfsShare::comment: core::option::Option<alloc::string::String>
 pub truenas_core::NfsShare::enabled: core::option::Option<bool>
 pub truenas_core::NfsShare::hosts: core::option::Option<alloc::vec::Vec<alloc::string::String>>
-pub truenas_core::NfsShare::id: core::option::Option<u64>
+pub truenas_core::NfsShare::id: core::option::Option<truenas_core::NfsShareId>
 pub truenas_core::NfsShare::networks: core::option::Option<alloc::vec::Vec<alloc::string::String>>
 pub truenas_core::NfsShare::path: core::option::Option<alloc::string::String>
 pub truenas_core::NfsShare::ro: core::option::Option<bool>
@@ -2215,10 +2263,47 @@ pub const truenas_core::nfs_shares::NfsShare::METHOD: &'static str
 pub fn truenas_core::nfs_shares::NfsShare::query(&truenas_core::Client) -> truenas_core::query::Query<Self>
 impl<'de> serde_core::de::Deserialize<'de> for truenas_core::nfs_shares::NfsShare
 pub fn truenas_core::nfs_shares::NfsShare::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
+pub struct truenas_core::NfsShareId(_)
+impl core::clone::Clone for truenas_core::NfsShareId
+pub fn truenas_core::NfsShareId::clone(&self) -> Self
+impl core::cmp::Eq for truenas_core::NfsShareId
+impl core::cmp::Ord for truenas_core::NfsShareId
+pub fn truenas_core::NfsShareId::cmp(&self, &Self) -> core::cmp::Ordering
+impl core::cmp::PartialEq for truenas_core::NfsShareId
+pub fn truenas_core::NfsShareId::eq(&self, &Self) -> bool
+impl core::cmp::PartialOrd for truenas_core::NfsShareId
+pub fn truenas_core::NfsShareId::partial_cmp(&self, &Self) -> core::option::Option<core::cmp::Ordering>
+impl core::convert::From<truenas_core::NfsShareId> for serde_json::value::Value
+pub fn serde_json::value::Value::from(truenas_core::NfsShareId) -> Self
+impl core::convert::From<truenas_core::NfsShareId> for truenas_core::error::ResourceId
+pub fn truenas_core::error::ResourceId::from(truenas_core::NfsShareId) -> Self
+impl core::convert::From<truenas_core::NfsShareId> for u64
+pub fn u64::from(truenas_core::NfsShareId) -> Self
+impl core::convert::From<u64> for truenas_core::NfsShareId
+pub fn truenas_core::NfsShareId::from(u64) -> Self
+impl core::fmt::Debug for truenas_core::NfsShareId
+pub fn truenas_core::NfsShareId::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::fmt::Display for truenas_core::NfsShareId
+pub fn truenas_core::NfsShareId::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::hash::Hash for truenas_core::NfsShareId
+pub fn truenas_core::NfsShareId::hash<__H: core::hash::Hasher>(&self, &mut __H)
+impl core::marker::Copy for truenas_core::NfsShareId
+impl core::marker::StructuralPartialEq for truenas_core::NfsShareId
+impl core::str::traits::FromStr for truenas_core::NfsShareId
+pub type truenas_core::NfsShareId::Err = core::num::error::ParseIntError
+pub fn truenas_core::NfsShareId::from_str(&str) -> core::result::Result<Self, core::num::error::ParseIntError>
+impl schemars::JsonSchema for truenas_core::NfsShareId
+pub fn truenas_core::NfsShareId::inline_schema() -> bool
+pub fn truenas_core::NfsShareId::json_schema(&mut schemars::generate::SchemaGenerator) -> schemars::schema::Schema
+pub fn truenas_core::NfsShareId::schema_name() -> alloc::borrow::Cow<'static, str>
+impl serde_core::ser::Serialize for truenas_core::NfsShareId
+pub fn truenas_core::NfsShareId::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
+impl<'de> serde_core::de::Deserialize<'de> for truenas_core::NfsShareId
+pub fn truenas_core::NfsShareId::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
 #[non_exhaustive] pub struct truenas_core::NfsShares<'a>(_)
 impl truenas_core::nfs_shares::NfsShares<'_>
 pub fn truenas_core::nfs_shares::NfsShares<'_>::create(&self, truenas_core::nfs_shares::NewNfsShare) -> truenas_core::call::Call<truenas_core::nfs_shares::NfsShare>
-pub fn truenas_core::nfs_shares::NfsShares<'_>::delete(&self, u64) -> truenas_core::call::Call<()>
+pub fn truenas_core::nfs_shares::NfsShares<'_>::delete(&self, truenas_core::NfsShareId) -> truenas_core::call::Call<()>
 pub fn truenas_core::nfs_shares::NfsShares<'_>::query(&self) -> truenas_core::query::Query<truenas_core::nfs_shares::NfsShare>
 pub fn truenas_core::nfs_shares::NfsShares<'_>::update(&self, truenas_core::nfs_shares::UpdateNfsShare) -> truenas_core::call::Call<truenas_core::nfs_shares::NfsShare>
 #[non_exhaustive] pub struct truenas_core::Pool
@@ -2343,7 +2428,7 @@ pub fn truenas_core::Session::fmt(&self, &mut core::fmt::Formatter<'_>) -> core:
 #[non_exhaustive] pub struct truenas_core::SmbShare
 pub truenas_core::SmbShare::comment: core::option::Option<alloc::string::String>
 pub truenas_core::SmbShare::enabled: core::option::Option<bool>
-pub truenas_core::SmbShare::id: core::option::Option<u64>
+pub truenas_core::SmbShare::id: core::option::Option<truenas_core::SmbShareId>
 pub truenas_core::SmbShare::name: core::option::Option<alloc::string::String>
 pub truenas_core::SmbShare::path: core::option::Option<alloc::string::String>
 pub truenas_core::SmbShare::readonly: core::option::Option<bool>
@@ -2364,10 +2449,47 @@ pub const truenas_core::smb_shares::SmbShare::METHOD: &'static str
 pub fn truenas_core::smb_shares::SmbShare::query(&truenas_core::Client) -> truenas_core::query::Query<Self>
 impl<'de> serde_core::de::Deserialize<'de> for truenas_core::smb_shares::SmbShare
 pub fn truenas_core::smb_shares::SmbShare::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
+pub struct truenas_core::SmbShareId(_)
+impl core::clone::Clone for truenas_core::SmbShareId
+pub fn truenas_core::SmbShareId::clone(&self) -> Self
+impl core::cmp::Eq for truenas_core::SmbShareId
+impl core::cmp::Ord for truenas_core::SmbShareId
+pub fn truenas_core::SmbShareId::cmp(&self, &Self) -> core::cmp::Ordering
+impl core::cmp::PartialEq for truenas_core::SmbShareId
+pub fn truenas_core::SmbShareId::eq(&self, &Self) -> bool
+impl core::cmp::PartialOrd for truenas_core::SmbShareId
+pub fn truenas_core::SmbShareId::partial_cmp(&self, &Self) -> core::option::Option<core::cmp::Ordering>
+impl core::convert::From<truenas_core::SmbShareId> for serde_json::value::Value
+pub fn serde_json::value::Value::from(truenas_core::SmbShareId) -> Self
+impl core::convert::From<truenas_core::SmbShareId> for truenas_core::error::ResourceId
+pub fn truenas_core::error::ResourceId::from(truenas_core::SmbShareId) -> Self
+impl core::convert::From<truenas_core::SmbShareId> for u64
+pub fn u64::from(truenas_core::SmbShareId) -> Self
+impl core::convert::From<u64> for truenas_core::SmbShareId
+pub fn truenas_core::SmbShareId::from(u64) -> Self
+impl core::fmt::Debug for truenas_core::SmbShareId
+pub fn truenas_core::SmbShareId::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::fmt::Display for truenas_core::SmbShareId
+pub fn truenas_core::SmbShareId::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::hash::Hash for truenas_core::SmbShareId
+pub fn truenas_core::SmbShareId::hash<__H: core::hash::Hasher>(&self, &mut __H)
+impl core::marker::Copy for truenas_core::SmbShareId
+impl core::marker::StructuralPartialEq for truenas_core::SmbShareId
+impl core::str::traits::FromStr for truenas_core::SmbShareId
+pub type truenas_core::SmbShareId::Err = core::num::error::ParseIntError
+pub fn truenas_core::SmbShareId::from_str(&str) -> core::result::Result<Self, core::num::error::ParseIntError>
+impl schemars::JsonSchema for truenas_core::SmbShareId
+pub fn truenas_core::SmbShareId::inline_schema() -> bool
+pub fn truenas_core::SmbShareId::json_schema(&mut schemars::generate::SchemaGenerator) -> schemars::schema::Schema
+pub fn truenas_core::SmbShareId::schema_name() -> alloc::borrow::Cow<'static, str>
+impl serde_core::ser::Serialize for truenas_core::SmbShareId
+pub fn truenas_core::SmbShareId::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
+impl<'de> serde_core::de::Deserialize<'de> for truenas_core::SmbShareId
+pub fn truenas_core::SmbShareId::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
 #[non_exhaustive] pub struct truenas_core::SmbShares<'a>(_)
 impl truenas_core::smb_shares::SmbShares<'_>
 pub fn truenas_core::smb_shares::SmbShares<'_>::create(&self, truenas_core::smb_shares::NewSmbShare) -> truenas_core::call::Call<truenas_core::smb_shares::SmbShare>
-pub fn truenas_core::smb_shares::SmbShares<'_>::delete(&self, u64) -> truenas_core::call::Call<()>
+pub fn truenas_core::smb_shares::SmbShares<'_>::delete(&self, truenas_core::SmbShareId) -> truenas_core::call::Call<()>
 pub fn truenas_core::smb_shares::SmbShares<'_>::query(&self) -> truenas_core::query::Query<truenas_core::smb_shares::SmbShare>
 pub fn truenas_core::smb_shares::SmbShares<'_>::update(&self, truenas_core::smb_shares::UpdateSmbShare) -> truenas_core::call::Call<truenas_core::smb_shares::SmbShare>
 #[non_exhaustive] pub struct truenas_core::Snapshot
@@ -2472,7 +2594,7 @@ pub fn truenas_core::nfs_shares::UpdateNfsShare::comment(self, impl core::conver
 pub fn truenas_core::nfs_shares::UpdateNfsShare::ro(self, bool) -> Self
 impl truenas_core::nfs_shares::UpdateNfsShare
 pub fn truenas_core::nfs_shares::UpdateNfsShare::enabled(self, bool) -> Self
-pub fn truenas_core::nfs_shares::UpdateNfsShare::new(u64) -> Self
+pub fn truenas_core::nfs_shares::UpdateNfsShare::new(truenas_core::NfsShareId) -> Self
 impl core::clone::Clone for truenas_core::nfs_shares::UpdateNfsShare
 pub fn truenas_core::nfs_shares::UpdateNfsShare::clone(&self) -> Self
 impl schemars::JsonSchema for truenas_core::nfs_shares::UpdateNfsShare
@@ -2498,7 +2620,7 @@ pub fn truenas_core::smb_shares::UpdateSmbShare::comment(self, impl core::conver
 pub fn truenas_core::smb_shares::UpdateSmbShare::readonly(self, bool) -> Self
 impl truenas_core::smb_shares::UpdateSmbShare
 pub fn truenas_core::smb_shares::UpdateSmbShare::enabled(self, bool) -> Self
-pub fn truenas_core::smb_shares::UpdateSmbShare::new(u64) -> Self
+pub fn truenas_core::smb_shares::UpdateSmbShare::new(truenas_core::SmbShareId) -> Self
 impl core::clone::Clone for truenas_core::smb_shares::UpdateSmbShare
 pub fn truenas_core::smb_shares::UpdateSmbShare::clone(&self) -> Self
 impl schemars::JsonSchema for truenas_core::smb_shares::UpdateSmbShare
@@ -2525,5 +2647,4 @@ pub fn truenas_core::updates::UpdateStatus::deserialize<D: serde_core::de::Deser
 #[non_exhaustive] pub struct truenas_core::Updates<'a>(_)
 impl truenas_core::updates::Updates<'_>
 pub async fn truenas_core::updates::Updates<'_>::status(&self) -> truenas_core::Result<truenas_core::updates::UpdateStatus>
-pub type truenas_core::JobId = u64
 pub type truenas_core::Result<T> = core::result::Result<T, truenas_core::error::Error>

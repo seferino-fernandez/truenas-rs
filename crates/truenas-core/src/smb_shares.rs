@@ -1,7 +1,7 @@
 //! SMB shares and the service through which clients reach them.
 
 use crate::{
-    Call, Client, Error, Resource, Result,
+    Call, Client, Error, Resource, Result, SmbShareId,
     call::MethodResult,
     query::{
         Filter, Query, Queryable,
@@ -17,7 +17,7 @@ use serde::Serialize;
 #[non_exhaustive]
 pub struct SmbShare {
     /// Server-assigned share identifier.
-    pub id: Option<u64>,
+    pub id: Option<SmbShareId>,
     /// Network share name.
     pub name: Option<String>,
     /// Shared directory.
@@ -54,7 +54,7 @@ impl NewSmbShare {
     }
 }
 
-shares::change_parameters!(UpdateSmbShare, readonly);
+shares::change_parameters!(UpdateSmbShare, SmbShareId, readonly);
 shares::share_settings!(NewSmbShare, readonly);
 shares::share_settings!(UpdateSmbShare, readonly);
 
@@ -138,7 +138,7 @@ impl SmbShares<'_> {
 
     /// Builds a destructive call to remove a share while preserving the directory.
     #[doc(alias = "sharing.smb.delete")]
-    pub fn delete(&self, id: u64) -> Call<()> {
+    pub fn delete(&self, id: SmbShareId) -> Call<()> {
         self.0
             .call("sharing.smb.delete", [id])
             .with_at_stake(id, |client, id| {
@@ -147,7 +147,7 @@ impl SmbShares<'_> {
             .decode_deleted()
     }
 
-    async fn at_stake(&self, id: u64, data: Option<&UpdateSmbShare>) -> Result<Vec<String>> {
+    async fn at_stake(&self, id: SmbShareId, data: Option<&UpdateSmbShare>) -> Result<Vec<String>> {
         let share = self
             .query()
             .filter(Filter::eq("id", id))

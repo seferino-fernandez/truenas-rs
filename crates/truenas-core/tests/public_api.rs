@@ -18,7 +18,8 @@ fn external_crates(line: &str) -> impl Iterator<Item = &str> {
     line.split(|c: char| !(c.is_alphanumeric() || c == '_' || c == ':'))
         .filter_map(|word| word.trim_start_matches(':').split_once("::"))
         .map(|(root, _path)| root)
-        .filter(|root| !matches!(*root, "truenas_core" | "Self"))
+        // `u64` is a primitive with an associated function, as in `u64::from`.
+        .filter(|root| !matches!(*root, "truenas_core" | "Self" | "u64"))
 }
 
 #[test]

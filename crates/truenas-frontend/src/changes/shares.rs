@@ -1,8 +1,10 @@
 use super::{
     Args, ChangeError, ChangeNote, ChangeOutcome, Deleted, Deserialize, JsonSchema, ShareProtocol,
-    TypedChange, after_change_error, flatten_target, ready_deleted, ready_record,
+    TypedChange, after_change_error, ready_deleted, ready_record,
 };
-use truenas_core::{Call, Client, Error as ClientError, NfsShare, SmbShare};
+use truenas_core::{
+    Call, Client, Error as ClientError, NfsShare, NfsShareId, SmbShare, SmbShareId,
+};
 
 macro_rules! apply_settings {
     ($share:ident, $fields:expr, $readonly:ident) => {{
@@ -17,7 +19,7 @@ macro_rules! apply_settings {
 }
 
 macro_rules! share_update {
-    ($name:ident, $settings:ident, $readonly:ident, $any_of:literal, $method:literal, $usage:literal, $area:ident, $record:ty, $identity:ident) => {
+    ($name:ident, $id:ident, $settings:ident, $readonly:ident, $any_of:literal, $method:literal, $usage:literal, $area:ident, $record:ty, $identity:ident) => {
         #[derive(Clone, Args, Deserialize, JsonSchema)]
         struct $settings {
             /// Set the share comment.
@@ -37,7 +39,7 @@ macro_rules! share_update {
         #[schemars(extend("anyOf" = [{"required":["enabled"]},{"required":[$any_of]},{"required":["comment"]}]))]
         pub struct $name {
             /// Numeric share id.
-            id: u64,
+            id: $id,
             #[serde(flatten)]
             #[command(flatten)]
             settings: $settings,
@@ -177,6 +179,7 @@ share_create_change!(
 
 share_update!(
     UpdateNfsShare,
+    NfsShareId,
     NfsSettings,
     ro,
     "ro",
@@ -220,6 +223,7 @@ share_create_change!(
 
 share_update!(
     UpdateSmbShare,
+    SmbShareId,
     SmbSettings,
     readonly,
     "readonly",
@@ -230,38 +234,36 @@ share_update!(
     name
 );
 
-#[derive(Clone, Args, Deserialize, JsonSchema)]
-struct ShareTarget {
-    /// Numeric share id.
-    id: u64,
-}
-
 macro_rules! share_delete {
-    ($name:ident, $method:literal, $area:ident) => {
-        flatten_target!($name, $method, ShareTarget);
+    ($name:ident, $id:ident, $method:literal, $area:ident) => {
+        #[doc = concat!("Arguments for `", $method, "`.")]
+        #[derive(Clone, Args, Deserialize, JsonSchema)]
+        pub struct $name {
+            /// Numeric share id.
+            id: $id,
+        }
 
         impl TypedChange for $name {
             const METHOD: &'static str = $method;
             const USAGE: &'static str = "Supply a numeric share id.";
             type Wire = ();
-            type Output = Deleted<u64>;
-            type State = u64;
+            type Output = Deleted<$id>;
+            type State = $id;
 
             fn build(self, client: &Client) -> (Call<Self::Wire>, Self::State) {
-                let id = self.target.id;
-                (client.$area().delete(id), id)
+                (client.$area().delete(self.id), self.id)
             }
 
             fn finish(
                 _client: Client,
                 (): (),
-                id: u64,
-            ) -> impl Future<Output = Result<ChangeOutcome<Deleted<u64>>, ChangeError>> + Send {
+                id: $id,
+            ) -> impl Future<Output = Result<ChangeOutcome<Deleted<$id>>, ChangeError>> + Send {
                 ready_deleted(id)
             }
         }
     };
 }
 
-share_delete!(DeleteNfsShare, "sharing.nfs.delete", nfs_shares);
-share_delete!(DeleteSmbShare, "sharing.smb.delete", smb_shares);
+share_delete!(DeleteNfsShare, NfsShareId, "sharing.nfs.delete", nfs_shares);
+share_delete!(DeleteSmbShare, SmbShareId, "sharing.smb.delete", smb_shares);
