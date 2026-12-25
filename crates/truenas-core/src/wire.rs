@@ -197,8 +197,9 @@ mod tests {
                 Some(timestamp)
             );
         }
+        // The Windows clock counts in steps of 100 ns, so a smaller step would be lost.
         assert_eq!(
-            Timestamp::from_system_time(UNIX_EPOCH - Duration::from_nanos(1))
+            Timestamp::from_system_time(UNIX_EPOCH - Duration::from_nanos(100))
                 .unwrap()
                 .milliseconds,
             -1

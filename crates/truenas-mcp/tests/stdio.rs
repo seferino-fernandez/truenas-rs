@@ -133,6 +133,8 @@ fn launch(
     let mut command = Command::new(assert_cmd::cargo::cargo_bin("truenas-mcp"));
     command
         .env_clear()
+        // Windows cannot open a socket without this one.
+        .envs(std::env::vars_os().filter(|(name, _)| name.eq_ignore_ascii_case("SystemRoot")))
         .env("TRUENAS_BASE_URL", base_url)
         .env("TRUENAS_USERNAME", "offline")
         .env("TRUENAS_API_KEY", "stdio-test-key")

@@ -1474,7 +1474,9 @@ fn boolean_confirmation_settings_are_rejected() {
 
 #[test]
 fn config_example_loads_with_every_setting_uncommented() {
-    let ca_path = concat!(env!("CARGO_MANIFEST_DIR"), "/tests/certs/ISRG_Root_X1.pem");
+    // A backslash in a Windows path would start an escape in the TOML string.
+    let ca_path =
+        concat!(env!("CARGO_MANIFEST_DIR"), "/tests/certs/ISRG_Root_X1.pem").replace('\\', "/");
     let config = include_str!("../../../config.toml.example")
         .lines()
         .map(|line| {
@@ -1494,7 +1496,8 @@ fn config_example_loads_with_every_setting_uncommented() {
         .collect::<Vec<_>>()
         .join("\n");
     // `tls.fingerprint` conflicts with `tls.ca_file`; `api_key_file` conflicts with active `api_key`.
-    let (_directory, path) = config_file(&config.replace("/etc/ssl/certs/truenas-ca.pem", ca_path));
+    let (_directory, path) =
+        config_file(&config.replace("/etc/ssl/certs/truenas-ca.pem", &ca_path));
 
     load(&path, &ConfigOverrides::default(), &MapEnv::new())
         .expect("example settings should parse through the shared config loader");
