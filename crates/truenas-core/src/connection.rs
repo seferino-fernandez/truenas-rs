@@ -27,9 +27,9 @@ use crate::{
 pub(crate) mod test_support {
     use std::fmt::Write as _;
     use std::future::Future;
-    use std::sync::{Arc, Mutex};
+    use std::sync::{Arc, LazyLock, Mutex};
     use tracing::{
-        Event, Id, Level, Metadata, Subscriber,
+        Dispatch, Event, Id, Level, Metadata, Subscriber,
         field::{Field, Visit},
         span::{Attributes, Record},
     };
@@ -37,7 +37,20 @@ pub(crate) mod test_support {
     #[derive(Clone, Default)]
     pub(super) struct ConnectionEvents(Arc<Mutex<Vec<(Level, String)>>>);
 
+    /// Never receives an event. With a single subscriber registered, `tracing` decides
+    /// whether a log statement is wanted by asking the thread that reaches it first. A
+    /// parallel test without a subscriber then turns that statement off for every test.
+    /// With a second one registered it asks them all.
+    static SECOND_SUBSCRIBER: LazyLock<Dispatch> =
+        LazyLock::new(|| Dispatch::new(ConnectionEvents::default()));
+
     impl ConnectionEvents {
+        /// Records the connection events `scenario` logs on this thread.
+        pub(super) fn record(&self, scenario: impl FnOnce()) {
+            LazyLock::force(&SECOND_SUBSCRIBER);
+            tracing::subscriber::with_default(self.clone(), scenario);
+        }
+
         pub(super) fn warning_count(&self) -> usize {
             self.0
                 .lock()
@@ -90,7 +103,7 @@ pub(crate) mod test_support {
     /// each with its fields after the message as ` name=value`.
     pub(crate) fn connection_events(scenario: impl Future<Output = ()>) -> Vec<(Level, String)> {
         let events = ConnectionEvents::default();
-        tracing::subscriber::with_default(events.clone(), || {
+        events.record(|| {
             tokio::runtime::Builder::new_current_thread()
                 .enable_time()
                 .start_paused(true)
@@ -972,12 +985,25 @@ mod tests {
     }
 
     #[test]
+    fn a_statement_first_reached_on_another_thread_is_still_recorded() {
+        fn log() {
+            tracing::warn!(target: "truenas_core::connection", "probe");
+        }
+        let events = ConnectionEvents::default();
+        events.record(|| {
+            std::thread::spawn(log).join().unwrap();
+            log();
+        });
+        assert_eq!(events.warning_count(), 1);
+    }
+
+    #[test]
     fn stray_replies_warn_and_event_notifications_do_not() {
         let events = ConnectionEvents::default();
         let mut driver = Driver::default();
         let (status, _receiver) = watch::channel(Status::Open);
         let api_key = SecretScrubber::from("test-key");
-        tracing::subscriber::with_default(events.clone(), || {
+        events.record(|| {
             let event = r#"{"jsonrpc":"2.0","method":"collection_update","params":{
                 "msg":"removed","collection":"pool.snapshottask.query","id":3}}"#;
             assert!(matches!(
