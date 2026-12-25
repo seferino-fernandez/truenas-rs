@@ -10,7 +10,7 @@ members = [
 ]
 
 [workspace.package]
-version = "0.1.0"
+version = "0.2.0"
 edition = "2024"
 license = "MIT"
 homepage = "https://github.com/seferino-fernandez/truenas-rs#readme"
@@ -18,8 +18,8 @@ repository = "https://github.com/seferino-fernandez/truenas-rs"
 rust-version = "1.100"
 
 [workspace.dependencies]
-truenas-frontend = { version = "=0.1.0", path = "crates/truenas-frontend" }
-truenas-core = { version = "=0.1.0", path = "crates/truenas-core" }
+truenas-frontend = { version = "=0.2.0", path = "crates/truenas-frontend" }
+truenas-core = { version = "=0.2.0", path = "crates/truenas-core" }
 jiff = { version = "1.1.1", default-features = false, features = ["std"] }
 secrecy = { version = "0.10.3", features = ["serde"] }
 comfy-table = "8.0.1"
