@@ -1,4 +1,5 @@
 use super::*;
+use std::assert_matches;
 
 use truenas_fake::NOT_ALLOWED;
 
@@ -37,7 +38,7 @@ async fn first_lazy_call_fails_unsent_and_the_backoff_keeps_the_close_reason() {
     assert_eq!(requests(&fake, "auth.login_ex").len(), 1);
 
     let backing_off = client.call(PING, ()).send().await.unwrap_err();
-    assert!(matches!(backing_off, Error::CannotConnect { .. }));
+    assert_matches!(backing_off, Error::CannotConnect { .. });
     assert!(backing_off.is_closed_before_login());
     assert!(!backing_off.outcome_unknown());
     assert_eq!(

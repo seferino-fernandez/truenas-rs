@@ -1,0 +1,23 @@
+id: assert-matches
+snapshots:
+  "fn check() { assert!(\n    matches!(result, Err(e) if e.is_closed()),\n); }":
+    labels:
+    - source: |-
+        assert!(
+            matches!(result, Err(e) if e.is_closed()),
+        )
+      style: primary
+      start: 13
+      end: 70
+  "fn check() { assert!(matches!(result, Err(Error::Closed))); }":
+    labels:
+    - source: assert!(matches!(result, Err(Error::Closed)))
+      style: primary
+      start: 13
+      end: 58
+  "fn check() { assert!(matches!(result, Err(Error::Closed)), \"{result:?}\"); }":
+    labels:
+    - source: assert!(matches!(result, Err(Error::Closed)), "{result:?}")
+      style: primary
+      start: 13
+      end: 72

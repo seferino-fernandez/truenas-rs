@@ -500,6 +500,7 @@ mod memory {
 #[cfg(test)]
 mod tests {
     use super::{MemoryTerminal, OutputFormat, Presentation, Ui};
+    use std::assert_matches;
     use std::io::ErrorKind;
 
     #[tokio::test]
@@ -544,7 +545,7 @@ mod tests {
         ] {
             let ui = Ui::unparsed(Box::new(terminal.clone()));
             let result = ui.stdout(|out| writeln!(out, "hello"));
-            assert!(matches!(result, Err(crate::Failure::StdoutClosed)));
+            assert_matches!(result, Err(crate::Failure::StdoutClosed));
             let code = ui.finish(result);
             assert_eq!(
                 format!("{code:?}"),
@@ -574,7 +575,7 @@ mod tests {
         let terminal = MemoryTerminal::new().with_stdout_write_error(ErrorKind::WriteZero);
         let ui = Ui::unparsed(Box::new(terminal.clone()));
         let result = ui.stdout(|out| writeln!(out, "hello"));
-        assert!(matches!(result, Err(crate::Failure::Local(_))));
+        assert_matches!(result, Err(crate::Failure::Local(_)));
         let code = ui.finish(result);
         assert_eq!(
             format!("{code:?}"),

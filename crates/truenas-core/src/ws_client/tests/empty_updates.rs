@@ -1,5 +1,6 @@
 use super::*;
 use crate::{UpdateDataset, UpdateNfsShare, UpdateSmbShare, access};
+use std::assert_matches;
 
 #[tokio::test]
 async fn empty_updates_refuse_params_preview_and_send_without_connecting() {
@@ -59,11 +60,12 @@ async fn malformed_destructive_raw_call_requires_confirmation_before_preview() {
     let fake = Fake::default();
     let client = lazy_memory(builder("https://nas"), &fake).unwrap();
     let call = client.call("pool.dataset.update", "not an array");
-    assert!(matches!(
+    assert_matches!(
         access::Policy::new(MethodClass::Destructive, access::Confirmation::Require)
             .decide(call)
-            .await,
+            .await
+            .map(drop),
         Err(Error::ConfirmationRequired { .. })
-    ));
+    );
     assert_eq!(fake.received(), [] as [Received; 0]);
 }

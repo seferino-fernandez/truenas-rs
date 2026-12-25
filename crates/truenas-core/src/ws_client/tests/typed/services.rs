@@ -1,4 +1,5 @@
 use super::*;
+use std::assert_matches;
 
 #[test]
 fn service_select_matches_decoder_on_both_releases() {
@@ -68,10 +69,9 @@ async fn absent_service_refuses_the_preview() {
         services.stop("rs-test-no-such-service"),
         services.restart("rs-test-no-such-service"),
     ] {
-        assert!(matches!(
-            call.preview().await,
+        assert_matches!(call.preview().await.map(drop),
             Err(crate::Error::NotFound { resource: crate::Resource::Service, id: crate::ResourceId::Name(missing) }) if missing == "rs-test-no-such-service"
-        ));
+        );
         assert_eq!(requests(&fake, call.method()), [] as [serde_json::Value; 0]);
     }
 }
@@ -101,8 +101,8 @@ async fn services_get_reads_one_record_or_returns_not_found() {
         [json!([[["service","=","ftp"]],{"limit":1,"select":crate::Service::SELECT}])]
     );
     fake.answer("service.query", json!([]));
-    assert!(matches!(
+    assert_matches!(
         client.services().get("missing").await,
         Err(crate::Error::NotFound { resource: crate::Resource::Service, id: crate::ResourceId::Name(missing) }) if missing == "missing"
-    ));
+    );
 }

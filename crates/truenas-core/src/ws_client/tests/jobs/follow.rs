@@ -1,4 +1,5 @@
 use super::*;
+use std::assert_matches;
 
 const ABORT: &str = "core.job_abort";
 const METHOD: &str = "core.job_test";
@@ -76,18 +77,16 @@ async fn empty_query_distinguishes_an_accepted_start_from_a_missing_job() {
     let (fake, client) = setup().await;
     fake.answer("ipmi.sel.info", json!(4106));
     fake.answer(JOBS, json!([]));
-    assert!(matches!(
-        client.job("ipmi.sel.info", ()).start().await,
+    assert_matches!(
+        client.job("ipmi.sel.info", ()).start().await.map(drop),
         Err(Error::JobCannotBeFollowed)
-    ));
-    assert!(matches!(
-        client.jobs().follow(JobId::from(4106)).await,
+    );
+    assert_matches!(client.jobs().follow(JobId::from(4106)).await.map(drop),
         Err(Error::NotFound { resource: crate::Resource::Job, id: crate::ResourceId::Number(missing) }) if missing == 4106
-    ));
-    assert!(matches!(
-        client.jobs().abort(JobId::from(4106)).preview().await,
+    );
+    assert_matches!(client.jobs().abort(JobId::from(4106)).preview().await.map(drop),
         Err(Error::NotFound { resource: crate::Resource::Job, id: crate::ResourceId::Number(missing) }) if missing == 4106
-    ));
+    );
     let queries = requests(&fake, JOBS);
     assert_eq!(queries.len(), 3);
     assert!(
@@ -111,8 +110,8 @@ async fn first_lookup_timeout_keeps_the_accepted_id_and_cause() {
         .await
         .err()
         .expect("stalled lookup");
-    assert!(matches!(&error, Error::JobFollowFailed { job, source }
-            if *job == JobId::from(ID) && matches!(**source, Error::CallTimedOut)));
+    assert_matches!(&error, Error::JobFollowFailed { job, source }
+            if *job == JobId::from(ID) && matches!(**source, Error::CallTimedOut));
     assert_eq!(started.elapsed(), Duration::from_secs(2));
     assert_eq!(
         std::error::Error::source(&error).unwrap().to_string(),
@@ -135,7 +134,7 @@ async fn first_lookup_refusal_keeps_the_accepted_id_and_server_error() {
         panic!("expected the accepted job's lookup to be refused")
     };
     assert_eq!(job, JobId::from(ID));
-    assert!(matches!(*source, Error::MethodUnavailable { code: -32601, method } if method == JOBS));
+    assert_matches!(*source, Error::MethodUnavailable { code: -32601, method } if method == JOBS);
 }
 
 #[tokio::test(start_paused = true)]
@@ -145,10 +144,9 @@ async fn connection_lost_during_first_lookup_keeps_the_accepted_id() {
     fake.stall(JOBS);
     fake.silence_on_ping();
     let client = client.with_call_timeout(Duration::from_secs(60));
-    assert!(matches!(
-        client.job(METHOD, ()).start().await,
+    assert_matches!(client.job(METHOD, ()).start().await.map(drop),
         Err(Error::ConnectionLost { job: Some(job) }) if job == JobId::from(ID)
-    ));
+    );
 }
 
 /// Live test `notify_unsubscribed_frame` checks the end frame for `reporting.realtime`.
@@ -170,7 +168,7 @@ async fn silent_start_finds_a_row_and_follow_ends_with_its_subscription() {
     assert_eq!(started.latest().state, JobState::Running);
     deliver(&client, &fake, vec![jobs_ended()]).await;
     for job in [&mut started, &mut followed] {
-        assert!(matches!(job.wait().await, Err(Error::SubscriptionEnded { name }) if name == JOBS));
+        assert_matches!(job.wait().await, Err(Error::SubscriptionEnded { name }) if name == JOBS);
     }
 }
 
@@ -224,17 +222,17 @@ async fn abort_translates_missing_job_only_for_typed_calls() {
         "errname":"EINVAL","error":22,"reason":format!("[ENOENT] None: {missing}"),
         "extra":[[null,missing,2]]}}),
     );
-    assert!(matches!(
+    assert_matches!(
         client.jobs().abort(JobId::from(999_999_999)).send().await,
         Err(Error::NotFound {
             resource: crate::Resource::Job,
             id: crate::ResourceId::Number(999_999_999)
         })
-    ));
-    assert!(matches!(
+    );
+    assert_matches!(
         client.call(ABORT, [999_999_999]).send().await,
         Err(Error::InvalidArguments(_))
-    ));
+    );
 }
 
 #[tokio::test(start_paused = true)]
@@ -242,18 +240,13 @@ async fn abort_translates_permission_refusal_only_for_typed_calls() {
     let (fake, client) = setup().await;
     fake.answer_error(ABORT, json!({"code":-32001,"message":"Method call error","data":{
         "errname":"EPERM","error":1,"reason":"[EPERM] Another session owns this Job","extra":null}}));
-    assert!(
-        matches!(client.jobs().abort(JobId::from(4004)).send().await, Err(Error::NotAuthorized { method }) if method == ABORT)
-    );
-    assert!(matches!(
-        client.call(ABORT, [4004]).send().await,
-        Err(Error::Api(_))
-    ));
+    assert_matches!(client.jobs().abort(JobId::from(4004)).send().await, Err(Error::NotAuthorized { method }) if method == ABORT);
+    assert_matches!(client.call(ABORT, [4004]).send().await, Err(Error::Api(_)));
     fake.stall(ABORT);
-    assert!(matches!(
+    assert_matches!(
         client.jobs().abort(JobId::from(ID)).send().await,
         Err(Error::CallTimedOut)
-    ));
+    );
 }
 
 #[tokio::test(start_paused = true)]
@@ -428,11 +421,9 @@ async fn abort_preview_formats_description_and_missing_percent_and_rejects_incom
         let mut incomplete = fields("RUNNING", 37, None);
         incomplete.as_object_mut().unwrap().remove(missing_field);
         fake.answer(JOBS, json!([incomplete]));
-        assert!(
-            matches!(
-                client.jobs().abort(JobId::from(ID)).preview().await,
-                Err(Error::UnexpectedResponse { field: Some(field), .. }) if field == missing_field
-            ),
+        assert_matches!(
+            client.jobs().abort(JobId::from(ID)).preview().await.map(drop),
+            Err(Error::UnexpectedResponse { field: Some(field), .. }) if field == missing_field,
             "expected UnexpectedResponse when {missing_field} is absent"
         );
     }

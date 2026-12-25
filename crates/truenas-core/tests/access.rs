@@ -1,4 +1,5 @@
 //! Exercise the policy through the public API an embedder uses.
+use std::assert_matches;
 use truenas_core::{
     Client, Error, MethodClass, Preview, UpdateDataset,
     access::{Confirmation, Decision, Policy},
@@ -173,13 +174,13 @@ async fn policy_orders_access_before_no_changes_before_dry_run_and_confirmation(
     let access_refused = Policy::new(MethodClass::Write, Confirmation::Require)
         .decide(client.datasets().update(UpdateDataset::new("tank/media")))
         .await;
-    assert!(matches!(access_refused, Err(Error::AccessRefused { .. })));
+    assert_matches!(access_refused.map(drop), Err(Error::AccessRefused { .. }));
 
     for dry_run in [false, true] {
         let no_changes = Policy::new(MethodClass::Destructive, Confirmation::Require)
             .dry_run(dry_run)
             .decide(client.datasets().update(UpdateDataset::new("tank/media")))
             .await;
-        assert!(matches!(no_changes, Err(Error::NoChanges { .. })));
+        assert_matches!(no_changes.map(drop), Err(Error::NoChanges { .. }));
     }
 }

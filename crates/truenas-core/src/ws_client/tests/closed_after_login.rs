@@ -1,4 +1,5 @@
 use super::*;
+use std::assert_matches;
 
 use crate::connection::test_support::connection_events;
 use tracing::Level;
@@ -14,10 +15,7 @@ fn close_event(api_key: &str, close: impl FnOnce(&Fake)) -> String {
             .await
             .unwrap();
         let error = client.call(PING, ()).send().await.unwrap_err();
-        assert!(
-            matches!(error, Error::ConnectionLost { job: None }),
-            "{error:?}"
-        );
+        assert_matches!(error, Error::ConnectionLost { job: None }, "{error:?}");
         assert_eq!(error.kind(), crate::ErrorKind::ConnectionLost);
         assert!(error.outcome_unknown());
         assert!(!error.is_closed_before_login());
@@ -78,10 +76,7 @@ async fn a_close_after_login_still_leaves_the_outcome_unknown() {
     fake.close_instead_of_answering(PING, 1008, NOT_ALLOWED);
     let client = memory(builder("https://nas"), &fake).await.unwrap();
     let error = client.call(PING, ()).send().await.unwrap_err();
-    assert!(
-        matches!(error, Error::ConnectionLost { job: None }),
-        "{error:?}"
-    );
+    assert_matches!(error, Error::ConnectionLost { job: None }, "{error:?}");
     assert!(error.outcome_unknown());
     assert!(!error.is_closed_before_login());
     assert_eq!(requests(&fake, PING).len(), 1);

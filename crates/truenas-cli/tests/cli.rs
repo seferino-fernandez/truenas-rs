@@ -4,6 +4,7 @@
 //! process-level `NO_COLOR`/`TERM`/`RUST_LOG` tracing, help snapshots,
 //! and real process exit codes.
 
+use std::assert_matches;
 use std::time::Duration;
 
 use anyhow::Context as _;
@@ -211,14 +212,12 @@ async fn whoami_json_uses_system_store_and_sends_only_login_and_close() {
 
     listener.task.await.unwrap().unwrap();
     let log = fake.received();
-    assert!(
-        matches!(
-            log.as_slice(),
-            [Received::Upgrade { path, .. }, Received::Text(login), Received::Close(Some((1000, _)))]
-                if path == "/api/current" && login["method"] == "auth.login_ex"
-                    && login["params"][0]["username"] == "configured-login"
-                    && login["params"][0]["api_key"] == KEY
-        ),
+    assert_matches!(
+        log.as_slice(),
+        [Received::Upgrade { path, .. }, Received::Text(login), Received::Close(Some((1000, _)))]
+            if path == "/api/current" && login["method"] == "auth.login_ex"
+                && login["params"][0]["username"] == "configured-login"
+                && login["params"][0]["api_key"] == KEY,
         "{log:?}"
     );
 }
@@ -520,7 +519,7 @@ fn assert_subscribed_as(fake: &Fake, name: &str) {
             (request.get("method").and_then(Value::as_str) == Some(SUBSCRIBE)).then_some(request)
         })
         .collect::<Vec<_>>();
-    assert!(matches!(requests.as_slice(), [request] if request["params"] == json!([name])));
+    assert_matches!(requests.as_slice(), [request] if request["params"] == json!([name]));
 }
 
 #[tokio::test]
@@ -725,11 +724,8 @@ async fn terminal_previews_the_call_and_sends_only_on_y_or_yes() {
             }
             listener.task.await.unwrap().unwrap();
             let log = fake.received();
-            assert!(
-                matches!(log.as_slice(), [Received::Upgrade { .. }, Received::Text(login), Received::Text(call), Received::Close(_)]
-                if login["method"] == "auth.login_ex" && call["method"] == method && call["params"] == params),
-                "{log:?}"
-            );
+            assert_matches!(log.as_slice(), [Received::Upgrade { .. }, Received::Text(login), Received::Text(call), Received::Close(_)]
+                if login["method"] == "auth.login_ex" && call["method"] == method && call["params"] == params, "{log:?}");
         }
     }
 }

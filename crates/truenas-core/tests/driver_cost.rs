@@ -1,5 +1,6 @@
 //! Opt-in measurements against the public Client over loopback TLS.
 
+use std::assert_matches;
 use std::collections::HashMap;
 use std::fmt::Arguments;
 use std::hint::black_box;
@@ -272,8 +273,8 @@ async fn paired_ping(client: &Client) -> truenas_core::Result<Duration> {
 fn assert_paired_requests(requests: &[Received]) {
     assert_eq!(requests.len(), (ITERATIONS + 1) * 2);
     for pair in requests.as_chunks::<2>().0 {
-        assert!(matches!(pair, [Received::Text(query), Received::Text(ping)]
-            if query["method"] == DATASET_QUERY && ping["method"] == PING));
+        assert_matches!(pair, [Received::Text(query), Received::Text(ping)]
+            if query["method"] == DATASET_QUERY && ping["method"] == PING);
     }
 }
 

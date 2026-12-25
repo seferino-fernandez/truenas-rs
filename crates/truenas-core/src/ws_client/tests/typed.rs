@@ -1,5 +1,6 @@
 //! Wire contracts for the typed slice, exercised through its public area methods.
 
+use std::assert_matches;
 use std::collections::BTreeSet;
 
 use super::{Client, Fake, MethodClass, Result, builder, memory, requests};
@@ -577,14 +578,12 @@ async fn checked_query_helpers_translate_filters_sorts_window_and_snapshot_datas
         ])]
     );
 
-    assert!(matches!(
-        crate::Dataset::query(&client).try_filter("bogus", "=", json!("x")),
+    assert_matches!(crate::Dataset::query(&client).try_filter("bogus", "=", json!("x")).map(drop),
         Err(QueryError::UnsupportedFilterField { field, .. }) if field == "bogus"
-    ));
-    assert!(matches!(
-        crate::Dataset::query(&client).try_sort("quota"),
+    );
+    assert_matches!(crate::Dataset::query(&client).try_sort("quota").map(drop),
         Err(QueryError::InvalidSort { field, reason: "quota is nullable", .. }) if field == "quota"
-    ));
+    );
 
     fake.answer(crate::Snapshot::METHOD, json!([]));
     let snapshots = crate::Snapshot::query(&client)

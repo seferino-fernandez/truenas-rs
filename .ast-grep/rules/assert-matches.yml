@@ -1,0 +1,11 @@
+id: assert-matches
+language: Rust
+severity: error
+message: Use std::assert_matches!, which prints the value that did not match.
+rule:
+  any:
+    - pattern: 'assert!(matches!($$$))'
+    - pattern: 'assert!(matches!($$$),)'
+    - pattern: 'assert!(matches!($$$), $$$)'
+  not:
+    regex: '^assert!\(\s*!'

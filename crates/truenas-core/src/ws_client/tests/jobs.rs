@@ -1,6 +1,7 @@
 use super::*;
 use crate::{JobId, JobState};
 use futures_util::poll;
+use std::assert_matches;
 use std::time::UNIX_EPOCH;
 use truenas_fake::jobs::{SCRUB_25, SCRUB_27, accept, event};
 
@@ -121,10 +122,10 @@ async fn job_start_timeout_expires_while_waiting_for_ack() {
     fake.stall(SUBSCRIBE);
     let client = client.with_call_timeout(Duration::from_secs(2));
     let started = Instant::now();
-    assert!(matches!(
-        client.job(SCRUB, ("tank", "START")).start().await,
+    assert_matches!(
+        client.job(SCRUB, ("tank", "START")).start().await.map(drop),
         Err(Error::CallTimedOut)
-    ));
+    );
     assert_eq!(started.elapsed(), Duration::from_secs(2));
     assert_eq!(requests(&fake, SCRUB), [] as [Value; 0]);
 }
@@ -140,7 +141,7 @@ async fn lost_jobs_keep_their_ids_and_are_never_replayed() {
     fake.silence_on_ping();
     for mut job in jobs {
         let error = job.wait().await.unwrap_err();
-        assert!(matches!(error, Error::ConnectionLost { job: Some(id) } if id == job.id()));
+        assert_matches!(error, Error::ConnectionLost { job: Some(id) } if id == job.id());
         let message = error.report().message;
         assert!(message.contains(&job.id().to_string()));
         assert!(message.contains("still running") && message.contains("full-admin"));
@@ -175,10 +176,10 @@ async fn connection_loss_ends_unfinished_job_progress_with_its_id_once() {
     );
 
     fake.silence_on_ping();
-    assert!(matches!(
+    assert_matches!(
         running.progress().await,
         Some(Err(Error::ConnectionLost { job: Some(id) })) if id == running.id()
-    ));
+    );
     assert!(running.progress().await.is_none());
     assert!(finished.progress().await.is_none());
 }
@@ -195,14 +196,14 @@ async fn ended_job_subscription_terminates_following_and_next_start_waits_for_fr
     );
 
     deliver(&client, &fake, vec![jobs_ended()]).await;
-    assert!(matches!(
+    assert_matches!(
         tokio::time::timeout(Duration::from_secs(1), first.wait()).await.unwrap(),
         Err(Error::SubscriptionEnded { name }) if name == JOBS
-    ));
-    assert!(matches!(
+    );
+    assert_matches!(
         tokio::time::timeout(Duration::from_secs(1), first.progress()).await.unwrap(),
         Some(Err(Error::SubscriptionEnded { name })) if name == JOBS
-    ));
+    );
     assert!(first.progress().await.is_none());
     assert_eq!(requests(&fake, SUBSCRIBE).len(), 1);
 
@@ -261,12 +262,12 @@ async fn ended_job_subscription_fails_a_start_waiting_for_its_id() {
         .unwrap()
         .err()
         .unwrap();
-    assert!(matches!(
+    assert_matches!(
         error,
         Error::CallInterrupted {
             reason: crate::Interruption::JobSubscriptionEnded
         }
-    ));
+    );
     assert!(error.outcome_unknown());
     deliver(
         &client,
@@ -295,13 +296,13 @@ async fn close_interrupts_a_sent_start_but_not_a_lookup() {
     assert_eq!(requests(&fake, JOBS).len(), 1);
 
     client.close().await;
-    assert!(matches!(
-        start.await,
+    assert_matches!(
+        start.await.map(drop),
         Err(Error::CallInterrupted {
             reason: crate::Interruption::ClientClosed
         })
-    ));
-    assert!(matches!(follow.await, Err(Error::ClientClosed)));
+    );
+    assert_matches!(follow.await.map(drop), Err(Error::ClientClosed));
 }
 
 /// A FAILED job event, with a call error or a validation error.
@@ -399,7 +400,7 @@ async fn first_abort_is_final_even_if_more_progress_arrives() {
     let late = aborted(37);
     accept(&fake, vec![first, terminal, late]).unwrap();
     let mut job = client.job(SCRUB, ("tank", "START")).start().await.unwrap();
-    assert!(matches!(job.wait().await, Err(Error::JobAborted)));
+    assert_matches!(job.wait().await, Err(Error::JobAborted));
     assert_eq!(job.progress().await.unwrap().unwrap().percent, Some(25));
     assert!(job.progress().await.is_none());
 }
@@ -592,7 +593,7 @@ async fn queued_and_cancelled_starts_do_not_keep_early_reports() {
             frames[0].clone(),
             json!({"jsonrpc":"2.0","id":sent_queries[0]["id"],"result":[]}),
         ]);
-        assert!(matches!(queued.await, Err(Error::JobCannotBeFollowed)));
+        assert_matches!(queued.await.map(drop), Err(Error::JobCannotBeFollowed));
         assert_eq!(
             requests(&fake, JOBS).last().unwrap()["params"],
             json!([[["id", "=", id]]])
@@ -613,10 +614,10 @@ async fn queued_and_cancelled_starts_do_not_keep_early_reports() {
         deliver(&client, &fake, vec![frames[0].clone()]).await;
         fake.answer(SCRUB, json!(id));
         fake.answer(JOBS, json!([]));
-        assert!(matches!(
-            client.job(SCRUB, ("tank", "START")).start().await,
+        assert_matches!(
+            client.job(SCRUB, ("tank", "START")).start().await.map(drop),
             Err(Error::JobCannotBeFollowed)
-        ));
+        );
         assert_eq!(
             requests(&fake, JOBS).last().unwrap()["params"],
             json!([[["id", "=", id]]])
@@ -650,10 +651,10 @@ async fn pruning_releases_the_entry_after_the_last_handle_drops() {
     deliver(&client, &fake, vec![]).await;
 
     // With all handles dropped, pruning removes the entry and the next start must look it up.
-    assert!(matches!(
-        client.job(SCRUB, ("tank", "START")).start().await,
+    assert_matches!(
+        client.job(SCRUB, ("tank", "START")).start().await.map(drop),
         Err(Error::JobCannotBeFollowed)
-    ));
+    );
     assert_eq!(requests(&fake, JOBS).len(), 2);
 }
 
@@ -685,10 +686,10 @@ async fn custom_job_decoder_runs_without_deserialize_owned() {
     let mut wrong_result = scrub(SCRUB_25).pop().unwrap();
     wrong_result["params"]["fields"]["result"] = json!(42);
     accept(&fake, vec![wrong_result]).unwrap();
-    assert!(matches!(
+    assert_matches!(
         make_call().run().await,
         Err(Error::UnexpectedResponse { method: Some(method), field: None }) if method == SCRUB
-    ));
+    );
 
     let mut no_result = scrub(SCRUB_25).pop().unwrap();
     no_result["params"]["fields"]
@@ -696,11 +697,11 @@ async fn custom_job_decoder_runs_without_deserialize_owned() {
         .unwrap()
         .remove("result");
     accept(&fake, vec![no_result]).unwrap();
-    assert!(matches!(
+    assert_matches!(
         make_call().run().await,
         Err(Error::UnexpectedResponse { method: Some(method), field: Some(field) })
             if method == JOBS && field == "result"
-    ));
+    );
 }
 
 fn translate_start_error(error: Error) -> Error {
@@ -734,13 +735,12 @@ async fn job_start_translates_synchronous_start_rpc_errors() {
         )
         .start()
         .await;
-        assert!(matches!(
-            translated,
+        assert_matches!(translated.map(drop),
             Err(Error::NotFound {
                 resource: crate::Resource::Dataset,
                 id: crate::ResourceId::Name(ref name),
             }) if name == "tank"
-        ));
+        );
         let translated_start_only = crate::JobCall(
             client
                 .call(SCRUB, ("tank", "START"))
@@ -748,13 +748,13 @@ async fn job_start_translates_synchronous_start_rpc_errors() {
         )
         .start_only()
         .await;
-        assert!(matches!(
+        assert_matches!(
             translated_start_only,
             Err(Error::NotFound {
                 resource: crate::Resource::Dataset,
                 id: crate::ResourceId::Name(ref name),
             }) if name == "tank"
-        ));
+        );
     }
 }
 
@@ -771,7 +771,7 @@ async fn job_start_does_not_translate_subscribe_lookup_or_event_errors() {
         )
         .start()
         .await;
-        assert!(matches!(result, Err(Error::Api(ref api)) if api.method() == SUBSCRIBE));
+        assert_matches!(result.map(drop), Err(Error::Api(ref api)) if api.method() == SUBSCRIBE);
     }
 
     // Fallback core.get_jobs lookup errors are not translated by the start hook.
@@ -786,12 +786,11 @@ async fn job_start_does_not_translate_subscribe_lookup_or_event_errors() {
         )
         .start()
         .await;
-        assert!(matches!(
-            result,
+        assert_matches!(result.map(drop),
             Err(Error::JobFollowFailed { job, ref source })
                 if job == JobId::from(854)
                     && matches!(source.as_ref(), Error::Api(api) if api.method() == JOBS)
-        ));
+        );
     }
 
     // Asynchronous terminal job-event errors are not translated by the start hook.
@@ -811,9 +810,9 @@ async fn job_start_does_not_translate_subscribe_lookup_or_event_errors() {
             .unwrap();
             let err = handle.wait().await.unwrap_err();
             if validation {
-                assert!(matches!(err, Error::InvalidArguments(_)));
+                assert_matches!(err, Error::InvalidArguments(_));
             } else {
-                assert!(matches!(err, Error::JobFailed(_)));
+                assert_matches!(err, Error::JobFailed(_));
             }
         }
     }

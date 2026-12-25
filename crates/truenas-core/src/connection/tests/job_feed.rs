@@ -1,5 +1,6 @@
 use super::*;
 use crate::{Client, JobHandle, call::decode_result, jobs::Tracking};
+use std::assert_matches;
 
 const SUB_ID: &str = "7fff6516-cf2e-4010-a97a-8425b38365b7";
 
@@ -23,7 +24,7 @@ fn stage(driver: &mut Driver) -> Value {
 }
 
 fn dispatch_frame(driver: &mut Driver, frame: &Value) {
-    assert!(matches!(
+    assert_matches!(
         dispatch(
             &frame.to_string(),
             driver,
@@ -31,7 +32,7 @@ fn dispatch_frame(driver: &mut Driver, frame: &Value) {
             &watch::channel(Status::Open).0
         ),
         ReplyAction::Continue
-    ));
+    );
 }
 
 fn join_feed(driver: &mut Driver) -> oneshot::Receiver<Result<()>> {
@@ -73,9 +74,8 @@ fn acknowledged_request_enqueued_after_feed_end_sends_no_frame() {
     let id = scrub()[0]["params"]["id"].as_u64().unwrap();
     let mut rx = enqueue_lookup(&mut driver, id);
     assert!(driver.next_frame().is_none());
-    assert!(
-        matches!(rx.try_recv(), Ok(Err(Error::SubscriptionEnded {name})) if name == COLLECTION)
-    );
+    let lookup = rx.try_recv().unwrap().map(drop);
+    assert_matches!(lookup, Err(Error::SubscriptionEnded { name }) if name == COLLECTION);
 }
 
 #[tokio::test]

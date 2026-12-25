@@ -84,6 +84,7 @@ impl std::str::FromStr for ApiVersion {
 mod tests {
     use super::ApiVersion;
     use crate::Error;
+    use std::assert_matches;
 
     #[test]
     fn exact_version_requires_three_numeric_parts() {
@@ -98,13 +99,11 @@ mod tests {
             "pinned",
             "",
         ] {
-            assert!(
-                matches!(
-                    ApiVersion::exact(version),
-                    Err(Error::InvalidConnection(
-                        "expected an exact API version such as v25.10.5"
-                    ))
-                ),
+            assert_matches!(
+                ApiVersion::exact(version),
+                Err(Error::InvalidConnection(
+                    "expected an exact API version such as v25.10.5"
+                )),
                 "{version}"
             );
         }
@@ -144,13 +143,11 @@ mod tests {
         assert_ne!(parsed_pinned, ApiVersion::pinned());
 
         for invalid in ["pinned", "latest", "v27", "../api/current", ""] {
-            assert!(
-                matches!(
-                    invalid.parse::<ApiVersion>(),
-                    Err(Error::InvalidConnection(
-                        "expected an exact API version such as v25.10.5"
-                    ))
-                ),
+            assert_matches!(
+                invalid.parse::<ApiVersion>(),
+                Err(Error::InvalidConnection(
+                    "expected an exact API version such as v25.10.5"
+                )),
                 "{invalid}"
             );
         }

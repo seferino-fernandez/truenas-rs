@@ -1,5 +1,6 @@
 use super::*;
 use crate::{NewNfsShare, NfsShare, NfsShareId, UpdateNfsShare};
+use std::assert_matches;
 
 #[test]
 fn nfs_share_select_matches_decoder_on_both_releases() {
@@ -83,10 +84,9 @@ async fn missing_nfs_share_prevents_update_and_delete_previews() {
             .raw(),
         shares.delete(NfsShareId::from(17)).raw(),
     ] {
-        assert!(matches!(
-            call.preview().await,
+        assert_matches!(call.preview().await.map(drop),
             Err(crate::Error::NotFound { resource: crate::Resource::NfsShare, id: crate::ResourceId::Number(missing) }) if missing == 17
-        ));
+        );
     }
     let log = request_log(&fake);
     assert_eq!(log.len(), 3);
@@ -160,11 +160,11 @@ async fn nfs_changes_require_identity_and_send_only_requested_fields() {
             ),
         ] {
             fake.answer(method, partial.clone());
-            assert!(matches!(
+            assert_matches!(
                 call.send().await,
                 Err(crate::Error::UnexpectedResponse { method: Some(named), field: Some(absent) })
                     if named == method && absent == field
-            ));
+            );
         }
     }
     assert_eq!(

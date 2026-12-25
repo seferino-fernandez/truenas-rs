@@ -8,6 +8,7 @@ mod typed;
 
 use super::*;
 use crate::{LoginFailure, MethodClass};
+use std::assert_matches;
 use tokio::io::{AsyncBufReadExt as _, AsyncWriteExt as _, BufReader};
 use truenas_fake::{Fake, Leaf, Received};
 
@@ -62,36 +63,36 @@ fn builder(base_url: &str) -> ClientBuilder {
 fn builder_rejects_empty_or_whitespace_api_key() {
     for key in [" ", "\t", ""] {
         let result = Client::builder("https://nas.example", "rs-admin", key).connect_lazy();
-        assert!(matches!(result, Err(Error::MissingApiKey)), "{key:?}");
+        assert_matches!(result, Err(Error::MissingApiKey), "{key:?}");
     }
 }
 
 #[test]
 fn connect_lazy_validates_url_username_key_then_trust() {
-    assert!(matches!(
+    assert_matches!(
         Client::builder("http://nas", "", "")
             .trust(Trust::CaPem(Vec::new()))
             .connect_lazy(),
         Err(Error::InvalidConnection(PLAIN_HTTP_ERROR))
-    ));
-    assert!(matches!(
+    );
+    assert_matches!(
         Client::builder("https://nas", "", "")
             .trust(Trust::CaPem(Vec::new()))
             .connect_lazy(),
         Err(Error::InvalidConnection("username is required"))
-    ));
-    assert!(matches!(
+    );
+    assert_matches!(
         Client::builder("https://nas", "rs-admin", "  ")
             .trust(Trust::CaPem(Vec::new()))
             .connect_lazy(),
         Err(Error::MissingApiKey)
-    ));
-    assert!(matches!(
+    );
+    assert_matches!(
         Client::builder("https://nas", "rs-admin", "test-key")
             .trust(Trust::CaPem(Vec::new()))
             .connect_lazy(),
         Err(Error::InvalidConnection(_))
-    ));
+    );
 }
 
 struct FnTransport<F>(F);
@@ -152,10 +153,10 @@ async fn first_call(client: &Client, fake: &Fake) {
         fake.received().last(),
         Some(&Received::Close(Some((1000, String::new()))))
     );
-    assert!(matches!(
+    assert_matches!(
         client.call("core.ping", ()).send().await,
         Err(Error::ClientClosed)
-    ));
+    );
 }
 
 fn assert_admin_session(session: &Session) {
@@ -296,10 +297,7 @@ async fn certificate_for_another_host(key: &str) -> Error {
 #[tokio::test]
 async fn rejected_certificate_masks_the_api_key_in_host_names_and_reason() {
     let masked = certificate_for_another_host("127.0.0.1").await;
-    assert!(
-        matches!(&masked, Error::UntrustedCertificate { host, .. } if host == "********"),
-        "{masked}"
-    );
+    assert_matches!(&masked, Error::UntrustedCertificate { host, .. } if host == "********", "{masked}");
 
     let key = "other.invalid";
     let error = certificate_for_another_host(key).await;
@@ -364,11 +362,9 @@ async fn invalid_addresses_never_dial() {
         ("https://nas#frag", INVALID_ADDRESS_ERROR),
         ("https://", INVALID_ADDRESS_ERROR),
     ] {
-        assert!(
-            matches!(
-                memory(builder(url), &fake).await,
-                Err(Error::InvalidConnection(message)) if message == expected
-            ),
+        assert_matches!(
+            memory(builder(url), &fake).await,
+            Err(Error::InvalidConnection(message)) if message == expected,
             "{url}"
         );
     }
@@ -378,11 +374,9 @@ async fn invalid_addresses_never_dial() {
 #[test]
 fn builder_preserves_plain_http_revocation_error() {
     for address in ["http://nas", "ws://nas"] {
-        assert!(
-            matches!(
-                builder(address).connect_lazy(),
-                Err(Error::InvalidConnection(PLAIN_HTTP_ERROR))
-            ),
+        assert_matches!(
+            builder(address).connect_lazy(),
+            Err(Error::InvalidConnection(PLAIN_HTTP_ERROR)),
             "{address}"
         );
     }
@@ -400,10 +394,10 @@ fn base_url_builder_accepts_pre_validated_address() {
 #[test]
 fn endpoint_rejects_userinfo() {
     for address in ["https://u:p@h", "https://u@h", "wss://u:p@h"] {
-        assert!(matches!(
+        assert_matches!(
             builder(address).connect_lazy(),
             Err(Error::InvalidConnection(INVALID_ADDRESS_ERROR))
-        ));
+        );
     }
 }
 
@@ -415,13 +409,11 @@ async fn version_selects_upgrade_path_and_unsuccessful_login_returns_no_client()
     ] {
         let fake = Fake::default();
         fake.answer("auth.login_ex", rejected_login());
-        assert!(matches!(
+        assert_matches!(
             memory(builder("https://nas:8443/").api_version(version), &fake).await,
             Err(Error::LoginFailed(LoginFailure::Rejected))
-        ));
-        assert!(
-            matches!(&fake.received()[0], Received::Upgrade { path: actual, .. } if actual == path)
         );
+        assert_matches!(&fake.received()[0], Received::Upgrade { path: actual, .. } if actual == path);
     }
 }
 
@@ -502,16 +494,16 @@ async fn terminal_login_outcomes_explain_the_failure_and_block_later_calls() {
                 .unwrap_err(),
             handle.login(params).await.unwrap_err(),
         ] {
-            assert!(matches!(&error, Error::LoginFailed(actual) if actual == &failure));
+            assert_matches!(&error, Error::LoginFailed(actual) if actual == &failure);
             assert!(error.report().message.contains(explanation));
             assert!(!error.is_retryable());
             assert_eq!(error.retry_after(), None);
             assert!(!error.outcome_unknown());
         }
         peer.await.unwrap().unwrap();
-        assert!(matches!(&fake.received()[..], [
+        assert_matches!(&fake.received()[..], [
             Received::Upgrade { .. }, Received::Text(login), Received::Close(_)
-        ] if login["method"] == "auth.login_ex"));
+        ] if login["method"] == "auth.login_ex");
     }
 }
 
@@ -528,9 +520,7 @@ async fn unrecognised_login_response_is_quoted() {
     else {
         panic!("expected an unrecognised login response");
     };
-    assert!(
-        matches!(&error, Error::LoginFailed(LoginFailure::Other(value)) if value == "SCRAM_RESPONSE")
-    );
+    assert_matches!(&error, Error::LoginFailed(LoginFailure::Other(value)) if value == "SCRAM_RESPONSE");
     assert_eq!(error.report().message, "login failed (\"SCRAM_RESPONSE\")");
     assert!(!error.is_retryable());
     assert_eq!(error.retry_after(), None);
@@ -545,9 +535,7 @@ async fn rate_limited_login_returns_a_hint_without_waiting_or_retrying() {
     let Err(error) = memory(builder("https://nas"), &fake).await else {
         panic!("expected a rate-limited login");
     };
-    assert!(
-        matches!(error, Error::RateLimited { retry_after } if retry_after == Duration::from_secs(60))
-    );
+    assert_matches!(error, Error::RateLimited { retry_after } if retry_after == Duration::from_secs(60));
     assert!(error.is_retryable());
     assert_eq!(error.retry_after(), Some(Duration::from_secs(60)));
     assert!(!error.outcome_unknown());
@@ -556,10 +544,8 @@ async fn rate_limited_login_returns_a_hint_without_waiting_or_retrying() {
         "login rate limited; retry after 60s. TrueNAS allows 20 logins a minute from one address, shared with everything else at that address"
     );
     assert_eq!(start.elapsed(), Duration::ZERO);
-    assert!(
-        matches!(&fake.received()[..], [Received::Upgrade { .. }, Received::Text(login), ..]
-        if login["method"] == "auth.login_ex")
-    );
+    assert_matches!(&fake.received()[..], [Received::Upgrade { .. }, Received::Text(login), ..]
+        if login["method"] == "auth.login_ex");
     assert_eq!(
         fake.received()
             .iter()
@@ -580,7 +566,7 @@ async fn ended_session_loses_the_connection_without_replaying_pending_calls() {
     assert!(futures_util::poll!(&mut pending).is_pending());
 
     let error = client.call("auth.me", ()).send().await.unwrap_err();
-    assert!(matches!(error, Error::SessionEnded));
+    assert_matches!(error, Error::SessionEnded);
     assert!(
         error
             .report()
@@ -590,20 +576,13 @@ async fn ended_session_loses_the_connection_without_replaying_pending_calls() {
     assert!(!error.is_retryable());
     assert_eq!(error.retry_after(), None);
     assert!(error.outcome_unknown());
-    assert!(matches!(
-        pending.await,
-        Err(Error::ConnectionLost { job: None })
-    ));
-    assert!(
-        matches!(&fake.received()[2..], [Received::Text(query), Received::Text(me)]
-        if query["method"] == "user.query" && me["method"] == "auth.me")
-    );
+    assert_matches!(pending.await, Err(Error::ConnectionLost { job: None }));
+    assert_matches!(&fake.received()[2..], [Received::Text(query), Received::Text(me)]
+        if query["method"] == "user.query" && me["method"] == "auth.me");
     fake.answer("core.ping", json!("pong"));
     assert_eq!(client.call("core.ping", ()).send().await.unwrap(), "pong");
-    assert!(
-        matches!(&fake.received()[4..], [Received::Upgrade { .. }, Received::Text(login), Received::Text(ping)]
-        if login["method"] == "auth.login_ex" && login["id"] == 4 && ping["id"] == 5 && ping["method"] == "core.ping")
-    );
+    assert_matches!(&fake.received()[4..], [Received::Upgrade { .. }, Received::Text(login), Received::Text(ping)]
+        if login["method"] == "auth.login_ex" && login["id"] == 4 && ping["id"] == 5 && ping["method"] == "core.ping");
 }
 
 #[tokio::test(start_paused = true)]
@@ -634,25 +613,25 @@ async fn calls_own_their_arguments_and_use_server_privileges_only_for_inspection
             .unwrap(),
         json!("pong")
     );
-    assert!(matches!(
+    assert_matches!(
         client.call("core.ping", ()).decode::<bool>().send().await,
         Err(Error::UnexpectedResponse { method: Some(method), field: None }) if method == "core.ping"
-    ));
+    );
 
     let before = fake.received().len();
-    assert!(matches!(
+    assert_matches!(
         client.call("core.ping", json!({})).send().await,
         Err(Error::InvalidParams)
-    ));
+    );
     drop(client.call("discarded", ()));
     assert_eq!(fake.received().len(), before);
     let args = (json!([]), None::<u32>);
     let call = client.call("user.query", args);
     assert_eq!(call.params().unwrap(), &json!([[]]));
-    assert!(matches!(
+    assert_matches!(
         call.send().await,
         Err(Error::MethodUnavailable { code: -32601, method }) if method == "user.query"
-    ));
+    );
     assert_eq!(
         fake.received().last(),
         Some(&Received::Text(
@@ -700,16 +679,14 @@ async fn raw_previews_match_wire_without_preflight_or_class_refusal() {
         );
         assert_eq!(fake.received(), before);
 
-        assert!(matches!(
+        assert_matches!(
             call.send().await,
             Err(Error::MethodUnavailable { code: -32601, method: unavailable })
                 if unavailable == method
-        ));
-        let log = fake.received();
-        assert!(
-            matches!(log.strip_prefix(before.as_slice()), Some([Received::Text(sent)])
-            if sent["method"] == preview.method && sent["params"] == preview.params)
         );
+        let log = fake.received();
+        assert_matches!(log.strip_prefix(before.as_slice()), Some([Received::Text(sent)])
+            if sent["method"] == preview.method && sent["params"] == preview.params);
     }
     client.close().await;
 }
@@ -721,7 +698,7 @@ async fn invalid_raw_arguments_cannot_be_previewed() {
     let before = fake.received();
     let call = client.call("core.ping", json!({}));
     assert_eq!(call.class(), MethodClass::Read);
-    assert!(matches!(call.preview().await, Err(Error::InvalidParams)));
+    assert_matches!(call.preview().await.map(drop), Err(Error::InvalidParams));
     assert_eq!(fake.received(), before);
     client.close().await;
 }
@@ -777,8 +754,8 @@ async fn classifies_method_unavailable_and_not_authorized() {
         ("zfs.resource.snapshot.query", -32001),
     ] {
         let error = client.call(name, ()).send().await.unwrap_err();
-        assert!(matches!(&error, Error::MethodUnavailable { method, code }
-            if method == name && *code == original_code));
+        assert_matches!(&error, Error::MethodUnavailable { method, code }
+            if method == name && *code == original_code);
         assert!(error.report().message.contains(name));
     }
     let error = client
@@ -786,7 +763,7 @@ async fn classifies_method_unavailable_and_not_authorized() {
         .send()
         .await
         .unwrap_err();
-    assert!(matches!(&error, Error::NotAuthorized { method } if method == "pool.dataset.create"));
+    assert_matches!(&error, Error::NotAuthorized { method } if method == "pool.dataset.create");
     assert_eq!(
         error.report().message,
         "pool.dataset.create: not authorised"
@@ -829,8 +806,8 @@ async fn api_error_preserves_the_server_reason_without_copying_arguments() {
     );
     assert!(!format!("{error:?}").contains(marker));
     assert!(!format!("{error:?}").contains("CallError"));
-    assert!(matches!(fake.received().last(), Some(Received::Text(sent))
-        if sent["params"] == json!([{"dataset":"tank/rs18-ds","name":marker}])));
+    assert_matches!(fake.received().last(), Some(Received::Text(sent))
+        if sent["params"] == json!([{"dataset":"tank/rs18-ds","name":marker}]));
     client.close().await;
 }
 
@@ -901,11 +878,9 @@ async fn login_has_its_own_twenty_second_allowance() {
         &fake,
     )
     .await;
-    assert!(matches!(client, Err(Error::LoginTimeout)));
+    assert_matches!(client, Err(Error::LoginTimeout));
     assert_eq!(start.elapsed(), Duration::from_secs(20));
-    assert!(
-        matches!(&fake.received()[1], Received::Text(login) if login["method"] == "auth.login_ex")
-    );
+    assert_matches!(&fake.received()[1], Received::Text(login) if login["method"] == "auth.login_ex");
 }
 
 #[tokio::test(start_paused = true)]
@@ -920,18 +895,16 @@ async fn pending_call_does_not_block_other_handles_or_close() {
     assert!(futures_util::poll!(&mut pending).is_pending());
     assert_eq!(client.call("core.ping", ()).send().await.unwrap(), "pong");
     let log = fake.received();
-    assert!(
-        matches!(&log[2..], [Received::Text(query), Received::Text(ping)]
-        if query["id"] == 2 && query["method"] == "user.query" && ping["id"] == 3 && ping["method"] == "core.ping")
-    );
+    assert_matches!(&log[2..], [Received::Text(query), Received::Text(ping)]
+        if query["id"] == 2 && query["method"] == "user.query" && ping["id"] == 3 && ping["method"] == "core.ping");
     client.close().await;
     let error = pending.await.unwrap_err();
-    assert!(matches!(
+    assert_matches!(
         error,
         Error::CallInterrupted {
             reason: crate::Interruption::ClientClosed
         }
-    ));
+    );
     assert!(error.outcome_unknown());
 }
 
@@ -956,15 +929,15 @@ async fn close_tells_sent_calls_from_calls_still_waiting_for_a_slot() {
 
     client.close().await;
     let waiting = calls.pop().unwrap().await.unwrap_err();
-    assert!(matches!(waiting, Error::ClientClosed));
+    assert_matches!(waiting, Error::ClientClosed);
     assert!(!waiting.outcome_unknown());
     for call in calls {
-        assert!(matches!(
+        assert_matches!(
             call.await,
             Err(Error::CallInterrupted {
                 reason: crate::Interruption::ClientClosed
             })
-        ));
+        );
     }
 }
 
@@ -1030,10 +1003,8 @@ async fn configuration_trusts_ecdsa_fingerprint_despite_name_chain_or_expiry() {
             .connect()
             .await
             .unwrap();
-        assert!(
-            matches!(&fake.received()[..], [Received::Upgrade { path, .. }, Received::Text(login)]
-            if path == "/api/current" && login["params"][0]["username"] == "rs-admin" && login["params"][0]["api_key"] == "test-key")
-        );
+        assert_matches!(&fake.received()[..], [Received::Upgrade { path, .. }, Received::Text(login)]
+            if path == "/api/current" && login["params"][0]["username"] == "rs-admin" && login["params"][0]["api_key"] == "test-key");
         client.close().await;
         server.task.await.unwrap().unwrap();
     }
@@ -1053,13 +1024,11 @@ async fn trusted_fingerprint_rejects_wrong_handshake_signature_before_login() {
     else {
         panic!("expected the TLS handshake to fail with a bad signature")
     };
-    assert!(
-        matches!(
-            cause.get_ref().and_then(|err| err.downcast_ref()),
-            Some(rustls::Error::InvalidCertificate(
-                rustls::CertificateError::BadSignature
-            ))
-        ),
+    assert_matches!(
+        cause.get_ref().and_then(|err| err.downcast_ref()),
+        Some(rustls::Error::InvalidCertificate(
+            rustls::CertificateError::BadSignature
+        )),
         "{cause}"
     );
     assert!(server.task.await.unwrap().is_err());
@@ -1082,10 +1051,8 @@ async fn trusted_fingerprint_rejects_another_leaf_before_upgrade() {
     else {
         panic!("accepted another leaf")
     };
-    assert!(
-        matches!(error, Error::UntrustedCertificate { reason, sha256, .. }
-        if reason.contains("does not match") && sha256.to_string() == leaf_hash(&aws_lc_rs::digest::SHA256, &server.leaf_der, ""))
-    );
+    assert_matches!(error, Error::UntrustedCertificate { reason, sha256, .. }
+        if reason.contains("does not match") && sha256.to_string() == leaf_hash(&aws_lc_rs::digest::SHA256, &server.leaf_der, ""));
     assert!(server.task.await.unwrap().is_err());
     assert_eq!(fake.received(), []);
 }
@@ -1098,10 +1065,10 @@ fn fingerprint_requires_exactly_64_hex_digits() {
         "x1".repeat(32),
         "a ".repeat(32),
     ] {
-        assert!(matches!(
+        assert_matches!(
             invalid.parse::<crate::Fingerprint>(),
             Err(Error::InvalidConnection(_))
-        ));
+        );
     }
 }
 
@@ -1113,12 +1080,10 @@ async fn redirect_reports_status_and_target_before_login() {
         panic!("expected redirect")
     };
     let location = "https://127.0.0.1:443/api/v25.10.5";
-    assert!(
-        matches!(&error, Error::Redirected { status: 307, target: Some(target) } if target == location)
-    );
+    assert_matches!(&error, Error::Redirected { status: 307, target: Some(target) } if target == location);
     assert!(error.report().message.contains(location));
     assert!(error.report().message.contains("307"));
-    assert!(matches!(&fake.received()[..], [Received::Upgrade { .. }]));
+    assert_matches!(&fake.received()[..], [Received::Upgrade { .. }]);
 }
 
 /// Test fault: the upgrade gets a 302 with a missing, non-text or credential-bearing Location.
@@ -1150,11 +1115,8 @@ async fn redirect_location_variants_are_not_retryable() {
     ];
     for (header, expected_target) in cases {
         let error = upgrade_redirect(builder("https://nas"), header).await;
-        assert!(
-            matches!(&error, Error::Redirected { status: 302, target }
-            if target.as_deref() == expected_target),
-            "{error}"
-        );
+        assert_matches!(&error, Error::Redirected { status: 302, target }
+            if target.as_deref() == expected_target, "{error}");
         assert!(!error.is_retryable());
         assert_eq!(error.retry_after(), None);
         let target = expected_target.map_or_else(String::new, |target| format!(" to {target}"));
@@ -1309,12 +1271,10 @@ async fn missing_pinned_version_checks_once_over_the_same_tls_trust() {
     else {
         panic!("expected an unserved API version");
     };
-    assert!(
-        matches!(&error, Error::ApiVersionNotServed { requested, served }
-        if requested == ApiVersion::PINNED && served.as_ref().is_some_and(|served| served == &[
-        "v25.04.0", "v25.04.1", "v25.04.2", "v25.10.0", "v25.10.1", "v25.10.2"
-        ]))
-    );
+    assert_matches!(&error, Error::ApiVersionNotServed { requested, served }
+    if requested == ApiVersion::PINNED && served.as_ref().is_some_and(|served| served == &[
+    "v25.04.0", "v25.04.1", "v25.04.2", "v25.10.0", "v25.10.1", "v25.10.2"
+    ]));
     assert_eq!(
         error.report().message,
         "This TrueNAS serves API versions up to v25.10.2. truenas-rs asks for v25.10.5, which needs TrueNAS 25.10.6 or later."
@@ -1423,18 +1383,16 @@ async fn versions_probe_failures_preserve_the_requested_version() {
         else {
             panic!("expected an unserved API version");
         };
-        assert!(
-            matches!(&error, Error::ApiVersionNotServed { requested, served: None }
-            if requested == "current")
-        );
+        assert_matches!(&error, Error::ApiVersionNotServed { requested, served: None }
+            if requested == "current");
         assert_eq!(
             error.report().message,
             "truenas-rs asks for current. The address may not be a TrueNAS API at all."
         );
-        assert!(matches!(
+        assert_matches!(
             fake.received().as_slice(),
             [Received::Upgrade { .. }, Received::Get { .. }]
-        ));
+        );
     }
 }
 
@@ -1468,10 +1426,10 @@ async fn versions_probe_decodes_chunks_for_an_exact_override() {
         error.report().message,
         "This TrueNAS serves API versions up to v25.10.2. truenas-rs asks for v27.0.0."
     );
-    assert!(matches!(
+    assert_matches!(
         fake.received().as_slice(),
         [Received::Upgrade { path, .. }, Received::Get { .. }] if path == "/api/v27.0.0"
-    ));
+    );
 }
 
 /// Test fault: the versions GET redirects, including with missing or non-text Location.
@@ -1492,14 +1450,14 @@ async fn versions_probe_reports_redirects_without_following_them() {
         let Err(error) = memory(builder("https://nas"), &fake).await else {
             panic!("expected a redirect");
         };
-        assert!(matches!(&error, Error::Redirected { status: actual, target: actual_target }
-            if *actual == status && actual_target.as_deref() == target), "{error}");
+        assert_matches!(&error, Error::Redirected { status: actual, target: actual_target }
+            if *actual == status && actual_target.as_deref() == target, "{error}");
         assert!(error.report().message.contains(&status.to_string()));
         if let Some(target) = target {
             assert!(error.report().message.contains(target));
         }
         assert!(!error.is_retryable());
-        assert!(matches!(fake.received().as_slice(), [Received::Upgrade { .. }, Received::Get { .. }]));
+        assert_matches!(fake.received().as_slice(), [Received::Upgrade { .. }, Received::Get { .. }]);
     }
 }
 
@@ -1537,10 +1495,7 @@ async fn stalled_versions_probe_uses_the_connect_timeout() {
     else {
         panic!("expected the diagnostic to time out");
     };
-    assert!(matches!(
-        error,
-        Error::ApiVersionNotServed { served: None, .. }
-    ));
+    assert_matches!(error, Error::ApiVersionNotServed { served: None, .. });
     assert_eq!(start.elapsed(), duration);
     assert!(streams.lock().unwrap().next().is_none());
 }
@@ -1563,9 +1518,7 @@ async fn config_connect_timeout_spans_dial_and_upgrade() {
     else {
         panic!("expected upgrade timeout")
     };
-    assert!(
-        matches!(error, Error::CannotConnect { ref cause, .. } if cause.kind() == io::ErrorKind::TimedOut)
-    );
+    assert_matches!(error, Error::CannotConnect { ref cause, .. } if cause.kind() == io::ErrorKind::TimedOut);
     assert_eq!(start.elapsed(), Duration::from_secs(4));
 }
 
@@ -1575,10 +1528,10 @@ async fn config_call_timeout_applies_to_unanswered_calls() {
     fake.stall("user.query");
     let client = memory(configured("https://nas"), &fake).await.unwrap();
     let start = Instant::now();
-    assert!(matches!(
+    assert_matches!(
         client.call("user.query", ()).send().await,
         Err(Error::CallTimedOut)
-    ));
+    );
     assert_eq!(start.elapsed(), Duration::from_secs(2));
     client.close().await;
 }
@@ -1609,7 +1562,7 @@ async fn request_limit_counts_serialized_bytes_and_sends_nothing_on_rejection() 
         .send()
         .await
         .unwrap_err();
-    assert!(matches!(oversized, Error::RequestTooLarge));
+    assert_matches!(oversized, Error::RequestTooLarge);
     assert!(!oversized.outcome_unknown());
     assert_eq!(fake.received(), baseline);
 
@@ -1621,10 +1574,8 @@ async fn request_limit_counts_serialized_bytes_and_sends_nothing_on_rejection() 
         .send()
         .await
         .unwrap_err();
-    assert!(matches!(expected, Error::InvalidArguments(_)));
-    assert!(
-        matches!(&fake.received()[baseline.len()..], [Received::Text(request)] if request.to_string().len() == 64 * 1024)
-    );
+    assert_matches!(expected, Error::InvalidArguments(_));
+    assert_matches!(&fake.received()[baseline.len()..], [Received::Text(request)] if request.to_string().len() == 64 * 1024);
     client.close().await;
 }
 
@@ -1643,23 +1594,21 @@ async fn timeout_override_shares_the_connection_and_preserves_the_original_allow
     let original = client.call("user.query", ()).send();
     tokio::pin!(original);
     assert!(futures_util::poll!(&mut original).is_pending());
-    assert!(matches!(
+    assert_matches!(
         short.call("user.query", ()).send().await,
         Err(Error::CallTimedOut)
-    ));
-    assert_eq!(started.elapsed(), Duration::from_secs(2));
-    assert!(matches!(original.await, Err(Error::CallTimedOut)));
-    assert_eq!(started.elapsed(), Duration::from_secs(7));
-    assert!(
-        matches!(&fake.received()[..], [Received::Upgrade { .. }, Received::Text(login),
-            Received::Text(long_call), Received::Text(short_call)]
-            if login["method"] == "auth.login_ex" && long_call["id"] == 2 && short_call["id"] == 3)
     );
+    assert_eq!(started.elapsed(), Duration::from_secs(2));
+    assert_matches!(original.await, Err(Error::CallTimedOut));
+    assert_eq!(started.elapsed(), Duration::from_secs(7));
+    assert_matches!(&fake.received()[..], [Received::Upgrade { .. }, Received::Text(login),
+            Received::Text(long_call), Received::Text(short_call)]
+            if login["method"] == "auth.login_ex" && long_call["id"] == 2 && short_call["id"] == 3);
     short.close().await;
-    assert!(matches!(
+    assert_matches!(
         client.call("user.query", ()).send().await,
         Err(Error::ClientClosed)
-    ));
+    );
 }
 
 #[tokio::test(start_paused = true)]
@@ -1673,7 +1622,7 @@ async fn a_null_id_error_leaves_pending_calls_and_the_connection_intact() {
     tokio::pin!(pending);
     assert!(futures_util::poll!(&mut pending).is_pending());
     assert_eq!(client.call("core.ping", ()).send().await.unwrap(), "pong");
-    assert!(matches!(pending.await, Err(Error::CallTimedOut)));
+    assert_matches!(pending.await, Err(Error::CallTimedOut));
     client.close().await;
 }
 
@@ -1689,9 +1638,7 @@ async fn silent_peer_gets_a_ping_at_thirty_seconds_and_loses_pending_calls_at_fo
     assert!(futures_util::poll!(&mut pending).is_pending());
 
     tokio::time::sleep(Duration::from_secs(29)).await;
-    assert!(
-        matches!(&fake.received()[2..], [Received::Text(call)] if call["method"] == "user.query")
-    );
+    assert_matches!(&fake.received()[2..], [Received::Text(call)] if call["method"] == "user.query");
     tokio::time::sleep(Duration::from_secs(1)).await;
     tokio::task::yield_now().await;
     assert_eq!(started.elapsed(), Duration::from_secs(30));
@@ -1702,7 +1649,7 @@ async fn silent_peer_gets_a_ping_at_thirty_seconds_and_loses_pending_calls_at_fo
     assert!(futures_util::poll!(&mut pending).is_pending());
     let error = pending.await.unwrap_err();
     assert_eq!(started.elapsed(), Duration::from_secs(40));
-    assert!(matches!(error, Error::ConnectionLost { job: None }));
+    assert_matches!(error, Error::ConnectionLost { job: None });
     assert!(error.outcome_unknown());
     assert!(
         error
@@ -1804,10 +1751,10 @@ async fn system_store_is_replaced_by_configured_ca() {
     let explicit = dir.join("explicit.pem");
     std::fs::write(&explicit, trusted.ca_pem).unwrap();
     let config = configured(&server.base_url).trust(Trust::ca_file(explicit).unwrap());
-    assert!(matches!(
+    assert_matches!(
         config.connect().await,
         Err(Error::UntrustedCertificate { .. })
-    ));
+    );
     assert!(server.task.await.unwrap().is_err());
     assert_eq!(fake.received(), []);
 }
@@ -1818,9 +1765,7 @@ async fn unreachable_address_reports_cause_and_retry_hint() {
     let Err(error) = builder(&base).connect().await else {
         panic!("expected connection refusal")
     };
-    assert!(
-        matches!(&error, Error::CannotConnect { cause, .. } if cause.kind() == io::ErrorKind::ConnectionRefused)
-    );
+    assert_matches!(&error, Error::CannotConnect { cause, .. } if cause.kind() == io::ErrorKind::ConnectionRefused);
     assert_eq!(error.retry_after(), Some(Duration::from_secs(1)));
 }
 

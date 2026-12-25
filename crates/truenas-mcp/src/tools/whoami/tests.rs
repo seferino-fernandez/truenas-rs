@@ -1,3 +1,4 @@
+use std::assert_matches;
 use std::collections::BTreeSet;
 
 use rmcp::ServerHandler;
@@ -68,10 +69,10 @@ async fn whoami_reports_login_and_settings_without_another_request() {
             assert_eq!(ok_payload(&result), expected);
         }
     }
-    assert!(matches!(fake.received().as_slice(),
+    assert_matches!(fake.received().as_slice(),
         [Received::Upgrade { path, .. }, Received::Text(login)]
             if path == "/api/current" && login["method"] == "auth.login_ex"
-    ));
+    );
 }
 
 #[tokio::test]
