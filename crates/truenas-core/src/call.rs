@@ -352,6 +352,7 @@ impl<T: DeserializeOwned> Call<T> {
 #[cfg(test)]
 mod tests {
     use serde_json::json;
+    use std::assert_matches;
 
     use super::*;
 
@@ -369,10 +370,10 @@ mod tests {
 
         assert_eq!(decode_result::<Row>(reply(r#"{"id":1}"#)).unwrap().id, 1);
         let repeated = r#"{"id":1,"id":2}"#;
-        assert!(matches!(
+        assert_matches!(
             decode_result::<Row>(reply(repeated)),
             Err(Error::UnexpectedResponse { .. })
-        ));
+        );
         assert_eq!(
             decode_result::<Value>(reply(repeated)).unwrap(),
             json!({"id": 2})

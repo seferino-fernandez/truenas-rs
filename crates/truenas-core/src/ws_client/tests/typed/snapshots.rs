@@ -1,5 +1,6 @@
 use super::{Fake, builder, check_write, json, memory, recorded, request_params};
 use crate::{NewSnapshot, Snapshot, query::Filter};
+use std::assert_matches;
 
 #[test]
 fn snapshot_select_matches_decoder_on_both_releases() {
@@ -102,10 +103,10 @@ async fn snapshot_create_reads_back_a_boot_pool_snapshot() {
         ]
     );
     fake.answer(query, json!([]));
-    assert!(matches!(
+    assert_matches!(
         client.snapshots().get(id).await,
         Err(crate::Error::NotFound { resource: crate::Resource::Snapshot, id: crate::ResourceId::Name(missing) }) if missing == id
-    ));
+    );
 }
 
 #[test]
@@ -256,10 +257,9 @@ async fn absent_snapshot_fails_both_previews_without_sending() {
         snapshots.delete("tank/missing@a"),
         snapshots.rollback("tank/missing@a"),
     ] {
-        assert!(matches!(
-            call.preview().await,
+        assert_matches!(call.preview().await.map(drop),
             Err(crate::Error::NotFound { resource: crate::Resource::Snapshot, id: crate::ResourceId::Name(missing) }) if missing == "tank/missing@a"
-        ));
+        );
     }
     assert!(
         super::request_log(&fake)

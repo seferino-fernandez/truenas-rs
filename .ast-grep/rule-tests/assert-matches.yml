@@ -1,0 +1,9 @@
+id: assert-matches
+valid:
+  - "fn check() { assert_matches!(result, Err(Error::Closed)); }"
+  - "fn check() { assert!(!matches!(result, Err(Error::Closed))); }"
+  - "fn check() { assert!(matches!(result, Ok(_)) && ready); }"
+invalid:
+  - "fn check() { assert!(matches!(result, Err(Error::Closed))); }"
+  - "fn check() { assert!(matches!(result, Err(Error::Closed)), \"{result:?}\"); }"
+  - "fn check() { assert!(\n    matches!(result, Err(e) if e.is_closed()),\n); }"

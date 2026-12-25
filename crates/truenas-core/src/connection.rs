@@ -201,6 +201,7 @@ enum Command {
     Close,
 }
 
+#[cfg_attr(test, derive(Debug))]
 enum Status {
     Open,
     Closing,
@@ -737,6 +738,7 @@ async fn stage_frame(
     Ok(true)
 }
 
+#[cfg_attr(test, derive(Debug))]
 enum ReplyAction {
     Continue,
     Close,
@@ -932,6 +934,7 @@ async fn close_socket<S: AsyncRead + AsyncWrite + Unpin>(socket: &mut WebSocketS
 
 #[cfg(test)]
 mod tests {
+    use std::assert_matches;
     mod job_feed;
     use super::test_support::ConnectionEvents;
     use super::*;
@@ -959,9 +962,7 @@ mod tests {
         let start = Instant::now();
         connection.close().await;
         assert_eq!(start.elapsed(), Duration::from_secs(2));
-        assert!(
-            matches!(peer.next().await, Some(Ok(Message::Close(Some(frame)))) if frame.code == CloseCode::Normal)
-        );
+        assert_matches!(peer.next().await, Some(Ok(Message::Close(Some(frame)))) if frame.code == CloseCode::Normal);
     }
 
     #[tokio::test(start_paused = true)]
@@ -970,18 +971,15 @@ mod tests {
         let request = connection.request("core.ping".into(), json!([]), deadline(60));
         tokio::pin!(request);
         assert!(futures_util::poll!(&mut request).is_pending());
-        assert!(matches!(peer.next().await, Some(Ok(Message::Text(_)))));
+        assert_matches!(peer.next().await, Some(Ok(Message::Text(_))));
         drop(peer);
-        assert!(matches!(
-            request.await,
-            Err(Error::ConnectionLost { job: None })
-        ));
-        assert!(matches!(
+        assert_matches!(request.await, Err(Error::ConnectionLost { job: None }));
+        assert_matches!(
             connection
                 .request("core.ping".into(), json!([]), deadline(60))
                 .await,
             Err(Error::ConnectionLost { job: None })
-        ));
+        );
     }
 
     #[test]
@@ -1006,10 +1004,10 @@ mod tests {
         events.record(|| {
             let event = r#"{"jsonrpc":"2.0","method":"collection_update","params":{
                 "msg":"removed","collection":"pool.snapshottask.query","id":3}}"#;
-            assert!(matches!(
+            assert_matches!(
                 dispatch(event, &mut driver, &api_key, &status),
                 ReplyAction::Continue
-            ));
+            );
             assert_eq!(events.warning_count(), 0);
 
             // Test fault: neither reply has a pending call.
@@ -1018,10 +1016,10 @@ mod tests {
                 r#"{"jsonrpc":"2.0","id":null,"error":{"code":-32700,"message":"Could not parse request"}}"#,
             ];
             for (index, reply) in stray_replies.into_iter().enumerate() {
-                assert!(matches!(
+                assert_matches!(
                     dispatch(reply, &mut driver, &api_key, &status),
                     ReplyAction::Continue
-                ));
+                );
                 assert_eq!(events.warning_count(), index + 1);
             }
         });
@@ -1109,7 +1107,7 @@ mod tests {
         assert!(futures_util::poll!(&mut queued_second).is_pending());
         let started = Instant::now();
         for error in [first.await.unwrap_err(), queued_timeout.await.unwrap_err()] {
-            assert!(matches!(error, Error::CallTimedOut));
+            assert_matches!(error, Error::CallTimedOut);
             assert!(error.outcome_unknown());
             assert!(error.report().message.contains("may still complete"));
         }
@@ -1139,7 +1137,7 @@ mod tests {
         assert!(futures_util::poll!(&mut call).is_pending());
         let request = request_from(&mut peer).await;
         let started = Instant::now();
-        assert!(matches!(peer.next().await, Some(Ok(Message::Ping(_)))));
+        assert_matches!(peer.next().await, Some(Ok(Message::Ping(_))));
         assert_eq!(started.elapsed(), IDLE_BEFORE_PING);
         // Write a text frame directly so the peer does not flush an automatic pong.
         // Test fault: a delayed call reply arrives in place of a pong.
@@ -1150,7 +1148,7 @@ mod tests {
         peer.get_mut().write_all(&frame).await.unwrap();
         assert_eq!(call.await.unwrap().get(), r#""pong""#);
         let received = Instant::now();
-        assert!(matches!(peer.next().await, Some(Ok(Message::Ping(_)))));
+        assert_matches!(peer.next().await, Some(Ok(Message::Ping(_))));
         assert_eq!(received.elapsed(), IDLE_BEFORE_PING);
     }
 
@@ -1197,20 +1195,14 @@ mod tests {
         let transient: Result<()> = Err(Error::LoginFailed(LoginFailure::Other(
             "SCRAM_RESPONSE".into(),
         )));
-        assert!(matches!(
-            after_reply(&transient, &status),
-            ReplyAction::Continue
-        ));
-        assert!(matches!(*receiver.borrow(), Status::Open));
+        assert_matches!(after_reply(&transient, &status), ReplyAction::Continue);
+        assert_matches!(*receiver.borrow(), Status::Open);
 
         let permanent: Result<()> = Err(Error::LoginFailed(LoginFailure::Rejected));
-        assert!(matches!(
-            after_reply(&permanent, &status),
-            ReplyAction::Close
-        ));
-        assert!(matches!(
+        assert_matches!(after_reply(&permanent, &status), ReplyAction::Close);
+        assert_matches!(
             *receiver.borrow(),
             Status::LoginFailed(LoginFailure::Rejected)
-        ));
+        );
     }
 }

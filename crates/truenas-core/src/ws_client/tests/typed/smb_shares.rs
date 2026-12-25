@@ -1,5 +1,6 @@
 use super::*;
 use crate::{NewSmbShare, SmbShare, SmbShareId, UpdateSmbShare};
+use std::assert_matches;
 
 #[test]
 fn smb_share_select_matches_decoder_on_both_releases() {
@@ -76,10 +77,9 @@ async fn missing_share_prevents_both_previews() {
             .raw(),
         client.smb_shares().delete(SmbShareId::from(42)).raw(),
     ] {
-        assert!(matches!(
-            call.preview().await,
+        assert_matches!(call.preview().await.map(drop),
             Err(crate::Error::NotFound { resource: crate::Resource::SmbShare, id: crate::ResourceId::Number(missing) }) if missing == 42
-        ));
+        );
     }
     let log = request_log(&fake);
     assert_eq!(log.len(), 3);
@@ -150,10 +150,10 @@ async fn smb_query_accepts_partial_rows_but_changes_require_identity() {
             shares.create(NewSmbShare::new("media", "/mnt/tank/media")),
             shares.update(UpdateSmbShare::new(SmbShareId::from(1)).enabled(true)),
         ] {
-            assert!(matches!(
+            assert_matches!(
                 call.send().await,
                 Err(crate::Error::UnexpectedResponse { field: Some(absent), .. }) if absent == field
-            ));
+            );
         }
     }
 }

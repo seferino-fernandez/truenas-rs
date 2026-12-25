@@ -2,6 +2,7 @@ use crate::env::MapEnv;
 use crate::files::ConfigPathSource;
 use crate::{Config, ConfigError, ConfigOverrides, Error, LogConfig};
 use clap::Parser as _;
+use std::assert_matches;
 use std::{
     path::{Path, PathBuf},
     time::Duration,
@@ -205,16 +206,14 @@ fn env_api_key_beats_file_value() {
 fn toml_value_and_file_conflict_errors() {
     let (_dir, path) = config_file("api_key = \"a\"\napi_key_file = \"/tmp/x\"");
     let error = load(&path, &ConfigOverrides::default(), &address_and_user()).unwrap_err();
-    assert!(matches!(
-        error,
-        Error::Config(ConfigError::ApiKeySourceConflict)
-    ));
+    assert_matches!(error, Error::Config(ConfigError::ApiKeySourceConflict));
 }
 
 fn assert_missing_key(path: &Path, env: &MapEnv) {
     let err = load(path, &ConfigOverrides::default(), env).unwrap_err();
-    assert!(
-        matches!(err, Error::Client(truenas_core::Error::MissingApiKey)),
+    assert_matches!(
+        err,
+        Error::Client(truenas_core::Error::MissingApiKey),
         "{err:?}"
     );
 }
@@ -223,10 +222,7 @@ fn assert_missing_key(path: &Path, env: &MapEnv) {
 fn missing_api_key_is_rejected() {
     let (_directory, path) = config_file("");
     let err = load(&path, &ConfigOverrides::default(), &address_and_user()).unwrap_err();
-    assert!(matches!(
-        err,
-        Error::Client(truenas_core::Error::MissingApiKey)
-    ));
+    assert_matches!(err, Error::Client(truenas_core::Error::MissingApiKey));
 }
 
 #[test]
@@ -326,8 +322,9 @@ fn empty_api_key_override_wins_and_is_rejected() {
             ..ConfigOverrides::default()
         };
         let err = load(&path, &overrides, &env).unwrap_err();
-        assert!(
-            matches!(err, Error::Client(truenas_core::Error::MissingApiKey)),
+        assert_matches!(
+            err,
+            Error::Client(truenas_core::Error::MissingApiKey),
             "{blank:?}: {err:?}"
         );
     }
@@ -351,8 +348,9 @@ fn whitespace_api_key_from_env_toml_or_file_is_rejected_naming_the_sources() {
         std::fs::write(&path, &toml).unwrap();
         let err = load(&path, &ConfigOverrides::default(), &env).unwrap_err();
         let message = err.to_string();
-        assert!(
-            matches!(err, Error::Client(truenas_core::Error::MissingApiKey)),
+        assert_matches!(
+            err,
+            Error::Client(truenas_core::Error::MissingApiKey),
             "{toml}: {err:?}"
         );
         for source in [
@@ -421,8 +419,9 @@ fn invalid_timeout_env_fails_naming_variable_and_value() {
         for raw in ["xyz", "-1", "1.5"] {
             let env = connection_env().with(var, raw);
             let err = load(&path, &ConfigOverrides::default(), &env).unwrap_err();
-            assert!(
-                matches!(err, Error::Config(ConfigError::InvalidEnvValue { .. })),
+            assert_matches!(
+                err,
+                Error::Config(ConfigError::InvalidEnvValue { .. }),
                 "{var}={raw}: {err:?}"
             );
             let message = err.to_string();
@@ -482,11 +481,10 @@ fn assert_invalid_connection_timeout(
     expected: &str,
 ) {
     let err = load(path, overrides, env).unwrap_err();
-    assert!(
-        matches!(
-            err,
-            Error::Config(ConfigError::Parse {ref message,line:2,column,..}) if message.contains(expected) && column > 0
-        ),
+    assert_matches!(
+        err,
+        Error::Config(ConfigError::Parse { ref message, line: 2, column, .. })
+            if message.contains(expected) && column > 0,
         "{expected}: {err}"
     );
 }
@@ -511,12 +509,10 @@ fn zero_timeout_env_names_the_variable() {
     ] {
         let env = connection_env().with(var, " 0 ");
         let err = load(&path, &ConfigOverrides::default(), &env).unwrap_err();
-        assert!(
-            matches!(
-                &err,
-                Error::Config(ConfigError::InvalidEnvValue { key, raw, .. })
-                    if key == var && raw == " 0 "
-            ),
+        assert_matches!(
+            &err,
+            Error::Config(ConfigError::InvalidEnvValue { key, raw, .. })
+                if key == var && raw == " 0 ",
             "{var}: {err}"
         );
     }
@@ -632,9 +628,7 @@ fn connection_settings_use_flag_environment_file_and_defaults() {
         assert_eq!(config.username, username);
         assert_eq!(config.api_version, api);
         assert_eq!(config.read_only, read_only);
-        assert!(
-            matches!(config.trust, Trust::CaPem(ref pem) if *pem == std::fs::read(ca).unwrap())
-        );
+        assert_matches!(config.trust, Trust::CaPem(ref pem) if *pem == std::fs::read(ca).unwrap());
         assert_eq!(config.connect_secs.as_secs(), connect);
         assert_eq!(config.call_secs.as_secs(), call);
     }
@@ -647,7 +641,7 @@ fn default_connection_settings_are_typed() {
     assert_eq!(config.username, "rs-admin");
     assert_eq!(config.api_version, ApiVersion::pinned());
     assert!(!config.read_only);
-    assert!(matches!(config.trust, Trust::SystemStore));
+    assert_matches!(config.trust, Trust::SystemStore);
     assert_eq!(config.connect_secs.as_secs(), 10);
     assert_eq!(config.call_secs.as_secs(), 60);
 }
@@ -681,19 +675,19 @@ fn typed_connection_settings_validate_the_winning_value() {
             .to_string()
             .contains(r#"invalid TRUENAS_MCP_CONFIRM_DESTRUCTIVE value "ALWAYS""#)
     );
-    assert!(matches!(
+    assert_matches!(
         env_confirm_error,
         Error::Config(ConfigError::InvalidEnvValue { key, .. }) if key == "TRUENAS_MCP_CONFIRM_DESTRUCTIVE"
-    ));
+    );
     let file_confirm_error = load(&path, &flags, &connection_env()).unwrap_err();
     assert_file_parse_error(file_confirm_error, "mcp.confirm_destructive:");
 
     flags.api_version = None;
     let env_version_error = load(&path, &flags, &env).unwrap_err();
-    assert!(matches!(
+    assert_matches!(
         env_version_error,
         Error::Config(ConfigError::InvalidEnvValue { key, .. }) if key == "TRUENAS_API_VERSION"
-    ));
+    );
     let file_version_error = load(&path, &flags, &connection_env()).unwrap_err();
     assert_file_parse_error(file_version_error, "api_version:");
 }
@@ -705,7 +699,7 @@ fn fingerprint_precedence_normalization_and_tls_conflict() {
     let from_env = load(&path, &ConfigOverrides::default(), &env).unwrap();
     let unseparated = ROOT_FINGERPRINT.replace(':', "");
     let normalized = unseparated.to_ascii_lowercase();
-    assert!(matches!(from_env.trust, Trust::Fingerprint(pin) if pin.to_string() == normalized));
+    assert_matches!(from_env.trust, Trust::Fingerprint(pin) if pin.to_string() == normalized);
 
     let flags = ConfigOverrides {
         tls_fingerprint: Some(unseparated.parse().unwrap()),
@@ -713,19 +707,16 @@ fn fingerprint_precedence_normalization_and_tls_conflict() {
     };
     let invalid_env = connection_env().with("TRUENAS_TLS_FINGERPRINT", "invalid");
     let from_flag = load(&path, &flags, &invalid_env).unwrap();
-    assert!(matches!(from_flag.trust, Trust::Fingerprint(pin) if pin.to_string() == normalized));
+    assert_matches!(from_flag.trust, Trust::Fingerprint(pin) if pin.to_string() == normalized);
 
     let (_valid_directory, valid_path) =
         config_file(&format!("[tls]\nfingerprint = {ROOT_FINGERPRINT:?}\n"));
     let from_file = load(&valid_path, &ConfigOverrides::default(), &connection_env()).unwrap();
-    assert!(matches!(from_file.trust, Trust::Fingerprint(pin) if pin.to_string() == normalized));
+    assert_matches!(from_file.trust, Trust::Fingerprint(pin) if pin.to_string() == normalized);
 
     let ca_env = connection_env().with("TRUENAS_TLS_CA_FILE", "/etc/ssl/certs/ISRG_Root_X1.pem");
     let conflict = load(&valid_path, &ConfigOverrides::default(), &ca_env).unwrap_err();
-    assert!(matches!(
-        conflict,
-        Error::Config(ConfigError::TlsTrustSourceConflict)
-    ));
+    assert_matches!(conflict, Error::Config(ConfigError::TlsTrustSourceConflict));
 
     let error = bad_flag("--tls-fingerprint", &"F".repeat(63));
     assert!(
@@ -806,7 +797,7 @@ fn only_the_winning_address_must_be_secure() {
     let env = MapEnv::new().with("TRUENAS_API_KEY", "key with\na newline");
     let overrides = ConfigOverrides::default();
     let error = load(&path, &overrides, &env).unwrap_err();
-    assert!(matches!(error, Error::Config(_)));
+    assert_matches!(error, Error::Config(_));
     assert!(error.to_string().contains("TrueNAS would revoke"));
 
     let secured = env.with("TRUENAS_BASE_URL", "wss://nas.example:8443");
@@ -897,7 +888,7 @@ fn unreadable_explicit_config_file_keeps_io_error() {
         &MapEnv::new(),
     )
     .unwrap_err();
-    assert!(matches!(err, Error::Io(_)), "got {err:?}");
+    assert_matches!(err, Error::Io(_), "got {err:?}");
 }
 
 #[test]
@@ -1162,9 +1153,7 @@ fn missing_key_and_ca_files_name_their_setting_but_not_the_value() {
 fn missing_ca_fails_at_resolution() {
     let (dir, path) = config_file("");
     let env = connection_env().with("TRUENAS_TLS_CA_FILE", dir.path().join("missing.pem"));
-    assert!(
-        matches!(load(&path,&ConfigOverrides::default(),&env),Err(Error::Io(err)) if err.kind()==std::io::ErrorKind::NotFound)
-    );
+    assert_matches!(load(&path,&ConfigOverrides::default(),&env),Err(Error::Io(err)) if err.kind()==std::io::ErrorKind::NotFound);
 }
 #[test]
 fn syntax_before_a_key_has_a_location() {
@@ -1210,7 +1199,7 @@ fn environment_paths_keep_bytes_that_are_not_utf8() {
     for key in ["TRUENAS_API_KEY_FILE", "TRUENAS_TLS_CA_FILE"] {
         let env = address_and_user().with(key, raw);
         let error = load(&path, &ConfigOverrides::default(), &env).unwrap_err();
-        assert!(matches!(error, Error::Io(_)), "{key}: {error}");
+        assert_matches!(error, Error::Io(_), "{key}: {error}");
     }
 }
 

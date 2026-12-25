@@ -1,6 +1,7 @@
 use super::{json, recorded, verify_preview};
 use crate::{Dataset, query::Queryable};
 use serde_json::Value;
+use std::assert_matches;
 
 #[test]
 fn dataset_select_matches_decoder_on_both_releases() {
@@ -275,10 +276,9 @@ async fn missing_dataset_refuses_update_and_delete_previews() {
             .update(crate::UpdateDataset::new(id).comments("change-check"))
             .raw(),
     ] {
-        assert!(matches!(
-            call.preview().await,
+        assert_matches!(call.preview().await.map(drop),
             Err(crate::Error::NotFound { resource: crate::Resource::Dataset, id: crate::ResourceId::Name(missing) }) if missing == id
-        ));
+        );
         assert_eq!(
             super::request_params(&fake, call.method()),
             [] as [Value; 0]

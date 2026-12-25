@@ -1,5 +1,6 @@
 use super::*;
 use crate::tools::Method;
+use std::assert_matches;
 
 #[tokio::test]
 async fn service_confirmation_obeys_the_setting_and_client_capabilities() {
@@ -150,10 +151,7 @@ async fn writes_require_access_even_for_preview_and_reject_invalid_inputs() {
         let literal = masked_write_input(name, args);
         let _reply = call_tool(&write.tools, name, literal).await;
         let requests = write.requests(method);
-        assert!(
-            matches!(requests.as_slice(), [sent] if sent.to_string().contains(r#""********""#)),
-            "{method}: {requests:?}"
-        );
+        assert_matches!(requests.as_slice(), [sent] if sent.to_string().contains(r#""********""#), "{method}: {requests:?}");
     }
 }
 

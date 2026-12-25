@@ -1,5 +1,6 @@
 use super::*;
 use serde_json::{Value, json};
+use std::assert_matches;
 use std::collections::BTreeSet;
 use truenas_core::{Client, Error as ClientError, Trust};
 use truenas_fake::{Fake, Leaf, recorded};
@@ -245,13 +246,13 @@ async fn service_changes_read_back_record_and_wrap_post_send_failures() {
         serde_json::from_value(json!({"service": "ftp", "enable": true})).unwrap();
     fake.answer("service.update", json!(6));
     let err = update.prepare(&client).send().await.unwrap_err();
-    assert!(matches!(
+    assert_matches!(
         err,
         ChangeError::AfterChange {
             cause,
             context: "The change was sent and completed. Reading the service record failed."
         } if matches!(*cause, ClientError::UnexpectedResponse { .. })
-    ));
+    );
     client.close().await;
 }
 
@@ -279,13 +280,13 @@ async fn snapshot_create_reads_back_record_and_wraps_missing_readback() {
 
     fake.answer("pool.snapshot.query", json!([]));
     let err = create.prepare(&client).send().await.unwrap_err();
-    assert!(matches!(
+    assert_matches!(
         err,
         ChangeError::AfterChange {
             cause,
             context: "The snapshot was created. Reading its record failed."
         } if matches!(*cause, ClientError::UnexpectedResponse { .. })
-    ));
+    );
     client.close().await;
 }
 
@@ -331,13 +332,13 @@ async fn share_create_emits_semantic_service_notes_and_wraps_readback_failure() 
     )
     .unwrap();
     let err = create.prepare(&client).send().await.unwrap_err();
-    assert!(matches!(
+    assert_matches!(
         err,
         ChangeError::AfterChange {
             cause,
             context: "The share was created. Reading the SMB service failed."
         } if matches!(*cause, ClientError::UnexpectedResponse { .. })
-    ));
+    );
     client.close().await;
 }
 
@@ -383,10 +384,10 @@ async fn void_outcomes_empty_updates_and_scrub_job_keep_their_contracts() {
 
     // Empty updates still report Error::NoChanges (not generic usage).
     let empty_ds: UpdateDataset = serde_json::from_value(json!({"id": "tank/media"})).unwrap();
-    assert!(matches!(
+    assert_matches!(
         empty_ds.prepare(&client).send().await,
         Err(ChangeError::Send(cause)) if matches!(*cause, ClientError::NoChanges { .. })
-    ));
+    );
 
     let scrub: ScrubPool = serde_json::from_value(json!({"name": "tank"})).unwrap();
     assert_eq!(scrub.prepare(&client).method(), ScrubPool::METHOD);

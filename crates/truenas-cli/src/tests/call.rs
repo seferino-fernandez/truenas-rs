@@ -2,6 +2,7 @@ use super::{
     KEY, MapEnv, MemoryTerminal, RunOutput, assert_text_failure, run_raw, run_tls_command,
 };
 use serde_json::{Value, json};
+use std::assert_matches;
 use truenas_core::MethodClass;
 use truenas_fake::{Fake, Leaf, Listener, Received, jobs::SCRUB_25};
 
@@ -18,11 +19,8 @@ async fn run(listener: &Listener, args: &[&str], input: Option<&str>) -> anyhow:
 
 fn assert_one_call(fake: &Fake, method: &str, params: &Value) {
     let log = fake.received();
-    assert!(
-        matches!(log.as_slice(), [Received::Upgrade { .. }, Received::Text(login), Received::Text(call), Received::Close(_)]
-        if login["method"] == "auth.login_ex" && call["method"] == method && &call["params"] == params),
-        "{log:?}"
-    );
+    assert_matches!(log.as_slice(), [Received::Upgrade { .. }, Received::Text(login), Received::Text(call), Received::Close(_)]
+        if login["method"] == "auth.login_ex" && call["method"] == method && &call["params"] == params, "{log:?}");
 }
 
 #[tokio::test]

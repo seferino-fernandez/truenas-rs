@@ -1,5 +1,6 @@
 use super::*;
 use crate::connection::test_support::assert_connection_events;
+use std::assert_matches;
 use std::sync::atomic::{AtomicUsize, Ordering};
 use tokio::{
     sync::Notify,
@@ -8,19 +9,17 @@ use tokio::{
 use tracing::Level;
 
 fn assert_login_once(log: &[Received]) {
-    assert!(
-        matches!(log, [Received::Upgrade { .. }, Received::Text(login)]
-        if login["method"] == "auth.login_ex" && login["id"] == 1)
-    );
+    assert_matches!(log, [Received::Upgrade { .. }, Received::Text(login)]
+        if login["method"] == "auth.login_ex" && login["id"] == 1);
 }
 
 async fn assert_login_timeout_starts_backoff(fake: &Fake, client: &Client) {
     fake.stall("auth.login_ex");
-    assert!(matches!(client.session().await, Err(Error::LoginTimeout)));
-    assert!(matches!(
+    assert_matches!(client.session().await, Err(Error::LoginTimeout));
+    assert_matches!(
         client.session().await,
         Err(Error::CannotConnect { retry_in, .. }) if retry_in == Duration::from_secs(1)
-    ));
+    );
 }
 
 #[test]
@@ -30,7 +29,7 @@ fn logs_connecting_and_eager_attempt_failure() {
             let fake = Fake::default();
             fake.stall("auth.login_ex");
             let result = memory(builder("https://nas"), &fake).await;
-            assert!(matches!(result, Err(Error::LoginTimeout)));
+            assert_matches!(result, Err(Error::LoginTimeout));
         },
         &[
             (Level::INFO, "connecting to TrueNAS"),
@@ -47,10 +46,10 @@ fn logs_connection_loss_reconnect_failure_and_backoff_refusal() {
             fake.stall("user.query");
             fake.silence_on_ping();
             let client = lazy_memory(builder("https://nas"), &fake).unwrap();
-            assert!(matches!(
+            assert_matches!(
                 client.call("user.query", ()).send().await,
                 Err(Error::ConnectionLost { job: None })
-            ));
+            );
 
             assert_login_timeout_starts_backoff(&fake, &client).await;
         },
@@ -71,10 +70,10 @@ fn logs_session_end_as_connection_loss() {
             let fake = Fake::default();
             fake.answer_error("auth.me", ended_session());
             let client = memory(builder("https://nas"), &fake).await.unwrap();
-            assert!(matches!(
+            assert_matches!(
                 client.call("auth.me", ()).send().await,
                 Err(Error::SessionEnded)
-            ));
+            );
         },
         &[
             (Level::INFO, "connecting to TrueNAS"),
@@ -94,12 +93,12 @@ fn lazy_validates_settings_and_eager_connect_requires_a_runtime() {
         let _ = invalid.connect_lazy().unwrap_err();
     }
     builder("https://nas").connect_lazy().unwrap();
-    assert!(matches!(
+    assert_matches!(
         builder("https://nas").connect().now_or_never(),
         Some(Err(Error::InvalidConnection(
             "connect requires a Tokio runtime"
         )))
-    ));
+    );
 }
 
 #[tokio::test(start_paused = true)]
@@ -126,20 +125,12 @@ async fn idle_loss_waits_for_demand_and_refreshes_the_login_snapshot() {
         client.call("user.query", ()).send(),
         client.call("pool.query", ()).send()
     );
-    assert!(matches!(
-        users_result,
-        Err(Error::ConnectionLost { job: None })
-    ));
-    assert!(matches!(
-        pools_result,
-        Err(Error::ConnectionLost { job: None })
-    ));
+    assert_matches!(users_result, Err(Error::ConnectionLost { job: None }));
+    assert_matches!(pools_result, Err(Error::ConnectionLost { job: None }));
     let before = fake.received();
-    assert!(
-        matches!(&before[2..], [Received::Text(users), Received::Text(pools), Received::Other("ping", _)]
+    assert_matches!(&before[2..], [Received::Text(users), Received::Text(pools), Received::Other("ping", _)]
         if users["method"] == "user.query" && users["id"] == 2 &&
-           pools["method"] == "pool.query" && pools["id"] == 3)
-    );
+           pools["method"] == "pool.query" && pools["id"] == 3);
     advance(Duration::from_secs(120)).await;
     tokio::task::yield_now().await;
     assert_eq!(fake.received(), before);
@@ -148,10 +139,8 @@ async fn idle_loss_waits_for_demand_and_refreshes_the_login_snapshot() {
     let start = Instant::now();
     assert_eq!(client.session().await.unwrap().username, "rs-readonly");
     assert_eq!(start.elapsed(), Duration::ZERO);
-    assert!(
-        matches!(&fake.received()[before.len()..], [Received::Upgrade { .. }, Received::Text(login)]
-        if login["method"] == "auth.login_ex" && login["id"] == 4)
-    );
+    assert_matches!(&fake.received()[before.len()..], [Received::Upgrade { .. }, Received::Text(login)]
+        if login["method"] == "auth.login_ex" && login["id"] == 4);
 }
 
 #[tokio::test(start_paused = true)]
@@ -160,7 +149,7 @@ async fn failed_attempts_double_to_sixty_seconds_and_login_resets_backoff() {
     fake.stall("auth.login_ex");
     let client = lazy_memory(builder("https://nas"), &fake).unwrap();
     for seconds in [1, 2, 4, 8, 16, 32, 60, 60] {
-        assert!(matches!(client.session().await, Err(Error::LoginTimeout)));
+        assert_matches!(client.session().await, Err(Error::LoginTimeout));
         let remaining = Duration::from_millis(250);
         advance(Duration::from_secs(seconds).checked_sub(remaining).unwrap()).await;
         let log = fake.received();
@@ -170,8 +159,8 @@ async fn failed_attempts_double_to_sixty_seconds_and_login_resets_backoff() {
             error.report().message,
             "cannot connect: login timed out after 20 seconds; retry in 1s"
         );
-        assert!(matches!(error, Error::CannotConnect { cause, retry_in }
-                if cause.to_string() == Error::LoginTimeout.to_string() && retry_in == remaining));
+        assert_matches!(error, Error::CannotConnect { cause, retry_in }
+                if cause.to_string() == Error::LoginTimeout.to_string() && retry_in == remaining);
         assert_eq!(start.elapsed(), Duration::ZERO);
         assert_eq!(fake.received(), log);
         advance(remaining).await;
@@ -180,10 +169,10 @@ async fn failed_attempts_double_to_sixty_seconds_and_login_resets_backoff() {
     fake.answer("auth.login_ex", readonly_login());
     assert_eq!(client.session().await.unwrap().username, "rs-readonly");
     fake.answer_error("auth.me", ended_session());
-    assert!(matches!(
+    assert_matches!(
         client.call("auth.me", ()).send().await,
         Err(Error::SessionEnded)
-    ));
+    );
     assert_login_timeout_starts_backoff(&fake, &client).await;
 }
 
@@ -193,13 +182,11 @@ async fn rate_limited_login_preserves_the_cause_for_a_full_minute() {
     fake.answer_error("auth.login_ex", rate_limited_login());
     let client = lazy_memory(builder("https://nas"), &fake).unwrap();
     let failure = client.session().await.unwrap_err();
-    assert!(matches!(failure, Error::RateLimited { .. }));
+    assert_matches!(failure, Error::RateLimited { .. });
     fake.answer("auth.login_ex", readonly_login());
     advance(Duration::from_secs(59)).await;
-    assert!(
-        matches!(client.session().await, Err(Error::CannotConnect { cause, retry_in })
-        if cause.to_string() == failure.to_string() && retry_in == Duration::from_secs(1))
-    );
+    assert_matches!(client.session().await, Err(Error::CannotConnect { cause, retry_in })
+        if cause.to_string() == failure.to_string() && retry_in == Duration::from_secs(1));
     advance(Duration::from_secs(1)).await;
     assert_eq!(client.session().await.unwrap().username, "rs-readonly");
     assert_eq!(
@@ -227,17 +214,15 @@ async fn final_login_errors_survive_later_demand() {
             .await
             .unwrap();
         fake.answer_error("auth.me", ended_session());
-        assert!(matches!(
+        assert_matches!(
             client.call("auth.me", ()).send().await,
             Err(Error::SessionEnded)
-        ));
+        );
         fake.answer("auth.login_ex", answer);
-        assert!(matches!(client.session().await, Err(Error::LoginFailed(f)) if f == expected));
+        assert_matches!(client.session().await, Err(Error::LoginFailed(f)) if f == expected);
         advance(Duration::from_secs(120)).await;
         fake.answer("auth.login_ex", readonly_login());
-        assert!(
-            matches!(client.call("core.ping", ()).send().await, Err(Error::LoginFailed(f)) if f == expected)
-        );
+        assert_matches!(client.call("core.ping", ()).send().await, Err(Error::LoginFailed(f)) if f == expected);
         assert_eq!(
             fake.received()
                 .iter()
@@ -280,7 +265,7 @@ async fn reconnect_waiter_gets_the_second_attempts_retry_delay() {
         .unwrap();
 
     let first = client.session().await.unwrap_err();
-    assert!(matches!(first, Error::CannotConnect { .. }));
+    assert_matches!(first, Error::CannotConnect { .. });
     assert_eq!(first.retry_after(), Some(Duration::from_secs(1)));
     advance(Duration::from_secs(1)).await;
 
@@ -294,7 +279,7 @@ async fn reconnect_waiter_gets_the_second_attempts_retry_delay() {
     assert!(futures_util::poll!(&mut waiter).is_pending());
     release_second.notify_one();
 
-    assert!(matches!(reconnect.await, Err(Error::CannotConnect { .. })));
+    assert_matches!(reconnect.await, Err(Error::CannotConnect { .. }));
     let Err(Error::CannotConnect { retry_in, .. }) = waiter.await else {
         panic!("expected the waiter to receive the second dial's failure");
     };
@@ -316,10 +301,7 @@ async fn backoff_call_preserves_the_dial_errors_os_cause() {
         })
         .unwrap();
 
-    assert!(matches!(
-        client.session().await,
-        Err(Error::CannotConnect { .. })
-    ));
+    assert_matches!(client.session().await, Err(Error::CannotConnect { .. }));
     let error = client.call(PING, ()).send().await.unwrap_err();
     let Error::CannotConnect { cause, .. } = error else {
         panic!("expected CannotConnect during backoff, got {error:?}");
@@ -357,14 +339,12 @@ async fn callers_share_the_attempt_and_keep_individual_deadlines() {
     let start = Instant::now();
     assert!(futures_util::poll!(&mut first).is_pending());
     assert!(futures_util::poll!(&mut second).is_pending());
-    assert!(matches!(first.await, Err(Error::CallTimedOut)));
+    assert_matches!(first.await, Err(Error::CallTimedOut));
     assert_eq!(start.elapsed(), Duration::from_secs(1));
-    assert!(matches!(second.await, Err(Error::CallTimedOut)));
+    assert_matches!(second.await, Err(Error::CallTimedOut));
     assert_eq!(start.elapsed(), Duration::from_secs(4));
-    assert!(
-        matches!(fake.received().as_slice(), [Received::Upgrade { .. }, Received::Text(login), Received::Text(query)]
-        if login["method"] == "auth.login_ex" && query["method"] == "user.query")
-    );
+    assert_matches!(fake.received().as_slice(), [Received::Upgrade { .. }, Received::Text(login), Received::Text(query)]
+        if login["method"] == "auth.login_ex" && query["method"] == "user.query");
 }
 
 #[tokio::test(start_paused = true)]
@@ -372,12 +352,10 @@ async fn login_finishes_after_its_only_waiter_times_out() {
     let fake = Fake::default();
     let client = delayed_dial(&fake);
     let short = client.with_call_timeout(Duration::from_secs(1));
-    assert!(matches!(short.session().await, Err(Error::CallTimedOut)));
+    assert_matches!(short.session().await, Err(Error::CallTimedOut));
     tokio::time::sleep(Duration::from_secs(3)).await;
-    assert!(
-        matches!(fake.received().as_slice(), [Received::Upgrade { .. }, Received::Text(login)]
-        if login["method"] == "auth.login_ex")
-    );
+    assert_matches!(fake.received().as_slice(), [Received::Upgrade { .. }, Received::Text(login)]
+        if login["method"] == "auth.login_ex");
     assert_admin_session(&client.session().await.unwrap());
 }
 
@@ -393,10 +371,8 @@ async fn close_during_login_waits_for_close_and_prevents_redial() {
     let start = Instant::now();
     client.close().await;
     assert_eq!(start.elapsed(), Duration::ZERO);
-    assert!(matches!(pending.await, Err(Error::ClientClosed)));
-    assert!(matches!(client.session().await, Err(Error::ClientClosed)));
-    assert!(
-        matches!(fake.received().as_slice(), [Received::Upgrade { .. }, Received::Text(login), Received::Close(Some((1000, _)))]
-        if login["method"] == "auth.login_ex")
-    );
+    assert_matches!(pending.await, Err(Error::ClientClosed));
+    assert_matches!(client.session().await, Err(Error::ClientClosed));
+    assert_matches!(fake.received().as_slice(), [Received::Upgrade { .. }, Received::Text(login), Received::Close(Some((1000, _)))]
+        if login["method"] == "auth.login_ex");
 }

@@ -2,6 +2,7 @@
 
 #![cfg(test)]
 
+use std::assert_matches;
 use std::process::Stdio;
 use std::time::Duration;
 
@@ -398,10 +399,8 @@ fn assert_completed(fake: &Fake, done: &Value, request_id: u32, args: &Value) {
         json!({"status":"done","result":null,"notes":[]}),
         "{done}"
     );
-    assert!(
-        matches!(fake.received().as_slice(), [Received::Upgrade { .. }, Received::Text(login), Received::Text(sent)]
-        if login["method"] == "auth.login_ex" && sent["method"] == args["method"] && sent["params"] == args["params"])
-    );
+    assert_matches!(fake.received().as_slice(), [Received::Upgrade { .. }, Received::Text(login), Received::Text(sent)]
+        if login["method"] == "auth.login_ex" && sent["method"] == args["method"] && sent["params"] == args["params"]);
 }
 
 fn follow_request(id: u32, token: &str) -> Value {

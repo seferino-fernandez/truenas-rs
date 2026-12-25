@@ -16,6 +16,7 @@ use crate::ui::MemoryTerminal;
 use anyhow::Context as _;
 use aws_lc_rs::digest::{SHA1_FOR_LEGACY_USE_ONLY, SHA256, digest};
 use serde_json::{Value, json};
+use std::assert_matches;
 use std::io::ErrorKind;
 use std::time::Duration;
 use truenas_core::{ApiVersion, Error, LoginFailure, MethodClass};
@@ -379,7 +380,7 @@ fn assert_subscribed_as(fake: &Fake, name: &str) {
             (request.get("method").and_then(Value::as_str) == Some(SUBSCRIBE)).then_some(request)
         })
         .collect::<Vec<_>>();
-    assert!(matches!(requests.as_slice(), [request] if request["params"] == json!([name])));
+    assert_matches!(requests.as_slice(), [request] if request["params"] == json!([name]));
 }
 
 fn write_temp_config(dir: &std::path::Path, contents: &str) -> PathBuf {
@@ -913,7 +914,7 @@ async fn whoami_waits_for_the_peers_close_reply() {
     let receive_close = async {
         loop {
             if let Some(Received::Close(frame)) = fake.received().last() {
-                assert!(matches!(frame, Some((1000, _))), "{frame:?}");
+                assert_matches!(frame, Some((1000, _)), "{frame:?}");
                 break;
             }
             tokio::time::sleep(Duration::from_millis(5)).await;
@@ -1084,10 +1085,7 @@ async fn whoami_upgrade_redirect_is_not_followed() {
     let listener = fake.listen(Leaf::Loopback).await.unwrap();
     let output = run_whoami(&listener, &[]).await.unwrap();
     assert_text_failure(&output, 1, "redirect (HTTP 307)").unwrap();
-    assert!(matches!(
-        fake.received().as_slice(),
-        [Received::Upgrade { .. }]
-    ));
+    assert_matches!(fake.received().as_slice(), [Received::Upgrade { .. }]);
 }
 
 #[tokio::test]

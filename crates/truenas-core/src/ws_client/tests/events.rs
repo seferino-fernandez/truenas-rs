@@ -2,6 +2,7 @@ use super::*;
 use crate::connection::test_support::assert_connection_events;
 use crate::{Delivery, Event, EventKind, Subscription};
 use futures_util::{StreamExt, poll};
+use std::assert_matches;
 use tokio::time::timeout;
 use tracing::Level;
 
@@ -136,7 +137,7 @@ async fn lag_reports_exact_loss_and_new_readers_get_no_history() {
     }
     let mut fresh = client.subscribe(KEYS).await.unwrap();
     assert!(poll!(Box::pin(fresh.next())).is_pending());
-    assert!(matches!(slow.next().await, Some(Ok(Delivery::Missed(3)))));
+    assert_matches!(slow.next().await, Some(Ok(Delivery::Missed(3))));
     for id in 3..capacity + 3 {
         assert_eq!(event(&mut slow).await.id, Some(json!(id)));
     }
@@ -152,17 +153,15 @@ async fn source_end_is_terminal_even_when_it_precedes_ack() {
     fake.before_reply(SUBSCRIBE, vec![ended(name)]);
     let mut stream = client.subscribe(name).await.unwrap();
     assert_eq!(requests(&fake, SUBSCRIBE)[0]["params"], json!([name]));
-    assert!(
-        matches!(stream.next().await, Some(Err(Error::SubscriptionEnded { name: actual })) if actual == name)
-    );
+    assert_matches!(stream.next().await, Some(Err(Error::SubscriptionEnded { name: actual })) if actual == name);
     assert!(stream.next().await.is_none());
     let mut again = client.subscribe(name).await.unwrap();
     let mut any = wildcard(&fake, &client).await;
     deliver(&client, &fake, vec![ended(name), removed(18)]).await;
-    assert!(matches!(
+    assert_matches!(
         again.next().await,
         Some(Err(Error::SubscriptionEnded { .. }))
-    ));
+    );
     assert!(again.next().await.is_none());
     assert_eq!(event(&mut any).await.collection, KEYS);
 }
@@ -173,9 +172,7 @@ async fn an_ended_source_named_after_the_api_key_masks_it() {
     let name = "source.test-key";
     let mut stream = client.subscribe(name).await.unwrap();
     deliver(&client, &fake, vec![ended(name)]).await;
-    assert!(
-        matches!(stream.next().await, Some(Err(Error::SubscriptionEnded { name: shown })) if shown == "source.********")
-    );
+    assert_matches!(stream.next().await, Some(Err(Error::SubscriptionEnded { name: shown })) if shown == "source.********");
 }
 
 #[tokio::test(start_paused = true)]
@@ -185,10 +182,10 @@ async fn lost_connection_ends_all_readers_without_resubscribing() {
     let mut any = wildcard(&fake, &client).await;
     fake.silence_on_ping();
     for stream in [&mut keys, &mut any] {
-        assert!(matches!(
+        assert_matches!(
             stream.next().await,
             Some(Err(Error::ConnectionLost { job: None }))
-        ));
+        );
         assert!(stream.next().await.is_none());
     }
     deliver(&client, &fake, vec![]).await;
@@ -202,10 +199,10 @@ async fn refused_name_returns_not_authorized_and_can_be_requested_again() {
     // A read-only key gets this refusal for a misspelled name.
     fake.answer_error(SUBSCRIBE, unauthorized_answer());
     let name = "definitely.not_an_event";
-    assert!(matches!(
-        client.subscribe(name).await,
+    assert_matches!(
+        client.subscribe(name).await.map(drop),
         Err(Error::NotAuthorized { .. })
-    ));
+    );
     assert_eq!(requests(&fake, SUBSCRIBE)[0]["params"], json!([name]));
     fake.answer(SUBSCRIBE, json!(SERVER_ID));
     let mut quiet = client.subscribe(name).await.unwrap();
@@ -220,10 +217,10 @@ async fn canceled_subscribe_releases_late_acknowledgement() {
     let (fake, client) = setup().await;
     fake.stall(SUBSCRIBE);
     let short = client.with_call_timeout(Duration::from_secs(1));
-    assert!(matches!(
-        short.subscribe(KEYS).await,
+    assert_matches!(
+        short.subscribe(KEYS).await.map(drop),
         Err(Error::CallTimedOut)
-    ));
+    );
     let id = requests(&fake, SUBSCRIBE)[0]["id"].clone();
     deliver(
         &client,

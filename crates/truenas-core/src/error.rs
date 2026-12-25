@@ -960,6 +960,7 @@ fn bound(mut text: String, limit: usize) -> String {
 
 #[cfg(test)]
 mod tests {
+    use std::assert_matches;
     use std::error::Error as _;
     use std::io;
     use std::time::Duration;
@@ -1346,10 +1347,7 @@ mod tests {
         assert_eq!(silent.to_string(), "core.ping: no reason given");
 
         let unreadable = from_rpc(serde_json::json!({"code": "text", "message": SENTINEL}));
-        assert!(
-            matches!(&unreadable, Error::UnexpectedResponse { field: Some(field), .. } if field == "error.code"),
-            "{unreadable:?}"
-        );
+        assert_matches!(&unreadable, Error::UnexpectedResponse { field: Some(field), .. } if field == "error.code", "{unreadable:?}");
     }
 
     #[test]

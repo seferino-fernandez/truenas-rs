@@ -417,6 +417,7 @@ async fn ask(
 
 #[cfg(test)]
 mod tests {
+    use std::assert_matches;
     use std::sync::OnceLock;
 
     use super::*;
@@ -504,10 +505,10 @@ mod tests {
             .unwrap()
             .open_json_with::<String>(&state, FORM_BINDING)
             .unwrap_err();
-        assert!(matches!(
-            second.consume(FORM_BINDING, &state, None),
+        assert_matches!(
+            second.consume(FORM_BINDING, &state, None).map(drop),
             Err(Refusal::Invalid)
-        ));
+        );
         let _spent = first.consume(FORM_BINDING, &state, None).unwrap();
     }
 
@@ -523,7 +524,7 @@ mod tests {
             register().unwrap();
         }
         assert_eq!(pending.entries.lock().unwrap().len(), MAX_PENDING);
-        assert!(matches!(register(), Err(RegistrationError::Full(_))));
+        assert_matches!(register(), Err(RegistrationError::Full(_)));
         assert!(pending.consume(FORM_BINDING, &spent, None).is_err());
         let _oldest_call = pending.consume(FORM_BINDING, &oldest, None).unwrap();
         assert!(pending.consume(FORM_BINDING, &oldest, None).is_err());

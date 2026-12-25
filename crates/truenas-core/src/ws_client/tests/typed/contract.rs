@@ -1,3 +1,4 @@
+use std::assert_matches;
 use std::{fs, path::Path, sync::LazyLock};
 
 use schemars::{
@@ -161,9 +162,7 @@ pub(super) fn check_method<T: JsonSchema>(method: &str, args: &[(&str, Schema)])
             | "pool.snapshot.delete"
             | "pool.snapshot.rollback"
     ) {
-        assert!(
-            matches!(omitted, [options] if options["_name_"] == "options" && options["_required_"] == false && options["type"] == "object")
-        );
+        assert_matches!(omitted, [options] if options["_name_"] == "options" && options["_required_"] == false && options["type"] == "object");
     } else {
         assert!(omitted.is_empty(), "{method}.accepts arity");
     }

@@ -547,6 +547,7 @@ fn unknown_method(id: &Value) -> Value {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use std::assert_matches;
 
     #[tokio::test(start_paused = true)]
     async fn returns_registered_answers_by_method_and_logs_the_original_arguments() {
@@ -569,9 +570,7 @@ mod tests {
         socket.close(None).await.unwrap();
         task.await.unwrap().unwrap();
         let log = fake.received();
-        assert!(
-            matches!(&log[..], [Received::Upgrade {path, ..}, Received::Text(value), Received::Close(None)] if path == "/api/current" && value == &request)
-        );
+        assert_matches!(&log[..], [Received::Upgrade {path, ..}, Received::Text(value), Received::Close(None)] if path == "/api/current" && value == &request);
     }
 
     #[tokio::test(start_paused = true)]
