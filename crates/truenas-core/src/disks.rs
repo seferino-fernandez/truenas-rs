@@ -17,7 +17,7 @@ impl Queryable for Disk {
         Field::plain("name", FieldType::Text, true, Sort::Plain, false),
         Field::plain("serial", FieldType::Text, true, Sort::Plain, false),
         Field::plain("identifier", FieldType::Text, true, Sort::Plain, false),
-        Field::plain("size", FieldType::Size, true, Sort::Plain, true),
+        Field::plain("size", FieldType::Size, true, Sort::NullsLast, true),
         Field::plain("type", FieldType::Text, true, Sort::Plain, true),
         Field::plain(
             "pool",
@@ -26,13 +26,7 @@ impl Queryable for Disk {
             Sort::Refused("TrueNAS refuses sorting disks by pool"),
             true,
         ),
-        Field::plain(
-            "model",
-            FieldType::Text,
-            true,
-            Sort::Refused("disk model is nullable"),
-            true,
-        ),
+        Field::plain("model", FieldType::Text, true, Sort::NullsLast, true),
     ]);
 
     fn query(client: &Client) -> Query<Self> {

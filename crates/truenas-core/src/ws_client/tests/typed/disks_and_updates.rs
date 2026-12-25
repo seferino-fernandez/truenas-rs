@@ -74,19 +74,23 @@ fn disk_field_map_guards_nullable_comparisons_and_refuses_unsupported_sorts() {
             );
         }
     }
-    for name in ["name", "serial", "identifier", "size", "type"] {
+    for name in ["name", "serial", "identifier", "type"] {
         let key = format!("-{name}");
         assert_eq!(Disk::FIELDS.sort(&key).unwrap(), key);
     }
-    for (name, reason) in [("pool", "TrueNAS refuses"), ("model", "nullable")] {
-        assert!(
-            Disk::FIELDS
-                .sort(name)
-                .unwrap_err()
-                .to_string()
-                .contains(reason)
-        );
+    for name in ["size", "model"] {
+        for key in [name.to_owned(), format!("-{name}")] {
+            let sent = Disk::FIELDS.sort(&key).unwrap();
+            assert_eq!(sent, format!("nulls_last:{key}"));
+        }
     }
+    assert!(
+        Disk::FIELDS
+            .sort("pool")
+            .unwrap_err()
+            .to_string()
+            .contains("TrueNAS refuses")
+    );
 }
 
 #[test]
