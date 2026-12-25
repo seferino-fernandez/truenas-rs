@@ -99,6 +99,7 @@ pub enum Delivery<E = Event> {
 /// oldest events and receives [`Delivery::Missed`]. An error is the final item.
 /// Dropping the last reader for a name unsubscribes, and reconnecting never
 /// restarts a stream.
+#[must_use = "dropping the last reader for an event name unsubscribes"]
 #[non_exhaustive]
 pub struct Subscription<E = Event> {
     items: BoxStream<'static, Result<Delivery<E>>>,

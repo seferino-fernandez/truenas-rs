@@ -129,6 +129,7 @@ impl Policy {
 }
 
 /// The next action on a consumed call. A refusal is returned as an [`Error`].
+#[must_use = "nothing is sent until the call inside the decision is sent"]
 #[non_exhaustive]
 pub enum Decision<C> {
     /// Display the dry-run preview and finish. The call has been dropped.
