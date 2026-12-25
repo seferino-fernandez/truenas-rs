@@ -1,4 +1,4 @@
-use super::{Suite, TestResult, require, rows};
+use super::{Suite, TestResult, after_cleanup, require, rows};
 use serde_json::{Value, json};
 use truenas_core::{Datasets, NewDataset, query::Filter};
 
@@ -30,7 +30,7 @@ pub(super) async fn dataset_list(suite: &Suite) -> TestResult {
         check_filters(&datasets).await?;
         check_sorts(&datasets).await
     }.await;
-    clean_datasets(suite, &[FS, VOL], owned, test).await
+    after_cleanup(test, clean_datasets(suite, &[FS, VOL], owned).await)
 }
 
 pub(super) async fn dataset_create(suite: &Suite) -> TestResult {
@@ -75,15 +75,10 @@ pub(super) async fn dataset_create(suite: &Suite) -> TestResult {
         Ok(())
     }
     .await;
-    clean_datasets(suite, &[NAME], owned, test).await
+    after_cleanup(test, clean_datasets(suite, &[NAME], owned).await)
 }
 
-pub(super) async fn clean_datasets(
-    suite: &Suite,
-    names: &[&str],
-    owned: Value,
-    test: TestResult,
-) -> TestResult {
+pub(super) async fn clean_datasets(suite: &Suite, names: &[&str], owned: Value) -> TestResult {
     // A create can succeed on the VM even if its reply never reaches us.
     let mut failures = Vec::new();
     for row in rows(&suite.admin, "pool.dataset.query", owned).await? {
@@ -101,9 +96,8 @@ pub(super) async fn clean_datasets(
     }
     require(
         failures.is_empty(),
-        format!("dataset cleanup failed: {failures:?}; test: {test:?}"),
-    )?;
-    test
+        format!("datasets left behind: {failures:?}"),
+    )
 }
 
 async fn check_filters(datasets: &Datasets<'_>) -> TestResult {

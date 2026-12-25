@@ -1,4 +1,4 @@
-use super::{Suite, TestResult, datasets::clean_datasets, require, rows};
+use super::{Suite, TestResult, after_cleanup, datasets::clean_datasets, require, rows};
 use serde_json::json;
 use truenas_core::{Error, NewDataset, NewSnapshot};
 
@@ -115,21 +115,25 @@ async fn with_scratch(suite: &Suite, operation: impl AsyncFnOnce() -> TestResult
         operation().await
     }
     .await;
-    let existing = rows(
-        client,
-        "pool.snapshot.query",
-        json!([[["dataset", "=", DATASET]]]),
-    )
-    .await?;
-    for row in existing {
-        let id = row
-            .get("id")
-            .and_then(serde_json::Value::as_str)
-            .ok_or("missing cleanup snapshot id")?;
-        require([FIRST, LAST].contains(&id), "unexpected scratch snapshot")?;
-        client.call("pool.snapshot.delete", [id]).send().await?;
+    let cleanup = async {
+        let existing = rows(
+            client,
+            "pool.snapshot.query",
+            json!([[["dataset", "=", DATASET]]]),
+        )
+        .await?;
+        for row in existing {
+            let id = row
+                .get("id")
+                .and_then(serde_json::Value::as_str)
+                .ok_or("missing cleanup snapshot id")?;
+            require([FIRST, LAST].contains(&id), "unexpected scratch snapshot")?;
+            client.call("pool.snapshot.delete", [id]).send().await?;
+        }
+        clean_datasets(suite, &[DATASET], owned).await
     }
-    clean_datasets(suite, &[DATASET], owned, test).await
+    .await;
+    after_cleanup(test, cleanup)
 }
 
 async fn check_properties(
