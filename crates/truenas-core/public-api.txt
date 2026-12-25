@@ -338,6 +338,8 @@ pub truenas_core::error::Error::SessionEnded
 pub truenas_core::error::Error::SubscriptionEnded
 pub truenas_core::error::Error::SubscriptionEnded::name: alloc::string::String
 pub truenas_core::error::Error::UnexpectedResponse
+pub truenas_core::error::Error::UnexpectedResponse::field: core::option::Option<alloc::string::String>
+pub truenas_core::error::Error::UnexpectedResponse::method: core::option::Option<alloc::string::String>
 pub truenas_core::error::Error::UntrustedCertificate
 pub truenas_core::error::Error::UntrustedCertificate::host: alloc::string::String
 pub truenas_core::error::Error::UntrustedCertificate::names: alloc::vec::Vec<alloc::string::String>
@@ -1405,6 +1407,8 @@ pub truenas_core::Error::SessionEnded
 pub truenas_core::Error::SubscriptionEnded
 pub truenas_core::Error::SubscriptionEnded::name: alloc::string::String
 pub truenas_core::Error::UnexpectedResponse
+pub truenas_core::Error::UnexpectedResponse::field: core::option::Option<alloc::string::String>
+pub truenas_core::Error::UnexpectedResponse::method: core::option::Option<alloc::string::String>
 pub truenas_core::Error::UntrustedCertificate
 pub truenas_core::Error::UntrustedCertificate::host: alloc::string::String
 pub truenas_core::Error::UntrustedCertificate::names: alloc::vec::Vec<alloc::string::String>

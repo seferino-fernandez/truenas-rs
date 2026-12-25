@@ -7,8 +7,8 @@ use std::{
 
 use futures_util::future::BoxFuture;
 
-use serde::Serialize;
 use serde::de::DeserializeOwned;
+use serde::{Deserialize, Deserializer, Serialize};
 use serde_json::{Value, value::RawValue};
 
 use crate::{Client, Error, MethodClass, Result};
@@ -61,29 +61,63 @@ impl<D: Send + Sync + UnwindSafe + RefUnwindSafe> AtStake for Target<D> {
 
 pub(crate) type ErrorTranslator =
     Box<dyn FnOnce(Error) -> Error + Send + Sync + UnwindSafe + RefUnwindSafe>;
-pub(crate) type ResultDecoder<T> = fn(MethodResult) -> Result<T>;
+pub(crate) type ResultDecoder<T> = fn(MethodResult<'_>) -> Result<T>;
 
 /// What a method returned, in the form it arrived in.
-pub(crate) enum MethodResult {
+pub(crate) enum MethodResult<'a> {
     /// The reply to a call, left as JSON text so it is decoded once, into its final type.
     Reply(Box<RawValue>),
     /// The result of a job, from an event or a job lookup that is already decoded.
-    Job(Value),
+    Job(&'a Value),
 }
 
-impl MethodResult {
-    pub(crate) fn decode<T: DeserializeOwned>(self) -> Result<T> {
-        match self {
-            Self::Reply(json) => decode_json(&json),
-            Self::Job(value) => {
-                serde_json::from_value(value).map_err(|_decode_error| Error::UnexpectedResponse)
-            }
-        }
+pub(crate) fn decode_result<T: DeserializeOwned>(result: MethodResult<'_>) -> Result<T> {
+    match result {
+        MethodResult::Reply(json) => decode_json(&json),
+        MethodResult::Job(value) => decode_value(value),
     }
 }
 
+/// Decodes JSON text. The error names the field that did not match. Its caller adds the
+/// method with [`Error::in_reply_to`].
 pub(crate) fn decode_json<T: DeserializeOwned>(json: &RawValue) -> Result<T> {
-    serde_json::from_str(json.get()).map_err(|_decode_error| Error::UnexpectedResponse)
+    serde_json::from_str(json.get()).map_err(|_decode_error| {
+        mismatch::<T, _>(&mut serde_json::Deserializer::from_str(json.get()))
+    })
+}
+
+/// Decodes a JSON value, with the errors of [`decode_json`].
+pub(crate) fn decode_value<T: DeserializeOwned>(value: &Value) -> Result<T> {
+    T::deserialize(value).map_err(|_decode_error| mismatch::<T, _>(value))
+}
+
+/// Decodes again to find the field that did not match. Following the path slows decoding,
+/// so the first attempt does not.
+fn mismatch<'de, T, D>(input: D) -> Error
+where
+    T: Deserialize<'de>,
+    D: Deserializer<'de, Error = serde_json::Error>,
+{
+    Error::undecoded(
+        serde_path_to_error::deserialize::<D, T>(input)
+            .err()
+            .and_then(|error| field_path(&error)),
+    )
+}
+
+/// The path of the field that did not match. Leaves out serde's message, which can quote
+/// the value, except for the name of a field that is missing: the path stops above it.
+fn field_path(error: &serde_path_to_error::Error<serde_json::Error>) -> Option<String> {
+    let parent = Some(error.path().to_string()).filter(|path| path != ".");
+    let message = error.inner().to_string();
+    let missing = message
+        .strip_prefix("missing field `")
+        .and_then(|rest| rest.split_once('`'))
+        .map(|(name, _position)| name);
+    match (parent, missing) {
+        (Some(parent), Some(name)) => Some(format!("{parent}.{name}")),
+        (parent, name) => parent.or_else(|| name.map(str::to_owned)),
+    }
 }
 
 pub(crate) fn translate_error(translate: Option<ErrorTranslator>, error: Error) -> Error {
@@ -151,16 +185,16 @@ impl Call<Value> {
             params,
             at_stake: None,
             translate: None,
-            decode_result: MethodResult::decode,
+            decode_result,
         }
     }
 
     pub(crate) fn decode_deleted(self) -> Call<()> {
         self.decode_with(|result| {
-            if result.decode()? {
+            if decode_result(result)? {
                 Ok(())
             } else {
-                Err(Error::UnexpectedResponse)
+                Err(Error::undecoded(None))
             }
         })
     }
@@ -170,7 +204,7 @@ impl Call<Value> {
     /// A response that does not match `U` makes [`send`](Self::send) return
     /// [`Error::UnexpectedResponse`]. By then `TrueNAS` has already run the method.
     pub fn decode<U: DeserializeOwned>(self) -> Call<U> {
-        self.decode_with(MethodResult::decode)
+        self.decode_with(decode_result)
     }
 }
 
@@ -255,7 +289,7 @@ impl<T> Call<T> {
 
     /// Returns the same call with its response left as JSON.
     pub fn raw(self) -> Call<Value> {
-        self.decode_with(MethodResult::decode)
+        self.decode_with(decode_result)
     }
 
     pub(crate) fn decode_with<U>(self, decode_result: ResultDecoder<U>) -> Call<U> {
@@ -307,10 +341,11 @@ impl<T: DeserializeOwned> Call<T> {
         let parts = self.into_parts()?;
         let reply = parts
             .client
-            .request(parts.method, parts.params)
+            .request(parts.method.clone(), parts.params)
             .await
             .map_err(|error| translate_error(parts.translate, error))?;
         (parts.decode_result)(MethodResult::Reply(reply))
+            .map_err(|error| error.in_reply_to(&parts.method, parts.client.api_key()))
     }
 }
 
@@ -320,7 +355,7 @@ mod tests {
 
     use super::*;
 
-    fn reply(json: &str) -> MethodResult {
+    fn reply(json: &str) -> MethodResult<'static> {
         MethodResult::Reply(serde_json::from_str(json).unwrap())
     }
 
@@ -332,13 +367,57 @@ mod tests {
             id: u64,
         }
 
-        assert_eq!(reply(r#"{"id":1}"#).decode::<Row>().unwrap().id, 1);
+        assert_eq!(decode_result::<Row>(reply(r#"{"id":1}"#)).unwrap().id, 1);
         let repeated = r#"{"id":1,"id":2}"#;
         assert!(matches!(
-            reply(repeated).decode::<Row>(),
-            Err(Error::UnexpectedResponse)
+            decode_result::<Row>(reply(repeated)),
+            Err(Error::UnexpectedResponse { .. })
         ));
-        assert_eq!(reply(repeated).decode::<Value>().unwrap(), json!({"id": 2}));
+        assert_eq!(
+            decode_result::<Value>(reply(repeated)).unwrap(),
+            json!({"id": 2})
+        );
+    }
+
+    #[test]
+    fn a_mismatch_names_the_field_and_never_the_value() {
+        #[derive(Debug, serde::Deserialize)]
+        struct Row {
+            #[expect(dead_code, reason = "only its decoding is tested")]
+            pool: std::collections::BTreeMap<String, Size>,
+        }
+        #[derive(Debug, serde::Deserialize)]
+        struct Size {
+            #[expect(dead_code, reason = "only its decoding is tested")]
+            size: u64,
+        }
+
+        for (json, field) in [
+            (
+                r#"[{"pool":{"tank":{"size":"sentinel"}}}]"#,
+                Some("[0].pool.tank.size"),
+            ),
+            (
+                r#"[{"pool":{"tank":{"sentinel":1}}}]"#,
+                Some("[0].pool.tank.size"),
+            ),
+            (r#"[{"pool":{}},{}]"#, Some("[1].pool")),
+            (r#""sentinel""#, None),
+        ] {
+            let value = serde_json::from_str(json).unwrap();
+            for result in [reply(json), MethodResult::Job(&value)] {
+                let error = decode_result::<Vec<Row>>(result).unwrap_err();
+                assert!(!format!("{error:?}{error}").contains("sentinel"), "{error}");
+                let Error::UnexpectedResponse {
+                    method: None,
+                    field: named,
+                } = error
+                else {
+                    panic!("expected a mismatch without a method: {error:?}");
+                };
+                assert_eq!(named.as_deref(), field, "{json}");
+            }
+        }
     }
 
     #[test]

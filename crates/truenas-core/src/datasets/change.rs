@@ -1,6 +1,7 @@
 use super::{Dataset, Datasets};
 use crate::{
     Call, Client, Error, Result,
+    call::decode_result,
     query::{Filter, Query},
 };
 use serde::{Deserialize, Serialize};
@@ -23,6 +24,8 @@ pub struct UpdateDataset {
     #[serde(skip_serializing_if = "Option::is_none")]
     readonly: Option<Readonly>,
 }
+
+const QUERY: &str = "pool.dataset.query";
 
 #[derive(Clone, Copy, Serialize)]
 #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
@@ -85,7 +88,9 @@ impl UpdateDataset {
                 .map_or_else(|| "unset".into(), |n| format!("{n} bytes"));
             let change = match limit {
                 Some(n) => {
-                    let used = row.used.ok_or(Error::UnexpectedResponse)?;
+                    let used = row
+                        .used
+                        .ok_or_else(|| Error::unexpected(QUERY, Some("used")))?;
                     if n < used {
                         format!("will become {n} bytes, below the {used} bytes in use")
                     } else {
@@ -101,7 +106,7 @@ impl UpdateDataset {
                 .readonly
                 .as_ref()
                 .and_then(|p| p.value)
-                .ok_or(Error::UnexpectedResponse)?;
+                .ok_or_else(|| Error::unexpected(QUERY, Some("readonly")))?;
             let change = match next {
                 Readonly::On => "ON, preventing writes",
                 Readonly::Off => "OFF, permitting writes",
@@ -202,13 +207,15 @@ impl Change {
                 data.effects(&row)
             }
             Self::Delete(data) => {
-                let row = Query::<DeleteTarget>::new(client, "pool.dataset.query")
+                let row = Query::<DeleteTarget>::new(client, QUERY)
                     .select(DeleteTarget::SELECT)
                     .filter(target)
                     .first()
                     .await?
                     .ok_or_else(|| client.missing_name(crate::Resource::Dataset, id))?;
-                let used = row.used.ok_or(Error::UnexpectedResponse)?;
+                let used = row
+                    .used
+                    .ok_or_else(|| Error::unexpected(QUERY, Some("used")))?;
                 let mut effects = vec![format!(
                     "Deleting {id} destroys its data ({used} bytes used)."
                 )];
@@ -267,10 +274,10 @@ impl Datasets<'_> {
             Box::pin(change.at_stake(client))
         })
         .decode_with(|result| {
-            if result.decode::<Option<bool>>()?.unwrap_or(true) {
+            if decode_result::<Option<bool>>(result)?.unwrap_or(true) {
                 Ok(())
             } else {
-                Err(Error::UnexpectedResponse)
+                Err(Error::undecoded(None))
             }
         })
     }

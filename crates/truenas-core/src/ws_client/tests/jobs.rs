@@ -553,6 +553,19 @@ async fn early_report_survives_pruning_while_start_is_in_flight() {
 }
 
 #[tokio::test(start_paused = true)]
+async fn a_malformed_first_report_names_its_field() {
+    let (fake, client) = setup().await;
+    let mut report = scrub(SCRUB_25).remove(0);
+    report["params"]["fields"]["state"] = json!(42);
+    accept(&fake, vec![report]).unwrap();
+    let start = client.job(SCRUB, ("tank", "START")).start().await;
+    assert_eq!(
+        start.map(drop).unwrap_err().to_string(),
+        "unexpected response from TrueNAS to core.get_jobs: state is missing or has an unexpected form"
+    );
+}
+
+#[tokio::test(start_paused = true)]
 async fn queued_and_cancelled_starts_do_not_keep_early_reports() {
     let frames = scrub(SCRUB_25);
     let id = frames[0]["params"]["id"].as_u64().unwrap();
@@ -651,11 +664,9 @@ async fn custom_job_decoder_runs_without_deserialize_owned() {
 
     let (fake, client) = setup().await;
     let make_call = || {
-        crate::JobCall(
-            client
-                .call(SCRUB, ("tank", "START"))
-                .decode_with(|result| result.decode::<()>().map(|()| CustomOutcome("null-result"))),
-        )
+        crate::JobCall(client.call(SCRUB, ("tank", "START")).decode_with(|result| {
+            crate::call::decode_result::<()>(result).map(|()| CustomOutcome("null-result"))
+        }))
     };
 
     accept(&fake, scrub(SCRUB_25)).unwrap();
@@ -676,7 +687,19 @@ async fn custom_job_decoder_runs_without_deserialize_owned() {
     accept(&fake, vec![wrong_result]).unwrap();
     assert!(matches!(
         make_call().run().await,
-        Err(Error::UnexpectedResponse)
+        Err(Error::UnexpectedResponse { method: Some(method), field: None }) if method == SCRUB
+    ));
+
+    let mut no_result = scrub(SCRUB_25).pop().unwrap();
+    no_result["params"]["fields"]
+        .as_object_mut()
+        .unwrap()
+        .remove("result");
+    accept(&fake, vec![no_result]).unwrap();
+    assert!(matches!(
+        make_call().run().await,
+        Err(Error::UnexpectedResponse { method: Some(method), field: Some(field) })
+            if method == JOBS && field == "result"
     ));
 }
 

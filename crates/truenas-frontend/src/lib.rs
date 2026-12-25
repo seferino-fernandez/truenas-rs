@@ -15,7 +15,7 @@ pub use config::{ConfirmDestructive, DEFAULT_MAX_RESPONSE_BYTES, LogConfig, MIN_
 pub use diagnostic::{CLOSED_BEFORE_LOGIN, Diagnostic, UNKNOWN_CLASS};
 #[cfg(any(test, feature = "test-env"))]
 pub use env::MapEnv;
-pub use error::ConfigError;
+pub use error::{ConfigError, unexpected_response};
 pub use identity::SessionIdentity;
 pub use settings::{Config, ConfigOverrides};
 

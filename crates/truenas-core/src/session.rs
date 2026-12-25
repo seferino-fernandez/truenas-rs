@@ -3,7 +3,7 @@ use std::collections::BTreeSet;
 use serde::Deserialize;
 use serde_json::Value;
 
-use crate::{Error, Result};
+use crate::{Result, call::decode_value};
 
 /// A snapshot of the privileges `TrueNAS` reported during login.
 #[derive(Clone, Debug)]
@@ -20,6 +20,11 @@ pub struct Session {
 struct Grant {
     method: String,
     resource: String,
+}
+
+#[derive(Deserialize)]
+struct Login {
+    user_info: UserInfo,
 }
 
 #[derive(Deserialize)]
@@ -41,14 +46,8 @@ struct RoleSet {
 }
 
 impl Session {
-    pub(crate) fn from_login(mut result: Value) -> Result<Self> {
-        let user: UserInfo = serde_json::from_value(
-            result
-                .get_mut("user_info")
-                .ok_or(Error::UnexpectedResponse)?
-                .take(),
-        )
-        .map_err(|_decode_error| Error::UnexpectedResponse)?;
+    pub(crate) fn from_login(result: &Value) -> Result<Self> {
+        let user = decode_value::<Login>(result)?.user_info;
         Ok(Self {
             username: user.pw_name,
             roles: user.privilege.roles.values,

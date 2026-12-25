@@ -22,7 +22,7 @@ async fn finish_service(
         .services()
         .get(&name)
         .await
-        .map_err(|cause| after_change_error(cause, READ_FAILED))?;
+        .map_err(|cause| after_change_error(cause, "service.query", READ_FAILED))?;
     Ok(ChangeOutcome {
         output: record,
         notes: vec![ChangeNote::Message(note.into())],

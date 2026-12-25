@@ -1,6 +1,15 @@
 use std::{fmt, path::PathBuf};
 use thiserror::Error;
 
+/// The library error for a reply that lacks something `method` promises. `field` names
+/// it when one field is to blame.
+pub fn unexpected_response(method: &str, field: Option<&str>) -> truenas_core::Error {
+    truenas_core::Error::UnexpectedResponse {
+        method: Some(method.to_owned()),
+        field: field.map(str::to_owned),
+    }
+}
+
 /// An invalid or conflicting configuration value.
 ///
 /// # Examples

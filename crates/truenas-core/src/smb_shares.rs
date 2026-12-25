@@ -2,7 +2,7 @@
 
 use crate::{
     Call, Client, Error, Resource, Result, SmbShareId,
-    call::MethodResult,
+    call::{MethodResult, decode_result},
     query::{
         Filter, Query, Queryable,
         fields::{Field, FieldMap, FieldType, Sort},
@@ -10,6 +10,12 @@ use crate::{
     shares,
 };
 use serde::Serialize;
+
+const PROTOCOL: shares::Protocol = shares::Protocol {
+    query: "sharing.smb.query",
+    readonly: "readonly",
+    readonly_label: "Readonly",
+};
 
 /// A directory shared over SMB.
 #[derive(Debug, serde::Deserialize, Serialize)]
@@ -70,11 +76,13 @@ impl Client {
 }
 
 impl SmbShare {
-    fn changed(result: MethodResult) -> Result<Self> {
-        let share: Self = result.decode()?;
-        if share.id.is_none() || share.name.is_none() || share.path.is_none() {
-            return Err(Error::UnexpectedResponse);
-        }
+    fn changed(result: MethodResult<'_>) -> Result<Self> {
+        let share: Self = decode_result(result)?;
+        shares::check_present([
+            ("id", share.id.is_some()),
+            ("name", share.name.is_some()),
+            ("path", share.path.is_some()),
+        ])?;
         Ok(share)
     }
 
@@ -84,7 +92,7 @@ impl SmbShare {
 }
 
 impl Queryable for SmbShare {
-    const METHOD: &'static str = "sharing.smb.query";
+    const METHOD: &'static str = PROTOCOL.query;
 
     /// Printed fields and their filter and sort paths.
     const FIELDS: FieldMap = FieldMap(&[
@@ -153,17 +161,21 @@ impl SmbShares<'_> {
             .filter(Filter::eq("id", id))
             .first()
             .await?
-            .ok_or(Resource::SmbShare.missing(id))?;
-        let name = share.name.ok_or(Error::UnexpectedResponse)?;
-        let path = share.path.ok_or(Error::UnexpectedResponse)?;
+            .ok_or_else(|| Resource::SmbShare.missing(id))?;
+        let name = share
+            .name
+            .ok_or_else(|| Error::unexpected(PROTOCOL.query, Some("name")))?;
+        let path = share
+            .path
+            .ok_or_else(|| Error::unexpected(PROTOCOL.query, Some("path")))?;
         shares::effects(
+            PROTOCOL,
             format!("Share {name:?} serves {path:?}."),
             shares::AccessSettings {
                 enabled: share.enabled,
                 readonly: share.readonly,
                 comment: share.comment.as_deref(),
             },
-            "Readonly",
             data.map(|d| shares::AccessSettings {
                 enabled: d.enabled,
                 readonly: d.settings.readonly,

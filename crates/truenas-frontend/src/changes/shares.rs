@@ -2,9 +2,8 @@ use super::{
     Args, ChangeError, ChangeNote, ChangeOutcome, Deleted, Deserialize, JsonSchema, ShareProtocol,
     TypedChange, after_change_error, ready_deleted, ready_record,
 };
-use truenas_core::{
-    Call, Client, Error as ClientError, NfsShare, NfsShareId, SmbShare, SmbShareId,
-};
+use crate::unexpected_response;
+use truenas_core::{Call, Client, NfsShare, NfsShareId, SmbShare, SmbShareId};
 
 macro_rules! apply_settings {
     ($share:ident, $fields:expr, $readonly:ident) => {{
@@ -76,7 +75,7 @@ macro_rules! share_update {
                 wire: $record,
                 (): (),
             ) -> impl Future<Output = Result<ChangeOutcome<$record>, ChangeError>> + Send {
-                ready_record(wire, |r| r.$identity.as_deref(), "updated")
+                ready_record(Self::METHOD, wire, |r| r.$identity.as_deref(), "updated")
             }
         }
     };
@@ -85,17 +84,16 @@ macro_rules! share_update {
 async fn finish_created_share<T>(
     client: Client,
     share: T,
-    identity: Option<&str>,
+    identity: &str,
     protocol: ShareProtocol,
     read_failed: &'static str,
 ) -> Result<ChangeOutcome<T>, ChangeError> {
-    let identity = identity.ok_or(ClientError::UnexpectedResponse)?;
     let mut notes = vec![ChangeNote::Message(format!("created {identity}"))];
     let service = client
         .services()
         .get(protocol.service())
         .await
-        .map_err(|cause| after_change_error(cause, read_failed))?;
+        .map_err(|cause| after_change_error(cause, "service.query", read_failed))?;
     match service.state.as_deref() {
         Some("RUNNING") => {}
         Some(_) => notes.push(ChangeNote::ShareServiceNotRunning { protocol }),
@@ -158,9 +156,11 @@ macro_rules! share_create_change {
                 wire: $record,
                 (): (),
             ) -> Result<ChangeOutcome<$record>, ChangeError> {
-                let identity = wire.$identity.clone();
-                finish_created_share(client, wire, identity.as_deref(), $protocol, $read_failed)
-                    .await
+                let identity = wire
+                    .$identity
+                    .clone()
+                    .ok_or_else(|| unexpected_response(Self::METHOD, None))?;
+                finish_created_share(client, wire, &identity, $protocol, $read_failed).await
             }
         }
     };

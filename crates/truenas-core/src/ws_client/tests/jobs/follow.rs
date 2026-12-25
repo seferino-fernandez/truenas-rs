@@ -431,7 +431,7 @@ async fn abort_preview_formats_description_and_missing_percent_and_rejects_incom
         assert!(
             matches!(
                 client.jobs().abort(JobId::from(ID)).preview().await,
-                Err(Error::UnexpectedResponse)
+                Err(Error::UnexpectedResponse { field: Some(field), .. }) if field == missing_field
             ),
             "expected UnexpectedResponse when {missing_field} is absent"
         );

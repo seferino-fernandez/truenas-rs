@@ -8,28 +8,51 @@ pub(crate) struct AccessSettings<'a> {
     pub comment: Option<&'a str>,
 }
 
+/// The names one protocol uses.
+#[derive(Clone, Copy)]
+pub(crate) struct Protocol {
+    pub query: &'static str,
+    pub readonly: &'static str,
+    pub readonly_label: &'static str,
+}
+
+/// Fails on the first of `fields` that a created or updated share came back without.
+pub(crate) fn check_present<const N: usize>(fields: [(&'static str, bool); N]) -> Result<()> {
+    match fields.into_iter().find(|(_, present)| !present) {
+        Some((field, _)) => Err(Error::undecoded(Some(field.to_owned()))),
+        None => Ok(()),
+    }
+}
+
 pub(crate) fn effects(
+    protocol: Protocol,
     target: String,
     current: AccessSettings<'_>,
-    readonly_label: &str,
     changes: Option<AccessSettings<'_>>,
 ) -> Result<Vec<String>> {
     let mut effects = vec![target];
     if let Some(changes) = changes {
         if let Some(next) = changes.enabled {
-            let current = current.enabled.ok_or(Error::UnexpectedResponse)?;
+            let current = current
+                .enabled
+                .ok_or_else(|| Error::unexpected(protocol.query, Some("enabled")))?;
             let effect = if next { "enabled" } else { "disabled" };
             effects.push(format!("Enabled is {current}. The share will be {effect}."));
         }
         if let Some(next) = changes.readonly {
-            let current = current.readonly.ok_or(Error::UnexpectedResponse)?;
+            let current = current
+                .readonly
+                .ok_or_else(|| Error::unexpected(protocol.query, Some(protocol.readonly)))?;
             let effect = if next { "read-only" } else { "writable" };
             effects.push(format!(
-                "{readonly_label} is {current}. The share will be made {effect}."
+                "{} is {current}. The share will be made {effect}.",
+                protocol.readonly_label
             ));
         }
         if let Some(next) = changes.comment {
-            let current = current.comment.ok_or(Error::UnexpectedResponse)?;
+            let current = current
+                .comment
+                .ok_or_else(|| Error::unexpected(protocol.query, Some("comment")))?;
             effects.push(format!(
                 "The comment will change from {current:?} to {next:?}."
             ));

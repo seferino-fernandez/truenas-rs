@@ -101,7 +101,9 @@ fn report(error: &Error) -> io::Result<()> {
             }
         }
         Error::Api(api) => writeln!(err, "{} returned {:?}", api.method(), api.errname())?,
-        Error::UnexpectedResponse => writeln!(err, "Check the result shape with a raw call")?,
+        Error::UnexpectedResponse { .. } => {
+            writeln!(err, "Check the result shape with a raw call")?;
+        }
         error if error.outcome_unknown() => writeln!(err, "Read state before retrying the call")?,
         error if error.is_retryable() => {
             if let Some(delay) = error.retry_after() {

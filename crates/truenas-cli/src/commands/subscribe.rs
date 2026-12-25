@@ -2,7 +2,8 @@ use crate::{CommandClient, Ui};
 use std::num::NonZeroU64;
 
 use serde_json::json;
-use truenas_core::{Client, Delivery, Error};
+use truenas_core::{Client, Delivery};
+use truenas_frontend::unexpected_response;
 
 pub(crate) const METHODS: crate::help::Methods = crate::help::Methods::Fixed("core.subscribe");
 
@@ -75,7 +76,9 @@ async fn stream(client: &Client, args: &Args, ui: &Ui) -> crate::Result<()> {
             Delivery::Missed(count) => {
                 ui.stdout(|out| writeln!(out, "{}", json!({ "missed": count })))?;
             }
-            _ => return Err(Error::UnexpectedResponse.into()),
+            _ => {
+                return Err(unexpected_response(&args.event, None).into());
+            }
         }
     }
     Ok(())

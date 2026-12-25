@@ -110,6 +110,7 @@ impl TypedChange for NewSnapshot {
         let record = client.snapshots().get(&id).await.map_err(|cause| {
             after_change_error(
                 cause,
+                "pool.snapshot.query",
                 "The snapshot was created. Reading its record failed.",
             )
         })?;

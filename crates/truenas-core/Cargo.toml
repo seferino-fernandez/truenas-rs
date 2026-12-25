@@ -36,6 +36,7 @@ rustls-native-certs.workspace = true
 futures-util.workspace = true
 serde.workspace = true
 serde_json = { workspace = true, features = ["float_roundtrip", "raw_value"] }
+serde_path_to_error.workspace = true
 tokio = { workspace = true, features = ["io-util"] }
 thiserror.workspace = true
 tracing.workspace = true

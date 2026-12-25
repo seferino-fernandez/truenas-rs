@@ -152,7 +152,10 @@ pub(super) async fn check_service_notes(
         if expected.is_null() {
             let reply = invoke_err(&h, tool, args.clone()).await;
             assert_eq!(error_kind(&reply), "unexpected_response");
-            assert_eq!(error_message(&reply), "unexpected response from TrueNAS");
+            assert_eq!(
+                error_message(&reply),
+                "unexpected response from TrueNAS to service.query"
+            );
             let text = error_text(&reply);
             assert_eq!(error_field(text, "change_sent"), Some("true"));
             let hint = format!("The share was created. Reading the {protocol} service failed.");
