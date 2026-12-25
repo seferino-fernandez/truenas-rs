@@ -9,7 +9,7 @@ use futures_util::{
     stream::{SplitSink, SplitStream},
 };
 use serde::de::DeserializeOwned;
-use serde_json::{Value, json, value::RawValue};
+use serde_json::{Value, value::RawValue};
 use tokio::io::{AsyncRead, AsyncWrite};
 use tokio::sync::{mpsc, oneshot, watch};
 use tokio::time::{Instant, sleep_until, timeout_at};
@@ -399,10 +399,9 @@ impl Driver {
         let Some(id) = last_id.checked_add(1) else {
             return false;
         };
-        let frame = json!({
-            "jsonrpc": "2.0", "id": id, "method": method, "params": params
-        })
-        .to_string();
+        // The parameters print themselves. Putting them in a `json!` object would copy them.
+        let method = Value::from(method);
+        let frame = format!(r#"{{"jsonrpc":"2.0","id":{id},"method":{method},"params":{params}}}"#);
         if frame.len() > MAX_REQUEST_BYTES {
             drop(last_id);
             match submission {
@@ -923,6 +922,7 @@ mod tests {
     mod job_feed;
     use super::test_support::ConnectionEvents;
     use super::*;
+    use serde_json::json;
     use tokio::io::{AsyncWriteExt as _, DuplexStream};
     use tokio::time::timeout;
     use tokio_tungstenite::tungstenite::protocol::Role;
