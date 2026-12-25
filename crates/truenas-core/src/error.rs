@@ -15,6 +15,14 @@ use crate::secret::SecretScrubber;
 
 /// Maximum UTF-8 bytes retained in an upstream error message.
 pub(crate) const MAX_ERROR_MESSAGE_BYTES: usize = 8 * 1024;
+
+/// Rounds up, so waiting the reported number of seconds is always long enough.
+fn whole_seconds(delay: Duration) -> u64 {
+    delay
+        .as_secs()
+        .saturating_add(u64::from(delay.subsec_nanos() != 0))
+}
+
 /// Errors returned by `truenas-core`.
 ///
 /// A variant either shows its inner error in its message or returns it from
@@ -73,7 +81,7 @@ pub enum Error {
     Connection(&'static str, #[source] Arc<std::io::Error>),
 
     /// A connection attempt failed or its retry delay has not yet elapsed.
-    #[error("cannot connect: {cause}; retry in {}s", .retry_in.as_secs_f64())]
+    #[error("cannot connect: {cause}; retry in {}s", whole_seconds(*.retry_in))]
     CannotConnect {
         /// The transport or login failure from the last attempt.
         cause: Arc<std::io::Error>,
@@ -137,7 +145,7 @@ pub enum Error {
     /// `TrueNAS` exhausted the shared login budget for the source address.
     #[error(
         "login rate limited; retry after {}s. TrueNAS allows 20 logins a minute from one address, shared with everything else at that address",
-        .retry_after.as_secs()
+        whole_seconds(*.retry_after)
     )]
     RateLimited {
         /// How long to wait before attempting another login.
@@ -694,7 +702,7 @@ impl Error {
             method,
             errname,
             retryable: self.is_retryable(),
-            retry_after_secs: self.retry_after().map(|delay| delay.as_secs()),
+            retry_after_secs: self.retry_after().map(whole_seconds),
             outcome_unknown: self.outcome_unknown(),
             resource,
             id,
@@ -1189,6 +1197,21 @@ mod tests {
             (named.0.as_deref(), named.1.as_str(), named.2),
             (Some("zfs.resource.snapshot.destroy"), busy, 16)
         );
+    }
+
+    #[test]
+    fn reported_retry_wait_rounds_up_to_whole_seconds() {
+        for (millis, seconds) in [(1, 1), (1_000, 1), (59_001, 60), (60_000, 60)] {
+            let error = Error::RateLimited {
+                retry_after: Duration::from_millis(millis),
+            };
+            assert_eq!(error.report().retry_after_secs, Some(seconds));
+            let message = error.to_string();
+            assert!(
+                message.contains(&format!("retry after {seconds}s.")),
+                "{message}"
+            );
+        }
     }
 
     #[test]

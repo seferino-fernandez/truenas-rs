@@ -446,7 +446,7 @@ fn invalid_environment_settings_quote_the_rejected_values() {
         (
             "TRUENAS_BASE_URL",
             " https://nas.example/ui ",
-            r#"configuration error: invalid TRUENAS_BASE_URL value " https://nas.example/ui ": expected a browser address without credentials, path, query or fragment"#,
+            r#"configuration error: invalid TRUENAS_BASE_URL value " https://nas.example/ui ": expected an https:// or wss:// address without credentials, path, query or fragment"#,
         ),
         (
             "TRUENAS_USERNAME",

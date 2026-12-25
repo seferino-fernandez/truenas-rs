@@ -168,7 +168,7 @@ async fn failed_attempts_double_to_sixty_seconds_and_login_resets_backoff() {
         let error = client.call("core.ping", ()).send().await.unwrap_err();
         assert_eq!(
             error.report().message,
-            "cannot connect: login timed out after 20 seconds; retry in 0.25s"
+            "cannot connect: login timed out after 20 seconds; retry in 1s"
         );
         assert!(matches!(error, Error::CannotConnect { cause, retry_in }
                 if cause.to_string() == Error::LoginTimeout.to_string() && retry_in == remaining));

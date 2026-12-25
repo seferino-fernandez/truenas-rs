@@ -36,6 +36,9 @@ impl From<ErrorKind> for McpKind {
     }
 }
 
+const CHANGE_SENT: &str = "change_sent: true";
+const OUTCOME_UNKNOWN: &str = "outcome_unknown: true";
+
 pub(super) const UNKNOWN_OUTCOME_WARNING: &str =
     " The change may have happened. Read the current state before sending it again.";
 
@@ -122,10 +125,10 @@ impl Diagnostic {
             lines.push(format!("fingerprint: {fingerprint}"));
         }
         if d.change_sent {
-            lines.push("change_sent: true".into());
+            lines.push(CHANGE_SENT.into());
         }
         if d.outcome_unknown {
-            lines.push("outcome_unknown: true".into());
+            lines.push(OUTCOME_UNKNOWN.into());
         }
         if d.retryable {
             lines.push("retryable: true".into());
@@ -158,17 +161,24 @@ impl Diagnostic {
         diagnostic.result()
     }
 
+    /// Cuts the text to `limit` bytes. What says whether a change was sent is kept, because
+    /// without it a caller could send the change twice.
     pub(super) fn shorten_error_text(text: &str, limit: usize) -> CallToolResult {
         const SHORTENED: &str = " [shortened]";
         if text.len() <= limit {
             return CallToolResult::error(vec![ContentBlock::text(text)]);
         }
-        let preserve_unknown = text.contains("outcome_unknown: true");
-        let suffix = if preserve_unknown {
-            format!("{SHORTENED}\noutcome_unknown: true")
-        } else {
-            SHORTENED.to_owned()
-        };
+        let mut kept = vec![SHORTENED];
+        kept.extend(
+            [CHANGE_SENT, OUTCOME_UNKNOWN]
+                .into_iter()
+                .filter(|flag| text.lines().any(|line| line == *flag)),
+        );
+        if kept.contains(&CHANGE_SENT) {
+            // A sent change puts its context in the last hint.
+            kept.extend(text.lines().last());
+        }
+        let suffix = kept.join("\n");
         let available = limit.saturating_sub(suffix.len());
         let cut = text.floor_char_boundary(available.min(text.len()));
         let prefix = text.get(..cut).unwrap_or_default();

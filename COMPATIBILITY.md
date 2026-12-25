@@ -52,7 +52,7 @@ The promise covers command and flag names, the shape of `-o json` output, the me
 
 ### MCP server
 
-The promise covers tool names, argument names, the `status` envelope and its two values (`done` and `preview`), the keys of JSON results, which may gain fields, and in errors the leading `kind` value and the `outcome_unknown: true` line. Annotations follow the method class.
+The promise covers tool names, argument names, the `status` envelope and its two values (`done` and `preview`), the keys of JSON results, which may gain fields, and in errors the leading `kind` value and the `change_sent: true` and `outcome_unknown: true` lines, which are kept when a long error is shortened. Annotations follow the method class.
 
 ### Outside the promise
 

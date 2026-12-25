@@ -50,6 +50,7 @@ pub(crate) enum Failure {
     Config(String),
     Usage(clap::Error),
     Local(io::Error),
+    Stdin(io::Error),
     StillRunning {
         job: u64,
         message: String,
@@ -130,7 +131,7 @@ impl Failure {
             Self::Change(error) => CliKind::from(error.client_error().kind()).exit_code(),
             Self::Config(_) => CliKind::Config.exit_code(),
             Self::Usage(_) => CliKind::Usage.exit_code(),
-            Self::Local(_) => CliKind::LocalFailure.exit_code(),
+            Self::Local(_) | Self::Stdin(_) => CliKind::LocalFailure.exit_code(),
             Self::StillRunning { .. } => CliKind::StillRunning.exit_code(),
             Self::Interrupted { .. } => CliKind::Interrupted.exit_code(),
             Self::StdoutClosed => 0,
@@ -152,6 +153,12 @@ impl Failure {
                 error.to_string(),
                 None,
                 Some("Check that the output destination is writable and has space.".into()),
+            ),
+            Self::Stdin(error) => (
+                CliKind::LocalFailure,
+                format!("could not read standard input: {error}"),
+                None,
+                None,
             ),
             Self::StillRunning { job, message } => {
                 (CliKind::StillRunning, message.clone(), Some(*job), None)

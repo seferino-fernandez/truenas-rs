@@ -1728,32 +1728,63 @@ async fn tcp_tries_addresses_in_order_with_nodelay() {
     assert!(tcp.nodelay().unwrap());
 }
 
-#[tokio::test]
-async fn system_store_is_replaced_by_configured_ca() {
-    // Redirect the native store in a child process so parallel tests keep their own roots.
+/// Reruns `test` in a child process whose system store is `system.pem` in a new directory,
+/// so parallel tests keep their own roots. Returns that directory in the child and `None`
+/// in the parent, after the child has passed.
+fn redirected_system_store(test: &str) -> Option<std::path::PathBuf> {
     const CHILD: &str = "TRUENAS_TEST_ROOT_DIRECTORY";
-    let Some(directory) = std::env::var_os(CHILD) else {
-        let dir = tempfile::tempdir().unwrap();
-        let run = std::process::Command::new(std::env::current_exe().unwrap())
-            .args([
-                "--exact",
-                "ws_client::tests::system_store_is_replaced_by_configured_ca",
-                "--nocapture",
-            ])
-            .env(CHILD, dir.path())
-            .env("SSL_CERT_FILE", dir.path().join("system.pem"))
-            .env_remove("SSL_CERT_DIR")
-            .output()
-            .unwrap();
-        assert!(
-            run.status.success(),
-            "{}",
-            String::from_utf8_lossy(&run.stderr)
-        );
-        assert!(String::from_utf8_lossy(&run.stdout).contains("1 passed"));
+    if let Some(directory) = std::env::var_os(CHILD) {
+        return Some(directory.into());
+    }
+    let dir = tempfile::tempdir().unwrap();
+    let run = std::process::Command::new(std::env::current_exe().unwrap())
+        .args([
+            "--exact",
+            &format!("ws_client::tests::{test}"),
+            "--nocapture",
+        ])
+        .env(CHILD, dir.path())
+        .env("SSL_CERT_FILE", dir.path().join("system.pem"))
+        .env_remove("SSL_CERT_DIR")
+        .output()
+        .unwrap();
+    assert!(
+        run.status.success(),
+        "{}",
+        String::from_utf8_lossy(&run.stderr)
+    );
+    assert!(String::from_utf8_lossy(&run.stdout).contains("1 passed"));
+    None
+}
+
+#[tokio::test]
+async fn unreadable_system_store_names_the_file_in_the_error() {
+    let Some(dir) = redirected_system_store("unreadable_system_store_names_the_file_in_the_error")
+    else {
         return;
     };
-    let dir = std::path::Path::new(&directory);
+    let server = Fake::default().listen(Leaf::Loopback).await.unwrap();
+    let Err(error) = configured(&server.base_url).connect().await else {
+        panic!("expected an empty system store to be rejected")
+    };
+    let message = error.to_string();
+    assert!(
+        message.contains("the system trust store contains no usable root certificates: "),
+        "{message}"
+    );
+    let missing = dir.join("system.pem");
+    assert!(
+        message.contains(&missing.display().to_string()),
+        "{message}"
+    );
+    assert!(server.task.await.unwrap().is_err());
+}
+
+#[tokio::test]
+async fn system_store_is_replaced_by_configured_ca() {
+    let Some(dir) = redirected_system_store("system_store_is_replaced_by_configured_ca") else {
+        return;
+    };
     let trusted = Fake::default().listen(Leaf::Loopback).await.unwrap();
     std::fs::write(dir.join("system.pem"), &trusted.ca_pem).unwrap();
     let client = configured(&trusted.base_url).connect().await.unwrap();
