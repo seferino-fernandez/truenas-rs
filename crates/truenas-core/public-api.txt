@@ -166,8 +166,6 @@ pub fn truenas_core::datasets::ShareType::schema_id() -> alloc::borrow::Cow<'sta
 pub fn truenas_core::datasets::ShareType::schema_name() -> alloc::borrow::Cow<'static, str>
 impl serde_core::ser::Serialize for truenas_core::datasets::ShareType
 pub fn truenas_core::datasets::ShareType::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
-impl<'de> serde_core::de::Deserialize<'de> for truenas_core::datasets::ShareType
-pub fn truenas_core::datasets::ShareType::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
 #[non_exhaustive] pub struct truenas_core::datasets::Dataset
 pub truenas_core::datasets::Dataset::available: core::option::Option<u64>
 pub truenas_core::datasets::Dataset::comments: core::option::Option<alloc::string::String>
@@ -885,8 +883,6 @@ pub fn truenas_core::pools::ScrubAction::schema_id() -> alloc::borrow::Cow<'stat
 pub fn truenas_core::pools::ScrubAction::schema_name() -> alloc::borrow::Cow<'static, str>
 impl serde_core::ser::Serialize for truenas_core::pools::ScrubAction
 pub fn truenas_core::pools::ScrubAction::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
-impl<'de> serde_core::de::Deserialize<'de> for truenas_core::pools::ScrubAction
-pub fn truenas_core::pools::ScrubAction::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
 #[non_exhaustive] pub struct truenas_core::pools::Pool
 pub truenas_core::pools::Pool::allocated: core::option::Option<u64>
 pub truenas_core::pools::Pool::free: core::option::Option<u64>
@@ -1692,8 +1688,6 @@ pub fn truenas_core::pools::ScrubAction::schema_id() -> alloc::borrow::Cow<'stat
 pub fn truenas_core::pools::ScrubAction::schema_name() -> alloc::borrow::Cow<'static, str>
 impl serde_core::ser::Serialize for truenas_core::pools::ScrubAction
 pub fn truenas_core::pools::ScrubAction::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
-impl<'de> serde_core::de::Deserialize<'de> for truenas_core::pools::ScrubAction
-pub fn truenas_core::pools::ScrubAction::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
 #[non_exhaustive] pub enum truenas_core::ShareType
 pub truenas_core::ShareType::Generic
 pub truenas_core::ShareType::Nfs
@@ -1710,8 +1704,6 @@ pub fn truenas_core::datasets::ShareType::schema_id() -> alloc::borrow::Cow<'sta
 pub fn truenas_core::datasets::ShareType::schema_name() -> alloc::borrow::Cow<'static, str>
 impl serde_core::ser::Serialize for truenas_core::datasets::ShareType
 pub fn truenas_core::datasets::ShareType::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
-impl<'de> serde_core::de::Deserialize<'de> for truenas_core::datasets::ShareType
-pub fn truenas_core::datasets::ShareType::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
 #[non_exhaustive] pub enum truenas_core::Trust
 pub truenas_core::Trust::CaPem(alloc::vec::Vec<u8>)
 pub truenas_core::Trust::Fingerprint(truenas_core::Fingerprint)

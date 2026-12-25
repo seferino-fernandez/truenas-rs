@@ -88,8 +88,8 @@ impl Datasets<'_> {
 }
 
 /// Permission preset for a new filesystem.
-#[derive(Clone, Copy, Debug, Deserialize, Serialize)]
-#[serde(rename_all(serialize = "UPPERCASE", deserialize = "lowercase"))]
+#[derive(Clone, Copy, Debug, Serialize)]
+#[serde(rename_all = "UPPERCASE")]
 #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
 #[non_exhaustive]
 pub enum ShareType {
