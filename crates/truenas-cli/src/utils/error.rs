@@ -264,6 +264,7 @@ mod tests {
                 ErrorKind::ConfirmationRequired
                     | ErrorKind::RequestTooLarge
                     | ErrorKind::NoChanges
+                    | ErrorKind::InvalidQuery
                     | ErrorKind::InvalidParams
             ) {
                 2

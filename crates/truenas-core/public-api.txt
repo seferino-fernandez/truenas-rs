@@ -307,6 +307,7 @@ pub truenas_core::error::Error::Declined::unclassified: bool
 pub truenas_core::error::Error::InvalidArguments(truenas_core::error::ApiError)
 pub truenas_core::error::Error::InvalidConnection(&'static str)
 pub truenas_core::error::Error::InvalidParams
+pub truenas_core::error::Error::InvalidQuery(truenas_core::query::QueryError)
 pub truenas_core::error::Error::Io(alloc::sync::Arc<core::io::error::Error>)
 pub truenas_core::error::Error::JobAborted
 pub truenas_core::error::Error::JobCannotBeFollowed
@@ -361,6 +362,8 @@ impl core::clone::Clone for truenas_core::error::Error
 pub fn truenas_core::error::Error::clone(&self) -> Self
 impl core::convert::From<core::io::error::Error> for truenas_core::error::Error
 pub fn truenas_core::error::Error::from(core::io::error::Error) -> Self
+impl core::convert::From<truenas_core::query::QueryError> for truenas_core::error::Error
+pub fn truenas_core::error::Error::from(truenas_core::query::QueryError) -> Self
 impl core::error::Error for truenas_core::error::Error
 pub fn truenas_core::error::Error::source(&self) -> core::option::Option<&(dyn core::error::Error + 'static)>
 impl core::fmt::Debug for truenas_core::error::Error
@@ -382,6 +385,7 @@ pub truenas_core::error::ErrorKind::Declined
 pub truenas_core::error::ErrorKind::InvalidArguments
 pub truenas_core::error::ErrorKind::InvalidConnection
 pub truenas_core::error::ErrorKind::InvalidParams
+pub truenas_core::error::ErrorKind::InvalidQuery
 pub truenas_core::error::ErrorKind::Io
 pub truenas_core::error::ErrorKind::JobAborted
 pub truenas_core::error::ErrorKind::JobCannotBeFollowed
@@ -964,6 +968,8 @@ pub fn truenas_core::query::QueryError::clone(&self) -> Self
 impl core::cmp::Eq for truenas_core::query::QueryError
 impl core::cmp::PartialEq for truenas_core::query::QueryError
 pub fn truenas_core::query::QueryError::eq(&self, &Self) -> bool
+impl core::convert::From<truenas_core::query::QueryError> for truenas_core::error::Error
+pub fn truenas_core::error::Error::from(truenas_core::query::QueryError) -> Self
 impl core::error::Error for truenas_core::query::QueryError
 impl core::fmt::Debug for truenas_core::query::QueryError
 pub fn truenas_core::query::QueryError::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
@@ -1376,6 +1382,7 @@ pub truenas_core::Error::Declined::unclassified: bool
 pub truenas_core::Error::InvalidArguments(truenas_core::error::ApiError)
 pub truenas_core::Error::InvalidConnection(&'static str)
 pub truenas_core::Error::InvalidParams
+pub truenas_core::Error::InvalidQuery(truenas_core::query::QueryError)
 pub truenas_core::Error::Io(alloc::sync::Arc<core::io::error::Error>)
 pub truenas_core::Error::JobAborted
 pub truenas_core::Error::JobCannotBeFollowed
@@ -1430,6 +1437,8 @@ impl core::clone::Clone for truenas_core::error::Error
 pub fn truenas_core::error::Error::clone(&self) -> Self
 impl core::convert::From<core::io::error::Error> for truenas_core::error::Error
 pub fn truenas_core::error::Error::from(core::io::error::Error) -> Self
+impl core::convert::From<truenas_core::query::QueryError> for truenas_core::error::Error
+pub fn truenas_core::error::Error::from(truenas_core::query::QueryError) -> Self
 impl core::error::Error for truenas_core::error::Error
 pub fn truenas_core::error::Error::source(&self) -> core::option::Option<&(dyn core::error::Error + 'static)>
 impl core::fmt::Debug for truenas_core::error::Error
@@ -1451,6 +1460,7 @@ pub truenas_core::ErrorKind::Declined
 pub truenas_core::ErrorKind::InvalidArguments
 pub truenas_core::ErrorKind::InvalidConnection
 pub truenas_core::ErrorKind::InvalidParams
+pub truenas_core::ErrorKind::InvalidQuery
 pub truenas_core::ErrorKind::Io
 pub truenas_core::ErrorKind::JobAborted
 pub truenas_core::ErrorKind::JobCannotBeFollowed

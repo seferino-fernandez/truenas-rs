@@ -158,7 +158,9 @@
 //!
 //! # Errors
 //!
-//! Every fallible operation returns [`Error`]. [`Error::outcome_unknown`] tells
+//! Every operation that contacts `TrueNAS` returns [`Error`]. The checked filters and
+//! sorts return a [`QueryError`](query::QueryError), which `?` converts into one, and
+//! [`Trust::ca_file`] returns the I/O error. [`Error::outcome_unknown`] tells
 //! whether a failed change may still have taken effect, and [`Error::retry_after`]
 //! gives a delay when a retry is advised. [`Error::report`] collects the details for
 //! display or logs.
