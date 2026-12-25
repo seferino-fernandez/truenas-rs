@@ -82,13 +82,13 @@ pub struct App {
     pub version: Option<String>,
     /// Whether an upgrade is available.
     pub upgrade_available: Option<bool>,
-    /// Catalogue metadata.
+    /// Catalogue metadata. Left out when the app is serialized.
     #[serde(skip_serializing)]
     pub metadata: Option<Map<String, Value>>,
-    /// Active workloads and resources.
+    /// Active workloads and resources. Left out when the app is serialized.
     #[serde(skip_serializing)]
     pub active_workloads: Option<Map<String, Value>>,
-    /// Published portals.
+    /// Published portals. Left out when the app is serialized.
     #[serde(skip_serializing)]
     pub portals: Option<Map<String, Value>>,
 }

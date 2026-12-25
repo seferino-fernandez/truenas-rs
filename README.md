@@ -54,7 +54,7 @@ cargo install truenas-cli truenas-mcp
 The `truenas-cli` crate installs the `truenas` binary. Binaries for Linux,
 macOS and Windows are also attached to each
 [GitHub release](https://github.com/seferino-fernandez/truenas-rs/releases).
-To use the library, add `truenas-core = "0.1"` to `[dependencies]`.
+To use the library, run `cargo add truenas-core`.
 
 ## Quick start
 

@@ -43,14 +43,15 @@ pub struct Alert {
         schemars(schema_with = "Timestamp::rendered_schema")
     )]
     pub datetime: Timestamp,
-    /// Time the alert last occurred.
+    /// Time the alert last occurred. Left out when the alert is serialized.
     #[serde(skip_serializing)]
     pub last_occurrence: Timestamp,
     /// Whether the alert was dismissed.
     pub dismissed: bool,
     /// Rendered message, if supplied.
     pub formatted: Option<String>,
-    /// Class-specific arguments in their original JSON form.
+    /// Class-specific arguments in their original JSON form. Left out when the alert is
+    /// serialized.
     #[serde(skip_serializing)]
     pub args: Value,
 }
