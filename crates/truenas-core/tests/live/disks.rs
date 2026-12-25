@@ -17,11 +17,11 @@ pub(super) async fn disk_list(suite: &Suite) -> TestResult {
     check_disk_filters(&disks).await?;
     check_disk_sorts(&disks).await?;
 
-    // Every disk is an HDD, so this can only show that both sort directions are
-    // accepted, not that they order the rows.
+    // Every disk is an HDD without a model, so this can only show that both sort
+    // directions are accepted, not that they order the rows.
     inventory.sort_by(|a, b| a.name.cmp(&b.name));
     let expected = to_value(&inventory)?;
-    for key in ["type", "-type"] {
+    for key in ["type", "-type", "model", "-model"] {
         let mut rows = disks.query().try_sort(key)?.all().await?;
         rows.sort_by(|a, b| a.name.cmp(&b.name));
         require(
@@ -30,15 +30,12 @@ pub(super) async fn disk_list(suite: &Suite) -> TestResult {
             format!("expected {key} to return the same three HDDs"),
         )?;
     }
-    for (field, reason) in [("pool", "TrueNAS refuses"), ("model", "nullable")] {
-        require(
-            Disk::FIELDS
-                .sort(field)
-                .is_err_and(|error| error.to_string().contains(reason)),
-            format!("expected {field} sort refusal"),
-        )?;
-    }
-    Ok(())
+    require(
+        Disk::FIELDS
+            .sort("pool")
+            .is_err_and(|error| error.to_string().contains("TrueNAS refuses")),
+        "expected pool sort refusal",
+    )
 }
 
 async fn check_disk_filters(disks: &Disks<'_>) -> TestResult {

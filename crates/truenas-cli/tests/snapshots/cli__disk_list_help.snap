@@ -11,7 +11,7 @@ Options:
           Filter by name, serial, identifier, size, type, pool or model (repeatable). Operators depend on the field: =, !=, >, < and ^ (starts with)
 
       --sort <FIELD>
-          Sort by name, serial, identifier, size or type. Prefix with - for descending order
+          Sort by name, serial, identifier, size, type or model. Prefix with - for descending order
 
       --limit <LIMIT>
           Maximum records to show (0 for all)

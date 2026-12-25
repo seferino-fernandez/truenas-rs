@@ -976,7 +976,7 @@ async fn disk_and_update_tools_return_recorded_fields() {
             "disk.query",
             json!({"limit":1,"sort":"-size"}),
             json!({"sort":"pool"}),
-            json!([[],{"extra":{"pools":true},"limit":2,"offset":0,"order_by":["-size"]}]),
+            json!([[],{"extra":{"pools":true},"limit":2,"offset":0,"order_by":["nulls_last:-size"]}]),
         ),
         (
             "truenas_get_update_status",

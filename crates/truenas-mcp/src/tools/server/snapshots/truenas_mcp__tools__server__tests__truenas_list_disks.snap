@@ -71,7 +71,7 @@ expression: "serde_json::to_string_pretty(tool).unwrap()"
         "type": "integer"
       },
       "sort": {
-        "description": "Sort by name, serial, identifier, size or type, optionally prefixed with - for descending.",
+        "description": "Sort by name, serial, identifier, size, type or model, optionally prefixed with - for descending.",
         "type": "string"
       }
     },
