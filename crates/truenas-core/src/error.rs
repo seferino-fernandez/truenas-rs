@@ -1098,7 +1098,9 @@ mod tests {
         let rpc = |code| {
             Error::from_rpc(
                 "pool.snapshot.delete",
-                serde_json::json!({"code": code, "data": {"reason": "dataset does not exist"}}),
+                serde_json::json!({"code": code, "data": {
+                    "reason": format!("dataset {SENTINEL} does not exist")
+                }}),
                 &sentinel,
             )
         };
@@ -1234,6 +1236,35 @@ mod tests {
         assert!(!format!("{error:?}").contains(SENTINEL));
         assert!(!error.to_string().contains(SENTINEL));
         assert!(!format!("{error:?}").contains("extra"));
+    }
+
+    #[test]
+    fn api_key_is_masked_in_the_method_and_every_name_the_server_sends() {
+        let key = SecretScrubber::from(SENTINEL);
+        for (wire, kind) in [
+            (serde_json::json!({"code": "text"}), "unexpected_response"),
+            (serde_json::json!({"code": -32601}), "method_unavailable"),
+            (
+                serde_json::json!({"code": -32001, "data": {"errname": "EACCES"}}),
+                "not_authorized",
+            ),
+            (
+                serde_json::json!({"code": -32001, "data": {"errname": SENTINEL}}),
+                "api",
+            ),
+        ] {
+            let error = Error::from_rpc(&format!("pool.{SENTINEL}"), wire, &key);
+            let report = error.report();
+            assert_eq!(report.kind.as_str(), kind);
+            assert_eq!(report.method.as_deref(), Some("pool.********"));
+            let shown = format!("{error} {error:?} {}", serde_json::json!(report));
+            assert!(!shown.contains(SENTINEL), "{shown}");
+        }
+
+        assert_eq!(
+            super::LoginFailure::from_response(&format!("NEW_{SENTINEL}"), &key),
+            super::LoginFailure::Other("NEW_********".into())
+        );
     }
 
     #[test]
@@ -1462,7 +1493,6 @@ mod tests {
             let message = error.report().message;
             assert_eq!(message, expected, "for {error:?}");
             assert_eq!(error.public_message(), expected);
-            assert!(!message.contains(SENTINEL), "leaked: {message}");
         }
     }
 

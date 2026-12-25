@@ -168,6 +168,17 @@ async fn source_end_is_terminal_even_when_it_precedes_ack() {
 }
 
 #[tokio::test(start_paused = true)]
+async fn an_ended_source_named_after_the_api_key_masks_it() {
+    let (fake, client) = setup().await;
+    let name = "source.test-key";
+    let mut stream = client.subscribe(name).await.unwrap();
+    deliver(&client, &fake, vec![ended(name)]).await;
+    assert!(
+        matches!(stream.next().await, Some(Err(Error::SubscriptionEnded { name: shown })) if shown == "source.********")
+    );
+}
+
+#[tokio::test(start_paused = true)]
 async fn lost_connection_ends_all_readers_without_resubscribing() {
     let (fake, client) = setup().await;
     let mut keys = client.subscribe(KEYS).await.unwrap();
