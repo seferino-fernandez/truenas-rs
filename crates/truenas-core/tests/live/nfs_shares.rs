@@ -1,4 +1,4 @@
-use super::{Suite, TestResult, datasets::clean_datasets, require, rows};
+use super::{Suite, TestResult, after_cleanup, datasets::clean_datasets, require, rows};
 use serde_json::json;
 use truenas_core::{NewDataset, NewNfsShare, UpdateNfsShare, query::Filter};
 
@@ -39,15 +39,19 @@ pub(super) async fn nfs_share_lifecycle(suite: &Suite) -> TestResult {
         suite.typed(shares.delete(id).send()).await?;
         require(at_path().all().await?.is_empty(), "deleted NFS share still visible")
     }.await;
-    for row in at_path().all().await? {
-        require(
-            row.path.as_deref() == Some(PATH),
-            "unexpected scratch share path",
-        )?;
-        shares
-            .delete(row.id.ok_or("missing scratch share id")?)
-            .send()
-            .await?;
+    let cleanup = async {
+        for row in at_path().all().await? {
+            require(
+                row.path.as_deref() == Some(PATH),
+                "unexpected scratch share path",
+            )?;
+            shares
+                .delete(row.id.ok_or("missing scratch share id")?)
+                .send()
+                .await?;
+        }
+        clean_datasets(suite, &[DATASET], owned).await
     }
-    clean_datasets(suite, &[DATASET], owned, test).await
+    .await;
+    after_cleanup(test, cleanup)
 }

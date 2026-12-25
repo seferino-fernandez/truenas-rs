@@ -362,6 +362,23 @@ const TYPED_CHANGES: &[(&str, &str, &[&str])] = &[
     ),
 ];
 
+#[test]
+fn typed_changes_list_every_command_that_changes_something() {
+    use crate::help::Methods;
+    let mut declared = std::collections::BTreeSet::new();
+    for command in crate::Cli::tagged_command().get_subcommands() {
+        for leaf in std::iter::once(command).chain(command.get_subcommands()) {
+            if let Some(Methods::Fixed(method)) = leaf.get::<Methods>()
+                && MethodClass::of(method) != MethodClass::Read
+            {
+                declared.insert(*method);
+            }
+        }
+    }
+    let listed = TYPED_CHANGES.iter().map(|&(_, method, _)| method);
+    assert_eq!(listed.collect::<std::collections::BTreeSet<_>>(), declared);
+}
+
 fn serve_preview_reads(fake: &Fake, noun: &str) -> anyhow::Result<()> {
     use truenas_fake::recorded;
     let release = "25.10.8";

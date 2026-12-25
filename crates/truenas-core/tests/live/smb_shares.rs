@@ -1,4 +1,4 @@
-use super::{Suite, TestResult, datasets::clean_datasets, require, rows};
+use super::{Suite, TestResult, after_cleanup, datasets::clean_datasets, require, rows};
 use serde_json::json;
 use truenas_core::{NewDataset, NewSmbShare, UpdateSmbShare, query::Filter};
 
@@ -33,15 +33,19 @@ pub(super) async fn smb_share_lifecycle(suite: &Suite) -> TestResult {
         suite.typed(shares.delete(id).send()).await?;
         require(named().all().await?.is_empty(), "deleted SMB share still visible")
     }.await;
-    for row in named().all().await? {
-        require(
-            row.name.as_deref() == Some(NAME) && row.path.as_deref() == Some(PATH),
-            "unexpected scratch share",
-        )?;
-        shares
-            .delete(row.id.ok_or("scratch share has no id")?)
-            .send()
-            .await?;
+    let cleanup = async {
+        for row in named().all().await? {
+            require(
+                row.name.as_deref() == Some(NAME) && row.path.as_deref() == Some(PATH),
+                "unexpected scratch share",
+            )?;
+            shares
+                .delete(row.id.ok_or("scratch share has no id")?)
+                .send()
+                .await?;
+        }
+        clean_datasets(suite, &[DATASET], owned).await
     }
-    clean_datasets(suite, &[DATASET], owned, test).await
+    .await;
+    after_cleanup(test, cleanup)
 }

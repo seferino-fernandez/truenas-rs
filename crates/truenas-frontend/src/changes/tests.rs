@@ -222,6 +222,19 @@ fn change_note_renders_in_front_end_voice() {
     );
 }
 
+/// Checks that the change completed and that the reply to `read` is blamed.
+fn assert_read_back_failed(error: ChangeError, read: &str, expected: &str) {
+    assert_matches!(
+        error,
+        ChangeError::AfterChange { cause, context }
+            if context == expected
+                && matches!(
+                    &*cause,
+                    ClientError::UnexpectedResponse { method: Some(method), .. } if method == read
+                )
+    );
+}
+
 #[tokio::test]
 async fn service_changes_read_back_record_and_wrap_post_send_failures() {
     let fake = Fake::default();
@@ -246,12 +259,10 @@ async fn service_changes_read_back_record_and_wrap_post_send_failures() {
         serde_json::from_value(json!({"service": "ftp", "enable": true})).unwrap();
     fake.answer("service.update", json!(6));
     let err = update.prepare(&client).send().await.unwrap_err();
-    assert_matches!(
+    assert_read_back_failed(
         err,
-        ChangeError::AfterChange {
-            cause,
-            context: "The change was sent and completed. Reading the service record failed."
-        } if matches!(*cause, ClientError::UnexpectedResponse { .. })
+        "service.query",
+        "The change was sent and completed. Reading the service record failed.",
     );
     client.close().await;
 }
@@ -280,12 +291,10 @@ async fn snapshot_create_reads_back_record_and_wraps_missing_readback() {
 
     fake.answer("pool.snapshot.query", json!([]));
     let err = create.prepare(&client).send().await.unwrap_err();
-    assert_matches!(
+    assert_read_back_failed(
         err,
-        ChangeError::AfterChange {
-            cause,
-            context: "The snapshot was created. Reading its record failed."
-        } if matches!(*cause, ClientError::UnexpectedResponse { .. })
+        "pool.snapshot.query",
+        "The snapshot was created. Reading its record failed.",
     );
     client.close().await;
 }
@@ -332,12 +341,10 @@ async fn share_create_emits_semantic_service_notes_and_wraps_readback_failure() 
     )
     .unwrap();
     let err = create.prepare(&client).send().await.unwrap_err();
-    assert_matches!(
+    assert_read_back_failed(
         err,
-        ChangeError::AfterChange {
-            cause,
-            context: "The share was created. Reading the SMB service failed."
-        } if matches!(*cause, ClientError::UnexpectedResponse { .. })
+        "service.query",
+        "The share was created. Reading the SMB service failed.",
     );
     client.close().await;
 }

@@ -620,7 +620,8 @@ async fn full_store_preserves_questions_and_rejects_new_confirmations() {
 
 #[tokio::test]
 async fn expired_entry_makes_room_for_a_new_question() {
-    let ttl = Duration::from_millis(200);
+    // Long enough for a busy machine to ask twice before the first question expires.
+    let ttl = Duration::from_secs(1);
     let h = Harness::with_pending_limit(1, ttl).await;
     let args = json!({"method":"core.job_abort","params":[7]});
     let first = h.question(&args).await;

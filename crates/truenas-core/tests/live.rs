@@ -361,13 +361,7 @@ impl Suite {
 
         // Find the object by its exact name even if decoding the create result failed.
         let cleanup = self.delete_key(&name).await;
-        match (result, cleanup) {
-            (Err(failure), Err(cleanup)) => {
-                Err(format!("{failure}; cleaning {name}: {cleanup}").into())
-            }
-            (Err(error), Ok(())) | (Ok(()), Err(error)) => Err(error),
-            (Ok(()), Ok(())) => Ok(()),
-        }
+        after_cleanup(result, cleanup)
     }
 
     async fn delete_key(&self, name: &str) -> TestResult {
@@ -399,6 +393,14 @@ fn read_key(secrets: &Path, username: &str) -> TestResult<SecretString> {
         format!("empty API key file for {username}"),
     )?;
     Ok(key.trim().into())
+}
+
+/// Reports a failed test and a failed cleanup together, so neither hides the other.
+fn after_cleanup(test: TestResult, cleanup: TestResult) -> TestResult {
+    match (test, cleanup) {
+        (Err(failure), Err(cleanup)) => Err(format!("{failure}; cleanup failed: {cleanup}").into()),
+        (test, cleanup) => test.and(cleanup),
+    }
 }
 
 fn require(condition: bool, message: impl Into<String>) -> TestResult {
