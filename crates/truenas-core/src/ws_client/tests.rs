@@ -282,18 +282,27 @@ async fn generated_ca_still_checks_name_and_expiry() {
     }
 }
 
-#[tokio::test]
-async fn rejected_certificate_masks_the_api_key_in_names_and_reason() {
-    let fake = Fake::default();
-    let server = fake.listen(Leaf::OtherHost).await.unwrap();
-    let key = "other.invalid";
-    let Err(error) = Client::builder(&server.base_url, "rs-admin", key)
+/// Connects with `key` to a server whose certificate names another host.
+async fn certificate_for_another_host(key: &str) -> Error {
+    let server = Fake::default().listen(Leaf::OtherHost).await.unwrap();
+    let result = Client::builder(&server.base_url, "rs-admin", key)
         .trust(Trust::CaPem(server.ca_pem))
         .connect()
-        .await
-    else {
-        panic!("accepted a certificate for another host");
-    };
+        .await;
+    server.task.await.unwrap().unwrap_err();
+    result.map(drop).unwrap_err()
+}
+
+#[tokio::test]
+async fn rejected_certificate_masks_the_api_key_in_host_names_and_reason() {
+    let masked = certificate_for_another_host("127.0.0.1").await;
+    assert!(
+        matches!(&masked, Error::UntrustedCertificate { host, .. } if host == "********"),
+        "{masked}"
+    );
+
+    let key = "other.invalid";
+    let error = certificate_for_another_host(key).await;
     let Error::UntrustedCertificate { names, reason, .. } = &error else {
         panic!("expected an untrusted certificate: {error}");
     };
@@ -303,7 +312,6 @@ async fn rejected_certificate_masks_the_api_key_in_names_and_reason() {
         assert!(!message.contains(key), "{message}");
         assert!(message.contains("********"), "{message}");
     }
-    server.task.await.unwrap().unwrap_err();
 }
 
 #[tokio::test]
@@ -1704,12 +1712,11 @@ async fn silent_peer_gets_a_ping_at_thirty_seconds_and_loses_pending_calls_at_fo
     );
 }
 
-// Close the socket so nothing is bound: macOS times a connect to a bound,
-// non-listening port out instead of refusing it. Another process could claim
-// the port before the test dials it; these tests accept that.
+// Port 1 is reserved and nothing listens on it. A port that was just freed could be
+// given to a parallel test before this one dials it. A port that is bound but not
+// listening makes macOS time out instead of refusing.
 fn refused_address() -> std::net::SocketAddr {
-    let listener = std::net::TcpListener::bind((std::net::Ipv4Addr::LOCALHOST, 0)).unwrap();
-    listener.local_addr().unwrap()
+    (std::net::Ipv4Addr::LOCALHOST, 1).into()
 }
 
 #[tokio::test]
