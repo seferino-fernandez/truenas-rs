@@ -1,6 +1,6 @@
 use super::{
     Args, ChangeError, ChangeNote, ChangeOutcome, Deleted, Deserialize, JsonSchema, ShareProtocol,
-    TypedChange, after_change_error, ready_deleted, ready_record,
+    TypedChange, after_change_error, ready_deleted, ready_record, unreadable_reply,
 };
 use crate::unexpected_response;
 use truenas_core::{Call, Client, NfsShare, NfsShareId, SmbShare, SmbShareId};
@@ -75,7 +75,13 @@ macro_rules! share_update {
                 wire: $record,
                 (): (),
             ) -> impl Future<Output = Result<ChangeOutcome<$record>, ChangeError>> + Send {
-                ready_record(Self::METHOD, wire, |r| r.$identity.as_deref(), "updated")
+                ready_record(
+                    Self::METHOD,
+                    wire,
+                    stringify!($identity),
+                    |r| r.$identity.as_deref(),
+                    "updated",
+                )
             }
         }
     };
@@ -156,10 +162,12 @@ macro_rules! share_create_change {
                 wire: $record,
                 (): (),
             ) -> Result<ChangeOutcome<$record>, ChangeError> {
-                let identity = wire
-                    .$identity
-                    .clone()
-                    .ok_or_else(|| unexpected_response(Self::METHOD, None))?;
+                let identity = wire.$identity.clone().ok_or_else(|| {
+                    unreadable_reply(unexpected_response(
+                        Self::METHOD,
+                        Some(stringify!($identity)),
+                    ))
+                })?;
                 finish_created_share(client, wire, &identity, $protocol, $read_failed).await
             }
         }

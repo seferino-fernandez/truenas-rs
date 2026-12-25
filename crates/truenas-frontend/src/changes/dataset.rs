@@ -147,7 +147,7 @@ macro_rules! dataset_record_change {
                 wire: Dataset,
                 (): (),
             ) -> impl Future<Output = Result<ChangeOutcome<Dataset>, ChangeError>> + Send {
-                ready_record(Self::METHOD, wire, |r| r.id.as_deref(), $verb)
+                ready_record(Self::METHOD, wire, "id", |r| r.id.as_deref(), $verb)
             }
         }
     };

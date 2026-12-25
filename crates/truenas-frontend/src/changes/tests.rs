@@ -222,7 +222,7 @@ fn change_note_renders_in_front_end_voice() {
     );
 }
 
-/// Checks that the change completed and that the reply to `read` is blamed.
+/// Checks that the change was answered and that the reply to `read` is blamed.
 fn assert_read_back_failed(error: ChangeError, read: &str, expected: &str) {
     assert_matches!(
         error,
@@ -265,6 +265,51 @@ async fn service_changes_read_back_record_and_wrap_post_send_failures() {
         "The change was sent and completed. Reading the service record failed.",
     );
     client.close().await;
+}
+
+/// Sends one change that `TrueNAS` answers with `reply` and returns its error.
+async fn change_error<C: TypedChange + DeserializeOwned>(args: Value, reply: Value) -> ChangeError {
+    let fake = Fake::default();
+    fake.answer(C::METHOD, reply);
+    let (_fake, client, _listener) = fake_client(fake).await;
+    let change: C = serde_json::from_value(args).unwrap();
+    let error = change.prepare(&client).send().await.map(drop).unwrap_err();
+    client.close().await;
+    error
+}
+
+#[tokio::test]
+async fn an_unreadable_reply_warns_against_sending_the_change_again() {
+    let share = || json!({"id": 1});
+    for (error, method, field) in [
+        (
+            change_error::<NewDataset>(json!({"name": "tank/media"}), json!({})).await,
+            "pool.dataset.create",
+            "id",
+        ),
+        (
+            change_error::<UpdateNfsShare>(json!({"id": 1, "enabled": true}), share()).await,
+            "sharing.nfs.update",
+            "path",
+        ),
+        (
+            change_error::<NewSmbShare>(json!({"name": "a", "path": "/mnt/tank/a"}), share()).await,
+            "sharing.smb.create",
+            "name",
+        ),
+    ] {
+        assert!(
+            error
+                .to_string()
+                .contains(&format!("{method}: {field} is missing")),
+            "{error}"
+        );
+        assert_read_back_failed(
+            error,
+            method,
+            "TrueNAS answered the change, but the reply could not be read. Check whether the change was made before sending it again.",
+        );
+    }
 }
 
 #[tokio::test]
