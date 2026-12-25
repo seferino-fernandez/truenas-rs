@@ -1,7 +1,7 @@
 //! Error types for the `truenas-core` crate.
 //!
-//! All fallible operations return [`Error`](enum@Error) through the crate-level
-//! [`Result`] alias. [`Error::report`] builds a serializable diagnostic.
+//! Every operation that contacts `TrueNAS` returns [`Error`](enum@Error) through the
+//! crate-level [`Result`] alias. [`Error::report`] builds a serializable diagnostic.
 
 use std::error::Error as _;
 use std::fmt;
@@ -180,6 +180,9 @@ pub enum Error {
         /// Properties supported by this typed update.
         fields: &'static str,
     },
+    /// A filter or sort by printed name was refused before anything was sent.
+    #[error(transparent)]
+    InvalidQuery(#[from] crate::query::QueryError),
     /// The parameters could not be serialized to a positional array.
     #[error("call parameters must serialize to a JSON array, or () for no arguments")]
     InvalidParams,
@@ -471,6 +474,8 @@ error_kinds! {
     LoginExpired = "login_expired", 1 => Error::LoginFailed(LoginFailure::Expired),
     LoginDenied = "login_denied", 1 => Error::LoginFailed(LoginFailure::Denied),
     LoginFailed = "login_failed", 1 => Error::LoginFailed(LoginFailure::Other(_)),
+    // Add new kinds at the end. One added earlier changes the number of every later kind.
+    InvalidQuery = "invalid_query", 2 => Error::InvalidQuery(_),
 }
 
 /// Structured details of one failure, shared by both front ends.
@@ -1033,8 +1038,15 @@ mod tests {
         ]
     }
 
-    fn refusal_kind_cases() -> [(Error, &'static str); 4] {
+    fn refusal_kind_cases() -> [(Error, &'static str); 5] {
         [
+            (
+                <crate::Pool as crate::query::Queryable>::FIELDS
+                    .sort("scan")
+                    .unwrap_err()
+                    .into(),
+                "invalid_query",
+            ),
             (
                 Error::NoChanges {
                     method: "pool.dataset.update".into(),

@@ -52,6 +52,19 @@ pub trait Queryable: sealed::Sealed + DeserializeOwned + Sized {
 }
 
 /// Structured failure from validating a printed-name filter or sort key.
+///
+/// Converts into [`Error`](enum@crate::Error), so `?` works in a function that returns
+/// the crate's [`Result`].
+///
+/// # Examples
+///
+/// ```
+/// use truenas_core::{Client, Pool, Result};
+///
+/// async fn largest_id(client: &Client) -> Result<Option<Pool>> {
+///     client.pools().query().try_sort("-id")?.first().await
+/// }
+/// ```
 #[derive(Clone, Debug, Error, Eq, PartialEq)]
 #[non_exhaustive]
 pub enum QueryError {
