@@ -8,9 +8,9 @@ use crate::{Client, Timestamp, wire::wire_names};
 use serde::{Deserialize, Serialize};
 
 /// Action sent to a pool scrub job.
-#[derive(Clone, Copy, Debug, Default, Deserialize, Serialize)]
+#[derive(Clone, Copy, Debug, Default, Serialize)]
 #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
-#[serde(rename_all(serialize = "UPPERCASE", deserialize = "lowercase"))]
+#[serde(rename_all = "UPPERCASE")]
 #[non_exhaustive]
 pub enum ScrubAction {
     /// Begin checking the pool.
