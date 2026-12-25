@@ -85,7 +85,6 @@ pub(super) struct PendingConfirmations {
 
 impl PendingConfirmations {
     pub(super) fn new(ttl: Duration, capacity: usize) -> Self {
-        assert!(capacity > 0, "pending confirmations need at least one slot");
         let mut seal_key = [0; 32];
         let (left, right) = seal_key.split_at_mut(16);
         left.copy_from_slice(Uuid::new_v4().as_bytes());
@@ -258,7 +257,7 @@ fn supports_form(context: &RequestContext<RoleServer>) -> bool {
 /// Rejects unexpected confirmation fields on non-confirmable tools and verifies/consumes
 /// MRTR retries on confirmable tools before inspecting arguments or dispatching.
 pub(super) fn check_retry(
-    ctx: &mut ToolCallContext<'_, AppTools>,
+    ctx: &ToolCallContext<'_, AppTools>,
     route: &super::Route,
 ) -> Result<Option<PendingCall>, Refusal> {
     if !route.rules.confirmable() {
@@ -273,7 +272,7 @@ pub(super) fn check_retry(
 }
 
 /// Validate the entire MRTR retry before inspecting its method or allowing a dry run.
-fn verify_retry(ctx: &mut ToolCallContext<'_, AppTools>) -> Result<Option<PendingCall>, Refusal> {
+fn verify_retry(ctx: &ToolCallContext<'_, AppTools>) -> Result<Option<PendingCall>, Refusal> {
     let Some(state) = &ctx.request_state else {
         return if ctx.input_responses.is_some() {
             Err(Refusal::Invalid)

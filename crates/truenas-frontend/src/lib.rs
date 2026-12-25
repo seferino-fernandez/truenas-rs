@@ -20,21 +20,42 @@ pub use identity::SessionIdentity;
 pub use settings::{Config, ConfigOverrides};
 
 /// A failure while starting a binary, before it contacts `TrueNAS`.
+///
+/// Each message includes its cause, so [`std::error::Error::source`] does not repeat it.
 #[derive(Debug, thiserror::Error)]
 pub enum Error {
     /// A setting or its source is invalid.
     #[error("configuration error: {0}")]
-    Config(#[from] ConfigError),
+    Config(ConfigError),
     /// A required file could not be read.
     #[error("I/O error: {0}")]
-    Io(#[from] std::io::Error),
+    Io(std::io::Error),
     /// A required API credential is absent.
     #[error(transparent)]
     Client(#[from] truenas_core::Error),
     /// The process already has a log subscriber.
     #[error("could not start logging: {0}")]
-    Logging(#[from] tracing_subscriber::util::TryInitError),
+    Logging(tracing_subscriber::util::TryInitError),
 }
+
+impl From<ConfigError> for Error {
+    fn from(error: ConfigError) -> Self {
+        Self::Config(error)
+    }
+}
+
+impl From<std::io::Error> for Error {
+    fn from(error: std::io::Error) -> Self {
+        Self::Io(error)
+    }
+}
+
+impl From<tracing_subscriber::util::TryInitError> for Error {
+    fn from(error: tracing_subscriber::util::TryInitError) -> Self {
+        Self::Logging(error)
+    }
+}
+
 /// Result of resolving the binary's settings.
 pub type Result<T> = std::result::Result<T, Error>;
 

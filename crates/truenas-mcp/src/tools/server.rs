@@ -174,8 +174,8 @@ impl ServerHandler for AppTools {
                 .apply(Diagnostic::usage(message), self.max_response_bytes)?
                 .into());
         }
-        let mut ctx = ToolCallContext::new(self, request, context);
-        let response = match super::confirm::check_retry(&mut ctx, route) {
+        let ctx = ToolCallContext::new(self, request, context);
+        let response = match super::confirm::check_retry(&ctx, route) {
             Ok(Some(call)) => call.send.await?,
             Ok(None) => {
                 if !rules.takes_arguments

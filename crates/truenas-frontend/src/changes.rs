@@ -131,7 +131,6 @@ pub enum ChangeError {
     #[error("{cause}")]
     AfterChange {
         /// The failure reported by the post-send read.
-        #[source]
         cause: Box<ClientError>,
         /// Context explaining that the change succeeded and which read failed.
         context: &'static str,

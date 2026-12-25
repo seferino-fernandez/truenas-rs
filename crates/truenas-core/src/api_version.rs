@@ -32,6 +32,8 @@ pub struct ApiVersion(ApiVersionKind);
 impl ApiVersion {
     /// The pinned API version.
     pub const PINNED: &'static str = "v25.10.5";
+    /// First `TrueNAS` release that serves [`Self::PINNED`]. Change both together.
+    pub(crate) const PINNED_SINCE: &'static str = "25.10.6";
 
     /// Uses the version supported by the project's release floor.
     pub fn pinned() -> Self {

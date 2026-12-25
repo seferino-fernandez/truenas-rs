@@ -9,8 +9,6 @@ extend-exclude = [
 ]
 
 [default.extend-words]
-# Deliberate misspelling in the env-parsing doctest (an invalid boolean).
-flase = "flase"
 # TrueNAS query-filter operators.
 rin = "rin"
 rnin = "rnin"

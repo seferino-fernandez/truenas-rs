@@ -196,6 +196,7 @@ mod tests {
             ),
         ] {
             let error = crate::Error::from(error);
+            assert!(std::error::Error::source(&error).is_none());
             assert_eq!(error.kind(), crate::CONFIG_ERROR_KIND);
             assert_eq!(error.to_string(), expected);
         }
