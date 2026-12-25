@@ -433,6 +433,14 @@ mod memory {
         fn lock(&self) -> std::sync::MutexGuard<'_, MemoryState> {
             self.state.lock().unwrap_or_else(PoisonError::into_inner)
         }
+
+        fn lock_stdin(&self) -> io::Result<std::sync::MutexGuard<'_, MemoryState>> {
+            let state = self.lock();
+            match state.stdin_error {
+                Some(kind) => Err(kind.into()),
+                None => Ok(state),
+            }
+        }
     }
 
     impl Terminal for MemoryTerminal {
@@ -464,19 +472,11 @@ mod memory {
         }
 
         fn read_stdin_line(&self, buf: &mut Vec<u8>) -> io::Result<usize> {
-            let mut state = self.lock();
-            if let Some(kind) = state.stdin_error {
-                return Err(kind.into());
-            }
-            state.stdin.read_until(b'\n', buf)
+            self.lock_stdin()?.stdin.read_until(b'\n', buf)
         }
 
         fn read_stdin_to_end(&self, buf: &mut Vec<u8>) -> io::Result<usize> {
-            let mut state = self.lock();
-            if let Some(kind) = state.stdin_error {
-                return Err(kind.into());
-            }
-            state.stdin.read_to_end(buf)
+            self.lock_stdin()?.stdin.read_to_end(buf)
         }
 
         fn is_interactive(&self) -> bool {

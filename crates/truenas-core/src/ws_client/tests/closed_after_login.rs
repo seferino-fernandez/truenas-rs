@@ -5,6 +5,15 @@ use crate::connection::test_support::connection_events;
 use tracing::Level;
 use truenas_fake::NOT_ALLOWED;
 
+/// Pings, checks that the close lost the reply, and returns the error.
+async fn lost_ping(client: &Client) -> Error {
+    let error = client.call(PING, ()).send().await.unwrap_err();
+    assert_matches!(error, Error::ConnectionLost { job: None }, "{error:?}");
+    assert!(error.outcome_unknown());
+    assert!(!error.is_closed_before_login());
+    error
+}
+
 /// Logs in with `api_key`, lets `close` script how the fake ends the connection in place of
 /// the ping reply, checks the ping's error is unchanged, and returns the one warning logged.
 fn close_event(api_key: &str, close: impl FnOnce(&Fake)) -> String {
@@ -14,11 +23,8 @@ fn close_event(api_key: &str, close: impl FnOnce(&Fake)) -> String {
         let client = memory(Client::builder("https://nas", "rs-admin", api_key), &fake)
             .await
             .unwrap();
-        let error = client.call(PING, ()).send().await.unwrap_err();
-        assert_matches!(error, Error::ConnectionLost { job: None }, "{error:?}");
+        let error = lost_ping(&client).await;
         assert_eq!(error.kind(), crate::ErrorKind::ConnectionLost);
-        assert!(error.outcome_unknown());
-        assert!(!error.is_closed_before_login());
     })
     .into_iter()
     .filter_map(|(level, event)| (level == Level::WARN).then_some(event));
@@ -75,9 +81,6 @@ async fn a_close_after_login_still_leaves_the_outcome_unknown() {
     let fake = Fake::default();
     fake.close_instead_of_answering(PING, 1008, NOT_ALLOWED);
     let client = memory(builder("https://nas"), &fake).await.unwrap();
-    let error = client.call(PING, ()).send().await.unwrap_err();
-    assert_matches!(error, Error::ConnectionLost { job: None }, "{error:?}");
-    assert!(error.outcome_unknown());
-    assert!(!error.is_closed_before_login());
+    lost_ping(&client).await;
     assert_eq!(requests(&fake, PING).len(), 1);
 }

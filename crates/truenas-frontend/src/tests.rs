@@ -74,6 +74,13 @@ fn load(path: &Path, overrides: &ConfigOverrides, env: &MapEnv) -> Result<Config
     Config::load_with_env(Some(path), overrides, env).map_err(|failed| *failed.error)
 }
 
+/// Loads `path` with one more environment variable set and returns the error.
+fn rejected_env(path: &Path, key: &str, raw: impl Into<std::ffi::OsString>) -> String {
+    let env = connection_env().with(key, raw);
+    let error = load(path, &ConfigOverrides::default(), &env).unwrap_err();
+    error.to_string()
+}
+
 fn assert_loaded_key(path: &Path, overrides: &ConfigOverrides, env: &MapEnv, expected: &str) {
     let config = load(path, overrides, env).unwrap();
     assert_eq!(config.api_key.expose_secret(), expected);
@@ -468,9 +475,7 @@ fn invalid_environment_settings_quote_the_rejected_values() {
             r#"configuration error: invalid TRUENAS_MCP_MAX_RESPONSE_BYTES value " huge ": invalid digit found in string"#,
         ),
     ] {
-        let env = connection_env().with(key, raw);
-        let error = load(&path, &ConfigOverrides::default(), &env).unwrap_err();
-        assert_eq!(error.to_string(), expected, "{key}");
+        assert_eq!(rejected_env(&path, key, raw), expected, "{key}");
     }
 }
 
@@ -1216,10 +1221,8 @@ fn environment_values_that_are_not_utf8_stop_startup() {
         "TRUENAS_MCP_READ_ONLY",
         "TRUENAS_TLS_FINGERPRINT",
     ] {
-        let env = connection_env().with(key, raw);
-        let error = load(&path, &ConfigOverrides::default(), &env).unwrap_err();
         assert_eq!(
-            error.to_string(),
+            rejected_env(&path, key, raw),
             format!(
                 "configuration error: invalid {key} value \"value-sentinel-\u{fffd}\": expected UTF-8"
             )

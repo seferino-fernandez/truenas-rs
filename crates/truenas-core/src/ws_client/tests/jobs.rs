@@ -553,6 +553,13 @@ async fn early_report_survives_pruning_while_start_is_in_flight() {
     assert_eq!(requests(&fake, JOBS).len(), 1);
 }
 
+fn assert_looked_up(fake: &Fake, id: u64) {
+    assert_eq!(
+        requests(fake, JOBS).last().unwrap()["params"],
+        json!([[["id", "=", id]]])
+    );
+}
+
 #[tokio::test(start_paused = true)]
 async fn a_malformed_first_report_names_its_field() {
     let (fake, client) = setup().await;
@@ -594,10 +601,7 @@ async fn queued_and_cancelled_starts_do_not_keep_early_reports() {
             json!({"jsonrpc":"2.0","id":sent_queries[0]["id"],"result":[]}),
         ]);
         assert_matches!(queued.await.map(drop), Err(Error::JobCannotBeFollowed));
-        assert_eq!(
-            requests(&fake, JOBS).last().unwrap()["params"],
-            json!([[["id", "=", id]]])
-        );
+        assert_looked_up(&fake, id);
     }
 
     // A cancelled in-flight start does not retain early reports.
@@ -618,10 +622,7 @@ async fn queued_and_cancelled_starts_do_not_keep_early_reports() {
             client.job(SCRUB, ("tank", "START")).start().await.map(drop),
             Err(Error::JobCannotBeFollowed)
         );
-        assert_eq!(
-            requests(&fake, JOBS).last().unwrap()["params"],
-            json!([[["id", "=", id]]])
-        );
+        assert_looked_up(&fake, id);
     }
 }
 
@@ -712,6 +713,14 @@ fn translate_start_error(error: Error) -> Error {
     }
 }
 
+fn translated_scrub(client: &Client) -> crate::JobCall<Value> {
+    crate::JobCall(
+        client
+            .call(SCRUB, ("tank", "START"))
+            .with_error_translation(translate_start_error),
+    )
+}
+
 fn missing_pool_api_error() -> Value {
     json!({
         "code": -32001, "message": "Method call error",
@@ -728,26 +737,14 @@ async fn job_start_translates_synchronous_start_rpc_errors() {
     let (fake, client) = setup().await;
     for rpc_error in [missing_pool_api_error(), invalid_args_error] {
         fake.answer_error(SCRUB, rpc_error);
-        let translated = crate::JobCall(
-            client
-                .call(SCRUB, ("tank", "START"))
-                .with_error_translation(translate_start_error),
-        )
-        .start()
-        .await;
+        let translated = translated_scrub(&client).start().await;
         assert_matches!(translated.map(drop),
             Err(Error::NotFound {
                 resource: crate::Resource::Dataset,
                 id: crate::ResourceId::Name(ref name),
             }) if name == "tank"
         );
-        let translated_start_only = crate::JobCall(
-            client
-                .call(SCRUB, ("tank", "START"))
-                .with_error_translation(translate_start_error),
-        )
-        .start_only()
-        .await;
+        let translated_start_only = translated_scrub(&client).start_only().await;
         assert_matches!(
             translated_start_only,
             Err(Error::NotFound {
@@ -764,13 +761,7 @@ async fn job_start_does_not_translate_subscribe_lookup_or_event_errors() {
     {
         let (fake, client) = setup().await;
         fake.answer_error(SUBSCRIBE, missing_pool_api_error());
-        let result = crate::JobCall(
-            client
-                .call(SCRUB, ("tank", "START"))
-                .with_error_translation(translate_start_error),
-        )
-        .start()
-        .await;
+        let result = translated_scrub(&client).start().await;
         assert_matches!(result.map(drop), Err(Error::Api(ref api)) if api.method() == SUBSCRIBE);
     }
 
@@ -779,13 +770,7 @@ async fn job_start_does_not_translate_subscribe_lookup_or_event_errors() {
         let (fake, client) = setup().await;
         fake.answer(SCRUB, json!(854));
         fake.answer_error(JOBS, missing_pool_api_error());
-        let result = crate::JobCall(
-            client
-                .call(SCRUB, ("tank", "START"))
-                .with_error_translation(translate_start_error),
-        )
-        .start()
-        .await;
+        let result = translated_scrub(&client).start().await;
         assert_matches!(result.map(drop),
             Err(Error::JobFollowFailed { job, ref source })
                 if job == JobId::from(854)
@@ -800,14 +785,7 @@ async fn job_start_does_not_translate_subscribe_lookup_or_event_errors() {
             let mut failed = service_failure(validation);
             failed["params"]["fields"]["method"] = json!(SCRUB);
             accept(&fake, vec![failed]).unwrap();
-            let mut handle = crate::JobCall(
-                client
-                    .call(SCRUB, ("tank", "START"))
-                    .with_error_translation(translate_start_error),
-            )
-            .start()
-            .await
-            .unwrap();
+            let mut handle = translated_scrub(&client).start().await.unwrap();
             let err = handle.wait().await.unwrap_err();
             if validation {
                 assert_matches!(err, Error::InvalidArguments(_));
