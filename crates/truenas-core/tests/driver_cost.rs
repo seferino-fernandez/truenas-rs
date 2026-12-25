@@ -12,12 +12,15 @@ use serde_json::value::RawValue;
 use serde_json::{Value, json};
 use tokio::task::JoinHandle;
 use truenas_core::{Call, Client, Dataset, Trust};
-use truenas_fake::{Fake, Leaf, Listener, Received, recorded};
+use truenas_fake::{Fake, Leaf, Listener, Received, jobs, recorded};
 
 const PING: &str = "core.ping";
 const DATASET_QUERY: &str = "pool.dataset.query";
+const SCRUB: &str = "pool.scrub.scrub";
 const ITERATIONS: usize = 101;
 const LARGE_ROWS: usize = 1_000;
+/// Rows whose encoded size stays just under the 64 KiB request limit.
+const ARGUMENT_ROWS: usize = 80;
 
 type MeasurementResult<T = ()> = Result<T, Box<dyn std::error::Error>>;
 
@@ -131,10 +134,8 @@ async fn measure_call<T: DeserializeOwned>(
     for sample in &mut encodes {
         // Mirrors how `Driver::enqueue` builds and serializes a request.
         let start = Instant::now();
-        let encoded = json!({
-            "jsonrpc": "2.0", "id": id, "method": method, "params": params
-        })
-        .to_string();
+        let name = Value::from(method);
+        let encoded = format!(r#"{{"jsonrpc":"2.0","id":{id},"method":{name},"params":{params}}}"#);
         *sample = start.elapsed();
         drop(black_box(encoded));
     }
@@ -191,6 +192,68 @@ async fn encode_parse_and_round_trip() -> MeasurementResult {
     }
     client.close().await;
     peer.await??;
+    Ok(())
+}
+
+#[tokio::test]
+#[ignore = "measurement; run with just bench-driver"]
+async fn round_trip_with_large_arguments() -> MeasurementResult {
+    let rows = recorded_datasets()?;
+    let arguments: Vec<_> = rows.iter().cycle().take(ARGUMENT_ROWS).collect();
+    let (fake, client, peer) = connect().await?;
+    measure_call(
+        &fake,
+        &format!(
+            "core.ping, {} bytes of arguments",
+            serde_json::to_string(&arguments)?.len()
+        ),
+        || client.call(PING, &arguments).decode::<String>(),
+        |pong| assert_ping(pong),
+    )
+    .await?;
+    client.close().await;
+    peer.await??;
+    Ok(())
+}
+
+/// Two recorded scrub events, the last carrying a large result.
+fn finished_job(result: Value) -> MeasurementResult<Vec<Value>> {
+    let mut frames: Vec<Value> = serde_json::from_str(jobs::SCRUB_25)?;
+    frames.drain(1..frames.len().saturating_sub(1));
+    *frames
+        .last_mut()
+        .and_then(|last| last.pointer_mut("/params/fields/result"))
+        .ok_or("the scrub recording must end with a result")? = result;
+    Ok(frames)
+}
+
+#[tokio::test]
+#[ignore = "measurement; run with just bench-driver"]
+async fn job_with_a_large_result() -> MeasurementResult {
+    let frames = finished_job(large_datasets(&recorded_datasets()?))?;
+    let (fake, client, peer) = connect().await?;
+    fake.answer("core.subscribe", json!("subscription"));
+    fake.answer("core.unsubscribe", Value::Null);
+
+    let mut samples = [Duration::ZERO; ITERATIONS];
+    for sample in &mut samples {
+        jobs::accept(&fake, frames.clone())?;
+        let start = Instant::now();
+        let mut job = client
+            .job(SCRUB, ())
+            .decode::<Vec<Dataset>>()
+            .start()
+            .await?;
+        let datasets = job.wait().await;
+        *sample = start.elapsed();
+        assert_dataset_rows(&datasets?, LARGE_ROWS);
+    }
+    client.close().await;
+    peer.await??;
+
+    print_line(format_args!("job with a {LARGE_ROWS}-row result"));
+    print_header();
+    print_sample("Start and wait", &mut samples);
     Ok(())
 }
 
