@@ -1915,6 +1915,8 @@ pub truenas_core::Config::connect_timeout: core::time::Duration
 pub truenas_core::Config::trust: truenas_core::Trust
 pub truenas_core::Config::username: alloc::string::String
 impl truenas_core::Config
+pub const truenas_core::Config::DEFAULT_CALL_TIMEOUT: core::time::Duration
+pub const truenas_core::Config::DEFAULT_CONNECT_TIMEOUT: core::time::Duration
 pub fn truenas_core::Config::new(truenas_core::BaseUrl, impl core::convert::Into<alloc::string::String>, impl core::convert::Into<secrecy::SecretString>) -> Self
 impl core::clone::Clone for truenas_core::Config
 pub fn truenas_core::Config::clone(&self) -> Self
