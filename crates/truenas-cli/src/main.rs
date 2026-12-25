@@ -17,7 +17,7 @@ use crate::commands::{
 use crate::utils::{client::CommandClient, error::Failure};
 use clap::{ColorChoice, CommandFactory, FromArgMatches, Parser, Subcommand};
 use clap_complete::env::Shells;
-use clap_verbosity_flag::Verbosity;
+use clap_verbosity_flag::{LogLevel, Verbosity, VerbosityFilter};
 use std::path::PathBuf;
 use std::process::ExitCode;
 use truenas_frontend::cli::{self, CompletionShell, ConnectionArgs};
@@ -78,12 +78,33 @@ struct Cli {
     #[command(flatten)]
     connection: ConnectionArgs<true>,
 
-    /// Logging verbosity: `-v` warn, `-vv` info, `-vvv` debug, `-vvvv` trace;
-    /// `-q` silences output. When passed, overrides `TRUENAS_LOG_LEVEL` and
-    /// `[log] level`; with none of them set, only errors are reported.
-    /// `RUST_LOG` overrides the selected level.
+    // Its help text comes from `CliLogLevel`.
     #[command(flatten)]
-    verbosity: Verbosity,
+    verbosity: Verbosity<CliLogLevel>,
+}
+
+/// Counts `-v` and `-q` from [`DEFAULT_LOG_LEVEL`].
+struct CliLogLevel;
+
+impl LogLevel for CliLogLevel {
+    fn default_filter() -> VerbosityFilter {
+        DEFAULT_LOG_LEVEL.into()
+    }
+
+    fn verbose_help() -> Option<&'static str> {
+        Some("Log more than errors: -v warn, -vv info, -vvv debug, -vvvv trace")
+    }
+
+    fn verbose_long_help() -> Option<&'static str> {
+        Some(
+            "Log more than errors: -v warn, -vv info, -vvv debug, -vvvv trace. -v and -q override \
+             TRUENAS_LOG_LEVEL and log.level in config.toml. RUST_LOG overrides them all",
+        )
+    }
+
+    fn quiet_help() -> Option<&'static str> {
+        Some("Log nothing and leave out notes. A failure still prints its error")
+    }
 }
 
 impl Cli {

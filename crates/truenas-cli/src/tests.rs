@@ -853,6 +853,21 @@ async fn invalid_log_level_warns_and_falls_back_to_errors_only() {
     assert!(stderr.contains("call arguments must be one JSON array"));
 }
 
+#[test]
+fn verbosity_flags_count_from_the_default_level() {
+    for (flags, expected) in [
+        (&[][..], LevelFilter::ERROR),
+        (&["-v"], LevelFilter::WARN),
+        (&["-vv"], LevelFilter::INFO),
+        (&["-vvv"], LevelFilter::DEBUG),
+        (&["-vvvv"], LevelFilter::TRACE),
+        (&["-q"], LevelFilter::OFF),
+    ] {
+        let cli = Cli::parse_args([&["truenas", "whoami"], flags].concat()).unwrap();
+        assert_eq!(cli.verbosity.tracing_level_filter(), expected, "{flags:?}");
+    }
+}
+
 #[cfg(unix)]
 #[tokio::test]
 async fn loose_config_warning_respects_quiet_and_stays_off_stdout() {

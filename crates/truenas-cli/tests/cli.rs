@@ -373,33 +373,28 @@ async fn whoami_verbose_failure_keeps_plain_text_error() {
     assert!(stderr.contains("connecting to TrueNAS"), "{stderr}");
 }
 
-#[test]
-fn whoami_help() {
-    let output = Command::cargo_bin("truenas")
-        .unwrap()
+fn help_text(args: &[&str]) -> anyhow::Result<String> {
+    let output = Command::cargo_bin("truenas")?
         .env_clear()
-        .args(["whoami", "--help"])
-        .assert()
-        .success();
-    insta::assert_snapshot!(String::from_utf8_lossy(&output.get_output().stdout));
+        .args(args)
+        .output()?;
+    anyhow::ensure!(output.status.success(), "{output:?}");
+    Ok(String::from_utf8(output.stdout)?)
 }
 
-#[test]
-fn subscribe_help() {
-    let output = Command::cargo_bin("truenas")
-        .unwrap()
-        .env_clear()
-        .args(["subscribe", "--help"])
-        .output()
-        .unwrap();
-    assert!(output.status.success());
-    insta::assert_snapshot!(String::from_utf8_lossy(&output.stdout));
-}
-
+/// Every command repeats the global options. Only the root snapshot shows them. The
+/// others say where they belong, so a change to one option changes one snapshot.
 #[test]
 fn root_and_command_help_snapshots() {
+    let root = help_text(&["--help"]).unwrap();
+    let (_, options) = root.split_once("\nOptions:\n").unwrap();
+    let (global_options, _) = options.split_once("  -h, --help").unwrap();
+    insta::assert_snapshot!("root_help", root);
+    insta::assert_snapshot!("help_help", help_text(&["help", "help"]).unwrap());
+
     for (snapshot, args) in [
-        ("root_help", vec!["--help"]),
+        ("whoami_help", vec!["whoami", "--help"]),
+        ("subscribe_help", vec!["subscribe", "--help"]),
         ("snapshot_help", vec!["snapshot", "--help"]),
         ("snapshot_delete_help", vec!["snapshot", "delete", "--help"]),
         (
@@ -440,19 +435,16 @@ fn root_and_command_help_snapshots() {
         ("call_help", vec!["call", "--help"]),
         ("completions_help", vec!["completions", "--help"]),
         ("man_help", vec!["man", "--help"]),
-        ("help_help", vec!["help", "help"]),
     ]
     .into_iter()
     .chain(share_help_cases())
     {
-        let output = Command::cargo_bin("truenas")
-            .unwrap()
-            .env_clear()
-            .args(args)
-            .output()
-            .unwrap();
-        assert!(output.status.success(), "{output:?}");
-        insta::assert_snapshot!(snapshot, String::from_utf8(output.stdout).unwrap());
+        let help = help_text(&args).unwrap();
+        assert_eq!(help.matches(global_options).count(), 1, "{help}");
+        insta::assert_snapshot!(
+            snapshot,
+            help.replace(global_options, "  [global options, see root_help]\n\n")
+        );
     }
 }
 

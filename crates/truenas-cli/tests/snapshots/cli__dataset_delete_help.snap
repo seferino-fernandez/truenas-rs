@@ -1,6 +1,6 @@
 ---
 source: crates/truenas-cli/tests/cli.rs
-expression: "String::from_utf8(output.stdout).unwrap()"
+expression: "help.replace(global_options, \"  [global options, see root_help]\\n\\n\")"
 ---
 Delete a dataset and destroy its data. (destructive)
 
@@ -20,48 +20,7 @@ Options:
       --recursive
           Destroy descendant datasets and snapshots too
 
-  -o, --output <OUTPUT>
-          Output format (table, json, or csv)
-
-          Possible values:
-          - table: Aligned table
-          - json:  Pretty-printed JSON
-          - csv:   Comma-separated values
-          
-          [default: table]
-
-      --config <CONFIG>
-          Path to config.toml [env: TRUENAS_CONFIG]. A path named here or by TRUENAS_CONFIG must exist
-
-      --base-url <BASE_URL>
-          Override the upstream base URL
-
-      --username <USERNAME>
-          Override the login username
-
-      --api-version <API_VERSION>
-          Request the current API or an exact version such as v27.0.0
-
-      --connect-timeout <SECONDS>
-          Set the connection timeout in seconds
-
-      --call-timeout <SECONDS>
-          Set the call timeout in seconds
-
-      --api-key <API_KEY>
-          Override the API key. Visible in process listings (e.g. ps); prefer TRUENAS_API_KEY, TRUENAS_API_KEY_FILE, or config.toml.
-
-      --tls-ca-file <TLS_CA_FILE>
-          Trust a certificate authority from this file
-
-      --tls-fingerprint <TLS_FINGERPRINT>
-          Trust a SHA-256 certificate fingerprint
-
-  -v, --verbose...
-          Increase logging verbosity
-
-  -q, --quiet...
-          Decrease logging verbosity
+  [global options, see root_help]
 
   -h, --help
           Print help (see a summary with '-h')
