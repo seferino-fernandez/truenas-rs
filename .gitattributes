@@ -1,1 +1,4 @@
+# Tests compare files with exact text, so check them out with the same line endings
+# on Windows as everywhere else.
+* text=auto eol=lf
 Cargo.lock -diff

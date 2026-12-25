@@ -18,7 +18,9 @@ use subscription::{
     EVENT_NAME, SUBSCRIBE, assert_subscribed_as, event_frame, expected_event, subscription_peer,
 };
 use truenas_core::{ApiVersion, Error, LoginFailure};
-use truenas_fake::{Fake, Leaf, Listener, Received, jobs::SCRUB_25};
+#[cfg(unix)]
+use truenas_fake::jobs::SCRUB_25;
+use truenas_fake::{Fake, Leaf, Listener, Received};
 
 const KEY: &str = "cli-configured-key-41d";
 const LOGIN_HINT: &str =
@@ -114,6 +116,8 @@ fn tls_command(
     let mut command = std::process::Command::new(env!("CARGO_BIN_EXE_truenas"));
     command
         .env_clear()
+        // Windows cannot open a socket without this one.
+        .envs(std::env::vars_os().filter(|(name, _)| name.eq_ignore_ascii_case("SystemRoot")))
         .env("SSL_CERT_FILE", ca)
         .env("TRUENAS_API_KEY", KEY)
         .arg(subcommand)
@@ -383,7 +387,8 @@ fn help_text(args: &[&str]) -> anyhow::Result<String> {
         .args(args)
         .output()?;
     anyhow::ensure!(output.status.success(), "{output:?}");
-    Ok(String::from_utf8(output.stdout)?)
+    // Windows usage lines name the file, `truenas.exe`.
+    Ok(String::from_utf8(output.stdout)?.replace("truenas.exe", "truenas"))
 }
 
 /// Every command repeats the global options. Only the root snapshot shows them. The
