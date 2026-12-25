@@ -252,7 +252,7 @@ mod tests {
     #[test]
     fn failed_first_lookup_names_the_job_and_follow_tool() {
         let diagnostic = Diagnostic::from(Error::JobFollowFailed {
-            job: 854,
+            job: truenas_core::JobId::from(854),
             source: Box::new(Error::RateLimited {
                 retry_after: std::time::Duration::from_secs(60),
             }),

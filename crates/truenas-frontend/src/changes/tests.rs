@@ -359,7 +359,7 @@ async fn void_outcomes_empty_updates_and_scrub_job_keep_their_contracts() {
     let del_nfs: DeleteNfsShare = serde_json::from_value(json!({"id": 7})).unwrap();
     assert_eq!(
         del_nfs.prepare(&client).send().await.unwrap().output,
-        Deleted::new(7)
+        Deleted::new(truenas_core::NfsShareId::from(7))
     );
 
     let rollback: RollbackSnapshot =
@@ -376,7 +376,7 @@ async fn void_outcomes_empty_updates_and_scrub_job_keep_their_contracts() {
     assert_eq!(
         abort.prepare(&client).send().await.unwrap().output,
         AbortRequested {
-            id: 42,
+            id: JobId::from(42),
             abort_requested: true
         }
     );

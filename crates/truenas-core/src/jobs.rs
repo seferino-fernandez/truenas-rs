@@ -7,7 +7,7 @@ use serde_json::{Value, json};
 use tokio::sync::watch;
 
 use crate::{
-    ApiError, Call, Client, Error, Resource, Result, Timestamp,
+    ApiError, Call, Client, Error, JobId, Resource, Result, Timestamp,
     call::{MethodResult, ResultDecoder},
     connection::{JobInterest, JobRequest},
     query::{
@@ -16,9 +16,6 @@ use crate::{
     },
     secret::SecretScrubber,
 };
-
-/// A server job identifier, valid only until the `TrueNAS` API service restarts.
-pub type JobId = u64;
 
 /// The state reported by the job.
 #[derive(Clone, Debug, Deserialize, Serialize, PartialEq, Eq)]
@@ -542,7 +539,7 @@ pub(crate) fn filter(id: JobId) -> Value {
 pub(crate) fn query_row(id: JobId, answer: &Value) -> Result<Option<&Value>> {
     match answer.as_array().map(Vec::as_slice) {
         Some([]) => Ok(None),
-        Some([row]) if row.get("id").and_then(Value::as_u64) == Some(id) => Ok(Some(row)),
+        Some([row]) if row.get("id").and_then(Value::as_u64) == Some(id.into()) => Ok(Some(row)),
         _ => Err(Error::UnexpectedResponse),
     }
 }

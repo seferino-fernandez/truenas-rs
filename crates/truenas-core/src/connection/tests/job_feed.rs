@@ -43,8 +43,8 @@ fn join_feed(driver: &mut Driver) -> oneshot::Receiver<Result<()>> {
 fn enqueue_lookup(driver: &mut Driver, id: u64) -> oneshot::Receiver<Result<Tracking>> {
     let (tx, rx) = oneshot::channel();
     assert!(driver.enqueue(
-        Submission::Job(JobRequest::follow(id), tx),
-        &crate::jobs::filter(id),
+        Submission::Job(JobRequest::follow(crate::JobId::from(id)), tx),
+        &crate::jobs::filter(crate::JobId::from(id)),
         None
     ));
     rx

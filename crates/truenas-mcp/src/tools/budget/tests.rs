@@ -82,7 +82,7 @@ fn shortened(diagnostic: &Diagnostic) -> String {
 #[test]
 fn oversized_unknown_outcome_keeps_the_outcome_unknown_flag() {
     let text = shortened(&Diagnostic::from(Error::JobFollowFailed {
-        job: 854,
+        job: truenas_core::JobId::from(854),
         source: Box::new(long_error()),
     }));
     assert!(text.starts_with("job_follow_failed:"), "{text}");

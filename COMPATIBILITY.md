@@ -36,6 +36,8 @@ Cargo's ordinary semantic versioning rules apply to the public Rust API of `true
 
 Library callers cannot construct the public structs with struct literals. Use a wildcard arm on every match and avoid matching on the contents of `Other`. Patterns may destructure a variant's fields. Ending such a pattern with `..`, as in `Error::ConnectionLost { job, .. }` or `Error::Connection(context, ..)`, keeps it compiling when a breaking release adds a field.
 
+Job, NFS share and SMB share ids are separate types, so one cannot be passed where another is expected. They read and print as plain numbers.
+
 Every typed result and event ignores keys it does not model. No result type denies unknown fields. A field that any supported release omits is an `Option`. An enum that mirrors TrueNAS values has an `Other(String)` variant.
 
 ### Five behaviours

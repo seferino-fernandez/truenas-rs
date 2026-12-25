@@ -52,11 +52,11 @@ pub(crate) enum Failure {
     Local(io::Error),
     Stdin(io::Error),
     StillRunning {
-        job: u64,
+        job: JobId,
         message: String,
     },
     Interrupted {
-        job: Option<u64>,
+        job: Option<JobId>,
     },
     StdoutClosed,
 }
@@ -115,7 +115,7 @@ pub(crate) fn job_start_error(error: Error) -> Failure {
     }
 }
 
-pub(crate) fn job_error(error: Error, id: u64) -> Failure {
+pub(crate) fn job_error(error: Error, id: JobId) -> Failure {
     let hint = matches!(&error, Error::SubscriptionEnded { name } if name == "core.get_jobs")
         .then(|| follow_hint(id));
     Failure::Client {
@@ -293,13 +293,19 @@ mod tests {
         );
         assert_eq!(
             Failure::StillRunning {
-                job: 854,
+                job: JobId::from(854),
                 message: "still running".into(),
             }
             .exit_code(),
             4
         );
-        assert_eq!(Failure::Interrupted { job: Some(854) }.exit_code(), 130);
+        assert_eq!(
+            Failure::Interrupted {
+                job: Some(JobId::from(854))
+            }
+            .exit_code(),
+            130
+        );
         assert_eq!(Failure::StdoutClosed.exit_code(), 0);
     }
 

@@ -1,5 +1,5 @@
 use super::*;
-use crate::{NewSmbShare, SmbShare, UpdateSmbShare};
+use crate::{NewSmbShare, SmbShare, SmbShareId, UpdateSmbShare};
 
 #[test]
 fn smb_share_select_matches_decoder_on_both_releases() {
@@ -36,7 +36,7 @@ async fn smb_share_preview_reads_one_id_and_sends_the_reviewed_change() {
         let target = "Share \"rs-test-smb-share\" serves \"/mnt/tank/rs-test-smb-share\".";
         if update {
             let call = client.smb_shares().update(
-                UpdateSmbShare::new(1)
+                UpdateSmbShare::new(SmbShareId::from(1))
                     .enabled(false)
                     .readonly(true)
                     .comment("replace"),
@@ -59,7 +59,7 @@ async fn smb_share_preview_reads_one_id_and_sends_the_reviewed_change() {
             .await;
             assert_eq!(row.enabled, Some(false));
         } else {
-            verify_preview(&fake,client.smb_shares().delete(1),("sharing.smb.delete",json!([1])),&reads,&[target,"Deleting this share removes client access through it. The data under its path is preserved."]).await;
+            verify_preview(&fake,client.smb_shares().delete(SmbShareId::from(1)),("sharing.smb.delete",json!([1])),&reads,&[target,"Deleting this share removes client access through it. The data under its path is preserved."]).await;
         }
     }
 }
@@ -72,9 +72,9 @@ async fn missing_share_prevents_both_previews() {
     for call in [
         client
             .smb_shares()
-            .update(UpdateSmbShare::new(42).enabled(true))
+            .update(UpdateSmbShare::new(SmbShareId::from(42)).enabled(true))
             .raw(),
-        client.smb_shares().delete(42).raw(),
+        client.smb_shares().delete(SmbShareId::from(42)).raw(),
     ] {
         assert!(matches!(
             call.preview().await,
@@ -119,7 +119,12 @@ async fn smb_recordings_decode_across_releases_and_ignore_extra_keys() {
                 );
             }
         }
-        client.smb_shares().delete(id).send().await.unwrap();
+        client
+            .smb_shares()
+            .delete(SmbShareId::from(id))
+            .send()
+            .await
+            .unwrap();
     }
 }
 
@@ -143,7 +148,7 @@ async fn smb_query_accepts_partial_rows_but_changes_require_identity() {
         fake.answer("sharing.smb.update", row);
         for call in [
             shares.create(NewSmbShare::new("media", "/mnt/tank/media")),
-            shares.update(UpdateSmbShare::new(1).enabled(true)),
+            shares.update(UpdateSmbShare::new(SmbShareId::from(1)).enabled(true)),
         ] {
             assert!(matches!(
                 call.send().await,

@@ -138,7 +138,7 @@ mod tests {
     use schemars::{JsonSchema, generate::SchemaSettings};
     use serde::{Deserialize, Serialize};
     use serde_json::{Value, json};
-    use truenas_core::{Error, ErrorKind, MethodClass, Resource, ResourceId};
+    use truenas_core::{Error, ErrorKind, JobId, MethodClass, Resource, ResourceId};
 
     use super::{CLOSED_BEFORE_LOGIN, Diagnostic, UNKNOWN_CLASS};
     use crate::changes::ChangeError;
@@ -209,10 +209,12 @@ mod tests {
         );
         assert_eq!(missing_diag.hints, [] as [&str; 0]);
 
-        let lost = Error::ConnectionLost { job: Some(42) };
+        let lost = Error::ConnectionLost {
+            job: Some(JobId::from(42)),
+        };
         let lost_diag = Diagnostic::<TestKind>::from_client_error(&lost);
         assert!(lost_diag.outcome_unknown);
-        assert_eq!(lost_diag.job, Some(42));
+        assert_eq!(lost_diag.job, Some(JobId::from(42)));
     }
 
     #[test]

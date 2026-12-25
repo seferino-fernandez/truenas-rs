@@ -62,7 +62,7 @@ macro_rules! share_settings {
 pub(crate) use share_settings;
 
 macro_rules! change_parameters {
-    ($name:ident, $readonly:ident) => {
+    ($name:ident, $id:ident, $readonly:ident) => {
         #[derive(Clone, Default, Serialize)]
         #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
         struct Settings {
@@ -81,7 +81,7 @@ macro_rules! change_parameters {
         pub struct $name {
             /// Numeric share id.
             #[serde(skip)]
-            id: u64,
+            id: $id,
             #[serde(flatten)]
             settings: Settings,
             /// Enable or disable this share.
@@ -91,7 +91,7 @@ macro_rules! change_parameters {
 
         impl $name {
             /// Selects the share whose settings will change.
-            pub fn new(id: u64) -> Self {
+            pub fn new(id: $id) -> Self {
                 Self {
                     id,
                     settings: Settings::default(),

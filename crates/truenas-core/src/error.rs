@@ -1054,7 +1054,7 @@ mod tests {
             (Error::JobCannotBeFollowed, "job_cannot_be_followed"),
             (
                 Error::JobFollowFailed {
-                    job: 854,
+                    job: crate::JobId::from(854),
                     source: Box::new(Error::CallTimedOut),
                 },
                 "job_follow_failed",
