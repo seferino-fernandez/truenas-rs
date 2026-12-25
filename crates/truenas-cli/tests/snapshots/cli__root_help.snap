@@ -1,6 +1,6 @@
 ---
 source: crates/truenas-cli/tests/cli.rs
-expression: "String::from_utf8(output.stdout).unwrap()"
+expression: root
 ---
 TrueNAS from the terminal
 
@@ -66,10 +66,10 @@ Options:
           Trust a SHA-256 certificate fingerprint
 
   -v, --verbose...
-          Increase logging verbosity
+          Log more than errors: -v warn, -vv info, -vvv debug, -vvvv trace. -v and -q override TRUENAS_LOG_LEVEL and log.level in config.toml. RUST_LOG overrides them all
 
   -q, --quiet...
-          Decrease logging verbosity
+          Log nothing and leave out notes. A failure still prints its error
 
   -h, --help
           Print help (see a summary with '-h')
