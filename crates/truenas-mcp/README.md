@@ -165,6 +165,25 @@ and its own API key.
 - `TrueNAS` still allows a `READONLY_ADMIN` key to create, change and delete
   API keys and file support tickets. `--read-only` blocks these calls only when
   they come through this server.
+- `--read-only` stops changes. It does not hide secrets. Through `truenas_call`,
+  `system.advanced.sed_global_password` returns the global password for
+  self-encrypting drives, `vm.get_display_devices` returns display passwords, and
+  `api_key.my_keys` returns key hashes. `TrueNAS` masks these values unless the
+  key is a full admin or has the matching write role, so give an inspection-only
+  agent a `READONLY_ADMIN` key. `tn_connect.get_registration_uri` returns the
+  `TrueNAS` Connect claim token unmasked to any key that may call it.
+- Some reads make `TrueNAS` do work of its own. `truenas_get_update_status`,
+  `update.available_versions` and `update.profile_choices` ask the update server.
+  `app.available`, `app.latest`, `app.similar` and `catalog.apps` may sync the app
+  catalogue. `app.image.dockerhub_rate_limit` asks Docker Hub, and
+  `virt.instance.image_choices` asks `images.linuxcontainers.org`. `cloud_backup.list_snapshots`
+  and `cloud_backup.list_snapshot_directory` read the configured backup
+  repository. `user.get_next_uid` and `group.get_next_gid` reserve the id they
+  return for an hour. `sharing.smb.getacl` adds an entry to the audit log.
+  `fcport.status` may load a kernel module, and some `vm` reads may start the
+  virtualization service. A read can also save a value that was never set:
+  `update.config` saves the update profile and `systemdataset.config` an id for the
+  system dataset. `--read-only` allows all of these.
 - `truenas_abort_job` cannot undo work already done. A job may continue or
   leave partial changes.
 - Only a full-admin key can see, follow or abort a job after the connection

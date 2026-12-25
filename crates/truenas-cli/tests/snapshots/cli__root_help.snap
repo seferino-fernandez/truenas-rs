@@ -95,6 +95,5 @@ Exit codes:
   0    Done. A closed stdout pipe is also 0.
   1    Runtime, configuration, or aborted (declined confirmation) error.
   2    Usage error or non-interactive confirmation refusal (use --yes or --dry-run).
-  3    Check failed.
   4    Queued or still running (wait timeout passed).
   130  Interrupted (SIGINT). A job already started carries on.

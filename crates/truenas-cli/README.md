@@ -116,7 +116,6 @@ prints short help to stderr and exits with code `2`.
 | 0 | Completed successfully, including a closed stdout pipe. |
 | 1 | Runtime, configuration, or aborted (declined confirmation) error. |
 | 2 | Usage error or non-interactive confirmation refusal (use `--yes` or `--dry-run`). |
-| 3 | Check failed. |
 | 4 | Queued or still running (wait timeout passed). |
 | 130 | Interrupted (`SIGINT`). A job that already started keeps running. |
 

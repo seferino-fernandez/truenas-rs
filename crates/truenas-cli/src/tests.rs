@@ -1254,7 +1254,6 @@ async fn help_explains_compact_exit_codes_and_output_formats() {
                 "2",
                 "Usage error or non-interactive confirmation refusal (use --yes or --dry-run).",
             ),
-            ("3", "Check failed."),
             ("4", "Queued or still running (wait timeout passed)."),
             (
                 "130",

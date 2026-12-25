@@ -89,4 +89,4 @@ cargo public-api --rustdoc-json <file> -ss
 
 The `-ss` option leaves out blanket and auto-trait implementations. If the stable route fails or a later toolchain refuses the override, the two commands move to one pinned nightly named in the `justfile` and used only for these commands.
 
-An allow-list test fails if any line of the listing names a crate outside `std`, `core`, `alloc`, `serde`, `serde_core`, `serde_json`, `futures_core` and `schemars`. The rest of the promise is checked by reviewing diffs of the checked-in golden files, the list of derived reads and the schema snapshot.
+An allow-list test fails if any line of the listing names a crate outside `std`, `core`, `alloc`, `serde`, `serde_core`, `serde_json`, `futures_core`, `schemars`, `secrecy` and `zeroize`. The rest of the promise is checked by reviewing diffs of the checked-in golden files, the lists of derived and reviewed reads and the schema snapshot.
