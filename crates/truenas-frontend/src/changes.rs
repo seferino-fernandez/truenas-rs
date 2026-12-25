@@ -22,6 +22,8 @@ use schemars::JsonSchema;
 use serde::{Deserialize, Serialize, de::DeserializeOwned};
 use truenas_core::{Call, Client, Error as ClientError, JobCall, JobId};
 
+use crate::unexpected_response;
+
 /// Permission preset for a new filesystem.
 #[derive(Clone, Copy, Debug, ValueEnum, Deserialize, JsonSchema)]
 #[serde(rename_all = "lowercase")]
@@ -276,9 +278,14 @@ pub fn deserialize_some<'de, D: serde::Deserializer<'de>, T: Deserialize<'de>>(
     T::deserialize(deserializer).map(Some)
 }
 
-pub(crate) fn after_change_error(cause: ClientError, context: &'static str) -> ChangeError {
+/// The error for a failed `read` that follows a completed change.
+pub(crate) fn after_change_error(
+    cause: ClientError,
+    read: &str,
+    context: &'static str,
+) -> ChangeError {
     let cause = if matches!(cause, ClientError::NotFound { .. }) {
-        ClientError::UnexpectedResponse
+        unexpected_response(read, None)
     } else {
         cause
     };
@@ -302,13 +309,14 @@ pub(crate) fn ready_deleted<Id>(
 }
 
 pub(crate) fn ready_record<T>(
+    method: &str,
     record: T,
     identity: impl FnOnce(&T) -> Option<&str>,
     verb: &str,
 ) -> std::future::Ready<Result<ChangeOutcome<T>, ChangeError>> {
     let note = identity(&record).map(|id| ChangeNote::Message(format!("{verb} {id}")));
     let result = note
-        .ok_or_else(|| ChangeError::from(ClientError::UnexpectedResponse))
+        .ok_or_else(|| ChangeError::from(unexpected_response(method, None)))
         .map(|note| ChangeOutcome {
             output: record,
             notes: vec![note],

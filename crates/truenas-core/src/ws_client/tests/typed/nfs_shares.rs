@@ -162,7 +162,8 @@ async fn nfs_changes_require_identity_and_send_only_requested_fields() {
             fake.answer(method, partial.clone());
             assert!(matches!(
                 call.send().await,
-                Err(crate::Error::UnexpectedResponse)
+                Err(crate::Error::UnexpectedResponse { method: Some(named), field: Some(absent) })
+                    if named == method && absent == field
             ));
         }
     }

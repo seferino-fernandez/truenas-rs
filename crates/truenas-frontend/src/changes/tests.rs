@@ -250,7 +250,7 @@ async fn service_changes_read_back_record_and_wrap_post_send_failures() {
         ChangeError::AfterChange {
             cause,
             context: "The change was sent and completed. Reading the service record failed."
-        } if matches!(*cause, ClientError::UnexpectedResponse)
+        } if matches!(*cause, ClientError::UnexpectedResponse { .. })
     ));
     client.close().await;
 }
@@ -284,7 +284,7 @@ async fn snapshot_create_reads_back_record_and_wraps_missing_readback() {
         ChangeError::AfterChange {
             cause,
             context: "The snapshot was created. Reading its record failed."
-        } if matches!(*cause, ClientError::UnexpectedResponse)
+        } if matches!(*cause, ClientError::UnexpectedResponse { .. })
     ));
     client.close().await;
 }
@@ -336,7 +336,7 @@ async fn share_create_emits_semantic_service_notes_and_wraps_readback_failure() 
         ChangeError::AfterChange {
             cause,
             context: "The share was created. Reading the SMB service failed."
-        } if matches!(*cause, ClientError::UnexpectedResponse)
+        } if matches!(*cause, ClientError::UnexpectedResponse { .. })
     ));
     client.close().await;
 }

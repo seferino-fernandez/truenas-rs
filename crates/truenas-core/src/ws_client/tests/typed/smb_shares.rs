@@ -152,7 +152,7 @@ async fn smb_query_accepts_partial_rows_but_changes_require_identity() {
         ] {
             assert!(matches!(
                 call.send().await,
-                Err(crate::Error::UnexpectedResponse)
+                Err(crate::Error::UnexpectedResponse { field: Some(absent), .. }) if absent == field
             ));
         }
     }

@@ -289,7 +289,10 @@ async fn service_done_contains_the_record_and_cli_note() {
         h.fake.answer("service.query", json!([]));
         let failed = call_tool(&h.tools, name, args).await;
         assert_eq!(error_kind(&failed), "unexpected_response");
-        assert_eq!(error_message(&failed), "unexpected response from TrueNAS");
+        assert_eq!(
+            error_message(&failed),
+            "unexpected response from TrueNAS to service.query"
+        );
         let text = error_text(&failed);
         assert_eq!(error_field(text, "change_sent"), Some("true"));
         assert!(

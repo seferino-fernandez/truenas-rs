@@ -134,10 +134,7 @@ fn cells<const N: usize>(job: &Job, headers: [&str; N]) -> crate::Result<[String
                 .map(output::utc_minute)
                 .transpose()?
                 .unwrap_or_default(),
-            key => match record
-                .get(key.to_ascii_lowercase())
-                .ok_or(truenas_core::Error::UnexpectedResponse)?
-            {
+            key => match record.get(key.to_ascii_lowercase()).unwrap_or(&Value::Null) {
                 Value::Null => String::new(),
                 Value::String(text) => text.clone(),
                 value

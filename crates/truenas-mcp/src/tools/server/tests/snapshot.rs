@@ -46,7 +46,10 @@ async fn snapshot_tools_share_exact_dataset_and_read_back_created_record() {
     h.fake.answer("pool.snapshot.query", json!([]));
     let failed = call_tool(&h.tools, "truenas_create_snapshot", args).await;
     assert_eq!(error_kind(&failed), "unexpected_response");
-    assert_eq!(error_message(&failed), "unexpected response from TrueNAS");
+    assert_eq!(
+        error_message(&failed),
+        "unexpected response from TrueNAS to pool.snapshot.query"
+    );
     let text = error_text(&failed);
     assert_eq!(error_field(text, "change_sent"), Some("true"));
     assert!(

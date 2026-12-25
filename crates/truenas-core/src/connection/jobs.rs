@@ -14,7 +14,7 @@ use tokio::time::Instant;
 use super::{Command, Frame, Reply, ReplyAction, Status, finish_call};
 use crate::{
     Error, Interruption, JobId, Result,
-    call::{ErrorTranslator, decode_json},
+    call::{ErrorTranslator, decode_json, decode_value},
     jobs::{COLLECTION, Report, Tracking, filter, query_row},
     secret::SecretScrubber,
 };
@@ -83,13 +83,13 @@ pub(crate) struct Lookup {
 }
 
 impl Lookup {
-    fn observe(&mut self, report: impl FnOnce() -> Option<Report>) {
+    fn observe(&mut self, report: impl FnOnce() -> Result<Report>) {
         if self
             .event
             .as_ref()
             .is_none_or(|last| last.as_ref().is_ok_and(|r| !r.terminal()))
         {
-            self.event = Some(report().ok_or(Error::UnexpectedResponse));
+            self.event = Some(report());
         }
     }
 
@@ -102,7 +102,7 @@ impl Lookup {
         match (event, row) {
             (Some(event), _) if event.terminal() => Ok(event),
             (event, Some(row)) => {
-                let snapshot = Report::read(row, key).ok_or(Error::UnexpectedResponse)?;
+                let snapshot = Report::read(row, key)?;
                 if snapshot.terminal() {
                     Ok(snapshot)
                 } else {
@@ -141,7 +141,8 @@ impl InFlight {
 
 #[derive(Default)]
 pub(super) struct Jobs {
-    reports: HashMap<JobId, Option<watch::Sender<Report>>>,
+    // An early report that could not be read keeps its error for the start that asks for it.
+    reports: HashMap<JobId, Result<watch::Sender<Report>>>,
     calls: HashMap<Tag, InFlight>,
 }
 
@@ -213,7 +214,7 @@ impl Jobs {
     }
 
     pub(super) fn end_subscription(&mut self, name: &str) {
-        for tx in self.reports.drain().filter_map(|(_, tx)| tx) {
+        for tx in self.reports.drain().filter_map(|(_, tx)| tx.ok()) {
             tx.send_if_modified(|report| report.end_subscription(name));
         }
         self.interrupt_starts(&Error::CallInterrupted {
@@ -236,6 +237,7 @@ impl Jobs {
         let report = || {
             params
                 .get("fields")
+                .ok_or_else(|| Error::unexpected(COLLECTION, Some("fields")))
                 .and_then(|fields| Report::read(fields, key))
         };
         let starting = self.starting();
@@ -252,13 +254,14 @@ impl Jobs {
                 entry.insert(report().map(|report| watch::channel(report).0));
             }
             Entry::Occupied(entry) => {
-                if let Some(tx) = entry.get()
+                if let Ok(tx) = entry.get()
                     && !tx.borrow().terminal()
                 {
-                    if let Some(next) = report() {
-                        tx.send_replace(next);
-                    } else {
-                        tx.send_modify(Report::invalidate);
+                    match report() {
+                        Ok(next) => {
+                            tx.send_replace(next);
+                        }
+                        Err(error) => tx.send_modify(|last| last.invalidate(error)),
                     }
                 }
             }
@@ -278,7 +281,9 @@ impl Jobs {
         };
         let result = frame
             .result(call.request.method(), key)
-            .and_then(decode_json)
+            .and_then(|result| {
+                decode_json(result).map_err(|error| error.in_reply_to(call.request.method(), key))
+            })
             .map_err(|error| call.request.translate_error(error))
             .and_then(|answer| self.resolve(call.request, &answer, key));
         let result = match result {
@@ -304,14 +309,14 @@ impl Jobs {
         key: &SecretScrubber,
     ) -> Result<Resolution> {
         match request {
-            JobRequest::Start { accepted, .. } => {
-                let id = answer
-                    .as_u64()
-                    .map(JobId::from)
-                    .ok_or(Error::UnexpectedResponse)?;
+            JobRequest::Start {
+                accepted, method, ..
+            } => {
+                let id = decode_value::<JobId>(answer)
+                    .map_err(|error| error.in_reply_to(&method, key))?;
                 match self.reports.get(&id) {
-                    Some(Some(tx)) => Ok(Resolution::Handle(Self::tracking(id, tx))),
-                    Some(None) => Err(Error::UnexpectedResponse),
+                    Some(Ok(tx)) => Ok(Resolution::Handle(Self::tracking(id, tx))),
+                    Some(Err(error)) => Err(error.clone()),
                     None => {
                         // The caller owns the deadline and needs the id even if the lookup never replies.
                         let _caller_gone = accepted.send(id);
@@ -336,12 +341,13 @@ impl Jobs {
         if report.terminal() {
             return Ok(Self::tracking(id, &watch::channel(report).0));
         }
-        let tx = self
-            .reports
-            .entry(id)
-            .or_default()
-            .get_or_insert_with(|| watch::channel(report).0);
-        Ok(Self::tracking(id, tx))
+        let tx = match self.reports.remove(&id) {
+            Some(Ok(tx)) => tx,
+            Some(Err(_)) | None => watch::channel(report).0,
+        };
+        let tracking = Self::tracking(id, &tx);
+        self.reports.insert(id, Ok(tx));
+        Ok(tracking)
     }
 
     fn tracking(id: JobId, tx: &watch::Sender<Report>) -> Tracking {
@@ -356,7 +362,7 @@ impl Jobs {
             return;
         }
         self.reports
-            .retain(|_, tx| tx.as_ref().is_some_and(|tx| tx.receiver_count() > 0));
+            .retain(|_, tx| tx.as_ref().is_ok_and(|tx| tx.receiver_count() > 0));
     }
 }
 

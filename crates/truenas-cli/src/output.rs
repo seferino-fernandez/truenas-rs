@@ -89,9 +89,7 @@ fn safe_cell_collapses_whitespace_and_drops_controls() {
 
 pub(crate) fn utc_minute(timestamp: truenas_core::Timestamp) -> crate::Result<String> {
     let utc = timestamp.rfc3339()?;
-    let (minute, _) = utc
-        .rsplit_once(':')
-        .ok_or(truenas_core::Error::UnexpectedResponse)?;
+    let minute = utc.rsplit_once(':').map_or(utc.as_str(), |(rest, _)| rest);
     Ok(format!("{minute}Z"))
 }
 

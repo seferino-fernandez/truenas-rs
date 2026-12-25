@@ -115,10 +115,9 @@ impl Timestamp {
     /// ```
     pub fn rfc3339(self) -> Result<String> {
         let timestamp = jiff::Timestamp::from_millisecond(self.milliseconds)
-            .map_err(|_range| Error::UnexpectedResponse)?;
-        if jiff::tz::Offset::UTC.to_datetime(timestamp).year() < 0 {
-            return Err(Error::UnexpectedResponse);
-        }
+            .ok()
+            .filter(|time| jiff::tz::Offset::UTC.to_datetime(*time).year() >= 0)
+            .ok_or(Error::undecoded(None))?;
         Ok(timestamp.to_string())
     }
 

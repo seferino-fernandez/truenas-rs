@@ -240,7 +240,7 @@ impl Connection {
                 Instant::now().checked_add(Duration::from_secs(20)),
             )
             .await?;
-        Session::from_login(result)
+        Session::from_login(&result)
     }
 
     pub(crate) async fn request(
@@ -745,7 +745,7 @@ impl<'a> Frame<'a> {
 
     /// Decodes a member, treating one that does not match `T` as absent.
     fn read<T: DeserializeOwned>(&self, member: &str) -> Option<T> {
-        decode_json(self.0.get(member)?).ok()
+        serde_json::from_str(self.0.get(member)?.get()).ok()
     }
 
     fn is_json_rpc(&self) -> bool {
@@ -753,14 +753,15 @@ impl<'a> Frame<'a> {
     }
 
     fn result(&self, method: &str, api_key: &SecretScrubber) -> Result<&'a RawValue> {
-        if !self.is_json_rpc() {
-            return Err(Error::UnexpectedResponse);
-        }
-        match (self.0.get("result"), self.0.get("error")) {
-            (Some(result), None) => Ok(result),
-            (None, Some(error)) => Err(Error::from_rpc(method, decode_json(error)?, api_key)),
-            _ => Err(Error::UnexpectedResponse),
-        }
+        let error = match (self.0.get("result"), self.0.get("error")) {
+            (Some(result), None) if self.is_json_rpc() => return Ok(result),
+            (None, Some(error)) if self.is_json_rpc() => decode_json(error).map_or_else(
+                |error| error,
+                |error| Error::from_rpc(method, error, api_key),
+            ),
+            _ => Error::undecoded(None),
+        };
+        Err(error.in_reply_to(method, api_key))
     }
 }
 
@@ -816,7 +817,8 @@ fn dispatch(
         RequestKind::Rpc(Rpc::Subscribe(name)) => {
             let id = frame
                 .result("core.subscribe", api_key)
-                .and_then(decode_json::<String>);
+                .and_then(decode_json::<String>)
+                .map_err(|error| error.in_reply_to("core.subscribe", api_key));
             let action = after_reply(&id, status);
             let op = driver.subscriptions.subscribed(&name, id);
             driver.after_subscription(op, action)
@@ -895,7 +897,7 @@ fn login_result(value: Value, api_key: &SecretScrubber) -> Result<Value> {
         Some(other) => Err(Error::LoginFailed(LoginFailure::from_response(
             other, api_key,
         ))),
-        None => Err(Error::UnexpectedResponse),
+        None => Err(Error::unexpected("auth.login_ex", Some("response_type"))),
     }
 }
 
@@ -1040,7 +1042,10 @@ mod tests {
             let (result, ()) = tokio::join!(call, reply);
             match result {
                 Ok(_) => assert!(accepted, "{members}"),
-                Err(Error::UnexpectedResponse) => assert!(!accepted, "{members}"),
+                Err(Error::UnexpectedResponse { method, .. }) => {
+                    assert!(!accepted, "{members}");
+                    assert_eq!(method.as_deref(), Some("core.ping"), "{members}");
+                }
                 Err(error) => panic!("{members}: {error}"),
             }
         }

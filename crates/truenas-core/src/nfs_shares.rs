@@ -4,8 +4,18 @@ use crate::query::{
     Filter, Query, Queryable,
     fields::{Field, FieldMap, FieldType, Sort},
 };
-use crate::{Call, Client, Error, NfsShareId, Resource, Result, call::MethodResult, shares};
+use crate::{
+    Call, Client, Error, NfsShareId, Resource, Result,
+    call::{MethodResult, decode_result},
+    shares,
+};
 use serde::Serialize;
+
+const PROTOCOL: shares::Protocol = shares::Protocol {
+    query: "sharing.nfs.query",
+    readonly: "ro",
+    readonly_label: "Ro",
+};
 
 /// A directory shared over NFS.
 #[derive(Debug, serde::Deserialize, Serialize)]
@@ -91,17 +101,15 @@ impl NfsShare {
         "id", "path", "enabled", "ro", "networks", "hosts", "comment",
     ];
 
-    fn changed(result: MethodResult) -> Result<Self> {
-        let share: Self = result.decode()?;
-        if share.id.is_none() || share.path.is_none() {
-            return Err(Error::UnexpectedResponse);
-        }
+    fn changed(result: MethodResult<'_>) -> Result<Self> {
+        let share: Self = decode_result(result)?;
+        shares::check_present([("id", share.id.is_some()), ("path", share.path.is_some())])?;
         Ok(share)
     }
 }
 
 impl Queryable for NfsShare {
-    const METHOD: &'static str = "sharing.nfs.query";
+    const METHOD: &'static str = PROTOCOL.query;
 
     fn query(client: &Client) -> Query<Self> {
         Query::selected(client, Self::SELECT)
@@ -177,18 +185,24 @@ impl NfsShares<'_> {
             .filter(Filter::eq("id", id))
             .first()
             .await?
-            .ok_or(Resource::NfsShare.missing(id))?;
-        let networks = share.networks.ok_or(Error::UnexpectedResponse)?;
-        let hosts = share.hosts.ok_or(Error::UnexpectedResponse)?;
-        let path = share.path.ok_or(Error::UnexpectedResponse)?;
+            .ok_or_else(|| Resource::NfsShare.missing(id))?;
+        let networks = share
+            .networks
+            .ok_or_else(|| Error::unexpected(PROTOCOL.query, Some("networks")))?;
+        let hosts = share
+            .hosts
+            .ok_or_else(|| Error::unexpected(PROTOCOL.query, Some("hosts")))?;
+        let path = share
+            .path
+            .ok_or_else(|| Error::unexpected(PROTOCOL.query, Some("path")))?;
         shares::effects(
+            PROTOCOL,
             format!("Share {id} serves {path:?}. Networks: {networks:?}. Hosts: {hosts:?}."),
             shares::AccessSettings {
                 enabled: share.enabled,
                 readonly: share.ro,
                 comment: share.comment.as_deref(),
             },
-            "Ro",
             data.map(|d| shares::AccessSettings {
                 enabled: d.enabled,
                 readonly: d.settings.ro,

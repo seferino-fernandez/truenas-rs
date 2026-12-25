@@ -81,7 +81,7 @@ impl ServiceAction {
             }
             (Some("STOPPED"), Self::Stop) => ("stopped", "Stopping it changes nothing."),
             (Some("STOPPED"), Self::Restart) => ("stopped", "Restarting it starts the service."),
-            _ => return Err(Error::UnexpectedResponse),
+            _ => return Err(Error::unexpected("service.query", Some("state"))),
         };
         Ok(vec![format!("The service is {state}."), effect.into()])
     }

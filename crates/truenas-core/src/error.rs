@@ -16,6 +16,9 @@ use crate::secret::SecretScrubber;
 /// Maximum UTF-8 bytes retained in an upstream error message.
 pub(crate) const MAX_ERROR_MESSAGE_BYTES: usize = 8 * 1024;
 
+/// Maximum UTF-8 bytes retained in the path of a field that did not match.
+const MAX_FIELD_PATH_BYTES: usize = 256;
+
 /// Rounds up, so waiting the reported number of seconds is always long enough.
 fn whole_seconds(delay: Duration) -> u64 {
     delay
@@ -157,8 +160,17 @@ pub enum Error {
     LoginTimeout,
 
     /// The server's JSON-RPC envelope or result could not be decoded.
-    #[error("unexpected response from TrueNAS")]
-    UnexpectedResponse,
+    ///
+    /// Names what did not match and never the value `TrueNAS` sent. A path can hold a key
+    /// that `TrueNAS` chose, such as an app name, with the API key removed.
+    #[error("unexpected response from TrueNAS{}", unexpected_place(.method.as_deref(), .field.as_deref()))]
+    UnexpectedResponse {
+        /// The method that was called or the event source that reported, when known.
+        method: Option<String>,
+        /// Path of the field that was missing or had an unexpected form, such as
+        /// `[0].topology.data`, when one field is to blame.
+        field: Option<String>,
+    },
 
     /// A typed update provided no changed properties.
     #[error("{method} needs at least one change: {fields}.")]
@@ -434,7 +446,7 @@ error_kinds! {
     JobFollowFailed = "job_follow_failed", 1 => Error::JobFollowFailed { .. },
     JobAborted = "job_aborted", 1 => Error::JobAborted,
     MethodUnavailable = "method_unavailable", 1 => Error::MethodUnavailable { .. },
-    UnexpectedResponse = "unexpected_response", 1 => Error::UnexpectedResponse,
+    UnexpectedResponse = "unexpected_response", 1 => Error::UnexpectedResponse { .. },
     SubscriptionEnded = "subscription_ended", 1 => Error::SubscriptionEnded { .. },
     ClientClosed = "client_closed", 1 => Error::ClientClosed,
     RequestTooLarge = "request_too_large", 2 => Error::RequestTooLarge,
@@ -518,6 +530,18 @@ fn lost_outcome(job: Option<crate::JobId>) -> impl fmt::Display {
     })
 }
 
+fn unexpected_place<'a>(method: Option<&'a str>, field: Option<&'a str>) -> impl fmt::Display + 'a {
+    fmt::from_fn(move |f| {
+        if let Some(method) = method {
+            write!(f, " to {method}")?;
+        }
+        if let Some(field) = field {
+            write!(f, ": {field} is missing or has an unexpected form")?;
+        }
+        Ok(())
+    })
+}
+
 fn redirect_target(target: Option<&str>) -> impl fmt::Display + '_ {
     fmt::from_fn(move |f| match target {
         Some(target) => write!(f, " to {target}"),
@@ -554,6 +578,39 @@ impl fmt::Display for ClosedBeforeLogin {
 impl std::error::Error for ClosedBeforeLogin {}
 
 impl Error {
+    /// A reply that did not match, before its method is known. [`Self::in_reply_to`] adds it.
+    pub(crate) const fn undecoded(field: Option<String>) -> Self {
+        Self::UnexpectedResponse {
+            method: None,
+            field,
+        }
+    }
+
+    /// A reply to `method` that did not match, because of `field` when one is to blame.
+    /// Both are names from this crate. Pass anything else through [`Self::in_reply_to`].
+    pub(crate) fn unexpected(method: &str, field: Option<&str>) -> Self {
+        Self::UnexpectedResponse {
+            method: Some(method.to_owned()),
+            field: field.map(str::to_owned),
+        }
+    }
+
+    /// Adds the method to a decoding failure, which knows only the field that did not
+    /// match, and removes the API key from both.
+    pub(crate) fn in_reply_to(self, method: &str, api_key: &SecretScrubber) -> Self {
+        let Self::UnexpectedResponse {
+            method: None,
+            field,
+        } = self
+        else {
+            return self;
+        };
+        Self::UnexpectedResponse {
+            method: Some(api_key.scrub_text(method)),
+            field: field.map(|path| bound(api_key.scrub_text(&path), MAX_FIELD_PATH_BYTES)),
+        }
+    }
+
     /// A close frame that arrived before login, so no call was sent.
     pub(crate) fn closed_before_login(
         frame: Option<(u16, &str)>,
@@ -690,6 +747,7 @@ impl Error {
             | Self::AccessRefused { method, .. }
             | Self::ConfirmationRequired { method, .. }
             | Self::Declined { method, .. } => (Some(method.clone()), None),
+            Self::UnexpectedResponse { method, .. } => (method.clone(), None),
             _ => (None, None),
         };
         let (resource, id) = match self {
@@ -725,7 +783,7 @@ impl Error {
         api_key: &SecretScrubber,
     ) -> Self {
         let Some(code) = error.get("code").and_then(serde_json::Value::as_i64) else {
-            return Self::UnexpectedResponse;
+            return Self::unexpected(&api_key.scrub_text(method), Some("error.code"));
         };
         let data = error
             .get_mut("data")
@@ -744,9 +802,12 @@ impl Error {
                 method: api_key.scrub_text(method),
             },
             _ => {
-                let Some(reason) = data.get("reason").and_then(serde_json::Value::as_str) else {
-                    return Self::UnexpectedResponse;
-                };
+                // A refusal by the JSON-RPC layer, such as a reached limit, has no `data`.
+                let reason = [data.get("reason"), error.get("message")]
+                    .into_iter()
+                    .flatten()
+                    .find_map(serde_json::Value::as_str)
+                    .unwrap_or("no reason given");
                 let api = ApiError::from_details(method, Some(code), reason, &data, api_key);
                 if code == -32602 {
                     Self::InvalidArguments(api)
@@ -882,16 +943,14 @@ pub struct ArgumentError(
 );
 
 /// Truncates `message` to [`MAX_ERROR_MESSAGE_BYTES`] on a character boundary.
-fn bound_message(mut message: String) -> String {
-    if message.len() <= MAX_ERROR_MESSAGE_BYTES {
-        return message;
-    }
-    let mut end = MAX_ERROR_MESSAGE_BYTES;
-    while !message.is_char_boundary(end) {
-        end = end.saturating_sub(1);
-    }
-    message.truncate(end);
-    message
+fn bound_message(message: String) -> String {
+    bound(message, MAX_ERROR_MESSAGE_BYTES)
+}
+
+/// Truncates `text` to `limit` bytes on a character boundary.
+fn bound(mut text: String, limit: usize) -> String {
+    text.truncate(text.floor_char_boundary(limit));
+    text
 }
 
 #[cfg(test)]
@@ -1061,7 +1120,7 @@ mod tests {
             ),
             (Error::JobAborted, "job_aborted"),
             (rpc(-32601), "method_unavailable"),
-            (Error::UnexpectedResponse, "unexpected_response"),
+            (Error::unexpected("pool.query", None), "unexpected_response"),
             (
                 Error::SubscriptionEnded {
                     name: "alert.list".into(),
@@ -1200,6 +1259,57 @@ mod tests {
     }
 
     #[test]
+    fn unexpected_response_names_method_and_field_without_the_api_key() {
+        let key = SecretScrubber::from(SENTINEL);
+        let error = Error::undecoded(Some(format!("[0].{SENTINEL}.size")))
+            .in_reply_to(&format!("pool.{SENTINEL}"), &key);
+        assert_eq!(
+            error.to_string(),
+            "unexpected response from TrueNAS to pool.********: [0].********.size is missing or has an unexpected form"
+        );
+        assert_eq!(error.report().method.as_deref(), Some("pool.********"));
+        assert!(!format!("{error:?}").contains(SENTINEL));
+
+        let kept = error.in_reply_to("core.ping", &key);
+        assert_eq!(kept.report().method.as_deref(), Some("pool.********"));
+        assert_eq!(
+            Error::undecoded(None).to_string(),
+            "unexpected response from TrueNAS"
+        );
+
+        let long = Error::undecoded(Some("é".repeat(1024))).in_reply_to("app.query", &key);
+        let Error::UnexpectedResponse {
+            field: Some(field), ..
+        } = long
+        else {
+            panic!("expected a bounded field: {long:?}");
+        };
+        assert_eq!(field.len(), super::MAX_FIELD_PATH_BYTES);
+    }
+
+    #[test]
+    fn rpc_error_without_data_keeps_its_code_and_message() {
+        let from_rpc = |error| Error::from_rpc("core.ping", error, &SecretScrubber::from(SENTINEL));
+        let error = from_rpc(serde_json::json!({
+            "code": -32000, "message": format!("Too many concurrent calls {SENTINEL}")
+        }));
+        let Error::Api(api) = &error else {
+            panic!("expected an API error: {error:?}");
+        };
+        assert_eq!(api.code(), Some(-32000));
+        assert_eq!(api.reason(), "Too many concurrent calls ********");
+
+        let silent = from_rpc(serde_json::json!({"code": -32600}));
+        assert_eq!(silent.to_string(), "core.ping: no reason given");
+
+        let unreadable = from_rpc(serde_json::json!({"code": "text", "message": SENTINEL}));
+        assert!(
+            matches!(&unreadable, Error::UnexpectedResponse { field: Some(field), .. } if field == "error.code"),
+            "{unreadable:?}"
+        );
+    }
+
+    #[test]
     fn reported_retry_wait_rounds_up_to_whole_seconds() {
         for (millis, seconds) in [(1, 1), (1_000, 1), (59_001, 60), (60_000, 60)] {
             let error = Error::RateLimited {
@@ -1227,7 +1337,7 @@ mod tests {
             (Error::ConnectionLost { job: None }, None, true),
             (interrupted(), None, true),
             (Error::ClientClosed, None, false),
-            (Error::UnexpectedResponse, None, false),
+            (Error::unexpected("pool.query", None), None, false),
         ] {
             assert_eq!(error.is_retryable(), wait.is_some());
             assert_eq!(error.retry_after(), wait);
@@ -1284,7 +1394,7 @@ mod tests {
                 },
                 false,
             ),
-            (Error::UnexpectedResponse, false),
+            (Error::unexpected("pool.query", None), false),
         ] {
             assert_eq!(error.is_unclassified(), expected, "{error:?}");
         }
@@ -1359,7 +1469,7 @@ mod tests {
         );
         assert!(enoent.is_not_found());
 
-        let other = Error::UnexpectedResponse;
+        let other = Error::unexpected("pool.query", None);
         assert!(!other.is_not_found());
     }
 }

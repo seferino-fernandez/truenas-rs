@@ -4,7 +4,8 @@ use rmcp::model::CallToolResult;
 use schemars::JsonSchema;
 use serde::{Deserialize, Serialize};
 use serde_json::{Map, Value};
-use truenas_core::{Client, Error, MethodClass};
+use truenas_core::{Client, MethodClass};
+use truenas_frontend::unexpected_response;
 
 use super::{AppTools, ToolCallContext, diagnostic::Diagnostic, schema_for_type};
 
@@ -99,6 +100,6 @@ impl Entry {
             .remove(method)
             .map(serde_json::from_value)
             .transpose()
-            .map_err(|_decode| Error::UnexpectedResponse)
+            .map_err(|_decode| unexpected_response("core.get_methods", Some(method)))
     }
 }

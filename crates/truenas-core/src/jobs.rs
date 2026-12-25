@@ -8,7 +8,7 @@ use tokio::sync::watch;
 
 use crate::{
     ApiError, Call, Client, Error, JobId, Resource, Result, Timestamp,
-    call::{MethodResult, ResultDecoder},
+    call::{MethodResult, ResultDecoder, decode_result, decode_value},
     connection::{JobInterest, JobRequest},
     query::{
         Query, Queryable,
@@ -297,14 +297,16 @@ impl<T> JobHandle<T> {
                 job: Some(self.id()),
             })?;
         match &report.outcome {
-            Some(Outcome::Success(value)) => (self.decode_result)(MethodResult::Job(value.clone())),
+            Some(Outcome::Success(value)) => (self.decode_result)(MethodResult::Job(value))
+                .map_err(|error| error.in_reply_to(&self.method, self.client.api_key())),
             Some(Outcome::Failed(error)) => Err(Error::JobFailed(error.clone())),
             Some(Outcome::InvalidArguments(error)) => Err(Error::InvalidArguments(error.clone())),
             Some(Outcome::Aborted) => Err(Error::JobAborted),
             Some(Outcome::SubscriptionEnded(name)) => {
                 Err(Error::SubscriptionEnded { name: name.clone() })
             }
-            Some(Outcome::Malformed) | None => Err(Error::UnexpectedResponse),
+            Some(Outcome::Malformed(error)) => Err(error.clone()),
+            None => Err(Error::unexpected(COLLECTION, None)),
         }
     }
 }
@@ -327,7 +329,8 @@ enum Outcome {
     InvalidArguments(ApiError),
     Aborted,
     SubscriptionEnded(String),
-    Malformed,
+    /// The final event could not be read.
+    Malformed(Error),
 }
 
 impl Report {
@@ -335,8 +338,8 @@ impl Report {
         self.outcome.is_some()
     }
 
-    pub(crate) fn invalidate(&mut self) {
-        self.outcome = Some(Outcome::Malformed);
+    pub(crate) fn invalidate(&mut self, error: Error) {
+        self.outcome = Some(Outcome::Malformed(error));
     }
 
     pub(crate) fn end_subscription(&mut self, name: &str) -> bool {
@@ -347,30 +350,26 @@ impl Report {
         true
     }
 
-    pub(crate) fn read(fields: &Value, key: &SecretScrubber) -> Option<Self> {
-        let method = fields.get("method")?.as_str()?.to_owned();
-        let time_started = Timestamp::deserialize(fields.get("time_started")?)
-            .ok()?
-            .to_system_time()?;
-        let state = JobState::deserialize(fields.get("state")?).ok()?;
+    pub(crate) fn read(fields: &Value, key: &SecretScrubber) -> Result<Self> {
+        let method = read_field::<String>(fields, "method")?;
+        let time_started = read_field::<Timestamp>(fields, "time_started")?
+            .to_system_time()
+            .ok_or_else(|| Error::unexpected(COLLECTION, Some("time_started")))?;
         let progress = JobProgress {
-            percent: Option::deserialize(fields.pointer("/progress/percent")?).ok()?,
-            description: Option::deserialize(fields.pointer("/progress/description")?).ok()?,
-            state,
+            state: read_field(fields, "state")?,
+            percent: read_field(fields, "progress.percent")?,
+            description: read_field(fields, "progress.description")?,
         };
         let outcome = match progress.state {
             JobState::Waiting | JobState::Running | JobState::Other(_) => None,
             JobState::Aborted => Some(Outcome::Aborted),
-            JobState::Success => Some(
-                fields
-                    .get("result")
-                    .cloned()
-                    .map_or(Outcome::Malformed, Outcome::Success),
-            ),
+            JobState::Success => {
+                Some(read_field(fields, "result").map_or_else(Outcome::Malformed, Outcome::Success))
+            }
             JobState::Failed => {
-                let reason = fields.get("error")?.as_str()?;
+                let reason = read_field::<String>(fields, "error")?;
                 let info = fields.get("exc_info").unwrap_or(&Value::Null);
-                let api = ApiError::from_details(&method, None, reason, info, key);
+                let api = ApiError::from_details(&method, None, &reason, info, key);
                 Some(
                     if info.get("type").and_then(Value::as_str) == Some("VALIDATION") {
                         Outcome::InvalidArguments(api)
@@ -380,13 +379,22 @@ impl Report {
                 )
             }
         };
-        Some(Self {
+        Ok(Self {
             method,
             time_started,
             progress,
             outcome,
         })
     }
+}
+
+/// Reads one field of a job row by its dotted path. A field that is absent is an error
+/// even when `T` accepts null.
+fn read_field<T: DeserializeOwned>(row: &Value, path: &'static str) -> Result<T> {
+    path.split('.')
+        .try_fold(row, |value, name| value.get(name))
+        .and_then(|value| T::deserialize(value).ok())
+        .ok_or_else(|| Error::unexpected(COLLECTION, Some(path)))
 }
 
 impl Queryable for Job {
@@ -540,7 +548,7 @@ pub(crate) fn query_row(id: JobId, answer: &Value) -> Result<Option<&Value>> {
     match answer.as_array().map(Vec::as_slice) {
         Some([]) => Ok(None),
         Some([row]) if row.get("id").and_then(Value::as_u64) == Some(id.into()) => Ok(Some(row)),
-        _ => Err(Error::UnexpectedResponse),
+        _ => Err(Error::unexpected(COLLECTION, None)),
     }
 }
 
@@ -569,8 +577,8 @@ impl Jobs<'_> {
     /// error of [`Call::send`].
     pub async fn get(&self, id: JobId) -> Result<Job> {
         let answer = self.0.call(COLLECTION, filter(id)).send().await?;
-        Job::deserialize(query_row(id, &answer)?.ok_or(Resource::Job.missing(id))?)
-            .map_err(|_decode| Error::UnexpectedResponse)
+        let row = query_row(id, &answer)?.ok_or_else(|| Resource::Job.missing(id))?;
+        decode_value(row).map_err(|error| error.in_reply_to(COLLECTION, self.0.api_key()))
     }
 
     /// Subscribes and follows a job, including one completed before the subscription.
@@ -589,7 +597,7 @@ impl Jobs<'_> {
             self.0.clone(),
             tracking,
             interest,
-            MethodResult::decode,
+            decode_result,
         ))
     }
 
@@ -607,13 +615,19 @@ impl Jobs<'_> {
 
     async fn abort_at_stake(&self, id: JobId) -> Result<Vec<String>> {
         let job = self.get(id).await?;
-        let method = job.method.as_deref().ok_or(Error::UnexpectedResponse)?;
+        let method = job
+            .method
+            .as_deref()
+            .ok_or_else(|| Error::unexpected(COLLECTION, Some("method")))?;
         let state = job
             .state
             .as_ref()
             .map(JobState::as_str)
-            .ok_or(Error::UnexpectedResponse)?;
-        let progress = job.progress.as_ref().ok_or(Error::UnexpectedResponse)?;
+            .ok_or_else(|| Error::unexpected(COLLECTION, Some("state")))?;
+        let progress = job
+            .progress
+            .as_ref()
+            .ok_or_else(|| Error::unexpected(COLLECTION, Some("progress")))?;
         let mut status = match progress.percent {
             Some(percent) => format!("Job {id} ({method}) is {state} at {percent}%"),
             None => format!("Job {id} ({method}) is {state} with no percentage reported"),

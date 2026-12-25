@@ -628,7 +628,7 @@ async fn calls_own_their_arguments_and_use_server_privileges_only_for_inspection
     );
     assert!(matches!(
         client.call("core.ping", ()).decode::<bool>().send().await,
-        Err(Error::UnexpectedResponse)
+        Err(Error::UnexpectedResponse { method: Some(method), field: None }) if method == "core.ping"
     ));
 
     let before = fake.received().len();

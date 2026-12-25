@@ -114,6 +114,12 @@ async fn rejects_unlisted_methods_and_oversized_descriptions() {
     for case in ["does not exist", "key may not call", "left it out"] {
         assert!(message.contains(case));
     }
+    h.fake.answer(METHODS, json!({"core.ping":{"accepts":[]}}));
+    let malformed = describe_err(&h, json!({"method":"core.ping"})).await;
+    assert!(
+        error_message(&malformed).contains("core.get_methods: core.ping is missing or has an"),
+        "{malformed:?}"
+    );
     let method = "directoryservices.update";
     let accepts = json!([{"_name_":"directoryservices_update","type":"object","description":"x".repeat(70_000)}]);
     h.fake

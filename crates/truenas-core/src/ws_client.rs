@@ -432,7 +432,8 @@ impl ClientInner {
                 connection.close().await;
                 return Err(Error::ClientClosed);
             }
-            result = connection.login(params) => result?,
+            result = connection.login(params) => result
+                .map_err(|error| error.in_reply_to("auth.login_ex", &self.settings.api_key))?,
         };
         Ok(Authenticated {
             connection,
@@ -613,9 +614,12 @@ impl Client {
         }
     }
 
+    pub(crate) fn api_key(&self) -> &SecretScrubber {
+        &self.inner.settings.api_key
+    }
+
     pub(crate) fn missing_name(&self, resource: crate::Resource, name: &str) -> Error {
-        let id = self.inner.settings.api_key.scrub_text(name);
-        resource.missing(id)
+        resource.missing(self.api_key().scrub_text(name))
     }
 
     /// Starts configuring a connection to the address used for the `TrueNAS` web interface.
