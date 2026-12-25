@@ -178,9 +178,12 @@ pub(crate) fn message(requested: &str, served: Option<&[String]>) -> String {
         );
     };
     let guidance = if requested == ApiVersion::PINNED && Some(parts) < version_parts(requested) {
-        ", which needs TrueNAS 25.10.6 or later"
+        format!(
+            ", which needs TrueNAS {} or later",
+            ApiVersion::PINNED_SINCE
+        )
     } else {
-        ""
+        String::new()
     };
     format!(
         "This TrueNAS serves API versions up to {version}. truenas-rs asks for {requested}{guidance}."

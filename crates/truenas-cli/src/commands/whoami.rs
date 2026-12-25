@@ -14,7 +14,7 @@ pub(crate) async fn run(connection: &mut CommandClient<'_>, ui: &Ui) -> crate::R
     let roles = identity
         .roles
         .iter()
-        .cloned()
+        .map(String::as_str)
         .collect::<Vec<_>>()
         .join(", ");
     ui.print_record(
