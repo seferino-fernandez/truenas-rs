@@ -3,6 +3,11 @@ name: Release Binaries
 on:
   release:
     types: [published]
+  # Build without uploading when this file changes, so that a mistake shows up before a
+  # release depends on it.
+  pull_request:
+    branches: ["main"]
+    paths: [".github/workflows/release-binaries.yml"]
 
 permissions: {}
 
@@ -19,10 +24,15 @@ jobs:
       fail-fast: false
       matrix:
         include:
+          # glibc 2.34 covers RHEL 9, Ubuntu 22.04 and Debian 12. A plain build needs the
+          # glibc of the runner, which is newer than all three. The suffix is not part of
+          # the published file name.
           - os: ubuntu-latest
-            target: x86_64-unknown-linux-gnu
+            target: x86_64-unknown-linux-gnu.2.34
+            build-tool: cargo-zigbuild
           - os: ubuntu-24.04-arm
-            target: aarch64-unknown-linux-gnu
+            target: aarch64-unknown-linux-gnu.2.34
+            build-tool: cargo-zigbuild
           - os: macos-latest
             target: x86_64-apple-darwin
           - os: macos-latest
@@ -34,23 +44,53 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
-      - name: Install Rust toolchain and target
+      # The upload action adds the target.
+      - name: Install Rust toolchain
         shell: bash
         run: |
           rustup toolchain install
-          rustup target add "${{ matrix.target }}"
           rustc --version
+
+      - name: Install zig
+        if: matrix.build-tool == 'cargo-zigbuild'
+        uses: mlugg/setup-zig@d1434d08867e3ee9daa34448df10607b98908d29 # v2.2.1
+        with:
+          version: 0.17.1
+          use-cache: false
+
+      - name: Install cargo-zigbuild
+        if: matrix.build-tool == 'cargo-zigbuild'
+        uses: taiki-e/install-action@8ec25d6ca4de8cb6c8261af8377a9b9bab4fa112 # v2.91.5
+        with:
+          tool: cargo-zigbuild@0.25.0
+
+      # Runs before the uploads, so a binary that needs a newer glibc is never published.
+      # The upload action then runs the same build and finds these files up to date.
+      - name: Build the Linux binaries and check their glibc version
+        if: matrix.build-tool == 'cargo-zigbuild'
+        shell: bash
+        env:
+          TARGET: ${{ matrix.target }}
+        run: |
+          for bin in truenas truenas-mcp; do
+            cargo zigbuild --bin "${bin}" --release --locked --target "${TARGET}"
+            newest="$(objdump -T "target/${TARGET%.2.34}/release/${bin}" | grep -o 'GLIBC_[0-9.]*' | sort -Vu | tail -1)"
+            echo "${bin} needs ${newest}"
+            [ "$(printf '%s\n' "${newest}" GLIBC_2.34 | sort -V | tail -1)" = GLIBC_2.34 ]
+          done
 
       - name: Build and upload truenas
         uses: taiki-e/upload-rust-binary-action@f0d45ae91ee7b8ee928de7a9d04d893a08bcbec6 # v1.30.2
         with:
           bin: truenas
           target: ${{ matrix.target }}
+          build-tool: ${{ matrix.build-tool }}
           include: LICENSE,README.md
           tar: unix
           zip: windows
           checksum: sha256
           locked: true
+          dry-run: ${{ github.event_name != 'release' }}
           token: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Build and upload truenas-mcp
@@ -58,16 +98,18 @@ jobs:
         with:
           bin: truenas-mcp
           target: ${{ matrix.target }}
+          build-tool: ${{ matrix.build-tool }}
           include: LICENSE,README.md
           tar: unix
           zip: windows
           checksum: sha256
           locked: true
+          dry-run: ${{ github.event_name != 'release' }}
           token: ${{ secrets.GITHUB_TOKEN }}
 
   homebrew:
     needs: upload-assets
-    if: github.repository_owner == 'seferino-fernandez'
+    if: github.event_name == 'release' && github.repository_owner == 'seferino-fernandez'
     runs-on: ubuntu-latest
     permissions:
       contents: read
