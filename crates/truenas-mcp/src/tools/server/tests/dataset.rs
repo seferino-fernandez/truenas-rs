@@ -1,8 +1,8 @@
 use rmcp::ServerHandler as _;
 
 use super::{
-    BTreeMap, CallToolRequestParams, Harness, Value, arguments, call_tool, complete, error_kind,
-    error_message, form_preview, json, ok_payload,
+    BTreeMap, CallToolRequestParams, Harness, Value, arguments, call_tool, complete, error_field,
+    error_kind, error_message, error_text, form_preview, json, ok_payload,
 };
 
 #[tokio::test]
@@ -96,6 +96,14 @@ async fn dataset_create_checks_input_and_returns_the_record_and_note() {
         [
             json!([{"name":name,"comments":"create-check","quota":1_073_741_824,"share_type":"GENERIC","create_ancestors":false}])
         ]
+    );
+
+    h.fake.answer(method, json!({"id":null}));
+    let unnamed = call_tool(&h.tools, "truenas_create_dataset", json!({"name":name})).await;
+    assert_eq!(error_kind(&unnamed), "unexpected_response");
+    assert_eq!(
+        error_field(error_text(&unnamed), "change_sent"),
+        Some("true")
     );
 }
 

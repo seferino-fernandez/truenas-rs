@@ -127,12 +127,13 @@ pub enum ChangeError {
     /// The primary change call failed before completing.
     #[error(transparent)]
     Send(#[from] Box<ClientError>),
-    /// The change completed, but the post-send read-back failed.
+    /// `TrueNAS` answered the change, but its reply could not be read, or the change
+    /// completed and the post-send read-back failed.
     #[error("{cause}")]
     AfterChange {
-        /// The failure reported by the post-send read.
+        /// The failure found after the change.
         cause: Box<ClientError>,
-        /// Context explaining that the change succeeded and which read failed.
+        /// Context explaining what is known about the change and what failed.
         context: &'static str,
     },
 }
@@ -240,9 +241,16 @@ impl<C: TypedChange> PreparedChange<C> {
     ///
     /// # Errors
     /// Returns [`ChangeError::Send`] if the primary call fails, or
-    /// [`ChangeError::AfterChange`] if a follow-up read fails after the change succeeded.
+    /// [`ChangeError::AfterChange`] if its reply cannot be read or a follow-up read fails
+    /// after the change succeeded.
     pub async fn send(self) -> Result<ChangeOutcome<C::Output>, ChangeError> {
-        let wire = self.call.send().await?;
+        let wire = self.call.send().await.map_err(|cause| {
+            if matches!(cause, ClientError::UnexpectedResponse { .. }) {
+                unreadable_reply(cause)
+            } else {
+                cause.into()
+            }
+        })?;
         C::finish(self.client, wire, self.state).await
     }
 }
@@ -294,6 +302,15 @@ pub(crate) fn after_change_error(
     }
 }
 
+/// The error for a change that `TrueNAS` answered with something unusable. Sending it again
+/// could repeat it.
+pub(crate) fn unreadable_reply(cause: ClientError) -> ChangeError {
+    ChangeError::AfterChange {
+        cause: Box::new(cause),
+        context: "TrueNAS answered the change, but the reply could not be read. Check whether the change was made before sending it again.",
+    }
+}
+
 pub(crate) fn ready_outcome<T>(
     output: T,
     notes: Vec<ChangeNote>,
@@ -310,12 +327,13 @@ pub(crate) fn ready_deleted<Id>(
 pub(crate) fn ready_record<T>(
     method: &str,
     record: T,
+    field: &str,
     identity: impl FnOnce(&T) -> Option<&str>,
     verb: &str,
 ) -> std::future::Ready<Result<ChangeOutcome<T>, ChangeError>> {
     let note = identity(&record).map(|id| ChangeNote::Message(format!("{verb} {id}")));
     let result = note
-        .ok_or_else(|| ChangeError::from(unexpected_response(method, None)))
+        .ok_or_else(|| unreadable_reply(unexpected_response(method, Some(field))))
         .map(|note| ChangeOutcome {
             output: record,
             notes: vec![note],

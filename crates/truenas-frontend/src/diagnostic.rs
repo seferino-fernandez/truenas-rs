@@ -42,7 +42,8 @@ pub struct Diagnostic<K> {
     /// Whether the call may have taken effect.
     #[schemars(description = "")]
     pub outcome_unknown: bool,
-    /// Whether the primary change completed before a follow-up read failed.
+    /// Whether `TrueNAS` answered the change before the failure, so that sending it again
+    /// could repeat it.
     #[schemars(description = "")]
     pub change_sent: bool,
     /// Type of the missing resource.
