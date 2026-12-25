@@ -2285,7 +2285,7 @@ dependencies = [
 
 [[package]]
 name = "truenas-cli"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "anstream",
  "anyhow",
@@ -2309,7 +2309,7 @@ dependencies = [
 
 [[package]]
 name = "truenas-core"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "aws-lc-rs",
  "dirs",
@@ -2336,7 +2336,7 @@ dependencies = [
 
 [[package]]
 name = "truenas-fake"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "futures-util",
  "httparse",
@@ -2350,7 +2350,7 @@ dependencies = [
 
 [[package]]
 name = "truenas-frontend"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "clap",
  "clap_complete",
@@ -2372,7 +2372,7 @@ dependencies = [
 
 [[package]]
 name = "truenas-mcp"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "anstream",
  "anyhow",
@@ -2399,7 +2399,7 @@ dependencies = [
 
 [[package]]
 name = "truenas-schema-snapshot"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "aws-lc-rs",
  "dirs",
