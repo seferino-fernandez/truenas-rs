@@ -132,6 +132,11 @@ pub struct Config {
 }
 
 impl Config {
+    /// Default [`Self::connect_timeout`].
+    pub const DEFAULT_CONNECT_TIMEOUT: Duration = Duration::from_secs(10);
+    /// Default [`Self::call_timeout`].
+    pub const DEFAULT_CALL_TIMEOUT: Duration = Duration::from_secs(60);
+
     /// Creates a connection configuration with default timeouts, pinned API version,
     /// and system certificate trust.
     pub fn new(
@@ -145,8 +150,8 @@ impl Config {
             api_key: api_key.into(),
             api_version: ApiVersion::default(),
             trust: Trust::SystemStore,
-            connect_timeout: Duration::from_secs(10),
-            call_timeout: Duration::from_secs(60),
+            connect_timeout: Self::DEFAULT_CONNECT_TIMEOUT,
+            call_timeout: Self::DEFAULT_CALL_TIMEOUT,
         }
     }
 }
@@ -186,8 +191,8 @@ impl ClientBuilder {
             api_key,
             version: ApiVersion::default(),
             trust: Trust::SystemStore,
-            call_timeout: Duration::from_secs(60),
-            connect_timeout: Duration::from_secs(10),
+            call_timeout: Config::DEFAULT_CALL_TIMEOUT,
+            connect_timeout: Config::DEFAULT_CONNECT_TIMEOUT,
         }
     }
 

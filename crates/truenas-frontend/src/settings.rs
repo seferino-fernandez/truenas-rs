@@ -300,11 +300,11 @@ settings! { flags, env, file;
     /// Set the connection timeout in seconds.
     connect_secs: Duration, "timeouts.connect_secs",
         ("TRUENAS_TIMEOUTS_CONNECT_SECS", Integer, "an integer of at least 1 second", Trimmed, Never, None,
-         config::duration, ["connect-timeout",value_name = "SECONDS"]), default(Duration::from_secs(10));
+         config::duration, ["connect-timeout",value_name = "SECONDS"]), default(truenas_core::Config::DEFAULT_CONNECT_TIMEOUT);
     /// Set the call timeout in seconds.
     call_secs: Duration, "timeouts.call_secs",
         ("TRUENAS_TIMEOUTS_CALL_SECS", Integer, "an integer of at least 1 second", Trimmed, Never, None,
-         config::duration, ["call-timeout",value_name = "SECONDS"]), default(Duration::from_secs(60));
+         config::duration, ["call-timeout",value_name = "SECONDS"]), default(truenas_core::Config::DEFAULT_CALL_TIMEOUT);
     #[arg(skip)]
     log: LogConfig => (LevelFilter, Option<String>), "log.level",
         ("TRUENAS_LOG_LEVEL", String, "a string", Verbatim, Never, None,
