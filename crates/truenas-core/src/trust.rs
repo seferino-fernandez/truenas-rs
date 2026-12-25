@@ -12,6 +12,7 @@ use rustls::{
     },
     pki_types::{CertificateDer, ServerName, UnixTime, pem::PemObject},
 };
+use rustls_native_certs::CertificateResult;
 use x509_parser::{extensions::GeneralName, parse_x509_certificate};
 
 use crate::{Error, Result, secret::SecretScrubber};
@@ -100,13 +101,7 @@ impl Trust {
         let policy = match self {
             Self::Fingerprint(pin) => Policy::Pin(pin),
             Self::SystemStore => {
-                let mut roots = RootCertStore::empty();
-                roots.add_parsable_certificates(rustls_native_certs::load_native_certs().certs);
-                if roots.is_empty() {
-                    Policy::EmptySystemStore
-                } else {
-                    Policy::roots(roots, &provider)?
-                }
+                Policy::system(rustls_native_certs::load_native_certs(), &provider)?
             }
             Self::CaPem(pem) => {
                 let mut roots = RootCertStore::empty();
@@ -131,12 +126,27 @@ impl Trust {
 
 #[derive(Debug)]
 enum Policy {
-    EmptySystemStore,
+    /// Holds the first error met while reading the store, if there was one.
+    EmptySystemStore(Option<String>),
     Roots(Arc<WebPkiServerVerifier>),
     Pin(Fingerprint),
 }
 
 impl Policy {
+    fn system(loaded: CertificateResult, provider: &Arc<CryptoProvider>) -> Result<Self> {
+        let failure = loaded.errors.first().map(ToString::to_string);
+        let mut roots = RootCertStore::empty();
+        roots.add_parsable_certificates(loaded.certs);
+        if roots.is_empty() {
+            return Ok(Self::EmptySystemStore(failure));
+        }
+        if let Some(first) = failure {
+            let failures = loaded.errors.len();
+            tracing::warn!(failures, %first, "could not read all of the system trust store");
+        }
+        Self::roots(roots, provider)
+    }
+
     fn roots(roots: RootCertStore, provider: &Arc<CryptoProvider>) -> Result<Self> {
         WebPkiServerVerifier::builder_with_provider(Arc::new(roots), Arc::clone(provider))
             .build()
@@ -171,8 +181,14 @@ impl ServerCertVerifier for Verifier {
         now: UnixTime,
     ) -> std::result::Result<ServerCertVerified, rustls::Error> {
         let reason = match &self.policy {
-            Policy::EmptySystemStore => {
-                "the system trust store contains no usable root certificates".to_owned()
+            Policy::EmptySystemStore(failure) => {
+                let mut reason =
+                    "the system trust store contains no usable root certificates".to_owned();
+                if let Some(failure) = failure {
+                    reason.push_str(": ");
+                    reason.push_str(failure);
+                }
+                reason
             }
             Policy::Pin(pin) if *pin == Fingerprint::of(leaf) => {
                 return Ok(ServerCertVerified::assertion());

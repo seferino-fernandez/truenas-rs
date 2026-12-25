@@ -150,15 +150,11 @@ pub(crate) const LOG: fn(&str) -> Parsed<LogConfig> = |value| {
     )))
 };
 pub(crate) fn url(value: &str) -> Parsed<BaseUrl> {
-    value.parse().map_err(|err| {
-        if let truenas_core::Error::InvalidConnection(reason) = err
-            && reason.starts_with("use https")
-        {
+    value.parse().map_err(|error| {
+        if let truenas_core::Error::InvalidConnection(reason) = error {
             return ParseError::invalid(reason);
         }
-        ParseError::invalid(
-            "expected a browser address without credentials, path, query or fragment",
-        )
+        ParseError::invalid(error.to_string())
     })
 }
 

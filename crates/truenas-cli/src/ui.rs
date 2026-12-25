@@ -175,7 +175,7 @@ impl Ui {
         Ok(())
     }
 
-    pub(crate) fn confirm(&self, preview: &truenas_core::Preview) -> io::Result<bool> {
+    pub(crate) fn confirm(&self, preview: &truenas_core::Preview) -> Result<bool> {
         // Release the stderr lock before reading stdin so single-mutex test
         // terminals cannot deadlock.
         self.stderr(|err| {
@@ -184,13 +184,17 @@ impl Ui {
             err.flush()
         })?;
         let mut answer = Vec::new();
-        self.terminal.read_stdin_line(&mut answer)?;
+        self.terminal
+            .read_stdin_line(&mut answer)
+            .map_err(crate::Failure::Stdin)?;
         Ok(is_yes_answer(&answer))
     }
 
-    pub(crate) fn read_stdin(&self) -> io::Result<Vec<u8>> {
+    pub(crate) fn read_stdin(&self) -> Result<Vec<u8>> {
         let mut input = Vec::new();
-        self.terminal.read_stdin_to_end(&mut input)?;
+        self.terminal
+            .read_stdin_to_end(&mut input)
+            .map_err(crate::Failure::Stdin)?;
         Ok(input)
     }
 
@@ -352,6 +356,7 @@ mod memory {
         stdout: Vec<u8>,
         stderr: Vec<u8>,
         stdin: Cursor<Vec<u8>>,
+        stdin_error: Option<ErrorKind>,
         interactive: bool,
         ansi: bool,
         stdout_write_error: Option<ErrorKind>,
@@ -378,6 +383,7 @@ mod memory {
                     stdout: Vec::new(),
                     stderr: Vec::new(),
                     stdin: Cursor::new(Vec::new()),
+                    stdin_error: None,
                     interactive: false,
                     ansi: false,
                     stdout_write_error: None,
@@ -388,6 +394,11 @@ mod memory {
 
         pub(crate) fn with_stdin(self, bytes: impl Into<Vec<u8>>) -> Self {
             self.lock().stdin = Cursor::new(bytes.into());
+            self
+        }
+
+        pub(crate) fn with_stdin_error(self, kind: ErrorKind) -> Self {
+            self.lock().stdin_error = Some(kind);
             self
         }
 
@@ -453,11 +464,19 @@ mod memory {
         }
 
         fn read_stdin_line(&self, buf: &mut Vec<u8>) -> io::Result<usize> {
-            self.lock().stdin.read_until(b'\n', buf)
+            let mut state = self.lock();
+            if let Some(kind) = state.stdin_error {
+                return Err(kind.into());
+            }
+            state.stdin.read_until(b'\n', buf)
         }
 
         fn read_stdin_to_end(&self, buf: &mut Vec<u8>) -> io::Result<usize> {
-            self.lock().stdin.read_to_end(buf)
+            let mut state = self.lock();
+            if let Some(kind) = state.stdin_error {
+                return Err(kind.into());
+            }
+            state.stdin.read_to_end(buf)
         }
 
         fn is_interactive(&self) -> bool {
@@ -533,6 +552,21 @@ mod tests {
             );
             assert_eq!(terminal.stderr(), [] as [u8; 0]);
         }
+    }
+
+    #[test]
+    fn failed_stdin_read_names_standard_input_and_not_the_output() {
+        let terminal = MemoryTerminal::new().with_stdin_error(ErrorKind::PermissionDenied);
+        let ui = Ui::unparsed(Box::new(terminal.clone()));
+        let code = ui.finish(ui.read_stdin().map(|_input| ()));
+        assert_eq!(
+            format!("{code:?}"),
+            format!("{:?}", std::process::ExitCode::from(1))
+        );
+        assert_eq!(
+            String::from_utf8(terminal.stderr()).unwrap(),
+            "truenas: could not read standard input: permission denied\n"
+        );
     }
 
     #[test]
