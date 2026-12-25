@@ -59,6 +59,10 @@ fn builder(base_url: &str) -> ClientBuilder {
     Client::builder(base_url, "rs-admin", "test-key")
 }
 
+async fn assert_pong(client: &Client) {
+    assert_eq!(client.call(PING, ()).send().await.unwrap(), "pong");
+}
+
 #[test]
 fn builder_rejects_empty_or_whitespace_api_key() {
     for key in [" ", "\t", ""] {
@@ -580,7 +584,7 @@ async fn ended_session_loses_the_connection_without_replaying_pending_calls() {
     assert_matches!(&fake.received()[2..], [Received::Text(query), Received::Text(me)]
         if query["method"] == "user.query" && me["method"] == "auth.me");
     fake.answer("core.ping", json!("pong"));
-    assert_eq!(client.call("core.ping", ()).send().await.unwrap(), "pong");
+    assert_pong(&client).await;
     assert_matches!(&fake.received()[4..], [Received::Upgrade { .. }, Received::Text(login), Received::Text(ping)]
         if login["method"] == "auth.login_ex" && login["id"] == 4 && ping["id"] == 5 && ping["method"] == "core.ping");
 }
@@ -893,7 +897,7 @@ async fn pending_call_does_not_block_other_handles_or_close() {
     let pending = call.send();
     tokio::pin!(pending);
     assert!(futures_util::poll!(&mut pending).is_pending());
-    assert_eq!(client.call("core.ping", ()).send().await.unwrap(), "pong");
+    assert_pong(&client).await;
     let log = fake.received();
     assert_matches!(&log[2..], [Received::Text(query), Received::Text(ping)]
         if query["id"] == 2 && query["method"] == "user.query" && ping["id"] == 3 && ping["method"] == "core.ping");
@@ -1621,7 +1625,7 @@ async fn a_null_id_error_leaves_pending_calls_and_the_connection_intact() {
     let pending = short.call("user.query", ()).send();
     tokio::pin!(pending);
     assert!(futures_util::poll!(&mut pending).is_pending());
-    assert_eq!(client.call("core.ping", ()).send().await.unwrap(), "pong");
+    assert_pong(&client).await;
     assert_matches!(pending.await, Err(Error::CallTimedOut));
     client.close().await;
 }

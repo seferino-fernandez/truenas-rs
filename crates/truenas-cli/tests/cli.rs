@@ -4,6 +4,9 @@
 //! process-level `NO_COLOR`/`TERM`/`RUST_LOG` tracing, help snapshots,
 //! and real process exit codes.
 
+#[path = "support/subscription.rs"]
+mod subscription;
+
 use std::assert_matches;
 use std::time::Duration;
 
@@ -11,14 +14,15 @@ use anyhow::Context as _;
 use assert_cmd::Command;
 use predicates::str::contains;
 use serde_json::{Value, json};
+use subscription::{
+    EVENT_NAME, SUBSCRIBE, assert_subscribed_as, event_frame, expected_event, subscription_peer,
+};
 use truenas_core::{ApiVersion, Error, LoginFailure};
 use truenas_fake::{Fake, Leaf, Listener, Received, jobs::SCRUB_25};
 
 const KEY: &str = "cli-configured-key-41d";
 const LOGIN_HINT: &str =
     "Check the configured username and API key, and verify the user has an administrative role.";
-const SUBSCRIBE: &str = "core.subscribe";
-const EVENT_NAME: &str = "api_key.query";
 
 #[test]
 fn dynamic_completion_registration() {
@@ -479,39 +483,6 @@ fn share_help_cases() -> [(&'static str, Vec<&'static str>); 10] {
             vec!["smb-share", "delete", "--help"],
         ),
     ]
-}
-
-fn subscription_peer() -> Fake {
-    let fake = Fake::default();
-    fake.answer(SUBSCRIBE, json!("7fff6516-cf2e-4010-a97a-8425b38365b7"));
-    fake.answer("core.unsubscribe", Value::Null);
-    fake
-}
-
-fn event_frame(id: u64) -> Value {
-    json!({"jsonrpc": "2.0", "method": "collection_update", "params": {
-        "msg": "changed", "collection": EVENT_NAME, "id": id,
-        "fields": {"api_key": "event-key"}, "extra": {"id": id, "detail": format!("line one\n{KEY}")}
-    }})
-}
-
-fn expected_event(id: u64) -> Value {
-    json!({"kind": "changed", "collection": EVENT_NAME, "id": id,
-        "fields": {"api_key": "event-key"}, "extra": {"id": id, "detail": format!("line one\n{KEY}")}})
-}
-
-fn assert_subscribed_as(fake: &Fake, name: &str) {
-    let requests = fake
-        .received()
-        .into_iter()
-        .filter_map(|frame| {
-            let Received::Text(request) = frame else {
-                return None;
-            };
-            (request.get("method").and_then(Value::as_str) == Some(SUBSCRIBE)).then_some(request)
-        })
-        .collect::<Vec<_>>();
-    assert_matches!(requests.as_slice(), [request] if request["params"] == json!([name]));
 }
 
 #[tokio::test]
